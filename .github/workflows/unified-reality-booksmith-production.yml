@@ -52,7 +52,7 @@ jobs:
         run: node scripts/validate-latex-integrity.mjs towards-a-unified-reality
 
       - name: Build PDF proof with XeLaTeX
-        uses: xu-cheng/latex-action@e2f99d4b3685b0da93f97e1b86ad8fab81105098 # v3
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # v4.1.0
         with:
           working_directory: books/towards-a-unified-reality/manuscript
           root_file: main.tex
