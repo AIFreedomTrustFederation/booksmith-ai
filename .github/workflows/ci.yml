@@ -42,7 +42,7 @@ jobs:
         run: npm run validate:library
 
       - name: Scholarly publication regression tests
-        run: node --test tests/scholarly-gate.test.mjs tests/pdf-quality.test.mjs
+        run: node --test tests/scholarly-gate.test.mjs tests/pdf-quality.test.mjs tests/latex-renderer.test.mjs
 
       - name: Lint
         run: npm run lint
