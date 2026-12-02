@@ -128,6 +128,8 @@ export async function renderLatexProject(book: BooksmithManuscript): Promise<str
   }
 
   for (const source of book.sourceFiles.filter((file) => file.kind === "metadata" || file.kind === "markdown" || file.kind === "unknown")) {
+    // Editorial evidence is not a TeX input. Including it would make the reviewed source digest self-referential.
+    if (source.outputPath === "bibliography/source-evidence.json") continue;
     const destination = path.join(exportRoot, source.outputPath);
     await mkdir(path.dirname(destination), { recursive: true });
     await writeFile(destination, source.content, "utf8");
