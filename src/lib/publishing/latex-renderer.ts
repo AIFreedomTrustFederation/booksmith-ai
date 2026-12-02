@@ -142,6 +142,10 @@ export async function renderLatexProject(book: BooksmithManuscript): Promise<str
     await copyFile(sourcePath, destination);
   }
 
+  const semanticPackage = path.join(repoRoot, "library", "latex", "booksmith-semantic.sty");
+  try { await copyFile(semanticPackage, path.join(exportRoot, "booksmith-semantic.sty")); }
+  catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error; }
+
   await writeFile(path.join(exportRoot, "booksmith-export-manifest.md"), renderLatexManifest(book), "utf8");
   await writeFile(path.join(exportRoot, "booksmith-rewrite-report.md"), renderRewriteReport(rewriteReport), "utf8");
   return toPosix(path.relative(repoRoot, exportRoot));
