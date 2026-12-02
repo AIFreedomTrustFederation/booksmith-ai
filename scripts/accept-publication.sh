@@ -29,7 +29,21 @@ skip() { printf '%s\tBLOCKED\n' "$1" >> "$evidence/results.tsv"; failed=1; }
 for tool in node npm latexmk xelatex lualatex pdflatex bibtex biber pandoc pdfinfo pdftotext pdffonts; do
   run "tool-$tool" command -v "$tool" || :
 done
-if run dependencies npm ci --ignore-scripts --no-audit --no-fund; then
+prepare_dependencies() {
+  if [[ -n "${BOOKSMITH_REUSE_DEPS:-}" ]]; then
+    local previous
+    previous="$(cd "$BOOKSMITH_REUSE_DEPS" && pwd -P)" || return 1
+    [[ -d "$previous/node_modules" ]] || return 1
+    cmp -s package.json "$previous/package.json" || { echo "Package manifest changed; fresh install required"; return 1; }
+    cmp -s package-lock.json "$previous/package-lock.json" || { echo "Lockfile changed; fresh install required"; return 1; }
+    awk -F '\t' '$1=="dependencies" && $2=="0"{ok=1} END{exit !ok}' "$previous/../results.tsv" || return 1
+    ln -s "$previous/node_modules" node_modules || return 1
+    echo "Reused dependencies from $previous (matching manifests and recorded successful installation)"
+  else
+    npm ci --ignore-scripts --no-audit --no-fund
+  fi
+}
+if run dependencies prepare_dependencies; then
   run regressions node --test tests/scholarly-gate.test.mjs tests/pdf-quality.test.mjs tests/latex-renderer.test.mjs || :
   run registry npm run registry:build || :
   run library npm run validate:library:v2 || :
