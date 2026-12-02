@@ -68,6 +68,9 @@ if run dependencies prepare_dependencies; then
       run quality node scripts/quality-gate.mjs "$slug" || :
       run publication node scripts/publication-gate-v2.mjs "$slug" || :
       run packet node scripts/build-publishing-packet.mjs "$slug" || :
+      if [[ "${BOOKSMITH_TAGGED_PROBE:-0}" == 1 ]]; then
+        run tagged-candidate node scripts/tagged-pdf-probe.mjs "$slug" || :
+      fi
     else
       for check in proof pdf-quality fonts metadata references figure-assets figure-intelligence quality publication packet; do skip "$check"; done
     fi
