@@ -3,7 +3,8 @@ set -euo pipefail
 
 SLUG="${1:-fhqcm}"
 
-npm run booksmith:publish -- "$SLUG"
+shift || true
+npm run booksmith:publish -- "$SLUG" "$@"
 node scripts/artifact-manager-v1.mjs "$SLUG"
 
 echo

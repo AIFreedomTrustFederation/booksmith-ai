@@ -33,7 +33,7 @@ function collectCitationsFromTex() {
     const lines = read(file).split(/\r?\n/);
 
     lines.forEach((line, index) => {
-      for (const match of line.matchAll(/\\(?:cite|parencite|textcite|autocite|footcite|citep|citet)\{([^}]+)\}/g)) {
+      for (const match of line.matchAll(/\\(?:cite|parencite|textcite|autocite|footcite|citep|citet|nocite)\*?(?:\s*\[[^\]]*\]){0,2}\s*\{([^}]+)\}/g)) {
         const keys = match[1]
           .split(",")
           .map((key) => key.trim())

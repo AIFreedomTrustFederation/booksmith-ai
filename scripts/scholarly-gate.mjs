@@ -31,13 +31,13 @@ const validUrl = s => typeof s === "string" && /^https:\/\/[^/\s]+\/\S+$/i.test(
 const nonempty = s => typeof s === "string" && s.trim().length>0;
 const fields = ["author","title","year","publisher","locator","reviewer","reviewedAt"];
 const bad = /(?:\bTODO\b|\bTBD\b|placeholder|unverified|citation needed)/i;
-export function audit(book) {
+export function audit(book, {preflight=false}={}) {
   const latex=path.join(book,"exports","latex"), pdf=path.join(book,"exports","pdf");
   const errors=[];
   let evidence={}, build={}, bibAudit={};
   for (const [file,set] of [
     [path.join(book,"bibliography","source-evidence.json"),v=>evidence=v],
-    [path.join(pdf,"booksmith-reproducible-build.json"),v=>build=v],
+    ...(!preflight?[[path.join(pdf,"booksmith-reproducible-build.json"),v=>build=v]]:[]),
     [path.join(pdf,"booksmith-bibliography-audit-v2.json"),v=>bibAudit=v]
   ]) {try {set(read(file));} catch {errors.push("Missing or invalid "+path.basename(file));}}
   const tex=files(latex).filter(f=>f.endsWith(".tex"));
@@ -85,8 +85,11 @@ export function audit(book) {
   if(evidence.claimReview?.status!=="human-reviewed" || !nonempty(evidence.claimReview?.reviewer) ||
      evidence.claimReview?.sourceDigest!==sourceDigest(latex)) errors.push("Claim-by-claim editorial review missing or stale");
   const pdfFile=path.join(pdf,"main.pdf"), logFile=path.join(pdf,"main.log");
-  if(!fs.existsSync(pdfFile)||!fs.existsSync(logFile)) errors.push("Missing PDF or log");
+  if(preflight) { /* Build evidence is not expected before compilation. */ }
+  else if(!fs.existsSync(pdfFile)||!fs.existsSync(logFile)) errors.push("Missing PDF or log");
   else {
+    const bytes=fs.readFileSync(pdfFile);
+    if(!bytes.subarray(0,5).equals(Buffer.from("%PDF-")) || !bytes.subarray(-2048).includes(Buffer.from("%%EOF"))) errors.push("Invalid PDF artifact");
     const log=fs.readFileSync(logFile,"utf8");
     if (/undefined (?:citations|references)|(?:Citation|Reference).{0,160}undefined|Please \(re\)run Biber|Rerun to get cross-references right/i.test(log)) errors.push("Unresolved final LaTeX references");
     if(build.status!=="PASS"||build.sourceDigest!==sourceDigest(latex)||
@@ -95,17 +98,18 @@ export function audit(book) {
        build.firstSha256!==build.secondSha256||build.firstSha256!==build.pdfSha256)
       errors.push("Missing or stale two-build reproducibility evidence");
   }
-  return {schema:"aift.scholarly-gate.v1",status:errors.length?"DRAFT_ONLY":"PASS",citationCount:keys.length,quotationCount:quotations(manuscript).length,errors};
+  return {schema:"aift.scholarly-gate.v1",status:errors.length?"DRAFT_ONLY":preflight?"READY_TO_COMPILE":"PASS",sourceDigest:sourceDigest(latex),citationCount:keys.length,quotationCount:quotations(manuscript).length,errors};
 }
 if(import.meta.url===pathToFileURL(process.argv[1]||"").href) {
   const slug=process.argv[2]||"fhqcm";
   if(!/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(slug)) throw Error("Invalid slug");
   const book=path.resolve("books",slug);
-  const out=path.join(book,"exports","pdf","booksmith-scholarly-gate.json");
+  const preflight=process.argv.includes("--preflight");
+  const out=path.join(book,"exports","pdf",preflight?"booksmith-scholarly-preflight.json":"booksmith-scholarly-gate.json");
   fs.mkdirSync(path.dirname(out),{recursive:true});
   let result;
-  try {result=audit(book);} catch(e){result={status:"DRAFT_ONLY",errors:[String(e)]};}
+  try {result=audit(book,{preflight});} catch(e){result={status:"DRAFT_ONLY",errors:[String(e)]};}
   fs.writeFileSync(out,JSON.stringify(result,null,2)+"\n");
   console.log(JSON.stringify(result,null,2));
-  if(result.status!=="PASS") process.exitCode=2;
+  if(!["PASS","READY_TO_COMPILE"].includes(result.status)) process.exitCode=2;
 }

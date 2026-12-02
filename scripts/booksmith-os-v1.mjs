@@ -59,6 +59,8 @@ runStage("Federation registry build", "npm", ["run", "registry:build"]);
 runStage("Federation registry validation", "npm", ["run", "validate:library:v2"]);
 runStage("LaTeX export render", "npm", ["run", "render:latex", "--", slug]);
 runStage("Figure registry and AI briefs", "npm", ["run", "figures:registry", "--", slug]);
+runStage("Preflight bibliography audit", "node", ["scripts/bibliography-audit-v2.mjs", slug], { allowFailure: true });
+runStage("Scholarly preflight before first PDF build", "node", ["scripts/scholarly-gate.mjs", slug, "--preflight"], { allowFailure: !process.argv.includes("--publication-ready") });
 runStage("PDF build", "bash", ["scripts/build-fhqcm-export.sh", slug]);
 runStage("Reproducible publication build", "node", ["scripts/reproducible-publication-build.mjs", slug], { allowFailure: true });
 runStage("Proof report", "node", ["scripts/proof-report.mjs", slug]);
@@ -84,7 +86,7 @@ const requiredFailures = stages.filter((stage) => stage.required && !stage.ok);
 
 let status = "PASS_DRAFT_ONLY";
 if (requiredFailures.length) status = "FAIL_PIPELINE";
-else if (publicationGate.status === "PASS_PUBLICATION_READY") status = "PASS_PUBLICATION_READY";
+else if (publicationGate.status === "PASS_PUBLICATION_READY" && stages.find(s => s.name === "Publication gate")?.ok === true) status = "PASS_PUBLICATION_READY";
 
 const nextActions = [];
 

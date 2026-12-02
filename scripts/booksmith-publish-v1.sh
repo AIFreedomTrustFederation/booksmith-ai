@@ -3,7 +3,8 @@ set -euo pipefail
 
 SLUG="${1:-fhqcm}"
 
-node scripts/publication-engine-v1.mjs "$SLUG"
+shift || true
+node scripts/publication-engine-v1.mjs "$SLUG" "$@"
 
 echo
 echo "Publication Engine v1 preview:"

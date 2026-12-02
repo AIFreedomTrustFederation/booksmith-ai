@@ -43,6 +43,8 @@ run("Build federation registry", "npm", ["run", "registry:build"]);
 run("Validate library registry", "npm", ["run", "validate:library:v2"]);
 run("Render LaTeX export", "npm", ["run", "render:latex", "--", slug]);
 run("Build figure registry", "npm", ["run", "figures:registry", "--", slug]);
+run("Preflight bibliography audit", "node", ["scripts/bibliography-audit-v2.mjs", slug], { allowFailure: true });
+run("Scholarly preflight before first PDF build", "node", ["scripts/scholarly-gate.mjs", slug, "--preflight"], { allowFailure: !process.argv.includes("--publication-ready") });
 run("Build PDF export", "bash", ["scripts/build-fhqcm-export.sh", slug]);
 run("Reproducible publication build", "node", ["scripts/reproducible-publication-build.mjs", slug], { allowFailure: true });
 run("Proof report", "node", ["scripts/proof-report.mjs", slug]);
@@ -68,7 +70,7 @@ const requiredFailures = steps.filter((step) => step.required && !step.ok);
 
 const status = requiredFailures.length
   ? "FAIL_PIPELINE"
-  : publicationGate.status === "PASS_PUBLICATION_READY"
+  : publicationGate.status === "PASS_PUBLICATION_READY" && steps.find(s => s.label === "Publication gate v2")?.ok === true
     ? "PASS_PUBLICATION_READY"
     : "PASS_DRAFT_ONLY";
 
