@@ -41,6 +41,9 @@ jobs:
       - name: Validate federated library
         run: npm run validate:library
 
+      - name: Scholarly publication regression tests
+        run: node --test tests/scholarly-gate.test.mjs
+
       - name: Lint
         run: npm run lint
 

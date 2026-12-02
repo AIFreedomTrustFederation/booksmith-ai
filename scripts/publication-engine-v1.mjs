@@ -23,15 +23,15 @@ function run(label, command, args, options = {}) {
   const record = {
     label,
     command: [command, ...args].join(" "),
-    status: result.status ?? 0,
-    ok: (result.status ?? 0) === 0 || options.allowFailure === true,
+    status: result.status ?? 1,
+    ok: (result.status ?? 1) === 0,
     required: options.allowFailure !== true,
     durationMs: Date.now() - start,
   };
 
   steps.push(record);
 
-  if (!record.ok) {
+  if (!record.ok && record.required) {
     console.error(`Step failed: ${label}`);
     process.exit(record.status || 1);
   }
@@ -44,6 +44,7 @@ run("Validate library registry", "npm", ["run", "validate:library:v2"]);
 run("Render LaTeX export", "npm", ["run", "render:latex", "--", slug]);
 run("Build figure registry", "npm", ["run", "figures:registry", "--", slug]);
 run("Build PDF export", "bash", ["scripts/build-fhqcm-export.sh", slug]);
+run("Reproducible publication build", "node", ["scripts/reproducible-publication-build.mjs", slug], { allowFailure: true });
 run("Proof report", "node", ["scripts/proof-report.mjs", slug]);
 run("Bibliography audit v2", "node", ["scripts/bibliography-audit-v2.mjs", slug], { allowFailure: true });
 run("Reference intelligence v1", "node", ["scripts/reference-intelligence-v1.mjs", slug], { allowFailure: true });

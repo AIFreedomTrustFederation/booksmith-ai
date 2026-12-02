@@ -27,8 +27,8 @@ function runStage(name, command, args, options = {}) {
     shell: false,
   });
 
-  const exitCode = result.status ?? 0;
-  const ok = exitCode === 0 || options.allowFailure === true;
+  const exitCode = result.status ?? 1;
+  const ok = exitCode === 0;
 
   stages.push({
     name,
@@ -41,7 +41,7 @@ function runStage(name, command, args, options = {}) {
     ok,
   });
 
-  if (!ok) {
+  if (!ok && options.allowFailure !== true) {
     console.error(`Required stage failed: ${name}`);
     process.exit(exitCode || 1);
   }
@@ -60,6 +60,7 @@ runStage("Federation registry validation", "npm", ["run", "validate:library:v2"]
 runStage("LaTeX export render", "npm", ["run", "render:latex", "--", slug]);
 runStage("Figure registry and AI briefs", "npm", ["run", "figures:registry", "--", slug]);
 runStage("PDF build", "bash", ["scripts/build-fhqcm-export.sh", slug]);
+runStage("Reproducible publication build", "node", ["scripts/reproducible-publication-build.mjs", slug], { allowFailure: true });
 runStage("Proof report", "node", ["scripts/proof-report.mjs", slug]);
 runStage("Bibliography audit", "node", ["scripts/bibliography-audit-v2.mjs", slug], { allowFailure: true });
 runStage("Reference intelligence", "node", ["scripts/reference-intelligence-v1.mjs", slug], { allowFailure: true });

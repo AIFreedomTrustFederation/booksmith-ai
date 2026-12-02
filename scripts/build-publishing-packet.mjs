@@ -54,6 +54,8 @@ for (const file of walk(latexDir)) {
 }
 
 const knownCopies = [
+  ["reports/booksmith-scholarly-gate.json", path.join(pdfDir,"booksmith-scholarly-gate.json")],
+  ["reports/booksmith-reproducible-build.json", path.join(pdfDir,"booksmith-reproducible-build.json")],
   ["print/main.pdf", path.join(pdfDir, "main.pdf")],
   ["reports/booksmith-proof-report.md", path.join(pdfDir, "booksmith-proof-report.md")],
   ["reports/booksmith-proof-report.json", path.join(pdfDir, "booksmith-proof-report.json")],

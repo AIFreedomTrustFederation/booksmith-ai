@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 
 const slug = process.argv[2] || "fhqcm";
 const root = process.cwd();
@@ -21,8 +22,14 @@ const figureAudit = readJson(figureAuditPath, {});
 const quality = readJson(qualityPath, {});
 
 const counts = proof.counts ?? {};
+// Re-run against current sources; a stale PASS report is never sufficient.
+const bibliographyRun = spawnSync(process.execPath, ["scripts/bibliography-audit-v2.mjs", slug], {cwd: root, stdio:"inherit"});
+const scholarlyRun = spawnSync(process.execPath, ["scripts/scholarly-gate.mjs", slug], {cwd: root, stdio:"inherit"});
+const scholarly = readJson(path.join(pdfDir,"booksmith-scholarly-gate.json"), {});
 
 const checks = [
+  { id:"proof-evidence", label:"Proof report is present and complete", severity:"critical", pass:proof.slug===slug && proof.pdfExists===true && ["errors","missingFiles","missingBibliography","duplicateLabels","overfull"].every(k=>Number.isInteger(counts[k])&&counts[k]>=0), actual:proof.slug ?? "missing" },
+  { id:"scholarly-evidence", label:"Scholarly evidence and reproducibility", severity:"publication", pass:bibliographyRun.status===0 && scholarlyRun.status===0 && scholarly.status==="PASS", actual:scholarly.status ?? "missing" },
   {
     id: "latex-errors",
     label: "No LaTeX errors",

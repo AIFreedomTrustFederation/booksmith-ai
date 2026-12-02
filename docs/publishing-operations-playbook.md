@@ -241,3 +241,7 @@ Each published title should have a structured record containing:
 Do not publish directly from raw AI output. Every released title should pass through human review, editorial approval, proofing, metadata review, and distribution verification.
 
 Booksmith can accelerate the work, but AI Freedom Trust Publishing should be known for trustworthy, inspectable, human-approved books.
+
+## Scholarly acceptance
+
+All research publications must follow [the scholarly publication acceptance standard](scholarly-publication.md). Drafts are not publication-ready without current source evidence and reproducible build verification.
