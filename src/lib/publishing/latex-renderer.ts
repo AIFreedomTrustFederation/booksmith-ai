@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile, rm, writeFile, stat } from "node:fs/promises";
 import path from "node:path";
 import type { BooksmithBookConfig, BooksmithManuscript, BooksmithSourceFile } from "./manuscript-model";
 import { createRewriteReport, renderRewriteReport, rewriteLatexExportFile } from "./latex-export-rewriter";
@@ -42,8 +42,16 @@ async function walkIfPresent(dir: string): Promise<string[]> {
 export async function loadBookProject(slug: string): Promise<BooksmithManuscript> {
   const rootPath = path.join(repoRoot, "books", slug);
   const configPath = path.join(rootPath, "book.config.json");
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(slug)) throw new Error("Invalid book slug");
+  const roots = await Promise.all(["manuscript", "latex"].map(async (dir) => {
+    const candidate = path.join(rootPath, dir, "main.tex");
+    try { return (await stat(candidate)).isFile() ? dir : null; }
+    catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return null; throw error; }
+  }));
+  const activeRoots = roots.filter(Boolean);
+  if (activeRoots.length !== 1) throw new Error(`Expected one canonical LaTeX root for ${slug}; found ${activeRoots.length}`);
   const projectSourceDirs = [
-    path.join(rootPath, "manuscript"),
+    path.join(rootPath, activeRoots[0]!),
     path.join(rootPath, "assets"),
     path.join(rootPath, "bibliography"),
     path.join(rootPath, "metadata"),
@@ -104,7 +112,7 @@ export async function renderLatexProject(book: BooksmithManuscript): Promise<str
   const rewriteReport = createRewriteReport();
 
   for (const source of book.sourceFiles.filter((file) => file.kind === "latex")) {
-    const relativeOutputPath = source.outputPath.replace(/^manuscript\//, "");
+    const relativeOutputPath = source.outputPath.replace(/^(manuscript|latex)\//, "");
     const destination = path.join(exportRoot, relativeOutputPath);
     const rewrittenContent = rewriteLatexExportFile(relativeOutputPath, source.content, rewriteReport);
 
@@ -114,7 +122,7 @@ export async function renderLatexProject(book: BooksmithManuscript): Promise<str
 
   for (const source of book.sourceFiles.filter((file) => file.kind === "asset")) {
     const sourcePath = path.join(repoRoot, source.relativePath);
-    const destination = path.join(exportRoot, source.outputPath);
+    const destination = path.join(exportRoot, source.outputPath.replace(/^(manuscript|latex)\//, ""));
     await mkdir(path.dirname(destination), { recursive: true });
     await copyFile(sourcePath, destination);
   }
