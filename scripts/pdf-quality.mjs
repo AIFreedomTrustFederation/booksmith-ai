@@ -13,11 +13,11 @@ export function inspectBounds(xml) {
   for(const [i,p] of pages.entries()){
     const w=attr(p[1],"width"),h=attr(p[1],"height");
     if(w<=0||h<=0) throw Error("Invalid page size");
-    for(const m of p[2].matchAll(/<word\b([^>]*)>/g)){
+    for(const m of p[2].matchAll(/<word\b([^>]*)>([\s\S]*?)<\/word>/g)){
       words++;
       const [x,y,X,Y]=["xMin","yMin","xMax","yMax"].map(k=>attr(m[1],k));
       if(X<x||Y<y) throw Error("Inverted word bounds");
-      if(x<0||y<0||X>w||Y>h) violations.push({page:i+1,bounds:[x,y,X,Y],pageSize:[w,h]});
+      if(x<0||y<0||X>w||Y>h) violations.push({page:i+1,bounds:[x,y,X,Y],pageSize:[w,h],text:m[2].slice(0,160)});
     }
   }
   if(!words) throw Error("No extractable text");
@@ -44,6 +44,8 @@ export function audit(dir){
     report.diagnostics=inspectLog(bytes.toString("utf8"));
     report.geometry=inspectBounds(command("pdftotext",["-bbox","-cropbox",pdf,"-"]));
     const info=command("pdfinfo",[pdf]);
+    const pageCount=Number(info.match(/^Pages:\s*(\d+)\s*$/m)?.[1]);
+    if(!Number.isInteger(pageCount)||pageCount!==report.geometry.pages) report.errors.push("PDF page inventory differs from extracted geometry");
     report.metadata={title:/^Title:[ \t]*\S/m.test(info),author:/^Author:[ \t]*\S/m.test(info),tagged:/^Tagged:[ \t]*yes\s*$/mi.test(info)};
     if(report.geometry.violations.length) report.errors.push("Text outside page bounds");
     if(report.diagnostics.overfull||report.diagnostics.unresolved) report.errors.push("Unresolved TeX diagnostics");
