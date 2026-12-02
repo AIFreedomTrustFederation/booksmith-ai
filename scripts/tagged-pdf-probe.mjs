@@ -12,6 +12,9 @@ fs.mkdirSync(output,{recursive:true});
 const work=fs.mkdtempSync(path.join(output,"build-"));
 const report={schema:"aift.tagged-pdf-candidate.v1",status:"FAIL",releaseAuthorized:false,standardConformanceVerified:false,work};
 try{
+  const engine=spawnSync("lualatex",["--version"],{encoding:"utf8",timeout:15000});
+  report.engine=engine.stdout?.trim()||null;
+  if(engine.error||engine.status!==0||!/LuaHBTeX/i.test(report.engine||""))throw Error("LuaLaTeX must invoke LuaHBTeX; run scripts/probe-tagged-toolchain.sh");
   report.sourceDigest=sourceDigest(source);
   fs.cpSync(source,work,{recursive:true});
   if(sourceDigest(work)!==report.sourceDigest)throw Error("Candidate copy differs");
