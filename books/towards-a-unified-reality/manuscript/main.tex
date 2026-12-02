@@ -18,7 +18,16 @@
 \setmainfont{DejaVu Serif}
 \setsansfont{DejaVu Sans}
 \setmonofont{DejaVu Sans Mono}
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
+  pdftitle={Relational Coherence and the Languages of Reality},
+  pdfauthor={AI Freedom Trust Federation},pdflang={en-US},pdfdisplaydoctitle=true}
+% Reserve space for multi-digit chapter and section numbers in the contents.
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3.6em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{5.1em}{4.5em}}
+\renewcommand*\@pnumwidth{2.5em}
+\renewcommand*\@tocrmarg{3.5em}
+\makeatother
 \setstretch{1.08}
 \titleformat{\chapter}[display]{\normalfont\LARGE\bfseries\raggedright}{\chaptertitlename\ \thechapter}{14pt}{\LARGE}
 \titlespacing*{\chapter}{0pt}{0pt}{24pt}
