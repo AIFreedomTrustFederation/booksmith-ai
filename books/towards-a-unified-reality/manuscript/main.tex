@@ -47,6 +47,8 @@
 \pagestyle{plain}
 \frontmatter
 
+% The unnumbered title page must not reuse the frontmatter page.i destination.
+\hypersetup{pageanchor=false}
 \begin{titlepage}
 \centering
 \vspace*{1.0in}
@@ -60,6 +62,7 @@
 {\small Prepared with Booksmith AI\par}
 {\small Canonical project: \texttt{towards-a-unified-reality}\par}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
 \input{frontmatter/publisher.tex}
 \input{frontmatter/abstract.tex}
