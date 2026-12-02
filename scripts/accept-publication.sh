@@ -39,6 +39,7 @@ if run dependencies npm ci --ignore-scripts --no-audit --no-fund; then
     run integrity node scripts/validate-latex-integrity.mjs "$slug" || :
     run figures node scripts/figure-registry-v1.mjs "$slug" || :
     run bibliography node scripts/bibliography-audit-v2.mjs "$slug" || :
+    run scholarly-review-queue node scripts/scholarly-review-queue.mjs "$slug" || :
     run scholarly-preflight node scripts/scholarly-gate.mjs "$slug" --preflight || :
     run reproducibility node scripts/reproducible-publication-build.mjs "$slug" || :
     pdf="books/$slug/exports/pdf"
