@@ -7,10 +7,11 @@ import {audit} from "./pdf-quality.mjs";
 const slug=process.argv[2]||"towards-a-unified-reality";
 if(!/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(slug))throw Error("Invalid slug");
 const source=path.resolve("books",slug,"exports","latex");
-const output=path.resolve("books",slug,"exports","pdf","tagged-candidate");
+const structureOnly=process.argv.includes("--structure-only");
+const output=path.resolve("books",slug,"exports","pdf",structureOnly?"tagged-structure-only":"tagged-candidate");
 fs.mkdirSync(output,{recursive:true});
 const work=fs.mkdtempSync(path.join(output,"build-"));
-const report={schema:"aift.tagged-pdf-candidate.v1",status:"FAIL",releaseAuthorized:false,standardConformanceVerified:false,work};
+const report={schema:"aift.tagged-pdf-candidate.v1",status:"FAIL",releaseAuthorized:false,standardConformanceVerified:false,mathMLMode:structureOnly?"disabled-diagnostic":"automatic",mathMLVerified:false,work};
 try{
   const engine=spawnSync("lualatex",["--version"],{encoding:"utf8",timeout:15000});
   report.engine=engine.stdout?.trim()||null;
@@ -22,8 +23,8 @@ try{
   let tex=fs.readFileSync(main,"utf8");
   if(!/\\documentclass(?:\[[^\]]*\])?\{(?:book|article|report)\}/.test(tex))throw Error("Candidate requires a supported standard document class");
   if(!/\\DocumentMetadata\s*\{/.test(tex)){
-    tex="\\DocumentMetadata{lang=en-US,tagging=on}\n"+tex;
-  }else if(!/tagging\s*=\s*on/.test(tex)){
+    tex=(structureOnly?"\\DocumentMetadata{lang=en-US,tagging=on,tagging-setup={math/mathml/luamml/load=false}}\n":"\\DocumentMetadata{lang=en-US,tagging=on}\n")+tex;
+  }else if(structureOnly||!/tagging\s*=\s*on/.test(tex)){
     throw Error("Existing DocumentMetadata requires a manual tagging configuration");
   }
   // Use native sectioning for this experimental accessibility edition.
@@ -32,6 +33,21 @@ try{
     .replace(/^\\titleformat\{\\chapter\}.*$/m,"")
     .replace(/^\\titlespacing\*?\{\\chapter\}.*$/m,"");
   fs.writeFileSync(main,tex);
+  report.candidateTransforms=["native chapter headings"];
+  // Replace only the known failing, unboxed nested display in this monograph.
+  // The canonical export is unchanged; both alternatives preserve the symbols.
+  if(slug==="towards-a-unified-reality"){
+    const reader=path.join(work,"frontmatter","reader-map.tex");
+    const original=fs.readFileSync(reader,"utf8");
+    const before="\\[\n\\begin{gathered}\n\\text{form}\\longrightarrow\\text{resolution}\\longrightarrow\\text{orientation}\\\\\n\\longrightarrow\\text{predication}\\longrightarrow\\text{ontology}.\n\\end{gathered}\n\\]";
+    const after="\\begin{gather*}\n\\text{form}\\longrightarrow\\text{resolution}\\longrightarrow\\text{orientation}\\\\\n\\longrightarrow\\text{predication}\\longrightarrow\\text{ontology}.\n\\end{gather*}";
+    if(original.split(before).length===2){
+      fs.writeFileSync(reader,original.replace(before,after));
+      report.candidateTransforms.push("reader-map: nested gathered -> top-level gather*");
+    }else if(!original.includes(after)){
+      throw Error("Reader-map compatibility target changed; inspect exact candidate source");
+    }
+  }
   report.candidateSourceDigest=sourceDigest(work);
   const fd=fs.openSync(path.join(work,"compile.console.log"),"w");
   let result;
@@ -45,10 +61,14 @@ try{
   if(structure.status===0&&structure.stdout.trim())fs.writeFileSync(path.join(work,"structure.txt"),structure.stdout);
   report.structureExtracted=structure.status===0&&Boolean(structure.stdout?.trim());
   if(!report.quality.metadata?.tagged||!report.structureExtracted)throw Error("Tagged structure unavailable");
-  report.status="TAGGED_CANDIDATE";
+  const finalLog=fs.readFileSync(path.join(work,"main.log"),"utf8");
+  report.mathMLMissingWarnings=finalLog.split("\n").filter(line=>/mathml missing for hash/i.test(line));
+  report.status=structureOnly?"STRUCTURE_ONLY_CANDIDATE":"TAGGED_CANDIDATE";
+  if(structureOnly||report.mathMLMissingWarnings.length||report.quality.status!=="PASS")process.exitCode=2;
   report.manualReview=["Reading order","Heading hierarchy","MathML accuracy","Table headers","Alternate descriptions","Links","PDF/UA conformance","Candidate reproducibility"];
 }catch(e){report.error=String(e);process.exitCode=2;}
 finally{
+  fs.writeFileSync(path.join(work,"candidate-report.json"),JSON.stringify(report,null,2)+"\n");
   fs.writeFileSync(path.join(output,"report.json"),JSON.stringify(report,null,2)+"\n");
   console.log(JSON.stringify({status:report.status,work:report.work,quality:report.quality?.status,tagged:report.quality?.metadata?.tagged,error:report.error},null,2));
 }
