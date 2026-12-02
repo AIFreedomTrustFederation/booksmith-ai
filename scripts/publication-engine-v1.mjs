@@ -45,15 +45,19 @@ run("Render LaTeX export", "npm", ["run", "render:latex", "--", slug]);
 run("Build figure registry", "npm", ["run", "figures:registry", "--", slug]);
 run("Preflight bibliography audit", "node", ["scripts/bibliography-audit-v2.mjs", slug], { allowFailure: true });
 run("Scholarly preflight before first PDF build", "node", ["scripts/scholarly-gate.mjs", slug, "--preflight"], { allowFailure: !process.argv.includes("--publication-ready") });
-run("Build PDF export", "bash", ["scripts/build-fhqcm-export.sh", slug]);
-run("Reproducible publication build", "node", ["scripts/reproducible-publication-build.mjs", slug], { allowFailure: true });
+if (process.argv.includes("--publication-ready")) {
+  run("First publication-quality PDF and independent reproducibility check", "node", ["scripts/reproducible-publication-build.mjs", slug]);
+} else {
+  run("Build PDF export", "bash", ["scripts/build-fhqcm-export.sh", slug]);
+  run("Reproducible publication build", "node", ["scripts/reproducible-publication-build.mjs", slug], { allowFailure: true });
+}
 run("Proof report", "node", ["scripts/proof-report.mjs", slug]);
 run("Bibliography audit v2", "node", ["scripts/bibliography-audit-v2.mjs", slug], { allowFailure: true });
 run("Reference intelligence v1", "node", ["scripts/reference-intelligence-v1.mjs", slug], { allowFailure: true });
 run("Figure asset audit v1", "node", ["scripts/figure-asset-audit-v1.mjs", slug], { allowFailure: true });
 run("Figure intelligence v1", "node", ["scripts/figure-intelligence-v1.mjs", slug], { allowFailure: true });
 run("Quality gate", "node", ["scripts/quality-gate.mjs", slug], { allowFailure: true });
-run("Publication gate v2", "node", ["scripts/publication-gate-v2.mjs", slug], { allowFailure: true });
+run("Publication gate v2", "node", ["scripts/publication-gate-v2.mjs", slug], { allowFailure: !process.argv.includes("--publication-ready") });
 run("Build publishing packet", "node", ["scripts/build-publishing-packet.mjs", slug]);
 run("Export latest ZIP", "npm", ["run", "zip:latest", "--", slug], { allowFailure: true });
 

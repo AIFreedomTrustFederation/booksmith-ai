@@ -61,8 +61,12 @@ runStage("LaTeX export render", "npm", ["run", "render:latex", "--", slug]);
 runStage("Figure registry and AI briefs", "npm", ["run", "figures:registry", "--", slug]);
 runStage("Preflight bibliography audit", "node", ["scripts/bibliography-audit-v2.mjs", slug], { allowFailure: true });
 runStage("Scholarly preflight before first PDF build", "node", ["scripts/scholarly-gate.mjs", slug, "--preflight"], { allowFailure: !process.argv.includes("--publication-ready") });
-runStage("PDF build", "bash", ["scripts/build-fhqcm-export.sh", slug]);
-runStage("Reproducible publication build", "node", ["scripts/reproducible-publication-build.mjs", slug], { allowFailure: true });
+if (process.argv.includes("--publication-ready")) {
+  runStage("First publication-quality PDF and independent reproducibility check", "node", ["scripts/reproducible-publication-build.mjs", slug]);
+} else {
+  runStage("PDF build", "bash", ["scripts/build-fhqcm-export.sh", slug]);
+  runStage("Reproducible publication build", "node", ["scripts/reproducible-publication-build.mjs", slug], { allowFailure: true });
+}
 runStage("Proof report", "node", ["scripts/proof-report.mjs", slug]);
 runStage("Bibliography audit", "node", ["scripts/bibliography-audit-v2.mjs", slug], { allowFailure: true });
 runStage("Reference intelligence", "node", ["scripts/reference-intelligence-v1.mjs", slug], { allowFailure: true });
@@ -71,7 +75,7 @@ runStage("Figure intelligence", "node", ["scripts/figure-intelligence-v1.mjs", s
 runStage("Typography diagnostics", "npm", ["run", "phase1:typography-diagnostics:v4", "--", slug], { allowFailure: true });
 runStage("Semantic block map", "npm", ["run", "semantic:blocks", "--", slug], { allowFailure: true });
 runStage("Quality gate", "node", ["scripts/quality-gate.mjs", slug], { allowFailure: true });
-runStage("Publication gate", "node", ["scripts/publication-gate-v2.mjs", slug], { allowFailure: true });
+runStage("Publication gate", "node", ["scripts/publication-gate-v2.mjs", slug], { allowFailure: !process.argv.includes("--publication-ready") });
 runStage("Publishing packet", "node", ["scripts/build-publishing-packet.mjs", slug]);
 runStage("Latest ZIP export", "npm", ["run", "zip:latest", "--", slug], { allowFailure: true });
 runStage("Artifact manager", "node", ["scripts/artifact-manager-v1.mjs", slug]);

@@ -132,3 +132,4 @@ console.log(`Publication gate v2 written: ${path.relative(root, outMd)}`);
 console.log(`Status: ${status}`);
 
 if (criticalFailures.length) process.exit(1);
+if (status !== "PASS_PUBLICATION_READY") process.exitCode = 2;
