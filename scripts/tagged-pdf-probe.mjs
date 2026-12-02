@@ -7,8 +7,9 @@ import {audit} from "./pdf-quality.mjs";
 const slug=process.argv[2]||"towards-a-unified-reality";
 if(!/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(slug))throw Error("Invalid slug");
 const source=path.resolve("books",slug,"exports","latex");
-const structureOnly=process.argv.includes("--structure-only");
-const output=path.resolve("books",slug,"exports","pdf",structureOnly?"tagged-structure-only":"tagged-candidate");
+const inventory=process.argv.includes("--math-inventory");
+const structureOnly=inventory||process.argv.includes("--structure-only");
+const output=path.resolve("books",slug,"exports","pdf",inventory?"tagged-math-inventory":structureOnly?"tagged-structure-only":"tagged-candidate");
 fs.mkdirSync(output,{recursive:true});
 const work=fs.mkdtempSync(path.join(output,"build-"));
 const report={schema:"aift.tagged-pdf-candidate.v1",status:"FAIL",releaseAuthorized:false,standardConformanceVerified:false,mathMLMode:structureOnly?"disabled-diagnostic":"automatic",mathMLVerified:false,work};
@@ -32,6 +33,7 @@ try{
   tex=tex.replace(/^\\usepackage(?:\[[^\]]*\])?\{titlesec\}\s*$/m,"")
     .replace(/^\\titleformat\{\\chapter\}.*$/m,"")
     .replace(/^\\titlespacing\*?\{\\chapter\}.*$/m,"");
+  if(inventory) tex=tex.replace("\\begin{document}","\\tagpdfsetup{math/mathml/write-dummy}\n\\begin{document}");
   fs.writeFileSync(main,tex);
   report.candidateTransforms=["native chapter headings"];
   // Replace only the known failing, unboxed nested display in this monograph.
@@ -54,6 +56,8 @@ try{
   try{
     result=spawnSync("latexmk",["-lualatex","-interaction=nonstopmode","-halt-on-error","-file-line-error","-latexoption=-no-shell-escape","main.tex"],{cwd:work,env:{...process.env,TZ:"UTC",FORCE_SOURCE_DATE:"1",SOURCE_DATE_EPOCH:process.env.SOURCE_DATE_EPOCH||"946684800"},stdio:["ignore",fd,fd],timeout:900000});
   }finally{fs.closeSync(fd);}
+  const consoleLog=fs.readFileSync(path.join(work,"compile.console.log"),"utf8");
+  report.compilerMathMLWarningCount=(consoleLog.match(/mathml missing for hash/gi)||[]).length;
   if(result.error||result.status!==0)throw Error("LuaLaTeX candidate failed; inspect "+path.join(work,"compile.console.log"));
   report.quality=audit(work);
   report.pdfSha256=hash(fs.readFileSync(path.join(work,"main.pdf")));
@@ -63,7 +67,13 @@ try{
   if(!report.quality.metadata?.tagged||!report.structureExtracted)throw Error("Tagged structure unavailable");
   const finalLog=fs.readFileSync(path.join(work,"main.log"),"utf8");
   report.mathMLMissingWarnings=finalLog.split("\n").filter(line=>/mathml missing for hash/i.test(line));
-  report.status=structureOnly?"STRUCTURE_ONLY_CANDIDATE":"TAGGED_CANDIDATE";
+  if(inventory){
+    const dummy=path.join(work,"main-mathml-dummy.html");
+    if(!fs.existsSync(dummy)||!fs.statSync(dummy).size)throw Error("Missing formula inventory");
+    report.formulaInventory=dummy;
+    report.formulaInventorySha256=hash(fs.readFileSync(dummy));
+  }
+  report.status=inventory?"FORMULA_INVENTORY_READY":structureOnly?"STRUCTURE_ONLY_CANDIDATE":"TAGGED_CANDIDATE";
   if(structureOnly||report.mathMLMissingWarnings.length||report.quality.status!=="PASS")process.exitCode=2;
   report.manualReview=["Reading order","Heading hierarchy","MathML accuracy","Table headers","Alternate descriptions","Links","PDF/UA conformance","Candidate reproducibility"];
 }catch(e){report.error=String(e);process.exitCode=2;}
