@@ -25,7 +25,8 @@ export function inspectBounds(xml) {
 }
 export function inspectLog(log){
   if(!log.trim()) throw Error("Empty TeX log");
-  return {overfull:[...log.matchAll(/Overfull \\[hv]box/g)].length,
+  const overflow=[...log.matchAll(/Overfull \\[hv]box[^\n]*/g)].map(m=>({diagnostic:m[0],line:log.slice(0,m.index).split("\n").length}));
+  return {overfull:overflow.length,overflow,
     unresolved:/There were undefined references|Citation[^\n]*undefined|Reference[^\n]*undefined|Missing character:|destination with the same identifier|Object @page\.[^\n]*already defined/i.test(log)};
 }
 function command(name,args){
