@@ -6,13 +6,16 @@
 \usepackage{unicode-math}
 \usepackage{microtype}
 \usepackage{geometry}
-\usepackage{hyperref}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{setspace}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{csquotes}
+\usepackage[backend=biber,style=apa,sortcites=true]{biblatex}
+\addbibresource{../bibliography/references.bib}
+\addbibresource{../../../library/references/philosophy.bib}
+\usepackage{hyperref}
 
 \geometry{paperwidth=6in,paperheight=9in,inner=0.78in,outer=0.72in,top=0.72in,bottom=0.82in}
 \setmainfont{DejaVu Serif}
@@ -94,6 +97,5 @@
 \input{appendices/G-recursive-relational-geometry.tex}
 
 \backmatter
-\bibliographystyle{plain}
-\bibliography{../bibliography/references,../../../library/references/philosophy}
+\printbibliography[heading=bibintoc,title={References}]
 \end{document}
