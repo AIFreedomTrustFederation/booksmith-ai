@@ -46,9 +46,17 @@ def assemble(inventory, report_path, output):
         for child in node.iter():
             if not child.tag.startswith(queue.NS) or child.tag in (queue.NS + "merror", queue.NS + "annotation-xml"):
                 raise ValueError("Unexpected MathML element: " + key)
-            for attr in child.attrib:
-                if attr.rsplit("}", 1)[-1].lower() in ("href", "src", "style") or attr.rsplit("}",1)[-1].lower().startswith("on"):
-                    raise ValueError("Unsafe MathML attribute: " + key)
+            for attr, value in child.attrib.items():
+                local = attr.rsplit("}", 1)[-1].lower()
+                if local == "style":
+                    # Pandoc adds this redundant CSS to aligned MathML table cells.
+                    # Permit only one static declaration matching columnalign.
+                    match = re.fullmatch(r"\s*text-align\s*:\s*(left|center|right)\s*;?\s*", value)
+                    if (attr != "style" or child.tag != queue.NS + "mtd"
+                            or not match or child.get("columnalign") != match[1]):
+                        raise ValueError(f"Unsafe MathML style on {child.tag}: {key}")
+                elif local in ("href", "src") or local.startswith("on") or attr == "{http://www.w3.org/XML/1998/namespace}base":
+                    raise ValueError(f"Unsafe MathML attribute {attr}: {key}")
         records[key] = (entry, fragment)
     counts = Counter()
     for match in matches:
