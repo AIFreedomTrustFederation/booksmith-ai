@@ -58,28 +58,21 @@ try{
     throw Error("Technical acceptance incomplete");
   report.embeddingEvidence=path.join(acceptance,"acceptance-report.json");
   report.pdfSha256=result.builds[0].pdfSha256;
-  report.status="TECHNICAL_EMBEDDING_PASS_ORDER_REVIEW_REQUIRED";
-  const ordered=[];
-  for(const [i,build] of result.builds.entries()){
-    const out=path.join(evidence,"occurrences-"+(i+1)+".json");
-    run("occurrences-"+(i+1),"python3",["scripts/audit-mathml-occurrences.py",path.join(build.work,"main.pdf"),
-      inv.formulaInventory,queue,path.join(build.work,"main-mathml.manifest.json"),out],[0,2]);
-    const a=read(out);
-    ordered.push(a.status==="ORDERED_ASSOCIATION_PASS"&&a.pdfSha256===report.pdfSha256);
+  report.orderedAssociationPassed=result.orderedAssociationPassed===true;
+  if(!report.orderedAssociationPassed)throw Error("Ordered association evidence missing");
+  if(process.env.BOOKSMITH_VALIDATE_PDFUA==="1"){
+    const validation=result.pdfUAMachineEvidence;
+    const raw=path.join(acceptance,"pdfua","verapdf.xml");
+    report.pdfUAMachineValidation=validation?.status;
+    report.pdfUAMachineEvidence=path.join(acceptance,"pdfua","report.json");
+    report.pdfUAMachineChecksPassed=result.pdfUAMachineChecksPassed===true &&
+      validation?.status==="MACHINE_CHECKS_PASS_REVIEW_REQUIRED" &&
+      validation.pdfSha256===report.pdfSha256 && validation.validatorExitStatus===0 &&
+      validation.counts?.failedRules===0 && validation.counts?.failedChecks===0 &&
+      hash(fs.readFileSync(raw))===validation.rawReportSha256;
+    if(!report.pdfUAMachineChecksPassed)throw Error("PDF/UA machine validation evidence rejected");
   }
-  report.orderedAssociationPassed=ordered.length===2&&ordered.every(Boolean);
-  if(report.orderedAssociationPassed)report.status="TECHNICAL_PASS_REVIEW_REQUIRED";
-  else process.exitCode=2;
-  if(process.env.BOOKSMITH_VALIDATE_PDFUA==="1" && report.orderedAssociationPassed){
-    const out=path.join(evidence,"pdfua");
-    run("pdfua","python3",["scripts/validate-pdfua.py",path.join(result.builds[0].work,"main.pdf"),out,
-      "--expected-sha256",report.pdfSha256],[0,2],660000);
-    const validation=read(path.join(out,"report.json"));
-    report.pdfUAMachineValidation=validation.status;
-    report.pdfUAMachineEvidence=path.join(out,"report.json");
-    report.pdfUAMachineChecksPassed=validation.status==="MACHINE_CHECKS_PASS_REVIEW_REQUIRED"&&validation.pdfSha256===report.pdfSha256;
-    if(!report.pdfUAMachineChecksPassed)process.exitCode=2;
-  }
+  report.status="TECHNICAL_PASS_REVIEW_REQUIRED";
 }catch(error){report.error=String(error);process.exitCode=2;}
 finally{
   const file=path.join(evidence,"pipeline-report.json");
