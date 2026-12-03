@@ -3,6 +3,9 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const slug = process.argv[2] || "fhqcm";
+if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(slug)) throw Error("Invalid book slug");
+const accessible = process.argv.includes("--accessible-candidate");
+if (accessible && process.argv.includes("--publication-ready")) throw Error("Accessible candidates require separate semantic and PDF/UA review; run without --publication-ready");
 const root = process.cwd();
 const bookDir = path.join(root, "books", slug);
 const pdfDir = path.join(bookDir, "exports", "pdf");
@@ -51,6 +54,7 @@ if (process.argv.includes("--publication-ready")) {
   run("Build PDF export", "bash", ["scripts/build-fhqcm-export.sh", slug]);
   run("Reproducible publication build", "node", ["scripts/reproducible-publication-build.mjs", slug], { allowFailure: true });
 }
+if (accessible) run("Reproducible tagged mathematical candidate", "node", ["scripts/accessible-publication.mjs", slug], { allowFailure: true });
 run("Proof report", "node", ["scripts/proof-report.mjs", slug]);
 run("Bibliography audit v2", "node", ["scripts/bibliography-audit-v2.mjs", slug], { allowFailure: true });
 run("Reference intelligence v1", "node", ["scripts/reference-intelligence-v1.mjs", slug], { allowFailure: true });
@@ -74,7 +78,7 @@ const requiredFailures = steps.filter((step) => step.required && !step.ok);
 
 const status = requiredFailures.length
   ? "FAIL_PIPELINE"
-  : publicationGate.status === "PASS_PUBLICATION_READY" && steps.find(s => s.label === "Publication gate v2")?.ok === true
+  : !accessible && publicationGate.status === "PASS_PUBLICATION_READY" && steps.find(s => s.label === "Publication gate v2")?.ok === true
     ? "PASS_PUBLICATION_READY"
     : "PASS_DRAFT_ONLY";
 
@@ -82,6 +86,8 @@ const report = {
   slug,
   generatedAt: new Date().toISOString(),
   status,
+  accessibleCandidateRequested: accessible,
+  accessibleCandidateTechnicalPass: accessible && steps.find(s => s.label === "Reproducible tagged mathematical candidate")?.ok === true,
   steps,
   summaries: {
     proofCounts: proof.counts ?? null,
