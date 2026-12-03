@@ -58,15 +58,34 @@ def read(name):
 builds = [read(f"{n}.json") for n in ("first","second")]
 audits = [read(f"{n}-embedding.json") for n in ("first","second")]
 passed = all(r.get("status") == "EXTERNAL_MATHML_CANDIDATE" for r in builds)
-same = bool(builds[0].get("pdfSha256") and builds[0].get("pdfSha256") == builds[1].get("pdfSha256"))
+import hashlib
+import subprocess
+def digest(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+def same_field(name):
+    return bool(builds[0].get(name) and builds[0].get(name) == builds[1].get(name))
+paths = [Path(r["work"])/"main.pdf" if r.get("work") else None for r in builds]
+verified = all(p is not None and p.is_file() and digest(p) == b.get("pdfSha256") == a.get("pdfSha256")
+               for p,b,a in zip(paths,builds,audits))
+independent = bool(all(paths) and paths[0].resolve() != paths[1].resolve())
+same = bool(verified and independent and digest(paths[0]) == digest(paths[1]))
+inputs = (same_field("sourceDigest") and same_field("candidateSourceDigest")
+          and same_field("reproducibilityProfile")
+          and bool(builds[0].get("companion",{}).get("companionSha256"))
+          and builds[0]["companion"]["companionSha256"] == builds[1].get("companion",{}).get("companionSha256"))
+quality = all(b.get("quality",{}).get("status") == "PASS" for b in builds)
+if verified and not same:
+    subprocess.run([sys.executable,"scripts/compare-pdf-builds.py",str(paths[0]),str(paths[1]),str(root/"pdf-build-differences.json")],check=False,timeout=300)
 covered = all(a.get("status") == "EMBEDDING_COVERAGE_PASS" and a.get("pdfSha256") == b.get("pdfSha256") for a,b in zip(audits,builds))
 report = {"schema":"aift.accessible-publication-test.v1","candidateBuildsPassed":passed,
           "byteIdenticalBuilds":same,"embeddingCoveragePassed":covered,
+          "artifactHashesVerified":verified,"independentBuildDirectories":independent,
+          "identicalEffectiveInputs":inputs,"pdfQualityPassed":quality,
           "semanticAcceptance":False,"pdfUAConformanceVerified":False,"publicationAuthorized":False,
           "builds":[{k:r.get(k) for k in ("status","work","pdfSha256","compilerMathMLWarningCount","error")} for r in builds],
           "audits":audits}
 (root/"acceptance-report.json").write_text(json.dumps(report,indent=2)+"\n")
 print(json.dumps(report,indent=2))
 print("Evidence:",root)
-sys.exit(0 if passed and same and covered else 2)
+sys.exit(0 if passed and same and covered and inputs and quality else 2)
 PY
