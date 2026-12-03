@@ -20,7 +20,11 @@ node --check scripts/tagged-pdf-probe.mjs
 python3 -m unittest discover -s tests -p 'test_mathml*.py' -v 2>&1 | tee "$out/regressions.log"
 inventory="$(python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["status"]=="FORMULA_INVENTORY_READY"; print(r["formulaInventory"])' "$inventory_report")"
 echo "========== ASSEMBLY PREFLIGHT =========="
-python3 scripts/assemble-mathml-candidate.py "$inventory" "$queue" "$out/main-mathml.html" | tee "$out/assembly.log"
+if ! python3 scripts/assemble-mathml-candidate.py "$inventory" "$queue" "$out/main-mathml.html" 2>&1 | tee "$out/assembly.log"; then
+  printf '%s\n' '{"schema":"aift.accessible-publication-test.v1","status":"ASSEMBLY_FAILED","candidateBuildsPassed":false,"byteIdenticalBuilds":false,"embeddingCoveragePassed":false,"semanticAcceptance":false,"pdfUAConformanceVerified":false,"publicationAuthorized":false}' > "$out/acceptance-report.json"
+  echo "Complete assembly diagnostics: $out/assembly.log"
+  exit 2
+fi
 echo "========== CANDIDATE BUILDS =========="
 for run in first second; do
   status=0
