@@ -10,6 +10,7 @@
 \usepackage{longtable}
 \usepackage{setspace}
 \usepackage{titlesec}
+\usepackage{etoolbox}
 \usepackage{enumitem}
 \usepackage{csquotes}
 \usepackage[backend=biber,style=apa,sortcites=true]{biblatex}
@@ -26,12 +27,14 @@
   pdfauthor={AI Freedom Trust Federation},pdflang={en-US},pdfdisplaydoctitle=true}
 % Reserve space for multi-digit chapter and section numbers in the contents.
 \makeatletter
+\patchcmd{\l@chapter}{\setlength\@tempdima{1.5em}}{\setlength\@tempdima{2.6em}}{}{\PackageWarningNoLine{booksmith}{Chapter TOC spacing requires visual review}}
 \renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3.6em}}
 \renewcommand*\l@subsection{\@dottedtocline{2}{5.1em}{4.5em}}
 \renewcommand*\@pnumwidth{2.5em}
 \renewcommand*\@tocrmarg{3.5em}
 \makeatother
-\setstretch{1.08}
+% Compact the leading slightly to reduce isolated chapter-end spill pages.
+\setstretch{1.04}
 \titleformat{\chapter}[display]{\normalfont\LARGE\bfseries\raggedright}{\chaptertitlename\ \thechapter}{14pt}{\LARGE}
 \titlespacing*{\chapter}{0pt}{0pt}{24pt}
 \setlength{\emergencystretch}{2em}
