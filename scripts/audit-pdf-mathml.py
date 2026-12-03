@@ -23,7 +23,7 @@ def fingerprint(data):
                 [[shape(ch), ch.tail if ch.tail and ch.tail.strip() else ""] for ch in node]]
     return hashlib.sha256(json.dumps(shape(root), ensure_ascii=False).encode()).hexdigest()
 
-def expected_counts(queue_path, manifest_path):
+def expected_counts(queue_path, manifest_path, details=None):
     queue = json.loads(queue_path.read_text())
     manifest = json.loads(manifest_path.read_text())
     if manifest["reviewReportSha256"] != hashlib.sha256(queue_path.read_bytes()).hexdigest():
@@ -41,12 +41,16 @@ def expected_counts(queue_path, manifest_path):
         n = manifest["occurrences"][key]
         if type(n) is not int or n < 1:
             raise ValueError("Invalid occurrence count")
-        result[fingerprint(data)] += n
+        fp = fingerprint(data)
+        result[fp] += n
+        if details is not None:
+            details.setdefault(fp, []).append({"checksum": key, "tex": entry["tex"], "occurrences": n,
+                                               "xml": data.decode("utf-8")})
     if keys != set(manifest["occurrences"]) or sum(result.values()) != manifest["slots"]:
         raise ValueError("Manifest coverage mismatch")
     return result
 
-def inspect(pdf):
+def inspect(pdf, details=None):
     from pypdf import PdfReader
     from pypdf.generic import ArrayObject, DictionaryObject
     reader = PdfReader(pdf, strict=True)
@@ -86,7 +90,13 @@ def inspect(pdf):
                     stream = ef.get("/UF", ef.get("/F"))
                     if stream is None:
                         raise ValueError("Missing embedded MathML stream")
-                    found.append(fingerprint(stream.get_object().get_data()))
+                    data = stream.get_object().get_data()
+                    fp = fingerprint(data)
+                    found.append(fp)
+                    if details is not None:
+                        details.setdefault(fp, []).append({"formulaOrdinal": total,
+                            "structureObject": ident.idnum if ident else None,
+                            "attachment": name, "xml": data.decode("utf-8")})
             if len(found) == 1:
                 actual[found[0]] += 1
             elif not found:
@@ -103,13 +113,15 @@ def main():
     parser.add_argument("pdf", type=Path)
     parser.add_argument("queue", type=Path)
     parser.add_argument("manifest", type=Path)
+    parser.add_argument("--output", type=Path, help="Write a separate audit report")
     args = parser.parse_args()
     report = {"schema": "aift.pdf-mathml-embedding.v1", "status": "FAIL",
               "semanticAcceptance": False, "standardConformanceVerified": False,
               "releaseAuthorized": False}
     try:
-        expected = expected_counts(args.queue, args.manifest)
-        actual, stats = inspect(args.pdf)
+        expected_details, actual_details = {}, {}
+        expected = expected_counts(args.queue, args.manifest, expected_details)
+        actual, stats = inspect(args.pdf, actual_details)
         report.update(stats)
         report.update({"pdfSha256": hashlib.sha256(args.pdf.read_bytes()).hexdigest(),
                        "expectedOccurrences": sum(expected.values()),
@@ -121,9 +133,15 @@ def main():
             report["status"] = "EMBEDDING_COVERAGE_PASS"
         else:
             report["error"] = "Formula attachment coverage or parsed XML differs"
+            report["unmatchedExpectedDetails"] = [
+                {"fingerprint": fp, "unmatchedCount": count, "candidates": expected_details[fp]}
+                for fp, count in (expected - actual).items()]
+            report["unexpectedEmbeddedDetails"] = [
+                {"fingerprint": fp, "unexpectedCount": count, "candidates": actual_details[fp]}
+                for fp, count in (actual - expected).items()]
     except Exception as exc:
         report["error"] = str(exc)
-    output = args.pdf.with_name("mathml-embedding-audit.json")
+    output = args.output or args.pdf.with_name("mathml-embedding-audit.json")
     output.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
     return 0 if report["status"] == "EMBEDDING_COVERAGE_PASS" else 2
