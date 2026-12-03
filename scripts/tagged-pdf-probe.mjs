@@ -65,6 +65,25 @@ try{
     if(assembled.error||assembled.status!==0)throw Error("MathML companion assembly failed: "+assembled.stderr);
     report.companion=JSON.parse(assembled.stdout);
   }
+  // Bind reproducibility controls to the exact logical candidate, companion,
+  // and epoch, never to a temporary directory or wall clock.
+  const epoch=process.env.SOURCE_DATE_EPOCH||"946684800";
+  if(!/^\d+$/.test(epoch)||!Number.isSafeInteger(Number(epoch)))throw Error("Invalid SOURCE_DATE_EPOCH");
+  const identity=hash(Buffer.from(JSON.stringify({
+    profile:"aift.tagged-reproducibility.v1",source:report.candidateSourceDigest,
+    companion:report.companion?.companionSha256||null,epoch
+  })));
+  const seed=1+(parseInt(identity.slice(0,8),16)%2147483646);
+  const trailer=identity.slice(0,32).toUpperCase();
+  const preamble="\\UseName{sys_gset_rand_seed:n}{"+seed+"}\n";
+  const trailerCommand="\\pdfvariable trailerid{[<"+trailer+"><"+trailer+">]}\n";
+  // Seed before DocumentMetadata initializes the tagging namespace.
+  // Set the trailer after the preamble, without stripping accessibility metadata.
+  if(tex.split("\\begin{document}").length!==2)throw Error("Ambiguous document start");
+  const effective=preamble+tex.replace("\\begin{document}",trailerCommand+"\\begin{document}");
+  fs.writeFileSync(main,effective);
+  report.reproducibilityProfile={schema:"aift.tagged-reproducibility.v1",epoch,seed,trailer,
+    effectiveMainSha256:hash(Buffer.from(effective)),identity};
   const fd=fs.openSync(path.join(work,"compile.console.log"),"w");
   let result;
   try{
