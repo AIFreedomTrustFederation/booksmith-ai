@@ -7,12 +7,14 @@ import {audit} from "./pdf-quality.mjs";
 const slug=process.argv[2]||"towards-a-unified-reality";
 if(!/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(slug))throw Error("Invalid slug");
 const source=path.resolve("books",slug,"exports","latex");
-const inventory=process.argv.includes("--math-inventory");
+const external=process.argv.includes("--external-mathml");
+const externalIndex=process.argv.indexOf("--external-mathml");
+const inventory=external||process.argv.includes("--math-inventory");
 const structureOnly=inventory||process.argv.includes("--structure-only");
-const output=path.resolve("books",slug,"exports","pdf",inventory?"tagged-math-inventory":structureOnly?"tagged-structure-only":"tagged-candidate");
+const output=path.resolve("books",slug,"exports","pdf",external?"tagged-external-mathml":inventory?"tagged-math-inventory":structureOnly?"tagged-structure-only":"tagged-candidate");
 fs.mkdirSync(output,{recursive:true});
 const work=fs.mkdtempSync(path.join(output,"build-"));
-const report={schema:"aift.tagged-pdf-candidate.v1",status:"FAIL",releaseAuthorized:false,standardConformanceVerified:false,mathMLMode:structureOnly?"disabled-diagnostic":"automatic",mathMLVerified:false,work};
+const report={schema:"aift.tagged-pdf-candidate.v1",status:"FAIL",releaseAuthorized:false,standardConformanceVerified:false,mathMLMode:external?"external-proposals-diagnostic":structureOnly?"disabled-diagnostic":"automatic",mathMLVerified:false,work};
 try{
   const engine=spawnSync("lualatex",["--version"],{encoding:"utf8",timeout:15000});
   report.engine=engine.stdout?.trim()||null;
@@ -51,6 +53,18 @@ try{
     }
   }
   report.candidateSourceDigest=sourceDigest(work);
+  if(external){
+    const inventoryReport=JSON.parse(fs.readFileSync(process.argv[externalIndex+1],"utf8"));
+    const queueReport=path.resolve(process.argv[externalIndex+2]);
+    if(inventoryReport.status!=="FORMULA_INVENTORY_READY"||
+       inventoryReport.sourceDigest!==report.sourceDigest||
+       inventoryReport.candidateSourceDigest!==report.candidateSourceDigest||
+       hash(fs.readFileSync(inventoryReport.formulaInventory))!==inventoryReport.formulaInventorySha256)
+      throw Error("External MathML requires an exact verified inventory and matching candidate inputs");
+    const assembled=spawnSync("python3",[path.resolve("scripts/assemble-mathml-candidate.py"),inventoryReport.formulaInventory,queueReport,path.join(work,"main-mathml.html")],{encoding:"utf8",timeout:120000});
+    if(assembled.error||assembled.status!==0)throw Error("MathML companion assembly failed: "+assembled.stderr);
+    report.companion=JSON.parse(assembled.stdout);
+  }
   const fd=fs.openSync(path.join(work,"compile.console.log"),"w");
   let result;
   try{
@@ -73,7 +87,12 @@ try{
     report.formulaInventory=dummy;
     report.formulaInventorySha256=hash(fs.readFileSync(dummy));
   }
-  report.status=inventory?"FORMULA_INVENTORY_READY":structureOnly?"STRUCTURE_ONLY_CANDIDATE":"TAGGED_CANDIDATE";
+  if(external){
+    if(report.formulaInventorySha256!==report.companion.inventorySha256)throw Error("Regenerated formula inventory differs from the supplied inventory");
+    if(report.compilerMathMLWarningCount||report.mathMLMissingWarnings.length)throw Error("Compiler reported missing mathematical representations");
+    if(report.quality.status!=="PASS")throw Error("External MathML candidate failed PDF quality");
+  }
+  report.status=external?"EXTERNAL_MATHML_CANDIDATE":inventory?"FORMULA_INVENTORY_READY":structureOnly?"STRUCTURE_ONLY_CANDIDATE":"TAGGED_CANDIDATE";
   if(structureOnly||report.mathMLMissingWarnings.length||report.quality.status!=="PASS")process.exitCode=2;
   report.manualReview=["Reading order","Heading hierarchy","MathML accuracy","Table headers","Alternate descriptions","Links","PDF/UA conformance","Candidate reproducibility"];
 }catch(e){report.error=String(e);process.exitCode=2;}
