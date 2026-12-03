@@ -150,6 +150,16 @@ class MathMLEmbeddingTests(unittest.TestCase):
             self.assertNotEqual(auditor.fingerprint(xml(source, encoding="text/plain")),
                                 auditor.fingerprint(xml(spaced, encoding="text/plain")))
 
+    def test_ordered_associations_detect_swapped_equal_multisets(self):
+        ordered = load("ordered", "audit-mathml-occurrences.py")
+        expected = [{"fingerprint":"a"}, {"fingerprint":"b"}]
+        actual = [{"fingerprint":"a","formulaOrdinal":1}, {"fingerprint":"b","formulaOrdinal":2}]
+        self.assertEqual(ordered.compare_order(expected,actual), [])
+        swapped = [{"fingerprint":"b","formulaOrdinal":1}, {"fingerprint":"a","formulaOrdinal":2}]
+        self.assertEqual(len(ordered.compare_order(expected,swapped)), 2)
+        self.assertEqual(len(ordered.compare_order(expected,actual[:1])), 1)
+        self.assertEqual(len(ordered.compare_order(expected,[actual[0],{"fingerprint":"b","formulaOrdinal":1}])), 1)
+
     def test_xml_fingerprint_preserves_tokens(self):
         first = b'<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>'
         second = b'<m:math xmlns:m="http://www.w3.org/1998/Math/MathML">\n <m:mi>x</m:mi>\n</m:math>'
