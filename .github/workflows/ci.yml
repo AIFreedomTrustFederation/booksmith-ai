@@ -42,7 +42,7 @@ jobs:
         run: npm run validate:library
 
       - name: Scholarly publication regression tests
-        run: node --test tests/scholarly-gate.test.mjs tests/pdf-quality.test.mjs tests/latex-renderer.test.mjs
+        run: node --test tests/scholarly-gate.test.mjs tests/pdf-quality.test.mjs tests/latex-renderer.test.mjs tests/publication-review.test.mjs
 
       - name: MathML review queue regression tests
         run: python3 -m unittest discover -s tests -p 'test_mathml*.py' -v
