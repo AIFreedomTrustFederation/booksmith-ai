@@ -142,3 +142,4 @@ fs.writeFileSync(outMd, [
 
 console.log(`Publication engine report written: ${path.relative(root, outMd)}`);
 console.log(`Status: ${status}`);
+if (accessible && !report.accessibleCandidateTechnicalPass) process.exitCode = 2;
