@@ -63,7 +63,13 @@ class MathMLEmbeddingTests(unittest.TestCase):
                 return assembler.assemble(inventory, report, root/(suffix+".html"))
             for alignment in ("left", "center", "right"):
                 self.assertEqual(attempt(f'columnalign="{alignment}" style="text-align: {alignment}"', alignment)["slots"], 1)
+            for alignment in ("left", "right"):
+                self.assertEqual(attempt(f'columnalign="{alignment}" style="text-align: {alignment}; padding-{alignment}: 0"', "aligned-"+alignment)["slots"], 1)
             for i, attrs in enumerate([
+                'columnalign="right" style="text-align: right; padding-right: 1"',
+                'columnalign="right" style="text-align: right; padding-left: 0"',
+                'columnalign="center" style="text-align: center; padding-left: 0"',
+                'columnalign="left" style="text-align: left; padding-left: 0; color: red"',
                 'columnalign="center" style="text-align: left"',
                 'columnalign="center" style="text-align: center; background: url(https://example.org)"',
                 'columnalign="center" style="text-align: center; color: red"',
@@ -75,6 +81,26 @@ class MathMLEmbeddingTests(unittest.TestCase):
             ]):
                 with self.subTest(attrs=attrs), self.assertRaisesRegex(ValueError, "Unsafe MathML"):
                     attempt(attrs, "bad"+str(i))
+
+    def test_all_invalid_fragments_reported_before_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            inventory = root / "main-mathml-dummy.html"
+            keys = ["C"*32, "D"*32]
+            inventory.write_text("".join(f"<div><h2>1</h2><p>$x$</p><p>{key}</p><math></math></div>" for key in keys))
+            entries = []
+            for key in keys:
+                data = b'<math xmlns="http://www.w3.org/1998/Math/MathML"><mi onclick="alert(1)">x</mi></math>'
+                (root/(key+".mml")).write_bytes(data)
+                entries.append({"checksum":key,"tex":"$x$","status":"PROPOSED","mathmlSha256":hashlib.sha256(data).hexdigest()})
+            report = root/"report.json"
+            report.write_text(json.dumps({"schema":"aift.mathml-review-queue.v1","inventorySha256":hashlib.sha256(inventory.read_bytes()).hexdigest(),"slots":2,"parsed":2,"uniqueFormulas":2,"proposed":2,"needsSpecialist":0,"entries":entries}))
+            target = root/"main-mathml.html"
+            with self.assertRaisesRegex(ValueError, "2 MathML fragments failed validation") as caught:
+                assembler.assemble(inventory,report,target)
+            for key in keys:
+                self.assertIn(key,str(caught.exception))
+            self.assertFalse(target.exists())
 
     def test_xml_fingerprint_preserves_tokens(self):
         first = b'<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>'
