@@ -8,7 +8,10 @@ const slug=process.argv[2];
 if(!slug||!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(slug))throw Error("A valid book slug is required");
 const pdf=path.resolve("books",slug,"exports","pdf");
 const source=path.resolve("books",slug,"exports","latex");
-const evidence=fs.mkdtempSync(path.join(os.homedir(),"booksmith-accessible-"));
+const index=process.argv.indexOf("--evidence-dir");
+if(index>=0&&!process.argv[index+1])throw Error("Missing evidence directory");
+const evidence=index>=0?path.resolve(process.argv[index+1]):fs.mkdtempSync(path.join(os.homedir(),"booksmith-accessible-"));
+if(index>=0)fs.mkdirSync(evidence,{mode:0o700});
 const report={schema:"aift.accessible-publication-pipeline.v1",slug,evidence,status:"FAIL",
   semanticAcceptance:false,pdfUAConformanceVerified:false,publicationAuthorized:false,steps:[]};
 const read=p=>JSON.parse(fs.readFileSync(p,"utf8"));
