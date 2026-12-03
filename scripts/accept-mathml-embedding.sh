@@ -54,6 +54,19 @@ for run in first second; do
     echo "First unresolved candidate or audit; preserve evidence and avoid duplicate compilation."
     break
   fi
+  # Verify actual structure order before doing the next expensive compilation.
+  if ! python3 scripts/audit-mathml-occurrences.py "$build/main.pdf" "$inventory" "$queue" "$build/main-mathml.manifest.json" "$out/$run-occurrences.json"; then
+    echo "Ordered formula verification requires correction."
+    break
+  fi
+  # One formal validation suffices for two byte-identical artifacts.
+  if [[ "$run" == first && "${BOOKSMITH_VALIDATE_PDFUA:-0}" == 1 ]]; then
+    expected="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["pdfSha256"])' "$report")"
+    if ! python3 scripts/validate-pdfua.py "$build/main.pdf" "$out/pdfua" --expected-sha256 "$expected"; then
+      echo "PDF/UA-2 machine validation requires correction."
+      break
+    fi
+  fi
 done
 python3 - "$out" <<'PY'
 import json
@@ -67,6 +80,7 @@ builds = [read(f"{n}.json") for n in ("first","second")]
 audits = [read(f"{n}-embedding.json") for n in ("first","second")]
 passed = all(r.get("status") == "EXTERNAL_MATHML_CANDIDATE" for r in builds)
 import hashlib
+import os
 import subprocess
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -85,7 +99,16 @@ quality = all(b.get("quality",{}).get("status") == "PASS" for b in builds)
 if verified and not same:
     subprocess.run([sys.executable,"scripts/compare-pdf-builds.py",str(paths[0]),str(paths[1]),str(root/"pdf-build-differences.json")],check=False,timeout=300)
 covered = all(a.get("status") == "EMBEDDING_COVERAGE_PASS" and a.get("pdfSha256") == b.get("pdfSha256") for a,b in zip(audits,builds))
-report = {"schema":"aift.accessible-publication-test.v1","candidateBuildsPassed":passed,
+ordered = all(read(f"{n}-occurrences.json").get("status") == "ORDERED_ASSOCIATION_PASS"
+              and read(f"{n}-occurrences.json").get("pdfSha256") == b.get("pdfSha256")
+              for n,b in zip(("first","second"),builds))
+ua_requested = os.environ.get("BOOKSMITH_VALIDATE_PDFUA") == "1"
+ua = read("pdfua/report.json")
+ua_pass = (ua.get("status") == "MACHINE_CHECKS_PASS_REVIEW_REQUIRED"
+           and ua.get("pdfSha256") == builds[0].get("pdfSha256"))
+report = {"schema":"aift.accessible-publication-test.v1",
+          "orderedAssociationPassed":ordered,"pdfUAMachineValidationRequested":ua_requested,
+          "pdfUAMachineChecksPassed":ua_pass,"pdfUAMachineEvidence":ua if ua_requested else None,"candidateBuildsPassed":passed,
           "byteIdenticalBuilds":same,"embeddingCoveragePassed":covered,
           "artifactHashesVerified":verified,"independentBuildDirectories":independent,
           "identicalEffectiveInputs":inputs,"pdfQualityPassed":quality,
@@ -95,5 +118,5 @@ report = {"schema":"aift.accessible-publication-test.v1","candidateBuildsPassed"
 (root/"acceptance-report.json").write_text(json.dumps(report,indent=2)+"\n")
 print(json.dumps(report,indent=2))
 print("Evidence:",root)
-sys.exit(0 if passed and same and covered and inputs and quality else 2)
+sys.exit(0 if passed and same and covered and inputs and quality and ordered and (not ua_requested or ua_pass) else 2)
 PY
