@@ -102,6 +102,35 @@ class MathMLEmbeddingTests(unittest.TestCase):
                 self.assertIn(key,str(caught.exception))
             self.assertFalse(target.exists())
 
+    def test_mismatch_report_preserves_source_and_attachment(self):
+        from collections import Counter
+        from unittest.mock import patch
+        import contextlib
+        import io
+        import sys
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pdf = root / "main.pdf"
+            pdf.write_bytes(b"synthetic PDF placeholder")
+            report = root / "diagnostics.json"
+            def expected(queue_path, manifest_path, details):
+                details["expected"] = [{"checksum":"A"*32, "tex":"$x$", "xml":"<mi>x</mi>", "occurrences":2}]
+                return Counter({"expected":2})
+            def actual(pdf_path, details):
+                details["different"] = [{"formulaOrdinal":2,"attachment":"mathml.xml","xml":"<mi>y</mi>"}]
+                return Counter({"expected":1,"different":1}), {"formulaTags":2,"missingMathML":0,"multipleMathML":0}
+            with patch.object(auditor,"expected_counts",side_effect=expected), \
+                 patch.object(auditor,"inspect",side_effect=actual), \
+                 patch.object(sys,"argv",["audit",str(pdf),"queue.json","manifest.json","--output",str(report)]), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(auditor.main(),2)
+            result = json.loads(report.read_text())
+            self.assertEqual(result["status"],"FAIL")
+            self.assertEqual(result["matchedOccurrences"],1)
+            self.assertEqual(result["unmatchedExpectedDetails"][0]["candidates"][0]["tex"],"$x$")
+            self.assertEqual(result["unexpectedEmbeddedDetails"][0]["candidates"][0]["formulaOrdinal"],2)
+            self.assertFalse((root/"mathml-embedding-audit.json").exists())
+
     def test_xml_fingerprint_preserves_tokens(self):
         first = b'<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>'
         second = b'<m:math xmlns:m="http://www.w3.org/1998/Math/MathML">\n <m:mi>x</m:mi>\n</m:math>'
