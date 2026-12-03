@@ -13,6 +13,9 @@ const inventory=external||process.argv.includes("--math-inventory");
 const structureOnly=inventory||process.argv.includes("--structure-only");
 const output=path.resolve("books",slug,"exports","pdf",external?"tagged-external-mathml":inventory?"tagged-math-inventory":structureOnly?"tagged-structure-only":"tagged-candidate");
 fs.mkdirSync(output,{recursive:true});
+const reportIndex=process.argv.indexOf("--report-file");
+const explicitReport=reportIndex>=0?path.resolve(process.argv[reportIndex+1]):null;
+if(explicitReport&&fs.existsSync(explicitReport))throw Error("Explicit report must be fresh");
 const work=fs.mkdtempSync(path.join(output,"build-"));
 const report={schema:"aift.tagged-pdf-candidate.v1",status:"FAIL",releaseAuthorized:false,standardConformanceVerified:false,mathMLMode:external?"external-proposals-diagnostic":structureOnly?"disabled-diagnostic":"automatic",mathMLVerified:false,work};
 try{
@@ -117,6 +120,6 @@ try{
 }catch(e){report.error=String(e);process.exitCode=2;}
 finally{
   fs.writeFileSync(path.join(work,"candidate-report.json"),JSON.stringify(report,null,2)+"\n");
-  fs.writeFileSync(path.join(output,"report.json"),JSON.stringify(report,null,2)+"\n");
+  fs.writeFileSync(explicitReport||path.join(output,"report.json"),JSON.stringify(report,null,2)+"\n",explicitReport?{flag:"wx"}:{});
   console.log(JSON.stringify({status:report.status,work:report.work,quality:report.quality?.status,tagged:report.quality?.metadata?.tagged,error:report.error},null,2));
 }
