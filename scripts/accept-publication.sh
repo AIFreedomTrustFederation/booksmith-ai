@@ -45,6 +45,7 @@ prepare_dependencies() {
 }
 if run dependencies prepare_dependencies; then
   run regressions node --test tests/scholarly-gate.test.mjs tests/pdf-quality.test.mjs tests/latex-renderer.test.mjs || :
+  run mathml-regressions python3 -m unittest discover -s tests -p test_mathml_review_queue.py -v || :
   run registry npm run registry:build || :
   run library npm run validate:library:v2 || :
   run lint npm run lint || :
