@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 umask 077
-if [[ $# != 3 ]]; then
-  echo "Usage: bash scripts/accept-mathml-embedding.sh SLUG INVENTORY_REPORT QUEUE_REPORT" >&2
+if [[ $# != 3 && $# != 4 ]]; then
+  echo "Usage: bash scripts/accept-mathml-embedding.sh SLUG INVENTORY_REPORT QUEUE_REPORT [NEW_EVIDENCE_DIR]" >&2
   exit 2
 fi
 slug="$1"
@@ -11,7 +11,12 @@ inventory_report="$(realpath "$2")"
 queue="$(realpath "$3")"
 cd "$(dirname "$0")/.."
 pdf="$PWD/books/$slug/exports/pdf"
-out="$(mktemp -d "$HOME/booksmith-mathml-embedding.XXXXXXXX")"
+if [[ $# == 4 ]]; then
+  out="$(realpath -m "$4")"
+  mkdir "$out"
+else
+  out="$(mktemp -d "$HOME/booksmith-mathml-embedding.XXXXXXXX")"
+fi
 echo "Evidence: $out"
 export TZ=UTC FORCE_SOURCE_DATE=1
 export SOURCE_DATE_EPOCH="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["sourceDateEpoch"])' "$pdf/booksmith-reproducible-build.json")"
@@ -28,9 +33,12 @@ fi
 echo "========== CANDIDATE BUILDS =========="
 for run in first second; do
   status=0
-  node scripts/tagged-pdf-probe.mjs "$slug" --external-mathml "$inventory_report" "$queue" 2>&1 | tee "$out/$run.log" || status=$?
-  report="$pdf/tagged-external-mathml/report.json"
-  cp "$report" "$out/$run.json"
+  report="$out/$run.json"
+  node scripts/tagged-pdf-probe.mjs "$slug" --external-mathml "$inventory_report" "$queue" --report-file "$report" 2>&1 | tee "$out/$run.log" || status=$?
+  if [[ ! -s "$report" ]]; then
+    echo "Candidate failed to produce fresh evidence; exit=$status" >&2
+    break
+  fi
   build="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["work"])' "$report")"
   if [[ ! -s "$build/main.pdf" ]]; then
     echo "Candidate exit=$status"
