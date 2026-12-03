@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+if [[ $# != 3 ]]; then
+  echo "Usage: bash scripts/accept-mathml-embedding.sh SLUG INVENTORY_REPORT QUEUE_REPORT" >&2
+  exit 2
+fi
+slug="$1"
+[[ "$slug" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || exit 2
+inventory_report="$(realpath "$2")"
+queue="$(realpath "$3")"
+cd "$(dirname "$0")/.."
+pdf="$PWD/books/$slug/exports/pdf"
+out="$(mktemp -d "$HOME/booksmith-mathml-embedding.XXXXXXXX")"
+echo "Evidence: $out"
+export TZ=UTC FORCE_SOURCE_DATE=1
+export SOURCE_DATE_EPOCH="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["sourceDateEpoch"])' "$pdf/booksmith-reproducible-build.json")"
+python3 -c 'import pypdf; print("pypdf:",pypdf.__version__)'
+node --check scripts/tagged-pdf-probe.mjs
+python3 -m unittest discover -s tests -p 'test_mathml*.py' -v 2>&1 | tee "$out/regressions.log"
+inventory="$(python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["status"]=="FORMULA_INVENTORY_READY"; print(r["formulaInventory"])' "$inventory_report")"
+echo "========== ASSEMBLY PREFLIGHT =========="
+python3 scripts/assemble-mathml-candidate.py "$inventory" "$queue" "$out/main-mathml.html" | tee "$out/assembly.log"
+echo "========== CANDIDATE BUILDS =========="
+for run in first second; do
+  status=0
+  node scripts/tagged-pdf-probe.mjs "$slug" --external-mathml "$inventory_report" "$queue" 2>&1 | tee "$out/$run.log" || status=$?
+  report="$pdf/tagged-external-mathml/report.json"
+  cp "$report" "$out/$run.json"
+  build="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["work"])' "$report")"
+  if [[ ! -s "$build/main.pdf" ]]; then
+    echo "Candidate exit=$status"
+    if [[ -f "$build/compile.console.log" ]]; then tail -n 80 "$build/compile.console.log"; fi
+    break
+  fi
+  audit_status=0
+  python3 scripts/audit-pdf-mathml.py "$build/main.pdf" "$queue" "$build/main-mathml.manifest.json" || audit_status=$?
+  if [[ -f "$build/mathml-embedding-audit.json" ]]; then
+    cp "$build/mathml-embedding-audit.json" "$out/$run-embedding.json"
+  fi
+  if [[ "$audit_status" != 0 ]] || ! python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("status")!="EXTERNAL_MATHML_CANDIDATE")' "$report"; then
+    echo "First unresolved candidate or audit; preserve evidence and avoid duplicate compilation."
+    break
+  fi
+done
+python3 - "$out" <<'PY'
+import json
+from pathlib import Path
+import sys
+root = Path(sys.argv[1])
+def read(name):
+    f = root/name
+    return json.loads(f.read_text()) if f.exists() else {}
+builds = [read(f"{n}.json") for n in ("first","second")]
+audits = [read(f"{n}-embedding.json") for n in ("first","second")]
+passed = all(r.get("status") == "EXTERNAL_MATHML_CANDIDATE" for r in builds)
+same = bool(builds[0].get("pdfSha256") and builds[0].get("pdfSha256") == builds[1].get("pdfSha256"))
+covered = all(a.get("status") == "EMBEDDING_COVERAGE_PASS" and a.get("pdfSha256") == b.get("pdfSha256") for a,b in zip(audits,builds))
+report = {"schema":"aift.accessible-publication-test.v1","candidateBuildsPassed":passed,
+          "byteIdenticalBuilds":same,"embeddingCoveragePassed":covered,
+          "semanticAcceptance":False,"pdfUAConformanceVerified":False,"publicationAuthorized":False,
+          "builds":[{k:r.get(k) for k in ("status","work","pdfSha256","compilerMathMLWarningCount","error")} for r in builds],
+          "audits":audits}
+(root/"acceptance-report.json").write_text(json.dumps(report,indent=2)+"\n")
+print(json.dumps(report,indent=2))
+print("Evidence:",root)
+sys.exit(0 if passed and same and covered else 2)
+PY
