@@ -28,36 +28,45 @@ def assemble(inventory, report_path, output):
     if not matches or len(matches) != slots or report.get("slots") != slots or report.get("parsed") != slots:
         raise ValueError("Incomplete formula inventory")
     records = {}
+    validation_errors = []
     for entry in report["entries"]:
         key = entry["checksum"]
         if not re.fullmatch(r"[0-9A-F]{32}", key) or key in records:
             raise ValueError("Invalid or duplicate review checksum")
-        if entry["status"] != "PROPOSED":
-            raise ValueError("Unresolved conversion: " + key)
-        data = (report_path.parent / (key + ".mml")).read_bytes()
-        if sha(data) != entry.get("mathmlSha256"):
-            raise ValueError("Changed MathML: " + key)
-        fragment = data.decode("utf-8")
-        if not queue.MATH.fullmatch(fragment) or re.search(r"<!|<\?", fragment):
-            raise ValueError("Invalid MathML fragment: " + key)
-        node = ET.fromstring(fragment)
-        if node.tag != queue.NS + "math" or not list(node):
-            raise ValueError("Empty MathML: " + key)
-        for child in node.iter():
-            if not child.tag.startswith(queue.NS) or child.tag in (queue.NS + "merror", queue.NS + "annotation-xml"):
-                raise ValueError("Unexpected MathML element: " + key)
-            for attr, value in child.attrib.items():
-                local = attr.rsplit("}", 1)[-1].lower()
-                if local == "style":
-                    # Pandoc adds this redundant CSS to aligned MathML table cells.
-                    # Permit only one static declaration matching columnalign.
-                    match = re.fullmatch(r"\s*text-align\s*:\s*(left|center|right)\s*;?\s*", value)
-                    if (attr != "style" or child.tag != queue.NS + "mtd"
-                            or not match or child.get("columnalign") != match[1]):
-                        raise ValueError(f"Unsafe MathML style on {child.tag}: {key}")
-                elif local in ("href", "src") or local.startswith("on") or attr == "{http://www.w3.org/XML/1998/namespace}base":
-                    raise ValueError(f"Unsafe MathML attribute {attr}: {key}")
+        try:
+            if entry["status"] != "PROPOSED":
+                raise ValueError("Unresolved conversion: " + key)
+            data = (report_path.parent / (key + ".mml")).read_bytes()
+            if sha(data) != entry.get("mathmlSha256"):
+                raise ValueError("Changed MathML: " + key)
+            fragment = data.decode("utf-8")
+            if not queue.MATH.fullmatch(fragment) or re.search(r"<!|<\?", fragment):
+                raise ValueError("Invalid MathML fragment: " + key)
+            node = ET.fromstring(fragment)
+            if node.tag != queue.NS + "math" or not list(node):
+                raise ValueError("Empty MathML: " + key)
+            for child in node.iter():
+                if not child.tag.startswith(queue.NS) or child.tag in (queue.NS + "merror", queue.NS + "annotation-xml"):
+                    raise ValueError("Unexpected MathML element: " + key)
+                for attr, value in child.attrib.items():
+                    local = attr.rsplit("}", 1)[-1].lower()
+                    if local == "style":
+                        # Pandoc adds this redundant CSS to aligned MathML table cells.
+                        # Permit static alignment and the matching zero-padding side emitted
+                        # by texmath for alternating right/left alignment arrays.
+                        match = re.fullmatch(r"\s*text-align\s*:\s*(left|center|right)(?:\s*;\s*padding-(left|right)\s*:\s*0)?\s*;?\s*", value)
+                        if (attr != "style" or child.tag != queue.NS + "mtd"
+                                or not match or child.get("columnalign") != match[1]
+                                or (match[2] is not None and match[2] != match[1])):
+                            raise ValueError(f"Unsafe MathML style on {child.tag}: {key}; columnalign={child.get('columnalign')!r}; style={value[:200]!r}")
+                    elif local in ("href", "src") or local.startswith("on") or attr == "{http://www.w3.org/XML/1998/namespace}base":
+                        raise ValueError(f"Unsafe MathML attribute {attr}: {key}")
+        except (ValueError, OSError, ET.ParseError) as exc:
+            validation_errors.append(f"{key}: {exc}")
+            continue
         records[key] = (entry, fragment)
+    if validation_errors:
+        raise ValueError(f"{len(validation_errors)} MathML fragments failed validation:\n" + "\n".join(validation_errors))
     counts = Counter()
     for match in matches:
         tex, key, _ = match.groups()
