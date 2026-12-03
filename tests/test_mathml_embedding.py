@@ -42,6 +42,40 @@ class MathMLEmbeddingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Changed MathML"):
                 assembler.assemble(inventory, report, root/"bad.html")
 
+    def test_static_alignment_allowed_but_active_content_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            key = "B"*32
+            inventory = root / "main-mathml-dummy.html"
+            inventory.write_text(f"<div><h2>1</h2><p>$x$</p><p>{key}</p><math></math></div>")
+            report = root / "report.json"
+            def attempt(attributes, suffix):
+                fragment = ('<math xmlns="http://www.w3.org/1998/Math/MathML">'
+                            '<mtable><mtr><mtd ' + attributes + '><mi>x</mi></mtd>'
+                            '</mtr></mtable></math>')
+                data = fragment.encode()
+                (root/(key+".mml")).write_bytes(data)
+                report.write_text(json.dumps({"schema":"aift.mathml-review-queue.v1",
+                    "inventorySha256":hashlib.sha256(inventory.read_bytes()).hexdigest(),
+                    "slots":1,"parsed":1,"uniqueFormulas":1,"proposed":1,"needsSpecialist":0,
+                    "entries":[{"checksum":key,"tex":"$x$","status":"PROPOSED",
+                                "mathmlSha256":hashlib.sha256(data).hexdigest()}]}))
+                return assembler.assemble(inventory, report, root/(suffix+".html"))
+            for alignment in ("left", "center", "right"):
+                self.assertEqual(attempt(f'columnalign="{alignment}" style="text-align: {alignment}"', alignment)["slots"], 1)
+            for i, attrs in enumerate([
+                'columnalign="center" style="text-align: left"',
+                'columnalign="center" style="text-align: center; background: url(https://example.org)"',
+                'columnalign="center" style="text-align: center; color: red"',
+                'style="text-align: center"',
+                'href="https://example.org"',
+                'src="https://example.org"',
+                'onclick="alert(1)"',
+                'xml:base="https://example.org"',
+            ]):
+                with self.subTest(attrs=attrs), self.assertRaisesRegex(ValueError, "Unsafe MathML"):
+                    attempt(attrs, "bad"+str(i))
+
     def test_xml_fingerprint_preserves_tokens(self):
         first = b'<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>'
         second = b'<m:math xmlns:m="http://www.w3.org/1998/Math/MathML">\n <m:mi>x</m:mi>\n</m:math>'
