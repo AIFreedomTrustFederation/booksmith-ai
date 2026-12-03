@@ -70,6 +70,16 @@ try{
   report.orderedAssociationPassed=ordered.length===2&&ordered.every(Boolean);
   if(report.orderedAssociationPassed)report.status="TECHNICAL_PASS_REVIEW_REQUIRED";
   else process.exitCode=2;
+  if(process.env.BOOKSMITH_VALIDATE_PDFUA==="1" && report.orderedAssociationPassed){
+    const out=path.join(evidence,"pdfua");
+    run("pdfua","python3",["scripts/validate-pdfua.py",path.join(result.builds[0].work,"main.pdf"),out,
+      "--expected-sha256",report.pdfSha256],[0,2],660000);
+    const validation=read(path.join(out,"report.json"));
+    report.pdfUAMachineValidation=validation.status;
+    report.pdfUAMachineEvidence=path.join(out,"report.json");
+    report.pdfUAMachineChecksPassed=validation.status==="MACHINE_CHECKS_PASS_REVIEW_REQUIRED"&&validation.pdfSha256===report.pdfSha256;
+    if(!report.pdfUAMachineChecksPassed)process.exitCode=2;
+  }
 }catch(error){report.error=String(error);process.exitCode=2;}
 finally{
   const file=path.join(evidence,"pipeline-report.json");
