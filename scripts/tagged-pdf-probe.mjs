@@ -68,13 +68,24 @@ try{
     if(assembled.error||assembled.status!==0)throw Error("MathML companion assembly failed: "+assembled.stderr);
     report.companion=JSON.parse(assembled.stdout);
   }
+  // Target UA-2 only on complete external-MathML candidates. The identification
+  // is a build target, not a conformance assertion by Booksmith. Inventory-only
+  // builds stay unchanged so previously verified formula inventories can be reused.
+  if(external){
+    const metadata="\\DocumentMetadata{lang=en-US,tagging=on,tagging-setup={math/mathml/luamml/load=false}}";
+    if(tex.split(metadata).length!==2)throw Error("Unexpected metadata preamble; cannot set UA-2 target safely");
+    tex=tex.replace(metadata,"\\DocumentMetadata{lang=en-US,tagging=on,pdfstandard=ua-2,tagging-setup={math/mathml/luamml/load=false}}");
+    report.targetStandard="PDF/UA-2";
+    report.candidateTransforms.push("PDF/UA-2 identification in compilation preamble");
+  }
+  report.effectiveCandidateInputSha256=hash(Buffer.from(tex));
   // Bind reproducibility controls to the exact logical candidate, companion,
   // and epoch, never to a temporary directory or wall clock.
   const epoch=process.env.SOURCE_DATE_EPOCH||"946684800";
   if(!/^\d+$/.test(epoch)||!Number.isSafeInteger(Number(epoch)))throw Error("Invalid SOURCE_DATE_EPOCH");
   const identity=hash(Buffer.from(JSON.stringify({
     profile:"aift.tagged-reproducibility.v1",source:report.candidateSourceDigest,
-    companion:report.companion?.companionSha256||null,epoch
+    companion:report.companion?.companionSha256||null,epoch,effectiveInput:report.effectiveCandidateInputSha256
   })));
   const seed=1+(parseInt(identity.slice(0,8),16)%2147483646);
   const trailer=identity.slice(0,32).toUpperCase();
