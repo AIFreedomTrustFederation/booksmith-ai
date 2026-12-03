@@ -11,19 +11,52 @@ if command -v verapdf >/dev/null; then
   verapdf --list 2>&1 | grep -E '(^|[^[:alnum:]])ua2([^[:alnum:]]|$)'
   exit 0
 fi
+if (( $# > 1 )); then
+  echo "Usage: bash install-verapdf-local.sh [previous-download-directory]" >&2
+  exit 2
+fi
+resume=""
+if (( $# == 1 )); then
+  resume="$(realpath "$1")"
+  for file in verapdf-installer.zip verapdf-installer.zip.asc KEY; do
+    test -f "$resume/$file" && test -s "$resume/$file" || { echo "Missing download: $resume/$file" >&2; exit 2; }
+  done
+fi
 base="$HOME/.local/share/booksmith/validators"
 mkdir -p "$base" "$HOME/.local/bin"
 evidence="$(mktemp -d "$base/verapdf-install.XXXXXXXX")"
 target="$evidence/application"
 echo "Installation evidence: $evidence"
 cd "$evidence"
-export GNUPGHOME="$evidence/gnupg"
-mkdir -m 700 "$GNUPGHOME"
+# Android Unix-domain sockets cannot use the long evidence directory.
+# Keep only the ephemeral public-key ring in a short private directory.
+export GNUPGHOME="$(mktemp -d "$HOME/.vg.XXXXXX")"
+cleanup_keyring() {
+  if command -v gpgconf >/dev/null; then
+    gpgconf --homedir "$GNUPGHOME" --kill gpg-agent >/dev/null 2>&1 || :
+  fi
+  # Preserve the public keyring for diagnostics; no user keyring is touched.
+}
+trap cleanup_keyring EXIT
+python3 - "$GNUPGHOME" <<'PY'
+import os, sys
+p = os.path.join(os.path.realpath(sys.argv[1]), "S.gpg-agent.extra")
+if len(os.fsencode(p)) >= 108:
+    raise SystemExit("GnuPG socket path still too long: " + p)
+PY
+echo "Isolated keyring: $GNUPGHOME"
 origin="https://software.verapdf.org"
-for file in verapdf-installer.zip verapdf-installer.zip.asc; do
-  curl --fail --location --proto '=https' --proto-redir '=https' --retry 2 --output "$file" "$origin/releases/$file"
-done
-curl --fail --location --proto '=https' --proto-redir '=https' --retry 2 --output KEY "$origin/keys/KEY"
+if [[ -n "$resume" ]]; then
+  for file in verapdf-installer.zip verapdf-installer.zip.asc KEY; do
+    cp "$resume/$file" "$file"
+  done
+  echo "Reusing downloaded files; signature will be verified again."
+else
+  for file in verapdf-installer.zip verapdf-installer.zip.asc; do
+    curl --fail --location --proto '=https' --proto-redir '=https' --retry 2 --output "$file" "$origin/releases/$file"
+  done
+  curl --fail --location --proto '=https' --proto-redir '=https' --retry 2 --output KEY "$origin/keys/KEY"
+fi
 fingerprint="13DD102B4DD69354D12DE5A83184863278B17FE7"
 gpg --batch --import KEY
 gpg --batch --with-colons --fingerprint "$fingerprint" | grep -F "fpr:::::::::$fingerprint:"
