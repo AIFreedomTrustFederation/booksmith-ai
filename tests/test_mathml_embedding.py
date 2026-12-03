@@ -131,6 +131,25 @@ class MathMLEmbeddingTests(unittest.TestCase):
             self.assertEqual(result["unexpectedEmbeddedDetails"][0]["candidates"][0]["formulaOrdinal"],2)
             self.assertFalse((root/"mathml-embedding-audit.json").exists())
 
+    def test_outer_ams_annotation_spacing_only(self):
+        def xml(annotation, token="x", encoding="application/x-tex"):
+            from xml.sax.saxutils import escape
+            return (f'<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics>'
+                    f'<mi>{token}</mi><annotation encoding="{encoding}">'
+                    f'{escape(annotation)}</annotation></semantics></math>').encode()
+        for env in ("aligned", "gathered"):
+            source = r"\begin{" + env + r"}x&=y\\z=2\end{" + env + "}"
+            spaced = source.replace(r"\begin{", r"\begin {").replace(r"\end{", r"\end {")
+            self.assertEqual(auditor.fingerprint(xml(source)), auditor.fingerprint(xml(spaced)))
+            self.assertNotEqual(auditor.fingerprint(xml(source), strict=True),
+                                auditor.fingerprint(xml(spaced), strict=True))
+            for changed in (spaced.replace("z=2", "z=3"), spaced.replace("x&=y", "x &=y"),
+                            spaced.replace(env, "matrix")):
+                self.assertNotEqual(auditor.fingerprint(xml(source)), auditor.fingerprint(xml(changed)))
+            self.assertNotEqual(auditor.fingerprint(xml(source)), auditor.fingerprint(xml(spaced, token="y")))
+            self.assertNotEqual(auditor.fingerprint(xml(source, encoding="text/plain")),
+                                auditor.fingerprint(xml(spaced, encoding="text/plain")))
+
     def test_xml_fingerprint_preserves_tokens(self):
         first = b'<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>'
         second = b'<m:math xmlns:m="http://www.w3.org/1998/Math/MathML">\n <m:mi>x</m:mi>\n</m:math>'
