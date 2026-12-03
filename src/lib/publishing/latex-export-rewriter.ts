@@ -6,7 +6,7 @@ export type RewriteReport = {
     file: string;
     from: string;
     to: string;
-    kind: "input" | "include" | "includegraphics" | "bibliography";
+    kind: "input" | "include" | "includegraphics" | "bibliography" | "addbibresource";
   }[];
 };
 
@@ -68,6 +68,7 @@ export function rewriteLatexExportFile(relativePath: string, content: string, re
   next = rewriteBraceCommand(next, relativePath, "include", "include", report);
   next = rewriteBraceCommand(next, relativePath, "includegraphics", "includegraphics", report);
   next = rewriteBraceCommand(next, relativePath, "bibliography", "bibliography", report);
+  next = rewriteBraceCommand(next, relativePath, "addbibresource", "addbibresource", report);
 
   if (next !== content) {
     report.rewrittenFiles.push(relativePath);
