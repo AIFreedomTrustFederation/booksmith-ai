@@ -44,6 +44,9 @@ jobs:
       - name: Scholarly publication regression tests
         run: node --test tests/scholarly-gate.test.mjs tests/pdf-quality.test.mjs tests/latex-renderer.test.mjs
 
+      - name: MathML review queue regression tests
+        run: python3 -m unittest discover -s tests -p 'test_mathml_review_queue.py' -v
+
       - name: Lint
         run: npm run lint
 
