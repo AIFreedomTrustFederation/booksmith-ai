@@ -71,6 +71,9 @@ try{
       validation.counts?.failedRules===0 && validation.counts?.failedChecks===0 &&
       hash(fs.readFileSync(raw))===validation.rawReportSha256;
     if(!report.pdfUAMachineChecksPassed)throw Error("PDF/UA machine validation evidence rejected");
+    const review=path.join(evidence,"human-review");
+    run("prepare-human-review",process.execPath,["scripts/prepare-publication-review.mjs",slug,acceptance,inv.formulaInventory,queue,review]);
+    report.humanReviewQueue=path.join(review,"review-queue.json");
   }
   report.status="TECHNICAL_PASS_REVIEW_REQUIRED";
 }catch(error){report.error=String(error);process.exitCode=2;}
