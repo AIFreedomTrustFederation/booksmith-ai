@@ -22,3 +22,21 @@ Official references:
 - https://developers.openai.com/plugins/plugin-guidelines
 - https://developers.openai.com/plugins/build/plugins
 - https://developers.openai.com/plugins/deploy/app-review
+
+## Release train and evidence custody (2026-12-09)
+
+The upload, connection setup, review, and publication phases are distinct. Initial upload needs a real stable MCP endpoint and auth settings; domain challenge and scans may only become available after the initial upload. Never assert completion of a dashboard step that cannot yet be performed. This repository's production build intentionally requires live engineering evidence before creating a submission candidate; the dashboard identity, exact challenge, reviewer credentials and review approval remain external gates. No automated job is authorized to submit, publish or alter verified developer identity.
+
+Run `python3 integrations/openai-plugin/preflight.py --output preflight.json` from a network that can reach production. Its anonymous requests test legal page identity, draft markers, and the MCP 401 discovery challenge; HTTP 200 alone is not sufficient. The manually dispatched package workflow archives this report even on failure. It does not prove support delivery, consent, OAuth exchange, data erasure, or legal adoption.
+
+Maintain a redacted exact-commit evidence index with timestamp, source SHA, test name, result, reviewer, and immutable artifact digest. The release operator must confirm each build flag against that evidence. Fixture tests are not live results. Never put a real review account, bearer token, private manuscript, or raw identity evidence in a public artifact.
+
+Dependency: website PR #100 adds explicit safety hints to the 20 existing tools; wait for independent review, deployed exact commit and the directory tool scan. OAuth implementation remains a distinct existing-Federation-Identity workstream. Use an audited provider/library and the actual callback URL, do not create a parallel password database or hand-roll cryptography.
+
+## Beyond v2: author-controlled publishing interoperability
+
+Keep the initial review surface narrow, with actual private book, chapter, revision, source and export operations. Future increments can add opt-in revision diffs, citation provenance, multilingual manuscript accessibility, manuscript export validation, offline/online synchronization, and narrowly scoped collaborator permissions. Each is a separate capability with review cases, least privilege, no automatic publication and no false claims of implementation. Reuse Federation Identity, Booksmith's actual runtime, and the shared release validators. Aetherion and Mysterion must not inherit access to an author's workspace merely because they are Federation agents.
+
+## Public release decision
+
+Do not merge this feature PR as a completed release until the owner-directed evidence gates have been reconciled. Record any remaining blocker in issue #82 and the PR. After acceptance, integrate the exact tested source into main, build deterministically from that commit, verify archive digest and the extracted file list, and upload through the verified developer identity. Never use a skills-only update to add the first remote MCP connection.
