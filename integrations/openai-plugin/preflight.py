@@ -112,8 +112,9 @@ def assess_discovery(mcp_url, challenge, prm, asm):
         problems.append("grant types must include authorization_code and exclude implicit/password")
     if asm.get("registration_endpoint") and not _https_same_or_sub(asm["registration_endpoint"]):
         problems.append("registration_endpoint not a Federation HTTPS URL")
-    if asm.get("revocation_endpoint") is None:
-        problems.append("revocation_endpoint not advertised")
+    revocation = asm.get("revocation_endpoint")
+    if not isinstance(revocation, str) or not _https_same_or_sub(revocation):
+        problems.append("revocation_endpoint missing or not a Federation HTTPS URL")
     endpoints = {k: asm.get(k) for k in ("issuer", "authorization_endpoint", "token_endpoint",
                  "registration_endpoint", "revocation_endpoint")}
     endpoints["client_id_metadata_document_supported"] = asm.get("client_id_metadata_document_supported") is True
