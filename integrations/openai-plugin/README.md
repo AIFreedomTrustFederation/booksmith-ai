@@ -40,3 +40,11 @@ Keep the initial review surface narrow, with actual private book, chapter, revis
 ## Public release decision
 
 Do not merge this feature PR as a completed release until the owner-directed evidence gates have been reconciled. Record any remaining blocker in issue #82 and the PR. After acceptance, integrate the exact tested source into main, build deterministically from that commit, verify archive digest and the extracted file list, and upload through the verified developer identity. Never use a skills-only update to add the first remote MCP connection.
+
+## GitHub ZIP creation link
+
+Open https://github.com/AIFreedomTrustFederation/booksmith-ai/actions/workflows/booksmith-openai-plugin.yml, choose Run workflow on main, and select preflight for an anonymous diagnostic. Select create_zip only after all real release evidence is available. The create_zip job requires successful fresh preflight and package tests.
+
+Configure the booksmith-plugin-release GitHub environment (apply the repository's protected release policy) with non-secret variables BOOKSMITH_RELEASE_CONFIG and BOOKSMITH_RELEASE_EVIDENCE. The first is the existing build configuration JSON; the second contains package_source_sha (exact main commit), gateway_commit (exact deployed gateway commit), and gates, an object keyed by each of the six build flags. Each gate record contains url (actual accessible evidence reference), sha256 (digest of the underlying evidence), verified_at (ISO 8601 timestamp with zone), and result ("pass" only when independently verified). Do not include credentials, private manuscripts, or private identity documents. These declarations are not themselves an audit. The release job fails closed on absent/invalid values, failed probes or mismatched source/endpoint.
+
+Once successful, download the artifact named booksmith-ai-connected-2.0.0-submission from the completed run, extract booksmith-ai-connected-2.0.0.zip, and check SHA256SUMS and release-receipt.json. Upload only the inner plugin ZIP, never the repository archive or outer GitHub artifact ZIP. No automatic submission or publishing is performed.

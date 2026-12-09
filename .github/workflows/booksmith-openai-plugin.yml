@@ -1,6 +1,15 @@
 name: Booksmith OpenAI plugin package
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run live preflight, or create a gated submission ZIP from main"
+        required: true
+        type: choice
+        default: preflight
+        options:
+          - preflight
+          - create_zip
   pull_request:
     paths:
       - 'integrations/openai-plugin/**'
@@ -22,6 +31,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 integrations/openai-plugin/build.py --self-test
+      - run: python3 -m unittest discover -s integrations/openai-plugin -p 'test_*.py'
   public-endpoint-preflight:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -38,3 +48,33 @@ jobs:
           name: booksmith-public-preflight
           path: booksmith-preflight.json
           if-no-files-found: error
+
+  create-submission-zip:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'create_zip' && github.ref == 'refs/heads/main'
+    needs: [package-self-test, public-endpoint-preflight]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: booksmith-plugin-release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: booksmith-public-preflight
+          path: preflight
+      - name: Build evidence-bound submission ZIP
+        env:
+          BOOKSMITH_RELEASE_CONFIG: ${{ vars.BOOKSMITH_RELEASE_CONFIG }}
+          BOOKSMITH_RELEASE_EVIDENCE: ${{ vars.BOOKSMITH_RELEASE_EVIDENCE }}
+        run: python3 integrations/openai-plugin/release.py --preflight preflight/booksmith-preflight.json --output dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: booksmith-ai-connected-2.0.0-submission
+          path: |
+            dist/booksmith-ai-connected-2.0.0.zip
+            dist/SHA256SUMS
+            dist/release-receipt.json
+          if-no-files-found: error
+          retention-days: 30
