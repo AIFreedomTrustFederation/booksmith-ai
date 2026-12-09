@@ -8,6 +8,9 @@ import urllib.error
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
+MCP_URL = "https://booksmith.aifreedomtrust.com/mcp/booksmith"
+WEBSITE_URL = "https://booksmith.aifreedomtrust.com/"
+SCOPES = {"booksmith:read", "booksmith:write", "booksmith:export"}
 PAGES = {
     "https://aifreedomtrust.com/privacy/": "privacy",
     "https://aifreedomtrust.com/terms/": "terms",
@@ -62,6 +65,72 @@ def check_page(url,needle):
     found = [h for h in holds if h in body.lower()]
     return {"status":status,"title":title,"draft_markers":found,"accepted":not found}
 
+def _https_same_or_sub(url, apex="aifreedomtrust.com"):
+    p = urlsplit(url or "")
+    host = (p.hostname or "").lower()
+    return p.scheme == "https" and not p.username and not p.password and (host == apex or host.endswith("." + apex))
+
+def challenge_params(header):
+    """Parse a Bearer WWW-Authenticate challenge into lowercase key -> value."""
+    if not header.lower().startswith("bearer"):
+        return None
+    return {k.lower(): v for k, v in re.findall(r'([A-Za-z_]+)="([^"]*)"', header)}
+
+def assess_discovery(mcp_url, challenge, prm, asm):
+    """Pure check of RFC 9728 protected-resource metadata (prm) and RFC 8414
+    authorization-server metadata (asm) against the Booksmith release contract.
+    Returns (accepted, findings, endpoints)."""
+    problems = []
+    params = challenge_params(challenge or "")
+    if params is None:
+        problems.append("401 without a Bearer challenge")
+        params = {}
+    if not _https_same_or_sub(params.get("resource_metadata")):
+        problems.append("resource_metadata missing or not a Federation HTTPS URL")
+    prm = prm if isinstance(prm, dict) else {}
+    asm = asm if isinstance(asm, dict) else {}
+    if prm.get("resource") != mcp_url:
+        problems.append("protected-resource 'resource' does not equal the MCP URL")
+    servers = prm.get("authorization_servers") or []
+    if len(servers) != 1 or not _https_same_or_sub(servers[0]):
+        problems.append("expected exactly one Federation HTTPS authorization server")
+    if set(prm.get("scopes_supported") or []) != SCOPES:
+        problems.append("scopes_supported must be exactly booksmith:read, booksmith:write, booksmith:export")
+    if servers and asm.get("issuer") != servers[0]:
+        problems.append("authorization-server issuer does not match protected-resource metadata")
+    for key in ("authorization_endpoint", "token_endpoint"):
+        if not _https_same_or_sub(asm.get(key)):
+            problems.append(key + " missing or not a Federation HTTPS URL")
+    if "S256" not in (asm.get("code_challenge_methods_supported") or []):
+        problems.append("PKCE S256 not advertised")
+    if "plain" in (asm.get("code_challenge_methods_supported") or []):
+        problems.append("PKCE plain must not be offered")
+    if "code" not in (asm.get("response_types_supported") or []):
+        problems.append("authorization code response type not advertised")
+    grants = set(asm.get("grant_types_supported") or ["authorization_code"])
+    if "authorization_code" not in grants or "implicit" in grants or "password" in grants:
+        problems.append("grant types must include authorization_code and exclude implicit/password")
+    if asm.get("registration_endpoint") and not _https_same_or_sub(asm["registration_endpoint"]):
+        problems.append("registration_endpoint not a Federation HTTPS URL")
+    if asm.get("revocation_endpoint") is None:
+        problems.append("revocation_endpoint not advertised")
+    endpoints = {k: asm.get(k) for k in ("issuer", "authorization_endpoint", "token_endpoint",
+                 "registration_endpoint", "revocation_endpoint")}
+    endpoints["client_id_metadata_document_supported"] = asm.get("client_id_metadata_document_supported") is True
+    endpoints["scopes_supported"] = sorted(prm.get("scopes_supported") or [])
+    return (not problems), problems, endpoints
+
+def _get_json(url):
+    status, headers, data = fetch(url, headers={"Accept": "application/json"})
+    if status != 200 or "json" not in headers.get("Content-Type", "").lower():
+        raise ValueError(f"{url} returned {status}")
+    return json.loads(data.decode("utf-8"))
+
+def as_metadata_url(issuer):
+    p = urlsplit(issuer)
+    path = p.path.rstrip("/")
+    return f"https://{p.netloc}/.well-known/oauth-authorization-server{path}"
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--output",required=True)
@@ -72,7 +141,7 @@ def main():
             results[url]=check_page(url,needle)
         except Exception as exc:
             results[url]={"accepted":False,"error":type(exc).__name__+": "+str(exc)[:300]}
-    url="https://booksmith.aifreedomtrust.com/mcp/booksmith"
+    url=MCP_URL
     try:
         status,headers,body=fetch(url,json.dumps({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"release-preflight","version":"2.0"}}}).encode(),
             {"Content-Type":"application/json","Accept":"application/json, text/event-stream"})
@@ -80,7 +149,32 @@ def main():
         results[url]={"status":status,"bearer_challenge":challenge.lower().startswith("bearer"),"resource_metadata_advertised":"resource_metadata=" in challenge.lower(),
                       "accepted":status==401 and challenge.lower().startswith("bearer") and "resource_metadata=" in challenge.lower()}
     except Exception as exc:
+        challenge=""
         results[url]={"accepted":False,"error":type(exc).__name__+": "+str(exc)[:300]}
+    # OAuth discovery: bind the package's auth config to what production advertises.
+    discovery={"accepted":False}
+    try:
+        params=challenge_params(challenge) or {}
+        prm=asm=None
+        if _https_same_or_sub(params.get("resource_metadata")):
+            prm=_get_json(params["resource_metadata"])
+            servers=prm.get("authorization_servers") or []
+            if len(servers)==1 and _https_same_or_sub(servers[0]):
+                asm=_get_json(as_metadata_url(servers[0]))
+        ok,problems,endpoints=assess_discovery(MCP_URL,challenge,prm,asm)
+        discovery={"accepted":ok,"problems":problems,"endpoints":endpoints}
+    except Exception as exc:
+        discovery={"accepted":False,"error":type(exc).__name__+": "+str(exc)[:300]}
+    results["oauth_discovery"]=discovery
+    # Listing websiteURL: anonymous, no challenge interstitial.
+    try:
+        status,headers,data=fetch(WEBSITE_URL)
+        body=data.decode("utf-8",errors="replace")
+        challenged=bool(re.search(r"just a moment|cf-chl-|checking your browser",body,re.I))
+        results[WEBSITE_URL]={"status":status,"challenge":challenged,
+            "accepted":status==200 and "text/html" in headers.get("Content-Type","").lower() and not challenged}
+    except Exception as exc:
+        results[WEBSITE_URL]={"accepted":False,"error":type(exc).__name__+": "+str(exc)[:300]}
     report={"kind":"anonymous-live-preflight","accepted":all(x["accepted"] for x in results.values()),"checks":results,
             "limitation":"Does not establish legal adoption, OAuth login, private support delivery, reviewer test results or OpenAI approval."}
     with open(args.output,"w",encoding="utf-8") as out: json.dump(report,out,indent=2)

@@ -12,14 +12,30 @@ import re
 import zipfile
 from datetime import datetime, timezone
 
-from build import FLAGS, build, https
+from build import FLAGS, SCOPES, build, https, inspect_archive
 
 MCP_URL = "https://booksmith.aifreedomtrust.com/mcp/booksmith"
+WEBSITE_URL = "https://booksmith.aifreedomtrust.com/"
 REQUIRED_PROBES = {
-    MCP_URL, "https://aifreedomtrust.com/privacy/",
+    MCP_URL, WEBSITE_URL, "oauth_discovery", "https://aifreedomtrust.com/privacy/",
     "https://aifreedomtrust.com/terms/", "https://aifreedomtrust.com/support/",
     "https://aifreedomtrust.com/accessibility/",
 }
+
+def bind_to_discovery(config, discovery):
+    """The packaged OAuth settings must equal what production advertises."""
+    ep = discovery.get("endpoints") or {}
+    if config.get("authorization_url") != ep.get("authorization_endpoint"):
+        raise ValueError("authorization_url differs from the deployed authorization server")
+    if config.get("token_url") != ep.get("token_endpoint"):
+        raise ValueError("token_url differs from the deployed authorization server")
+    mode = config.get("client_mode")
+    if mode == "dcr" and (not ep.get("registration_endpoint") or config.get("registration_url") != ep["registration_endpoint"]):
+        raise ValueError("registration_url differs from the advertised registration endpoint")
+    if mode == "cimd" and ep.get("client_id_metadata_document_supported") is not True:
+        raise ValueError("Authorization server does not advertise client ID metadata documents")
+    if sorted(config.get("base_scopes", list(SCOPES))) != sorted(ep.get("scopes_supported") or []):
+        raise ValueError("Configured scopes differ from protected-resource scopes_supported")
 NAME = "booksmith-ai-connected-2.0.0.zip"
 FILES = {
     "plugin.json", "mcp.json", "assets/icon.png",
@@ -40,6 +56,7 @@ def validate(config, evidence, report, source):
     checks = report.get("checks", {})
     if not REQUIRED_PROBES.issubset(checks) or any(checks[u].get("accepted") is not True for u in REQUIRED_PROBES):
         raise ValueError("Missing or failed production probe")
+    bind_to_discovery(config, checks["oauth_discovery"])
     if evidence.get("package_source_sha") != source:
         raise ValueError("Evidence must bind to the exact package source commit")
     gateway = evidence.get("gateway_commit")
@@ -76,6 +93,9 @@ def main():
         with zipfile.ZipFile(io.BytesIO(archive)) as z:
             if z.testzip() is not None or set(z.namelist()) != FILES or len(z.namelist()) != len(FILES):
                 raise ValueError("Archive contents mismatch")
+        summary = inspect_archive(archive)
+        if summary["mcp_url"] != MCP_URL:
+            raise ValueError("Packaged MCP URL differs from the probed endpoint")
         a.output.mkdir(parents=True, exist_ok=True)
         (a.output / NAME).write_bytes(archive)
         (a.output / "SHA256SUMS").write_text(f"{digest(archive)}  {NAME}\n", encoding="utf-8")
@@ -89,7 +109,9 @@ def main():
         (a.output / "release-receipt.json").write_text(json.dumps(receipt, indent=2)+"\n", encoding="utf-8")
         print(f"Submission archive created: {NAME}, SHA256 {digest(archive)}")
     except (ValueError, KeyError, TypeError, OSError) as exc:
-        p.exit(1, "Release blocked: missing or invalid configuration/evidence, or failed preflight.\n")
+        # Reason only (no config values): safe for public logs, actionable for the operator.
+        reason = str(exc).splitlines()[0][:200] if isinstance(exc, ValueError) else type(exc).__name__
+        p.exit(1, f"Release blocked: {reason}\n")
 
 if __name__ == "__main__":
     main()
