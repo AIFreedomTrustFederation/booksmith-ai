@@ -155,7 +155,7 @@
     "writing:queue:energence": "node scripts/energence-writing-orchestrator.mjs energence"
   },
   "dependencies": {
-    "next": "16.4.6",
+    "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -165,7 +165,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "tsx": "^4.23.15"
