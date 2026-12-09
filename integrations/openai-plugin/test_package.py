@@ -3,6 +3,7 @@ Offline and synthetic: nothing here is production evidence."""
 import io
 import json
 import unittest
+from unittest.mock import patch
 import zipfile
 
 import build
@@ -67,6 +68,31 @@ class PackageRules(unittest.TestCase):
             files["mcp.json"] = json.dumps(m).encode()
         with self.assertRaises(ValueError):
             inspect_archive(rezip(self.data, mutate), fixture=True)
+
+    def test_rejects_missing_or_invalid_auth_values(self):
+        def change(files, key, value):
+            m = json.loads(files["mcp.json"])
+            auth = m["mcpServers"]["booksmith"]["extensions"]["com.openai"]["auth"]
+            if value is None:
+                auth.pop(key, None)
+            else:
+                auth[key] = value
+            files["mcp.json"] = json.dumps(m).encode()
+        for key, value in (("authorizationUrl", None), ("tokenUrl", "http://fixture.example.org/token"),
+                           ("registrationUrl", ""), ("client", {}), ("client", {"mode": "unknown"}),
+                           ("client", {"mode": "dcr", "clientId": "unexpected"})):
+            with self.subTest(key=key, value=value):
+                with self.assertRaises(ValueError):
+                    inspect_archive(rezip(self.data, lambda f: change(f, key, value)), fixture=True)
+
+    def test_rejects_uncompressed_size_before_reading(self):
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as z:
+            z.writestr("oversized.txt", b"0" * (1024 * 1024))
+        with patch.object(build, "MAX_ARCHIVE_BYTES", 128 * 1024):
+            with patch.object(zipfile.ZipFile, "testzip", side_effect=AssertionError("decompressed before bounds")):
+                with self.assertRaisesRegex(ValueError, "Uncompressed archive"):
+                    inspect_archive(out.getvalue(), fixture=True)
 
     def test_rejects_reviewer_credentials_in_zip(self):
         def mutate(files):
@@ -133,6 +159,16 @@ class DiscoveryRules(unittest.TestCase):
                        {"token_endpoint": "https://evil.example.com/token"}):
             ok, _, _ = assess_discovery(MCP, c, prm, {**asm, **change})
             self.assertFalse(ok, change)
+
+    def test_revocation_endpoint_must_be_federation_https(self):
+        c, prm, asm = self.good()
+        for bad in (None, "", 123, "http://id.aifreedomtrust.com/revoke",
+                    "https://evil.example.com/revoke", "https://id.aifreedomtrust.com.evil.example.com/revoke",
+                    "https://user@id.aifreedomtrust.com/revoke"):
+            with self.subTest(revocation=bad):
+                ok, problems, _ = assess_discovery(MCP, c, prm, {**asm, "revocation_endpoint": bad})
+                self.assertFalse(ok)
+                self.assertTrue(any("revocation_endpoint" in p for p in problems))
 
     def test_challenge_parsing_and_metadata_url(self):
         self.assertIsNone(challenge_params('Basic realm="x"'))
