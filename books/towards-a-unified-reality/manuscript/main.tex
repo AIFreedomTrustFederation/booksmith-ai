@@ -6,20 +6,35 @@
 \usepackage{unicode-math}
 \usepackage{microtype}
 \usepackage{geometry}
-\usepackage{hyperref}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{setspace}
 \usepackage{titlesec}
+\usepackage{etoolbox}
 \usepackage{enumitem}
 \usepackage{csquotes}
+\usepackage[backend=biber,style=apa,sortcites=true]{biblatex}
+\addbibresource{../bibliography/references.bib}
+\addbibresource{../../../library/references/philosophy.bib}
+\usepackage{hyperref}
 
 \geometry{paperwidth=6in,paperheight=9in,inner=0.78in,outer=0.72in,top=0.72in,bottom=0.82in}
 \setmainfont{DejaVu Serif}
 \setsansfont{DejaVu Sans}
 \setmonofont{DejaVu Sans Mono}
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
-\setstretch{1.08}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
+  pdftitle={Relational Coherence and the Languages of Reality},
+  pdfauthor={AI Freedom Trust Federation},pdflang={en-US},pdfdisplaydoctitle=true}
+% Reserve space for multi-digit chapter and section numbers in the contents.
+\makeatletter
+\patchcmd{\l@chapter}{\setlength\@tempdima{1.5em}}{\setlength\@tempdima{2.6em}}{}{\PackageWarningNoLine{booksmith}{Chapter TOC spacing requires visual review}}
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3.6em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{5.1em}{4.5em}}
+\renewcommand*\@pnumwidth{2.5em}
+\renewcommand*\@tocrmarg{3.5em}
+\makeatother
+% Compact the leading slightly to reduce isolated chapter-end spill pages.
+\setstretch{1.04}
 \titleformat{\chapter}[display]{\normalfont\LARGE\bfseries\raggedright}{\chaptertitlename\ \thechapter}{14pt}{\LARGE}
 \titlespacing*{\chapter}{0pt}{0pt}{24pt}
 \setlength{\emergencystretch}{2em}
@@ -38,6 +53,8 @@
 \pagestyle{plain}
 \frontmatter
 
+% The unnumbered title page must not reuse the frontmatter page.i destination.
+\hypersetup{pageanchor=false}
 \begin{titlepage}
 \centering
 \vspace*{1.0in}
@@ -51,6 +68,7 @@
 {\small Prepared with Booksmith AI\par}
 {\small Canonical project: \texttt{towards-a-unified-reality}\par}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
 \input{frontmatter/publisher.tex}
 \input{frontmatter/abstract.tex}
@@ -82,6 +100,5 @@
 \input{appendices/G-recursive-relational-geometry.tex}
 
 \backmatter
-\bibliographystyle{plain}
-\bibliography{../bibliography/references,../../../library/references/philosophy}
+\printbibliography[heading=bibintoc,title={References}]
 \end{document}
