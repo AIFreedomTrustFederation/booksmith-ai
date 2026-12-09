@@ -30,6 +30,8 @@ CATEGORIES = {"Productivity", "Creativity", "Developer Tools", "Business & Opera
     "Data & Analytics", "Communication", "Education & Research", "Security", "Finance",
     "Healthcare", "Travel", "Entertainment", "Other"}
 FORBIDDEN_REVIEW_KEYS = {"test_credentials", "reviewer_instructions"}
+MAX_ARCHIVE_BYTES = 100 * 1024 * 1024
+MAX_ARCHIVE_ENTRIES = 5000
 
 def https(value, *, fixture=False):
     if not isinstance(value, str) or not value or len(value) > 1024:
@@ -204,12 +206,17 @@ def inspect_archive(data, *, fixture=False):
     """Independent re-read of a built archive against the documented OpenAI
     package rules (submission + submission-errors pages, checked 2026-12-09).
     Raises ValueError on the first violation; returns a summary dict."""
+    if len(data) > MAX_ARCHIVE_BYTES:
+        raise ValueError("Compressed archive exceeds size limit")
     with zipfile.ZipFile(io.BytesIO(data)) as z:
-        if z.testzip() is not None:
-            raise ValueError("Corrupt archive member")
-        names = z.namelist()
-        if len(names) != len(set(names)) or len(names) > 5000 or len(data) > 100*1024*1024:
-            raise ValueError("Archive entry count, duplicates or size")
+        infos = z.infolist()
+        names = [info.filename for info in infos]
+        if len(names) != len(set(names)) or len(names) > MAX_ARCHIVE_ENTRIES:
+            raise ValueError("Archive entry count or duplicates")
+        # Check central-directory sizes before decompressing any member.
+        if (any(info.file_size < 0 or info.file_size > MAX_ARCHIVE_BYTES for info in infos)
+                or sum(info.file_size for info in infos) > MAX_ARCHIVE_BYTES):
+            raise ValueError("Uncompressed archive exceeds size limit")
         for n in names:
             parts = n.split("/")
             if ("\\" in n or n.startswith("/") or n != n.strip() or "" in parts
@@ -220,6 +227,8 @@ def inspect_archive(data, *, fixture=False):
             info = z.getinfo(n)
             if (info.external_attr >> 16) & 0o170000 not in (0, 0o100000):
                 raise ValueError("Non-regular archive member: " + n)
+        if z.testzip() is not None:
+            raise ValueError("Corrupt archive member")
         files = {n: z.read(n) for n in names}
     manifest = json.loads(files["plugin.json"])
     if manifest.get("$schema") != "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json":
@@ -285,8 +294,29 @@ def inspect_archive(data, *, fixture=False):
         raise ValueError("Remote MCP must be streamable-http without headers")
     https(server["url"], fixture=fixture)
     auth = server["extensions"]["com.openai"]["auth"]
-    if auth.get("type") != "oauth" or set(auth) - AUTH_KEYS or set(auth.get("client", {})) - CLIENT_KEYS:
+    if not isinstance(auth, dict) or auth.get("type") != "oauth" or set(auth) - AUTH_KEYS:
         raise ValueError("MCP auth must be documented OAuth fields only")
+    client = auth.get("client")
+    if not isinstance(client, dict) or set(client) - CLIENT_KEYS:
+        raise ValueError("MCP client must use documented fields")
+    https(auth.get("authorizationUrl"), fixture=fixture)
+    https(auth.get("tokenUrl"), fixture=fixture)
+    mode = client.get("mode")
+    if mode not in ("provided", "dcr", "cimd"):
+        raise ValueError("Unsupported OAuth client mode in archive")
+    if mode == "dcr":
+        https(auth.get("registrationUrl"), fixture=fixture)
+    elif "registrationUrl" in auth:
+        raise ValueError("Registration URL only belongs to DCR")
+    if mode == "provided":
+        cid = client.get("clientId")
+        if not isinstance(cid, str) or not cid.strip() or len(cid) > 1024:
+            raise ValueError("Registered public client ID required")
+        if client.get("tokenEndpointAuthMethod", "none") not in (
+                "none", "client_secret_basic", "client_secret_post", "private_key_jwt"):
+            raise ValueError("Unsupported token endpoint authentication method")
+    elif set(client) - {"mode"}:
+        raise ValueError("Client settings do not match selected mode")
     blob = json.dumps(manifest) + json.dumps(mcp)
     if re.search(r"(?i)(secret|password|bearer\s+[a-z0-9]|api[_-]?key)\"?\s*[:=]", blob):
         raise ValueError("Credential-like field in package metadata")
