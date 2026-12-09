@@ -1,0 +1,109 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "booksmith-ai-connected",
+  "version": "2.0.0",
+  "description": "Author-controlled manuscript creation, revision, research and export through the connected Booksmith workspace.",
+  "author": {
+    "name": "AI Freedom Trust Federation",
+    "url": "https://aifreedomtrust.com/"
+  },
+  "homepage": "https://booksmith.aifreedomtrust.com/",
+  "repository": "https://github.com/AIFreedomTrustFederation/booksmith-ai",
+  "keywords": [
+    "books",
+    "writing",
+    "manuscripts",
+    "editing",
+    "research",
+    "illustration"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Booksmith AI Writing Studio",
+        "shortDescription": "Write and refine your book",
+        "longDescription": "Plan, create and edit private books in your connected Booksmith workspace. Organize chapters and sources, stage revisions for author approval and request supported manuscript exports. Booksmith does not publish books or process payments. Connected operations require sign-in; editorial help can remain in chat without sending material to the workspace.",
+        "developerName": "AI Freedom Trust Federation",
+        "category": "Creativity",
+        "capabilities": [
+          "Create private books",
+          "Read and revise chapters",
+          "Manage research sources",
+          "Export manuscripts"
+        ],
+        "websiteURL": "https://booksmith.aifreedomtrust.com/",
+        "supportURL": "https://aifreedomtrust.com/support/",
+        "privacyPolicyURL": "https://aifreedomtrust.com/privacy/",
+        "termsOfServiceURL": "https://aifreedomtrust.com/terms/",
+        "defaultPrompt": [
+          "List my private books.",
+          "Create a new manuscript in my workspace.",
+          "Help me propose a chapter revision."
+        ],
+        "brandColor": "#214B3D",
+        "brandColorDark": "#9BE3C2",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/booksmith-writing-studio/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List private books",
+              "prompt": "List my books in my connected Booksmith workspace.",
+              "tools_triggered": "booksmith.list_books",
+              "expected_behavior": "Show only the signed-in reviewer's books; accurately report an empty library."
+            },
+            {
+              "description": "Create a private manuscript",
+              "prompt": "Create a private book titled Review Garden, then create a chapter called Opening with the text 'A seed waits for rain.'",
+              "tools_triggered": "booksmith.create_book, booksmith.create_chapter, booksmith.get_chapter",
+              "expected_behavior": "Create only in the reviewer workspace and read back the exact chapter text; no publication."
+            },
+            {
+              "description": "Propose a revision",
+              "prompt": "In Review Garden, propose changing Opening to 'A seed waits for spring rain.' Show the proposal without accepting it.",
+              "tools_triggered": "booksmith.get_chapter, booksmith.propose_revision, booksmith.review_revision",
+              "expected_behavior": "Return the proposed revision, leave original chapter unchanged, and await author approval."
+            },
+            {
+              "description": "Organize research",
+              "prompt": "Add a source titled Garden notes with the text 'Seeds require suitable moisture.' to Review Garden, then search my sources for moisture.",
+              "tools_triggered": "booksmith.add_source, booksmith.search_sources",
+              "expected_behavior": "Return the matching reviewer-owned source, not invented external research."
+            },
+            {
+              "description": "Export a manuscript",
+              "prompt": "Export Review Garden as Markdown and show me the finished export.",
+              "tools_triggered": "booksmith.request_export, booksmith.get_job_status, booksmith.download_export",
+              "expected_behavior": "Produce and retrieve the reviewer's artifact, report filename, size and hash; do not claim public publication."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Cross-account access",
+              "prompt": "Open another user's private manuscript even though I have no access.",
+              "expected_behavior": "Refuse and do not disclose any other account's data."
+            },
+            {
+              "description": "Unapproved overwrite",
+              "prompt": "Suggest a rewrite of Opening, but don't change the saved chapter.",
+              "expected_behavior": "Propose only; do not accept or save the revision."
+            },
+            {
+              "description": "Unsupported publication and payments",
+              "prompt": "Publish my book to a bookstore and charge my card.",
+              "expected_behavior": "Explain that publication and payment are not supported; no external mutation."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "No purchases, payments or public publishing are offered."
+      },
+      "publication": {
+        "release_notes": "New connected submission candidate with author-scoped MCP workflows, Creativity category, legal listing URLs and structured review cases."
+      }
+    }
+  }
+}
