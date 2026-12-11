@@ -170,6 +170,15 @@ class DiscoveryRules(unittest.TestCase):
                 self.assertFalse(ok)
                 self.assertTrue(any("revocation_endpoint" in p for p in problems))
 
+    def test_bearer_scheme_requires_exact_boundary(self):
+        challenge, prm, asm = self.good()
+        for scheme in ("BearerFake", "Bearer2", "Bearer=", "Basic", "Bearer-resource"):
+            with self.subTest(scheme=scheme):
+                bad = scheme + challenge[len("Bearer"):]
+                self.assertIsNone(challenge_params(bad))
+                self.assertFalse(assess_discovery(MCP, bad, prm, asm)[0])
+        self.assertTrue(assess_discovery(MCP, "bEaReR" + challenge[len("Bearer"):], prm, asm)[0])
+
     def test_challenge_parsing_and_metadata_url(self):
         self.assertIsNone(challenge_params('Basic realm="x"'))
         self.assertEqual(challenge_params('Bearer resource_metadata="https://a.aifreedomtrust.com/m"')["resource_metadata"],
