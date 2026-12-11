@@ -72,9 +72,10 @@ def _https_same_or_sub(url, apex="aifreedomtrust.com"):
 
 def challenge_params(header):
     """Parse a Bearer WWW-Authenticate challenge into lowercase key -> value."""
-    if not header.lower().startswith("bearer"):
+    match = re.match(r"^Bearer(?:[ \t]+|$)", header, re.IGNORECASE)
+    if match is None:
         return None
-    return {k.lower(): v for k, v in re.findall(r'([A-Za-z_]+)="([^"]*)"', header)}
+    return {k.lower(): v for k, v in re.findall(r'([A-Za-z_]+)="([^"]*)"', header[match.end():])}
 
 def assess_discovery(mcp_url, challenge, prm, asm):
     """Pure check of RFC 9728 protected-resource metadata (prm) and RFC 8414
@@ -147,8 +148,10 @@ def main():
         status,headers,body=fetch(url,json.dumps({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"release-preflight","version":"2.0"}}}).encode(),
             {"Content-Type":"application/json","Accept":"application/json, text/event-stream"})
         challenge=headers.get("WWW-Authenticate","")
-        results[url]={"status":status,"bearer_challenge":challenge.lower().startswith("bearer"),"resource_metadata_advertised":"resource_metadata=" in challenge.lower(),
-                      "accepted":status==401 and challenge.lower().startswith("bearer") and "resource_metadata=" in challenge.lower()}
+        params = challenge_params(challenge)
+        advertised = params is not None and bool(params.get("resource_metadata"))
+        results[url]={"status":status,"bearer_challenge":params is not None,"resource_metadata_advertised":advertised,
+                      "accepted":status==401 and advertised}
     except Exception as exc:
         challenge=""
         results[url]={"accepted":False,"error":type(exc).__name__+": "+str(exc)[:300]}
