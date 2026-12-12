@@ -23,6 +23,17 @@ Official references:
 - https://developers.openai.com/plugins/build/plugins
 - https://developers.openai.com/plugins/deploy/app-review
 
+## Independent requirements audit (2026-12-09)
+
+Checked against the current submission, submission-errors and plugin-guidelines pages:
+
+- `mcp.json` auth now carries only the documented fields (`type`, `authorizationUrl`, `tokenUrl`, `registrationUrl`, `client.mode`, `client.clientId`, `client.tokenEndpointAuthMethod`). The earlier `resource` and `baseScopes` keys are not in OpenAI's documented auth object and were removed. Resource binding and the three scopes are instead required from production's RFC 9728 protected-resource metadata, which `preflight.py` reads and `release.py` compares with the build config.
+- `build.inspect_archive()` re-reads every built ZIP: paths, no hooks/apps/`.app.json`/`.codex-plugin`, Agent Plugins top-level fields, category among the 13 allowed values, square 48-4096 px icons, skill front matter and the 64-character `plugin:skill` identity, documented auth fields, no reviewer credentials in metadata.
+- Preflight now also checks the listing `websiteURL` and OAuth discovery: Bearer challenge with `resource_metadata`, `resource` equal to the MCP URL, exactly one Federation authorization server, `scopes_supported` exactly the three Booksmith scopes, PKCE S256 without `plain`, `code` response type, no implicit/password grants, and an advertised revocation endpoint.
+- Known schema tension: OpenAI documents `mcpServers.<name>.extensions["com.openai"].auth`, while the generic agent-plugins.org 1.0.0 `mcp.schema.json` sets `additionalProperties: false` on server entries. The package follows OpenAI's documentation; the portal validator is the deciding check.
+- The submission page's example package uses `skills/get-started/SKILL.md` and four icon files; the error reference requires only valid skills plus `logo` and `composerIcon`, so the single packaged skill and icon are kept.
+- Reviewer accounts must work without MFA, email codes or magic links (plugin guidelines 1.4); FIAM email verification must exempt or pre-verify the synthetic reviewer account.
+
 ## Release train and evidence custody (2026-12-09)
 
 The upload, connection setup, review, and publication phases are distinct. Initial upload needs a real stable MCP endpoint and auth settings; domain challenge and scans may only become available after the initial upload. Never assert completion of a dashboard step that cannot yet be performed. This repository's production build intentionally requires live engineering evidence before creating a submission candidate; the dashboard identity, exact challenge, reviewer credentials and review approval remain external gates. No automated job is authorized to submit, publish or alter verified developer identity.

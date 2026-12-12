@@ -75,3 +75,6 @@ termux-output-bundles/
 var/events/
 yarn-debug.log*
 yarn-error.log*
+
+__pycache__/
+*.pyc
