@@ -36,7 +36,8 @@ jobs:
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
             texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended \
-            tex-gyre fonts-dejavu-core fonts-dejavu-extra lmodern latexmk pandoc poppler-utils
+            texlive-pictures texlive-plain-generic fonts-texgyre fonts-texgyre-math \
+            fonts-dejavu-core fonts-dejavu-extra lmodern latexmk pandoc poppler-utils
           xelatex --version | head -1
           pandoc --version | head -1
 
