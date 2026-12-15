@@ -45,9 +45,16 @@ def verify(spec):
             errors.append('figure asset mismatch ' + k)
     return errors
 
-def pandoc_tex(path, prefix):
+LUA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'resolve-links.lua')
+
+def link_args(s):
+    d = os.path.dirname(s['path'])
+    base = '%s/blob/%s%s' % (s['repo'], s['commit'], ('/' + d) if d else '')
+    return ['--lua-filter=' + LUA, '-M', 'source-base=' + base]
+
+def pandoc_tex(path, prefix, s):
     out = subprocess.check_output(['pandoc', path, '--from=gfm+tex_math_dollars-raw_html', '--to=latex', '--wrap=preserve',
-        '--shift-heading-level-by=1', '--top-level-division=chapter', '--id-prefix=' + prefix + '-', '--no-highlight'])
+        '--shift-heading-level-by=1', '--top-level-division=chapter', '--id-prefix=' + prefix + '-', '--no-highlight'] + link_args(s))
     return out.decode('utf-8')
 
 def figure_tex(spec, key):
@@ -83,20 +90,20 @@ def build_epub(spec, out_path):
         if part.get('gap') and not part['sources']:
             chunks.append('**Coverage gap.** %s\n' % part['gap'])
         for s in part['sources']:
-            md = subprocess.check_output(['pandoc', os.path.join(ROOT, s['file']), '--from=gfm+tex_math_dollars-raw_html', '--to=markdown-raw_html-raw_attribute', '--shift-heading-level-by=2', '--wrap=preserve']).decode('utf-8')
+            md = subprocess.check_output(['pandoc', os.path.join(ROOT, s['file']), '--from=gfm+tex_math_dollars-raw_html', '--to=markdown-raw_html-raw_attribute', '--shift-heading-level-by=2', '--wrap=preserve'] + link_args(s)).decode('utf-8')
             chunks.append('## %s\n\n> **Source.** AIFreedomTrustFederation/%s, %s, branch %s, commit %s, SHA-256 %s. Status: %s. Text reproduced verbatim.\n\n%s\n' % (
                 s['editorialTitle'], s['repo'], s['path'], s.get('branch', 'main'), s['commit'][:12], s['sha256'], s['status'], md))
         if part.get('gap') and part['sources']:
             chunks.append('**Coverage note.** %s\n' % part['gap'])
     e = spec['encyclopedia']
-    md = subprocess.check_output(['pandoc', os.path.join(ROOT, e['file']), '--from=gfm', '--to=markdown-raw_html', '--shift-heading-level-by=1', '--wrap=preserve']).decode('utf-8')
+    md = subprocess.check_output(['pandoc', os.path.join(ROOT, e['file']), '--from=gfm', '--to=markdown-raw_html', '--shift-heading-level-by=1', '--wrap=preserve'] + link_args(e)).decode('utf-8')
     chunks.append('# Appendix: Illustrated Encyclopedia (Seed Edition)\n\n**Coverage gap.** No dedicated encyclopedia manuscript was found; this appendix reproduces the recovered Federation Library Glossary (booksmith-ai library/glossary.md, commit %s) verbatim.\n\n%s\n' % (e['commit'][:12], md))
     for k, f in spec['figures'].items():
         chunks.append('![%s. Recovered original from %s/%s at commit %s; conceptual illustration; rights pending verification.](%s)\n' % (f['caption'], f['repo'], f['path'], f['commit'][:12], os.path.join(ROOT, f['asset'])))
     src = os.path.join(tmp, 'aetherion.md'); open(src, 'w', encoding='utf-8').write('\n\n'.join(chunks))
     css = os.path.join(tmp, 'press.css'); open(css, 'w').write(EPUB_CSS)
     meta = os.path.join(tmp, 'meta.yaml')
-    open(meta, 'w', encoding='utf-8').write('---\ntitle: "Aetherion: The Internet of Living Relationships"\nsubtitle: "Second Genesis Edition. Collected research proof, not released."\ncreator:\n- role: aut\n  text: AI Freedom Trust Federation\npublisher: "Infinitarian Press (claimed mark)"\nlang: en\ndate: 2026-12\nrights: "Copyright holder pending verification. No ISBN assigned. ISBNative identifier pending allocation."\n---\n')
+    open(meta, 'w', encoding='utf-8').write('---\ntitle: "Aetherion: The Internet of Living Relationships"\nsubtitle: "Second Genesis Edition. Collected research proof, not released."\ncreator:\n- role: aut\n  text: AI Freedom Trust Federation\npublisher: "Infinitarian Press (claimed mark)"\nlang: en\ndate: 2026-12\nidentifier:\n- scheme: URN\n  text: urn:uuid:f42ca2aa-48d2-430e-ac4a-33a427ba39ab\nrights: "Copyright holder pending verification. No ISBN assigned. ISBNative identifier pending allocation."\n---\n')
     subprocess.check_call(['pandoc', meta, src, '--from=markdown', '--to=epub3', '--toc', '--toc-depth=2', '--split-level=2', '--css=' + css,
         '--epub-cover-image=' + os.path.join(BOOK, 'assets', 'infinitarian-emblem.png'), '--resource-path=' + ROOT, '-o', out_path])
 
@@ -128,7 +135,7 @@ def main():
         for i, s in enumerate(part['sources'], 1):
             prefix = 'p%s-%d' % (n.lower(), i)
             fn = '%s.tex' % prefix
-            tex = pandoc_tex(os.path.join(ROOT, s['file']), prefix)
+            tex = pandoc_tex(os.path.join(ROOT, s['file']), prefix, s)
             open(os.path.join(GEN, fn), 'w', encoding='utf-8').write(tex)
             body.append('\\chapter{%s}\n%s\\input{generated/%s}\n' % (tex_escape(s['editorialTitle']), provenance_tex(s), fn))
             manifest['sources'].append(dict(s, part=n, generated='books/aetherion-collected-edition/manuscript/generated/' + fn))
@@ -138,7 +145,7 @@ def main():
             manifest['gaps'].append({'part': n, 'note': part['gap']})
     open(os.path.join(GEN, 'parts.tex'), 'w', encoding='utf-8').write('\n'.join(body))
     e = spec['encyclopedia']
-    enc = pandoc_tex(os.path.join(ROOT, e['file']), 'enc')
+    enc = pandoc_tex(os.path.join(ROOT, e['file']), 'enc', e)
     open(os.path.join(GEN, 'encyclopedia.tex'), 'w', encoding='utf-8').write(provenance_tex(e) + enc)
     manifest['encyclopedia'] = e
     manifest['generator'] = {'pandoc': subprocess.check_output(['pandoc', '--version']).decode().splitlines()[0]}
