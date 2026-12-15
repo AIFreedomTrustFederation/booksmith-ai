@@ -1,0 +1,14 @@
+% Source: AI-Freedom-Trust docs/aetherion-flight-paper-post-quantum-sovereign-network.md @39070879, mermaid flowchart (lines 151-161). Labels verbatim.
+\begin{tikzpicture}[node distance=5mm and 5mm, every node/.style={font=\scriptsize,align=center}, box/.style={draw=ls-ink,rounded corners=2pt,fill=ls-whiteshift,minimum height=7mm,text width=21mm}, dec/.style={draw=ls-ink,diamond,aspect=1.8,fill=ls-solar!15,inner sep=1pt,text width=17mm}, ar/.style={-{Stealth[length=2mm]},draw=ls-blueshift,thick}]
+\node[box] (P) {Propose operation};
+\node[box,below=of P] (V) {Witness / verify};
+\node[dec,below=of V] (A) {Consent and policy valid?};
+\node[box,left=of A,fill=ls-redshift!10] (X) {Reject};
+\node[box,below=of A] (C) {Harmony / conflict checks};
+\node[box,left=9mm of C] (Q) {Await authorized agreement};
+\node[box,below=of C,fill=ls-greenshift!12] (R) {Remembrance / commit};
+\node[box,below left=of R,xshift=8mm] (F) {Reflection / permitted projection};
+\node[box,below right=of R,xshift=-8mm] (K) {Continuity / checkpoint};
+\draw[ar] (P)--(V); \draw[ar] (V)--(A); \draw[ar] (A)--node[above]{No}(X); \draw[ar] (A)--node[right]{Yes}(C);
+\draw[ar] (C)--node[above,yshift=1mm]{Pending}(Q); \draw[ar] (C)--node[right]{Accepted}(R); \draw[ar] (R)--(F); \draw[ar] (R)--(K);
+\end{tikzpicture}

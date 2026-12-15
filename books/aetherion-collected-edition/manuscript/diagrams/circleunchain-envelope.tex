@@ -1,0 +1,9 @@
+% Source: biozone-harmony-boost docs/circleunchain/standard-v0.1.md @d837b5aa, section 2 "Envelope" (specified, not implemented there). Field names condensed verbatim from the source sentence.
+\begin{tikzpicture}[every node/.style={font=\scriptsize,anchor=west}]
+\draw[ls-cyan,thick,rounded corners=3pt,fill=ls-whiteshift] (0,0) rectangle (96mm,-62mm);
+\node[font=\small\bfseries] at (2mm,-4mm) {CircleUnchain envelope (versioned, bounded tuple)};
+\foreach \f [count=\i] in {circle ID, issuer / actor and relevant subject reference, stable event ID, event kind, expected prior revision, scoped causal references, idempotency key, issuing / expiry times, policy revision, decision / consent and evidence references, digest and verification material} {
+  \node at (4mm,-6mm-\i*4.6mm) {\textcolor{ls-cyan}{$\bullet$}\ \f};
+}
+\node[text width=74mm,font=\tiny,ls-ink!80,anchor=north west] at (2mm,-58mm) {A signature attests origin and integrity, not truth or policy approval.};
+\end{tikzpicture}

@@ -1,38 +1,52 @@
-\section{Universal OS: Research, Doctrine and Evidence Boundaries}\label{universal-os-research-doctrine-and-evidence-boundaries}
+\section{Sovereign Systems: What Is Implemented, What Is Proposed}\label{sovereign-systems-what-is-implemented-what-is-proposed}
 
-\begin{quote}
-\textbf{Non-authoritative architecture research note.} The proposals documented in \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/pull/92}{AIFT-OS PR \#92} do not amend the One Eternal Scroll, constitutional principles, existing trust identity agreements, scientific claims, or any doctrine in this repository.
-\end{quote}
+\emph{New editorial chapter, written for this collected edition (December 2026). This is not a historical manuscript. Every statement points to a repository path at a recorded commit. Where no implementation exists, the chapter says so. Verbatim source documents follow in the next chapters of this part.}
 
-The AI Freedom Trust research and doctrinal repository is the source of philosophical context, public research, provenance and accountable inquiry, \emph{not} an implementation ledger for hardware boot, Windows/macOS firmware compatibility or robot safety certification.
+\subsection{Sources consulted}\label{sources-consulted}
 
-\begin{verbatim}
-flowchart LR
-  DOCTRINE["Doctrine / research / source evidence"] --> PRINCIPLES["Human sovereignty, inspectability and consent"]
-  PRINCIPLES -. "design guidance only" .-> OS["Native / hosted AIFT-OS proposals"]
-  OS --> TESTS["Independent boot, API and security test evidence"]
-  PRINCIPLES -. "not a license to act" .-> ROBOT["Future simulated robotics and phone work"]
-  REVIEW["Explicit governance review"] --> DOCTRINE
-\end{verbatim}
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Repository & Commit (captured) & Paths relied on \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AIFT-OS\index{AIFT-OS} & \texttt{4091519872a7} (2026-12-11) & \texttt{README.md}, \texttt{cmd/aift}, \texttt{cmd/aiftd}, \texttt{internal/eventbus}, \texttt{internal/eventmesh} \\
+AIFT-Runtime\index{AIFT-Runtime} & \texttt{8b319ea68edc} (2026-12-15) & \texttt{README.md}, \texttt{runtime/living\_genome.py} \\
+AIFT-Forge\index{AIFT-Forge} & \texttt{cb44464f93be} (2026-12-15) & \texttt{README.md}, \texttt{scripts/public-artifact-preflight.mjs} \\
+VPS & \texttt{e6771a663306} (2026-12-13) & \texttt{ops/federation-cloud.md}, \texttt{ops/cortex/}, \texttt{ops/gateway/gateway.py}, \texttt{ops/storage/objects.py}, \texttt{ops/artifacts/ingest.py}, \texttt{docs/federation-network-architecture.md} \\
+AI-Freedom-Trust & \texttt{39070879a32e} & \texttt{docs/aetherion-flight-paper-post-quantum-sovereign-network.md}, sections 7--10 and the evidence table \\
+Aether\_Coin\_biozonecurrency & \texttt{e060fdd4d365} (branch \texttt{feat/circleunchain-native-foundation}, PR \#56, unmerged) & \texttt{packages/circle-core/} \\
+\end{longtable}
 
-\subsection{Future technical claims: evidence required}\label{future-technical-claims-evidence-required}
+\subsection{The layered architecture as the Flight Paper states it}\label{the-layered-architecture-as-the-flight-paper-states-it}
 
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Native OS:} exact Linux/boot image and QEMU or approved hardware traces, not a philosophical naming convention.
-\item
-  \textbf{Hosted OS:} authenticated isolated session, persistent state, verifiable service contract and denial tests.
-\item
-  \textbf{Mac/Windows:} model-specific verified compatible boot chain; an EFI interface is not a replacement BIOS.
-\item
-  \textbf{Embodied AI:} ROS 2 simulation and independent safety controls; software experimentation is not functional-safety certification.
-\item
-  \textbf{Human sovereignty:} revocable permissions and privacy-preserving, exportable agent memory must be observable and tested, not just promised.
-\end{itemize}
+The Flight Paper (section 7) assigns responsibilities as follows. AIFT-Genesis supplies constitutional identity and inheritance. AIFT-OS discovers services and governs orchestration. AIFT-Runtime supplies local execution. Forge supplies packages and provenance. Monolithic0de coordinates bounded engineering work. Sovereign Cloud and VPS supply hosting, storage, compute and relay. CircleUnchain and Biozoe keep their own protocol and monetary authority. The diagram of this flow (Figure: \emph{Federation architecture flow}) redraws the Flight Paper\textquotesingle s own flowchart, with its labels unchanged.\index{AIFT-OS}\index{AIFT-Runtime}\index{AIFT-Genesis}\index{Monolithic0de}\index{Sovereign Cloud}\index{CircleUnchain}\index{Biozoe}\index{Genesis}\index{Federation}
 
-\subsection{Research handoffs}\label{research-handoffs}
+\subsection{Component status}\label{component-status}
 
-Any engineering proposal that uses concepts from the Scroll, governance, identity, finance, safety or medicine should cite exact text and identify the proposition vs measured implementation. Reconcile disputed philosophical claims as research rather than silently rewriting canonical doctrine. Physical robotics and smartphone deployment require distinct platform safety and consent review.
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Component & Repository located? & What exists at the recorded commit & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AIFT-OS\index{AIFT-OS} & Yes, AIFT-OS\index{AIFT-OS} & The README describes a "truthful federation control plane" written mainly in Go. The commands are \texttt{cmd/aift} and \texttt{cmd/aiftd}. The packages include \texttt{internal/eventbus} and \texttt{internal/eventmesh}, each with tests. & Implemented source. This edition did not verify it in production. \\
+AIFT-Runtime\index{AIFT-Runtime} & Yes, AIFT-Runtime\index{AIFT-Runtime} & The README describes local runtime intelligence, repository awareness, health and governed synchronization. It includes the read-only Living Genome adapter \texttt{runtime/living\_genome.py}. & Implemented source \\
+AIFT-Forge\index{AIFT-Forge} & Yes, AIFT-Forge\index{AIFT-Forge} & The README describes the forge layer: repository, package and agent orchestration. The public-artifact preflight is \texttt{scripts/public-artifact-preflight.mjs}. & Implemented source \\
+VPS / Sovereign Cloud\index{Sovereign Cloud} & Yes, VPS & \texttt{ops/federation-cloud.md} records the first native slice, dated 2026-12-11. It covers a verified static origin (\texttt{ops/cortex/serve.py}), blue/green promotion with receipts (\texttt{ops/cortex/promote.py}), a host-routing gateway (\texttt{ops/gateway/gateway.py}), encrypted object storage (\texttt{ops/storage/objects.py}) and verified artifact ingest (\texttt{ops/artifacts/ingest.py}). The document states that it "does not claim hosted, independent, physical or production acceptance". & Locally tested implementation slice \\
+Mysterion Cortex\index{Mysterion} & No standalone public repository & Cortex source is in the private repository c-848263, which is not admitted to this edition. VPS \texttt{ops/cortex/README.md} documents a staging-only hosting slice: 8 Python files, three of which are test files with 64 test functions in total ( \texttt{test\_stage.py}, \texttt{test\_promote.py} and \texttt{test\_serve.py}). & Hosting slice only. The application source is private. \\
+Monolithic0de\index{Monolithic0de} & No repository found & The Flight Paper (section 8) defines it as the \emph{proposed} native software-engineering capability. The Flight Paper evidence table points to ledger issue \#118. & Proposed \\
+Federation Nervous System\index{Federation Nervous System}\index{Federation} & No repository found & The Flight Paper (section 10) defines it as the \emph{proposed} authenticated event fabric. The Flight Paper evidence table cites a V63 receipt reporting durable outbox work, with lifecycle wiring still outstanding. AIFT-OS contains \texttt{internal/eventbus} and \texttt{internal/eventmesh}. This edition does not establish that they are the Nervous System.\index{AIFT-OS} & Proposed, with partial evidence \\
+Universal Federation Artifact Gateway\index{Universal Federation Artifact Gateway}\index{Federation} & No repository found & The Flight Paper (section 9) defines it as the \emph{proposed} common delivery contract. VPS \texttt{ops/cortex/README.md} notes that an existing private artifact gateway (c-848263 PR \#29) handles private engineering quarantine, not public deployments. & Proposed. A private precursor exists. \\
+CircleUnchain reference kernel\index{CircleUnchain} & Yes, on an unmerged branch & \texttt{packages/circle-core} 0.4.0 has owner-signed evidence, a local store, a grant/revocation journal and a limited Consent, Reflection and Witness dispatcher.\index{Witness}\index{Consent}\index{Reflection} & Candidate (PR \#56) \\
+\end{longtable}
 
-Follow AGENTS.md, preserve all published white papers and source material, and treat this addition as documentation-only pending independent review. The central \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/pull/92}{OS architecture and infographics} remain a proposal.
+\subsection{The Sovereign Cloud release path}\label{the-sovereign-cloud-release-path}
+
+\texttt{ops/federation-cloud.md} (section 2) describes a fail-closed path. A verified release is ingested into encrypted storage, and a receipt is issued. A staged candidate is served only when its marker commit and root digest match. Promotion swaps \texttt{active.json} atomically, and only after the candidate passes \texttt{/healthz} with the exact commit and digest. Rollback restarts the previous verified bundle. The gateway resolves \texttt{active.json} per request. The figure \emph{Sovereign Cloud verified release path} draws this sequence using the module names given in that document.\index{Sovereign Cloud}
+
+\subsection{What this edition does not claim}\label{what-this-edition-does-not-claim}
+
+This chapter does not certify production operation, hosting independence, distributed consensus, post-quantum security or monetary capability for any component. Repository presence and README descriptions are not runtime acceptance. Where the Flight Paper calls a component \emph{proposed}, it is reported as proposed.

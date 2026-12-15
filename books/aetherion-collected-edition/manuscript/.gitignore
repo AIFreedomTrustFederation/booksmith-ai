@@ -8,3 +8,8 @@ local/
 *.fdb_latexmk
 *.xdv
 main.pdf
+*.idx
+*.ind
+*.ilg
+print.pdf
+cover.pdf

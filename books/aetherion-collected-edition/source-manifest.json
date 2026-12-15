@@ -1,6 +1,10 @@
 {
   "schema": "aift.booksmith.source-manifest.v1",
-  "edition": "Second Genesis Edition, collected research proof",
+  "edition": "Second Genesis Collected Research Edition (candidate)",
+  "structure": {
+    "status": "provisional, pending founder's original nine-part list",
+    "note": "Part titles and source mapping are defined only in parts.json; re-map by editing parts[].title, the order of parts[] and parts[].sources, then rebuild."
+  },
   "sources": [
     {
       "repo": "AI-Freedom-Trust",
@@ -258,6 +262,21 @@
       "generated": "books/aetherion-collected-edition/manuscript/generated/pvii-2.tex"
     },
     {
+      "repo": "booksmith-ai",
+      "path": "books/aetherion-collected-edition/editorial/sovereign-systems-status.md",
+      "commit": "this-edition",
+      "blob": "a601db5098234758f1c1561e078f0ed0f1e48693",
+      "sha256": "3b21de0c00d7de137025f24cd42d9821080fc72b1f5513bca4faf3431e8649f5",
+      "bytes": 5920,
+      "branch": "docs/federation-illustrated-library",
+      "gitBlobVerified": true,
+      "file": "books/aetherion-collected-edition/editorial/sovereign-systems-status.md",
+      "status": "new-editorial",
+      "editorialTitle": "Sovereign Systems: What Is Implemented, What Is Proposed (New Editorial Chapter)",
+      "part": "VIII",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-1.tex"
+    },
+    {
       "repo": "AI-Freedom-Trust",
       "path": "docs/aift-universal-os-alignment.md",
       "commit": "fa33738301eb522cdf1007f6aebe4570ac3d1493",
@@ -270,7 +289,7 @@
       "status": "canonical-main",
       "editorialTitle": "Universal OS: Research, Doctrine and Evidence Boundaries",
       "part": "VIII",
-      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-1.tex"
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-2.tex"
     },
     {
       "repo": "AI-Freedom-Trust",
@@ -285,7 +304,7 @@
       "status": "canonical-main",
       "editorialTitle": "Security and Privacy",
       "part": "VIII",
-      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-2.tex"
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-3.tex"
     },
     {
       "repo": "biozone-harmony-boost",
@@ -300,7 +319,97 @@
       "status": "canonical-main",
       "editorialTitle": "Mysterion: Living Knowledge",
       "part": "VIII",
-      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-3.tex"
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-4.tex"
+    },
+    {
+      "repo": "AIFT-OS",
+      "path": "README.md",
+      "commit": "4091519872a7f7a63def8ebe98d1ff50b5f1b48e",
+      "blob": "ed1fdb48995c60a2db0468cda6955979e79187fe",
+      "sha256": "9fee88d5219e80100c74b9f8adb2e6c7eea54839ddf90ed0d55c7533cae333a0",
+      "bytes": 28918,
+      "branch": "main",
+      "gitBlobVerified": true,
+      "file": "docs/infinitarian-press/sources/aift-os-README.md",
+      "status": "canonical-main",
+      "editorialTitle": "AIFT-OS: The Federation Control Plane",
+      "part": "VIII",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-5.tex"
+    },
+    {
+      "repo": "AIFT-Runtime",
+      "path": "README.md",
+      "commit": "8b319ea68edc5c33088f9969e4e841fbe5ce072e",
+      "blob": "f94ceda5e5c60941a5335804bdf3d670a1e22498",
+      "sha256": "35e9909aa412735e1bc7b19b4aa5aeda86210e65e84af16acd0028e3b1ae1cc7",
+      "bytes": 26127,
+      "branch": "main",
+      "gitBlobVerified": true,
+      "file": "docs/infinitarian-press/sources/aift-runtime-README.md",
+      "status": "canonical-main",
+      "editorialTitle": "AIFT-Runtime: Local Runtime Intelligence",
+      "part": "VIII",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-6.tex"
+    },
+    {
+      "repo": "AIFT-Forge",
+      "path": "README.md",
+      "commit": "cb44464f93beafbd0eaa76493d5ebea8b626a11e",
+      "blob": "e23d0154ec74aa4ea017166e07611d736a5f180e",
+      "sha256": "e9e02eb997ed7acac68e130fd5441c96b2aa8380c936b23225abdd58c207b510",
+      "bytes": 22203,
+      "branch": "main",
+      "gitBlobVerified": true,
+      "file": "docs/infinitarian-press/sources/aift-forge-README.md",
+      "status": "canonical-main",
+      "editorialTitle": "AIFT-Forge: The Federation Forge",
+      "part": "VIII",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-7.tex"
+    },
+    {
+      "repo": "VPS",
+      "path": "ops/federation-cloud.md",
+      "commit": "e6771a663306829203965df0487a5bc5ffb6c93d",
+      "blob": "f14db915203022d50c66e8adbbe7d7a7ce1a7e9b",
+      "sha256": "0e52db99177409740b56454642e43c6da26f9e1fd93d90034a5b6d1a7052f162",
+      "bytes": 33756,
+      "branch": "main",
+      "gitBlobVerified": true,
+      "file": "docs/infinitarian-press/sources/vps-federation-cloud.md",
+      "status": "canonical-main",
+      "editorialTitle": "Sovereign Cloud: The First Native Slice",
+      "part": "VIII",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-8.tex"
+    },
+    {
+      "repo": "VPS",
+      "path": "ops/cortex/README.md",
+      "commit": "e6771a663306829203965df0487a5bc5ffb6c93d",
+      "blob": "13929b907d1c87c77c9061f4e60996ef8f80a7d6",
+      "sha256": "97a369e6a01045a069fe18826742667d64c77ba308c6fc31f1e7d6869ecebf3a",
+      "bytes": 12300,
+      "branch": "main",
+      "gitBlobVerified": true,
+      "file": "docs/infinitarian-press/sources/vps-cortex-README.md",
+      "status": "canonical-main",
+      "editorialTitle": "Mysterion Cortex Hosting Slice",
+      "part": "VIII",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-9.tex"
+    },
+    {
+      "repo": "VPS",
+      "path": "docs/federation-network-architecture.md",
+      "commit": "e6771a663306829203965df0487a5bc5ffb6c93d",
+      "blob": "0ac9438ee33b3310ed240246edaa6628ea9de1f9",
+      "sha256": "de3027c10631c1b9dede5efc9758e07c3b2918411eafe6a34bab51c82a47ecdc",
+      "bytes": 35305,
+      "branch": "main",
+      "gitBlobVerified": true,
+      "file": "docs/infinitarian-press/sources/vps-federation-network-architecture.md",
+      "status": "canonical-main",
+      "editorialTitle": "Federation Network Architecture",
+      "part": "VIII",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-10.tex"
     },
     {
       "repo": "AI-Freedom-Trust",
@@ -318,6 +427,47 @@
       "generated": "books/aetherion-collected-edition/manuscript/generated/pix-1.tex"
     }
   ],
+  "dataSources": {
+    "treeManifest": {
+      "repo": "AIFT-Genesis",
+      "path": "manifests/tree.manifest.json",
+      "commit": "0f293706a9d1f813f78edf1071eb75f605f9bab7",
+      "blob": "28e939170689dac7f1da3ee8b2c08ef725fa3e56",
+      "sha256": "4cf51923ef9c7d62afbfbdc818692237b9b3498fbd7954ebcb1782d088d3b4f3",
+      "bytes": 69930,
+      "branch": "main",
+      "gitBlobVerified": true,
+      "file": "docs/infinitarian-press/sources/data/tree.manifest.json",
+      "status": "canonical-main",
+      "editorialTitle": "Tree of Emergence manifest"
+    },
+    "livingSpectrumTokens": {
+      "repo": "www.aifreedomtrust.com",
+      "path": "assets/living-spectrum/tokens.json",
+      "commit": "a2ef48cfc525e0698a3f57e66c9a866711dd8a53",
+      "blob": "741068343bfad97b66c2423fdaada59d0c8697d2",
+      "sha256": "a55e95fa5ba8fc60f0486dc33ad27538910c573e5ab4c45495ca00f92b8a4d2b",
+      "bytes": 3884,
+      "branch": "main",
+      "gitBlobVerified": true,
+      "file": "docs/infinitarian-press/sources/data/living-spectrum-tokens.json",
+      "status": "canonical-main",
+      "editorialTitle": "Living Spectrum tokens"
+    },
+    "biozoeProtocol": {
+      "repo": "Aether_Coin_biozonecurrency",
+      "path": "protocol/README.md",
+      "commit": "05360c400ecf908f62a59707bc4701a11a037506",
+      "blob": "50478365fa5419812d8b6424d8f050bbefff5666",
+      "sha256": "96f8cbc08a694216b4ca844bf8156759d5303b487d993b9bc67a73564f4b7878",
+      "bytes": 7860,
+      "branch": "main",
+      "gitBlobVerified": true,
+      "file": "docs/infinitarian-press/sources/data/biozoe-protocol-README.md",
+      "status": "canonical-main",
+      "editorialTitle": "Biozoe protocol (prototype specification)"
+    }
+  },
   "figures": {
     "governance-constellation": {
       "repo": "AI-Freedom-Trust",
@@ -410,6 +560,85 @@
       "captionSource": "file title"
     }
   },
+  "diagrams": {
+    "nine-part-structure": {
+      "caption": "Structure of this collected edition (provisional nine-part mapping)",
+      "placement": {
+        "front": true
+      },
+      "basis": "parts.json (editorial)"
+    },
+    "architecture-flow": {
+      "caption": "Federation architecture flow",
+      "placement": {
+        "source": "docs/aetherion-flight-paper-post-quantum-sovereign-network.md"
+      },
+      "basis": "AI-Freedom-Trust docs/aetherion-flight-paper-post-quantum-sovereign-network.md @39070879, section 7 mermaid flowchart; labels verbatim"
+    },
+    "twelve-natives": {
+      "caption": "The twelve Biozoegraphic Natives",
+      "placement": {
+        "source": "docs/aetherion-flight-paper-post-quantum-sovereign-network.md"
+      },
+      "basis": "AI-Freedom-Trust docs/aetherion-flight-paper-post-quantum-sovereign-network.md @39070879, Native table; names verbatim"
+    },
+    "consensus-flow": {
+      "caption": "Conceptual operation path: proposal to commitment",
+      "placement": {
+        "source": "docs/aetherion-flight-paper-post-quantum-sovereign-network.md"
+      },
+      "basis": "AI-Freedom-Trust docs/aetherion-flight-paper-post-quantum-sovereign-network.md @39070879, mermaid flowchart; labels verbatim; the source states it is not a wire protocol or finality proof"
+    },
+    "spectral-shifts": {
+      "caption": "The eight symbolic spectral shifts",
+      "placement": {
+        "source": "docs/aetherion-flight-paper-post-quantum-sovereign-network.md"
+      },
+      "basis": "AI-Freedom-Trust docs/aetherion-flight-paper-post-quantum-sovereign-network.md @39070879; names and meanings verbatim; swatch colours mapped editorially onto Living Spectrum tokens"
+    },
+    "circleunchain-envelope": {
+      "caption": "CircleUnchain event envelope fields",
+      "placement": {
+        "source": "docs/circleunchain/standard-v0.1.md"
+      },
+      "basis": "biozone-harmony-boost docs/circleunchain/standard-v0.1.md @d837b5aa, section 2 (specified, not implemented there)"
+    },
+    "biozoe-issuance-classes": {
+      "caption": "Biozoe constitutional issuance classes",
+      "placement": {
+        "source": "docs/biozoe-civilization-engine.md"
+      },
+      "basis": "Aether_Coin_biozonecurrency protocol/README.md @05360c40, Issuance rule; prototype specification, no monetary activation"
+    },
+    "circulation-netting": {
+      "caption": "Circulation netting and score",
+      "placement": {
+        "source": "docs/biozoe-civilization-engine.md"
+      },
+      "basis": "Aether_Coin_biozonecurrency protocol/README.md @05360c40, Circulation rule"
+    },
+    "living-spectrum-circulation": {
+      "caption": "Living Spectrum circulation stops",
+      "placement": {
+        "source": "docs/living-spectrum/README.md"
+      },
+      "basis": "www.aifreedomtrust.com assets/living-spectrum/tokens.json @a2ef48c5, circulation.stops; token identifiers verbatim"
+    },
+    "sovereign-cloud-release": {
+      "caption": "Sovereign Cloud verified release path",
+      "placement": {
+        "source": "ops/federation-cloud.md"
+      },
+      "basis": "VPS ops/federation-cloud.md @e6771a66, section 2; module names verbatim; locally tested, no production acceptance claimed"
+    },
+    "isbnative-hierarchy": {
+      "caption": "ISBNative identifier hierarchy",
+      "placement": {
+        "appendix": "identity"
+      },
+      "basis": "booksmith-ai scripts/isbnative/registry.mjs (this branch)"
+    }
+  },
   "identity": [
     {
       "repo": "www.aifreedomtrust.com",
@@ -431,11 +660,11 @@
   "gaps": [
     {
       "part": "I",
-      "note": "Founding manuscript \"A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality: The Intelligent Expansion of Sovereignty Facilitated by AI Freedom Trust\" (Edwards, 2024) is held only as a PDF in the founder's Google Drive (573,585 bytes, modified 2024-09-26). It is not in any Federation repository. Its original bytes could not be retrieved by the publishing pipeline and no verified transcription has been admitted, so it is not reproduced in this proof."
+      "note": "The founding manuscript \"A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality: The Intelligent Expansion of Sovereignty Facilitated by AI Freedom Trust\" (Edwards, 2024) was recovered from its original PDF in the founder's Google Drive (573,585 bytes, 66 pages, SHA-256 1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae) and transcribed page by page from the PDF text layer, with an independent OCR cross-check (98.8 percent word agreement) and visual comparison. The transcription awaits founder confirmation of the text and of publication rights, so it is not reproduced in this repository build. Method and statistics: books/aetherion-collected-edition/founding-recovery.json."
     },
     {
       "part": "VIII",
-      "note": "Partial: no admitted long-form source yet covers the AIFT-OS control plane, AIFT-Runtime intelligence layer or VPS foundry architecture."
+      "note": "Monolithic0de, the Federation Nervous System and the Universal Federation Artifact Gateway have no repositories; the Flight Paper (sections 8 to 10) defines them as proposed. Mysterion Cortex application source is in a private repository and is not admitted; only its public hosting slice (VPS ops/cortex) is reproduced."
     }
   ],
   "encyclopedia": {

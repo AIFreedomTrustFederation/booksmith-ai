@@ -16,4 +16,16 @@ local function resolve(t)
   return 'https://github.com/AIFreedomTrustFederation/' .. table.concat(parts, '/') .. frag
 end
 function Link(l) l.target = resolve(l.target); return l end
-return { { Meta = Meta }, { Link = Link } }
+-- Remote Federation illustration URLs are mapped to the byte-identical recovered assets
+-- recorded in parts.json (AETHERION_FIGURE_DIR), so builds never fetch from the network.
+local figdir = os.getenv('AETHERION_FIGURE_DIR')
+function Image(img)
+  local name = img.src:match('^https://raw%.githubusercontent%.com/AIFreedomTrustFederation/AI%-Freedom%-Trust/[^/]+/docs/images/aetherion/([%w%-]+%.png)$')
+  if figdir and name then
+    local p = figdir .. '/' .. name
+    local f = io.open(p, 'rb')
+    if f then f:close(); img.src = os.getenv('AETHERION_FIGURE_REF') and (os.getenv('AETHERION_FIGURE_REF') .. '/' .. name) or p; img.attributes.width = '100%' end
+  end
+  return img
+end
+return { { Meta = Meta }, { Link = Link, Image = Image } }

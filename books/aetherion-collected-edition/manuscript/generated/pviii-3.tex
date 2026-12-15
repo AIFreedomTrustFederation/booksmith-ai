@@ -1,52 +1,127 @@
-\section{Mysterion: Living Knowledge}\label{mysterion-living-knowledge}
+\section{AI Freedom Trust Security And Privacy}\label{ai-freedom-trust-security-and-privacy}
 
-This change adds the Biozoe research and education library at \texttt{/mysterion}, with separate pages for Timelessness, The Eternal Now, The Living Spectrum, Tree of Emergence, and Proof-of-Resurrection. It is a local, read-only curriculum, not an AI service, scientific instrument, or economic protocol.
+This document records security, privacy, data, and public-claim boundaries for \texttt{AI-Freedom-Trust}.
+
+\subsection{Security status}\label{security-status}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Area & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Formal security audit & Not audited \\
+Raw data handling & Raw datasets are local-only and ignored by git \\
+Public research data & Processed country-level outputs are tracked for review \\
+Public site & Static GitHub Pages site \\
+Secret requirement & No committed secrets required \\
+External review & Awaiting independent review \\
+\end{longtable}
+
+\subsection{No secrets or private data in public source}\label{no-secrets-or-private-data-in-public-source}
+
+Do not commit:
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Evidence and provenance:} Each lesson identifies established findings, mathematical models, original hypotheses, and philosophical interpretations. Scientific evidence links to public sources. The proposed comparisons describe what outcomes would count against them. Keep categories explicit when editing \texttt{src/features/mysterion/content.ts}.
+  private reviewer correspondence;
 \item
-  \textbf{Visualizations:} Living Spectrum includes a driven, damped oscillator response. Tree of Emergence includes a parametrically generated torus. Each uses keyboard-operable controls, labeled numerical values, and no automatic motion or audio. Diagram colors do not claim optical, biological, or monetary measurements.
+  private reviewer contact lists unless already approved for publication;
 \item
-  \textbf{Routes and discovery:} The existing React Router basename is retained. The home page, desktop Ecosystem menu, mobile header, and footer add links without removing existing destinations. The Vite build hook emits a directory index for each new route, using the same base-aware app shell as the existing app. The GitHub Pages workflow and its existing route handling are unchanged.
+  raw licensed survey files;
 \item
-  \textbf{Authority:} No changes to monetary policy, wallets, keys, custody, token issuance, validators, consensus, API contracts, workflow permissions, production infrastructure, or publishing.
+  account credentials or API keys;
 \item
-  \textbf{Upstream sync:} The economy repository\textquotesingle s \href{https://github.com/AIFreedomTrustFederation/Aether_Coin_biozonecurrency/blob/f7076b842a7326ae5da381bcb10967eafde355f8/.github/workflows/frontend-sync.yml}{manual frontend sync} can replace Biozoe root build configuration and copy upstream frontend assets. It does not copy Biozoe\textquotesingle s \texttt{src/}. Preserve the one-line Vite plugin registration during a future reviewed sync; verify all six static route shells and rerun Biozoe QA against the resulting exact commit. No sync was requested or run here.
+  private owner notes;
+\item
+  local \texttt{.env} files;
+\item
+  local virtual environments or caches.
 \end{itemize}
 
-\subsection{Verify locally}\label{verify-locally}
+\subsection{Raw data policy}\label{raw-data-policy}
+
+Raw data belongs under:
 
 \begin{verbatim}
-npm ci --no-audit
-npm run lint
-npm run typecheck
-npm test
-GITHUB_PAGES=true npm run build
-npm run preview -- --host 127.0.0.1
+research/aethercore-test-001/data_raw/
 \end{verbatim}
 
-With the Pages build, start at \texttt{/biozone-harmony-boost/}, then open Living Knowledge. Verify that each lesson opens using its own URL on reload, both model controls work with the keyboard, and unrelated existing links still work. For a root-hosted preview, build without \texttt{GITHUB\_PAGES=true} and open \texttt{/mysterion}. GitHub Actions Local QA exercises lint, typecheck, tests, and the Pages build on pull requests; a pull request does not run the current Pages deployment workflow.
+That path is ignored by git. Some source datasets may require registration, licensing, or archive-specific access. Public source should document how to acquire them without redistributing restricted raw files.
 
-\subsection{Connected Eternal Now lab}\label{connected-eternal-now-lab}
+\subsection{Public claim boundaries}\label{public-claim-boundaries}
 
-The Eternal Now lesson brings the two kinds of Now, the symbolic color lattice, and the phase rule together. Its Tree of Emergence places the toroidal return around the trunk rather than in a separate illustration. Controls and presets are evaluated locally, without network calls, persistence, wallets, validator simulation, or automatic movement.
+The repo may claim:
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Green Now:} absolute distance between two toy projection summaries on the same normalized scale. A zero gap only means these summaries agree.
+  exploratory empirical findings;
 \item
-  \textbf{White Now:} the ideal of zero mismatch across five positively weighted symbolic channels. The UI uses equal weights for the weighted root mean square and maps its complement to coherence.
+  reproducible scripts and tracked processed outputs;
 \item
-  \textbf{Proof-of-Resurrection:} the educational criterion requires circular phase distance and spectral error to be at or below their separate thresholds. A zero spectral error can fail phase; a nonzero error can pass both. Neither criterion demonstrates consensus, authorization, or safety.
+  public PDFs generated from source documents;
+\item
+  review packet readiness.
 \end{itemize}
 
-The examples intentionally separate local balance, zero model error, and eligibility. No dynamics or convergence proof is implied. Cross-links lead to the combined lab while the existing isolated oscillator and torus demos remain available.
+The repo must not claim without evidence:
 
-The \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/mysterion-bibliography-v1.md}{versioned bibliography} distinguishes Federation research provenance from external scientific sources. The original five channel names are retained; they are not operational measurements in this lab.
+\begin{itemize}
+\tightlist
+\item
+  causal proof;
+\item
+  peer review;
+\item
+  independent replication;
+\item
+  audited security;
+\item
+  production deployment;
+\item
+  verified revenue, order volume, or customer outcomes for applied projects.
+\end{itemize}
 
-\subsection{Circleunchain integration review}\label{circleunchain-integration-review}
+\subsection{Research integrity boundaries}\label{research-integrity-boundaries}
 
-The \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/decisions/FDR-CIRCLEUNCHAIN-0001.md}{Federation Decision Record} and \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/circleunchain/standard-v0.1.md}{Circleunchain Standard v0.1 review candidate} keep the implemented educational kernel distinct from a proposed authenticated integration. The portable vectors run through the same math as the lessons; no API, wallet, capability, authority, or deployment settings were added.
+When analysis outputs change, preserve:
+
+\begin{itemize}
+\tightlist
+\item
+  sample counts;
+\item
+  control sets;
+\item
+  model limitations;
+\item
+  raw data caveats;
+\item
+  distinction between correlation and causation;
+\item
+  distinction between AetherCore as a tested hypothesis and AetherCore as a broader doctrine.
+\end{itemize}
+
+\subsection{Incident response}\label{incident-response}
+
+If private data, raw licensed files, or unsupported claims are published:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Stop publication or release promotion.
+\item
+  Record the affected files and public surface.
+\item
+  Remove or correct the exposed material.
+\item
+  Rotate any exposed credential outside the repository if applicable.
+\item
+  Add a regression check or review checklist item where practical.
+\item
+  Report what remains unknown.
+\end{enumerate}

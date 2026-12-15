@@ -1,0 +1,45 @@
+% Full-wrap cover (back | spine | front) for the 6 x 9 in print edition, with 0.125 in bleed.
+% Usage: xelatex "\def\pagecount{N}\input{cover.tex}"
+% Spine width = N x 0.002252 in (a white-paper factor used by print-on-demand services); confirm with the chosen printer.
+\documentclass{article}
+\ifdefined\pagecount\else\def\pagecount{400}\fi
+\usepackage{fontspec}
+\usepackage{tikz}
+\usepackage{graphicx}
+\setmainfont{DejaVu Sans}
+\newfontfamily\displayfont{TeX Gyre Pagella}
+\usepackage{infinitarian-press}
+\pgfmathsetmacro\spine{\pagecount*0.002252}
+\pgfmathsetmacro\W{2*6+\spine+0.25}
+\usepackage[paperwidth=\W in,paperheight=9.25in,margin=0pt]{geometry}
+\pagestyle{empty}
+\begin{document}
+\noindent\begin{tikzpicture}[x=1in,y=1in,remember picture,overlay]
+\begin{scope}[shift={(current page.south west)}]
+\fill[ls-obsidian] (0,0) rectangle (\W,9.25);
+\pgfmathsetmacro\bx{0.125}\pgfmathsetmacro\sx{6.125}\pgfmathsetmacro\fx{6.125+\spine}
+\node[anchor=north west,text width=4.6in,text=ls-whiteshift,font=\small,align=left] at (\bx+0.65,8.4) {%
+{\displayfont\Large Aetherion}\par\smallskip
+{\displayfont The Internet of Living Relationships}\par\medskip
+This collected edition gathers the Aetherion research corpus of the AI Freedom Trust Federation into nine parts. Each source is reproduced verbatim from a recorded repository revision. New editorial chapters and new vector diagrams are labelled as such.\par\medskip
+Candidate edition. Not released.\par\medskip
+{\footnotesize ISBNative candidate: IP-AETHERION-2026-0001-E01 (provisional; not an ISBN). No ISBN assigned, so no barcode is printed. Publishing identity subject to founder confirmation of legal rights.}};
+\foreach \c [count=\i] in {redshift,sacral,solar,greenshift,cyan,blueshift,indigo,violet} \fill[ls-\c] (\bx+0.65+\i*0.5-0.5,1.0) rectangle ++(0.45,0.06);
+\fill[ls-ink] (\sx,0) rectangle (\fx,9.25);
+\node[rotate=-90,text=ls-whiteshift,font=\displayfont\small] at (\sx+\spine/2,5.2) {Aetherion\quad\textperiodcentered\quad Zechariah Daniel Edwards};
+\node[rotate=-90,text=ls-solar,font=\displayfont\scriptsize] at (\sx+\spine/2,1.2) {Infinitarian Press};
+\begin{scope}[shift={(\fx+3,5.0)}]
+\foreach \c [count=\i] in {greenshift,cyan,blueshift,indigo,violet,whiteshift,solar,sacral,redshift,blackshift,redshift,sacral,solar} {
+  \pgfmathsetmacro\a{90-(\i-1)*360/13}
+  \fill[ls-\c,draw=ls-whiteshift!40,line width=0.3pt] (\a:1.55) circle (0.09);
+}
+\node at (0,0) {\includegraphics[width=2.1in]{../assets/infinitarian-emblem.pdf}};
+\end{scope}
+\node[text=ls-whiteshift,font=\displayfont\fontsize{40}{44}\selectfont] at (\fx+3,7.9) {Aetherion};
+\node[text=ls-whiteshift,font=\displayfont\Large] at (\fx+3,7.3) {The Internet of Living Relationships};
+\node[text=ls-solar,font=\displayfont\large] at (\fx+3,2.75) {Second Genesis Collected Research Edition};
+\node[text=ls-whiteshift,font=\displayfont\Large] at (\fx+3,2.15) {Zechariah Daniel Edwards};
+\node[text=ls-whiteshift!80,font=\small] at (\fx+3,0.85) {Infinitarian Press\texttrademark\quad\textperiodcentered\quad AI Freedom Trust Federation};
+\end{scope}
+\end{tikzpicture}
+\end{document}

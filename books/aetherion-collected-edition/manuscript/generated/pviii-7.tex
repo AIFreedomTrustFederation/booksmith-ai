@@ -1,0 +1,222 @@
+\section{AIFT-Forge --- Federation Forge}\label{aift-forge--federation-forge}
+
+\textbf{The forge layer of the AI Freedom Trust Federation: technical coordination, repository and package patterns, build discipline, agent orchestration, and reusable foundations for systems that must remain human-governed.}\index{Federation}\index{AI Freedom Trust Federation}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Federation metadata\index{Federation} & Value \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Layer & \texttt{forge} \\
+Role & technical coordination core, repo/build/package/agent orchestration \\
+Workspace & \texttt{AIFT/AIFT-Forge}\index{AIFT-Forge} \\
+Control plane & AIFT workspace / AIFT-OS\index{AIFT-OS} \\
+Verification & \texttt{npm\ ci\ -\/-ignore-scripts\ \&\&\ npm\ run\ qa:local} \\
+Operating standards & local-first, inspectable, sovereign by default, AI behind governed provider interfaces \\
+\end{longtable}
+
+AIFT-Forge is where the Federation turns shared covenant into reusable technical form. It does not define the constitutional genome---that belongs to AIFT-Genesis---and it does not become the operating-system control plane---that belongs to AIFT-OS. Its work is the middle transformation: templates, packages, agent patterns, application foundations, build rules, verification gates, and coordination language that allow independent projects to inherit the Federation pattern without becoming copies of one another.\index{AIFT-OS}\index{AIFT-Forge}\index{AIFT-Genesis}\index{Genesis}\index{Federation}
+
+The shared covenant is carried by the \href{https://aifreedomtrustfederation.github.io/AI-Freedom-Trust/docs/pdf/one-eternal-scroll-of-aloha.pdf}{One Eternal Scroll of ALO\textquotesingle ha} and operationalized through \href{https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust/blob/main/SOP-ALOHA-001.md}{SOP-ALOHA-001}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Book I --- The Forge as Covenant Made Technical}\label{book-i--the-forge-as-covenant-made-technical}
+
+The Forge begins where doctrine meets consequence. A principle such as human sovereignty has little technical meaning unless it becomes permission boundaries, inspectable state, explicit approval points, provider interfaces, testable packages, and failure modes that tell the truth. A principle such as decentralization has little meaning if every project quietly depends on one hidden service. A principle such as AI stewardship has little meaning if an agent can act without knowing the source, scope, risk, or human handoff of its work.
+
+AIFT-Forge therefore shapes reusable infrastructure around one question: \textbf{how can a system become more capable without becoming less accountable?} Agents may classify, build, inspect, summarize, generate, coordinate, and report, but the architecture must preserve source, state, ownership, delegated authority, and the route back to the human operator.\index{AIFT-Forge}
+
+\subsubsection{Illuminated passage --- circulation through the forge}\label{illuminated-passage--circulation-through-the-forge}
+
+\includegraphics[width=1\textwidth,height=\textheight]{../assets/figures/harmonic-krystal-torus.png}
+
+The toroidal image belongs here as an engineering metaphor for a closed operational loop. Input does not disappear into automation. It passes through classification, transformation, validation, state update, handoff, and report, then returns with evidence. Forge patterns should make that return visible in code.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Book II --- What AIFT-Forge Owns}\label{book-ii--what-aift-forge-owns}
+
+AIFT-Forge owns \textbf{shared technical patterns}, not every downstream product. Its domain includes repository and workspace conventions, reusable templates, package boundaries, agent roles, multi-surface application foundations, dependency and readiness tooling, and the coordination vocabulary used when systems hand work to one another.\index{AIFT-Forge}
+
+Its integration boundaries are deliberate:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{AIFT-Genesis → Forge:} Genesis provides constitutional identity, trust structures, schemas, and the civilization genome that reusable technical patterns must respect.\index{AIFT-Genesis}\index{Genesis}
+\item
+  \textbf{AI-Freedom-Trust → Forge:} the doctrine repository provides covenant, alignment language, research, and public philosophy. Forge translates applicable principles into technical boundaries without rewriting the doctrine as code comments.
+\item
+  \textbf{Forge → AIFT-OS:} Forge supplies reusable structures and conventions; AIFT-OS discovers actual repositories and capabilities from evidence and orchestrates them through the control plane.\index{AIFT-OS}
+\item
+  \textbf{Forge → AIFT-Runtime:} runtime-oriented patterns may be consumed by the local intelligence and execution layer, but Runtime remains responsible for its own shell/runtime behavior.\index{AIFT-Runtime}
+\item
+  \textbf{Forge → VPS:} the Cloud App Foundry and provider-node infrastructure may use Forge packages and agent patterns while keeping infrastructure authority inside the VPS repository.
+\item
+  \textbf{Forge → BookSmith and Aetherion:} publishing and economic projects may inherit provider interfaces, governance patterns, agent contracts, and verification conventions without giving Forge authority over authorship, custody, or transactions.\index{Aetherion}
+\end{itemize}
+
+The practical rule is that Forge should make reuse easier than duplication while still allowing each repository to declare its own metadata, dependencies, commands, and source of truth.
+
+\subsubsection{Tree Explorer: source and public-portal boundary}\label{tree-explorer-source-and-public-portal-boundary}
+
+The browser engine \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/packages/tree-explorer/README.md}{\texttt{@aift/tree-explorer}} is implemented in \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/packages/tree-explorer/src/tree-explorer.mjs}{\texttt{packages/tree-explorer/src/tree-explorer.mjs}} and declared as a \textbf{private} package in its \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/packages/tree-explorer/package.json}{manifest}. It consumes the canonical Genesis Tree manifest and optional Living Atlas mappings to provide navigable SVG views, epistemic filtering, relationship details, and Tree-to-Atlas navigation. Genesis owns the source manifests; Forge does not edit them or supply live AIFT-OS/Runtime state.\index{AIFT-OS}\index{Living Atlas}\index{Genesis}
+
+The \href{https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/blob/main/index.html}{public portal homepage} mounts this engine with browser \texttt{import()}: it first tries a commit-pinned Forge module on jsDelivr, then a mutable \texttt{main} CDN URL, then a GitHub Pages path. Its Tree and Atlas JSON URLs also point to Genesis \texttt{main}. External module and manifest availability, cross-origin fetching, and mutable fallbacks therefore affect the deployed experience; the pinned-first module URL does \textbf{not} make the entire integration immutable or prove that it renders successfully in browsers.\index{Genesis}
+
+\textbf{Tree/Atlas link-scheme boundary:} The \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/packages/tree-explorer/src/tree-explorer.mjs}{Explorer renderer} assigns Atlas \texttt{entity.links{[}{]}.uri} directly to anchor \texttt{href} and resolves Tree/Atlas source URIs with \texttt{new\ URL(...)} before assigning \texttt{href}, without an HTTP(S) scheme allowlist in those paths. The \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/tests/tree-explorer.test.mjs}{fixture-based tests} do not exercise unsafe URL schemes or browser link activation; a passing Explorer test does not establish that manifest-provided destinations are safe to open. This documents a source-level validation gap, not an observed malicious Genesis link or a demonstrated browser exploit.\index{Genesis}
+
+For focused, fixture-based regression coverage after \texttt{npm\ ci\ -\/-ignore-scripts}, run:
+
+\begin{verbatim}
+npx vitest run tests/tree-explorer.test.mjs
+\end{verbatim}
+
+The \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/tests/tree-explorer.test.mjs}{Explorer tests} exercise manifest normalization and navigation state, not public-site loading, external fetches, or a live browser session. The active root QA profile does not build or deploy the public portal. Verify the browser integration separately when changing the engine, manifest schemas, or module URLs.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Living Genome package (V80 P1)}\label{living-genome-package-v80-p1}
+
+\texttt{packages/living-genome} is a deterministic, revision-bound evidence package built with AIFT-Forge, not a new package manager. It bundles the canonical Flight Paper manifest/schema/projection, the Genesis Living Genome/Tree/Living Atlas manifests, the Genesis license, the ontology, dependency metadata, and P0/P1 evidence. Build, verify, and check the committed package with:\index{AIFT-Forge}\index{Living Atlas}\index{Genesis}
+
+\begin{verbatim}
+npm run living-genome:build
+npm run living-genome:verify
+npm run living-genome:check
+\end{verbatim}
+
+The build is byte-identical on a clean rebuild; verification extracts the archive, checks archive/manifest digests, validates the dependency closure, rejects forbidden private-record keys, and re-checks pinned source digests offline. The package is a draft evidence bundle, not a runtime executor or production deployment; no private records, credentials, administrative permissions, or monetary balances are included.
+
+\subsection{Book III --- SOP-ALOHA-001 in the Forge}\label{book-iii--sop-aloha-001-in-the-forge}
+
+The Federation loop is:\index{Federation}
+
+\begin{verbatim}
+Receive → Inspect → Name → Propose → Consent → Act → Verify → Record → Return
+\end{verbatim}
+
+In AIFT-Forge, \textbf{Receive} begins with a repository need, package need, agent workflow, or reusable application pattern. \textbf{Inspect} means reading the actual consumer constraints before creating abstraction. \textbf{Name} means identifying whether the work belongs in a shared package, a template, an agent contract, a product repository, or nowhere at all. \textbf{Propose} means the Forge may offer a reusable structure without silently forcing downstream repositories to reorganize around it. \textbf{Consent} matters whenever a shared change alters public interfaces, build assumptions, release behavior, permissions, or cross-repository contracts. \textbf{Act} means implementing the smallest reusable change in the proper package or foundation. \textbf{Verify} means the repository\textquotesingle s lint, typecheck, tests, builds, readiness checks, and dependency inspection must support the claim that the pattern works. \textbf{Record} means version control, manifests, package boundaries, and documentation preserve the reason and integration contract. \textbf{Return} means downstream projects receive a usable component and a clear statement of what they still own.\index{AIFT-Forge}\index{Consent}
+
+Primary setup and checks remain technical and explicit:
+
+\begin{verbatim}
+npm ci --ignore-scripts
+npm run qa:local
+\end{verbatim}
+
+The active Android/Termux-safe QA gate expands to:
+
+\begin{verbatim}
+npm run lint
+npm run typecheck
+npm test
+npm run build
+\end{verbatim}
+
+\subsubsection{Verification coverage caveat (current implementation)}\label{verification-coverage-caveat-current-implementation}
+
+The root \texttt{typecheck} command runs the lockfile-pinned TypeScript compiler on the product-web package store and its imported types, using the app\textquotesingle s strict compiler settings. The root \texttt{build} command prints the Android/Termux profile status. It produces no build artifacts. The test command runs Vitest with \texttt{-\/-passWithNoTests} and invokes the mandatory provider-registry and commit-binding checks separately.
+
+\textbf{Federation manifest versus hosted QA:} \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/aift.repo.json}{\texttt{aift.repo.json}} delegates verification to mandatory \texttt{npm\ run\ qa:local}, the same lint/typecheck/test/build chain declared in \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/package.json}{\texttt{package.json}}. A missing stage now fails rather than silently skipping. Provision dependencies first with \texttt{npm\ ci\ -\/-ignore-scripts}. This command does not install dependencies, certify a clean checkout, exercise native installers, or replace the \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/.github/workflows/qa.yml}{hosted Local QA workflow}. See the \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/COMMAND-CONTRACT.md}{command contract}.\index{Federation}
+
+\subsubsection{Self-improvement patch validation boundary}\label{self-improvement-patch-validation-boundary}
+
+The \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/SAFE_SELF_IMPROVEMENT_PHASE_12B.md}{Phase 12B patch workflow} exposes validation and application as separate commands. In \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/packages/forge-core/src/improve/patches.mjs}{\texttt{patches.mjs}}, \texttt{applyPatch} requires a matching approved record and creates a snapshot before writing files, but it does \textbf{not} call \texttt{validatePatch} or execute the patch\textquotesingle s declared checks. An \texttt{applied} status therefore records application, not a passing validation result. The separate \texttt{validatePatch} function currently executes only \texttt{node-check} entries; an empty or unsupported check list can return \texttt{ok:\ true} without executing a check. Review the resulting diff and run relevant verification independently before classifying a patch as tested.
+
+\subsubsection{Local provider registry path boundary}\label{local-provider-registry-path-boundary}
+
+The Forge provider CLI stores JSON definitions in \texttt{.forge/providers/}. \texttt{aift-forge\ provider\ add\ \textless{}id\textgreater{}\ \textless{}endpoint\textgreater{}\ {[}type{]}} now accepts only IDs beginning with an ASCII letter or digit and containing letters, digits, dots, underscores, or hyphens. Path separators, traversal strings, and control characters are rejected before any provider file is written. This prevents a caller-supplied ID such as \texttt{../../important} from writing outside the registry; the \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/tests/provider-registry.check.mjs}{provider registry regression tests} exercise both rejected paths and ordinary IDs. Existing valid provider IDs are unchanged.
+
+\textbf{Scope:} this check restricts the \emph{filename derived from an ID}. It does not authenticate callers, protect against pre-existing filesystem symlinks or hard links, or prove that configured endpoints are reachable or trustworthy. Treat the local registry directory as operator-controlled, and do not expose provider management to untrusted users.
+
+\subsubsection{Local provider health-check destination boundary}\label{local-provider-health-check-destination-boundary}
+
+The \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/packages/forge-core/src/providers/registry.mjs}{provider registry} now parses configured HTTP endpoints before health-checking them. Only the exact \texttt{localhost} name, \texttt{127.0.0.1}, and complete IPv4 addresses in the RFC1918 private ranges (\texttt{10/8}, \texttt{172.16/12}, \texttt{192.168/16}) are eligible; URL userinfo, public hosts, HTTPS, and hostname lookalikes such as \texttt{localhost.example.invalid} are rejected \textbf{before any HTTP request}. This closes the previous prefix-matching bypass in the local-only provider policy. Run \texttt{node\ -\/-test\ tests/provider-registry.check.mjs} to verify rejected destinations and a real loopback health check.
+
+\textbf{Limitations:} This is an outbound destination allowlist, not authentication, authorization, or a comprehensive SSRF defense. It deliberately permits HTTP calls to operator-configured private-LAN addresses, which may host sensitive services. It does not validate the provider\textquotesingle s identity, resolve trust in local DNS/hosts-file mappings, or guarantee that an endpoint remains trustworthy. Only register endpoints you control.
+
+\subsubsection{JSON API request limits}\label{json-api-request-limits}
+
+The local Forge JSON API now caps each JSON request body at \textbf{1 MiB}. Oversized
+JSON requests return HTTP 413 (\texttt{request-body-too-large}), and malformed JSON
+returns HTTP 400 (\texttt{invalid-json}). This is a bounded-memory safeguard for
+the JSON routes, not an authentication mechanism. Git smart HTTP RPC traffic
+uses a separate reader and is \textbf{not} covered by this limit. The API is still
+a development foundation; its JSON mutation routes do not yet enforce the
+token actor path used by Git smart HTTP. Do not expose it to untrusted networks.
+
+The JSON body-limit behavior has a focused \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/tests/request-json-limit.test.mjs}{Vitest regression suite}. After installing the root dependencies, verify it with:
+
+\begin{verbatim}
+npm test -- tests/request-json-limit.test.mjs
+\end{verbatim}
+
+These tests exercise empty and valid JSON, the exact 1 MiB ceiling, oversized single- and multi-chunk bodies, and malformed JSON. They call the parser directly; passing them does \textbf{not} demonstrate live HTTP routing, Git smart HTTP request limits, or JSON endpoint authorization.
+
+\subsubsection{Local API authentication boundary}\label{local-api-authentication-boundary}
+
+The Forge API entry point is \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/apps/forge-api/server.mjs}{\texttt{apps/forge-api/server.mjs}}. It listens on \texttt{127.0.0.1:4177} by default (overridable with \texttt{AIFT\_FORGE\_API\_HOST} and \texttt{AIFT\_FORGE\_API\_PORT}); \texttt{/api/health} checks only HTTP responsiveness. Unlike the token-checked Git smart HTTP handler, the JSON route dispatcher does \textbf{not} authenticate requests. Its unauthenticated endpoints include state reads, state reset, permission grants, and token creation/seeding; the seed helper uses a built-in development-token fallback if \texttt{AIFT\_FORGE\_BOOTSTRAP\_TOKEN} is unset. JSON responses also allow cross-origin access; CORS is not an authorization control. Keep this server bound to loopback in a trusted development environment. Do not expose it through a public bind or reverse proxy until JSON route authorization and bootstrap-token handling are hardened.
+
+\subsubsection{Local tool file-read containment boundary}\label{local-tool-file-read-containment-boundary}
+
+The \texttt{repo.read} tool is allowed as a read-only operation by the \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/.forge/tools/policies/default.json}{default tool policy}, but its \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/packages/forge-core/src/tools/registry.mjs}{implementation} joins a caller-supplied path to the repository root and checks containment with a string-prefix comparison. A path outside the repository can share that prefix and pass the check; the reader also does not resolve filesystem symlinks before opening files. The \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/packages/forge-core/src/tools/runtime.mjs}{tool runtime} checks tool permission, not canonical file containment. Treat \texttt{repo.read} as trusted-local functionality, \textbf{not} a filesystem sandbox or proof that reads stay inside the checkout. This is a source-level limitation; no external exploit or unauthorized file access was tested. The implementation and its regression coverage belong to Federation Verification \& Repair.\index{Federation}
+
+\subsubsection{Root install versus preserved workspace lockfile}\label{root-install-versus-preserved-workspace-lockfile}
+
+The active \texttt{npm\ ci\ -\/-ignore-scripts} command installs the root \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/package.json}{\texttt{package.json}} dependency graph using \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/package-lock.json}{\texttt{package-lock.json}}; it does \textbf{not} install the separate pnpm workspace described by \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/pnpm-workspace.yaml}{\texttt{pnpm-workspace.yaml}} and \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/pnpm-lock.yaml}{\texttt{pnpm-lock.yaml}}. Those preserved workspace files include Android, desktop, and Forge-core dependencies outside the active root QA profile.
+
+The \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/tests/dependency-security.test.mjs}{\texttt{dependency\ security\ regression\ tests}} check specific declared versions and lockfile entries for \texttt{simple-git}, \texttt{@simple-git/argv-parser}, and Capacitor. They are \textbf{static regression checks}, not a package-manager install of every workspace, an advisory audit, or proof that all dependencies are free of vulnerabilities. Before restoring or releasing any preserved workspace, separately resolve, install, audit, build, and test its actual dependency graph on a supported platform.
+
+For a reproducible local check of the active root profile, run:
+
+\begin{verbatim}
+npm ci --ignore-scripts
+npm run qa:local
+npm run deps:doctor
+\end{verbatim}
+
+\texttt{deps:doctor} reports platform information and scans manifests for selected desktop-native dependency references; its current implementation also exits successfully when such references are found. It is diagnostic, \textbf{not} a dependency-vulnerability scan. Consult \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/validation.md}{\texttt{docs/validation.md}} for the active profile, and independently verify dependency advisories and lockfile resolutions before making security claims.
+
+Desktop, web, native Android, live Git, audit, SBOM, license, and release
+commands are preserved but inactive in this profile. See
+\href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/validation.md}{\texttt{docs/validation.md}} and \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/status.md}{\texttt{docs/status.md}},
+and do not report those checks as passing unless their profiles are restored and
+run.
+
+Security and truthfulness remain part of the Forge contract. No package should hide a secret requirement, claim an unavailable capability, convert a planned integration into a production statement, or make an irreversible external action the silent default.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Book IV --- From Pattern to Inheritance}\label{book-iv--from-pattern-to-inheritance}
+
+AIFT-Forge is successful when a downstream repository can inherit a useful pattern without losing its name. The infrastructure project should still read like infrastructure. The publishing project should still read like publishing. The economy layer should still preserve financial and custody boundaries. A model hub should still describe models and provenance rather than pretending to be a deployment system. Shared architecture becomes healthy when it increases coherence without producing sameness.\index{AIFT-Forge}
+
+This is why repository metadata is part of the Forge\textquotesingle s living grammar. \texttt{aift.repo.json} declares this project\textquotesingle s layer and role to the Federation; downstream repositories declare their own. The control plane can coordinate them because the differences are named rather than erased.\index{Federation}
+
+\textbf{Federation synchronization metadata boundary:} \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/.aift/capabilities.json}{\texttt{.aift/capabilities.json}} declares \texttt{sync} as \texttt{ready} with the descriptor \texttt{git\ remote/status}, but this is not an executable synchronization command; \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/.aift/commands/status.sh}{\texttt{.aift/commands/status.sh}} only runs \texttt{git\ status\ -\/-short}. \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/aift.repo.json}{\texttt{aift.repo.json}} separately declares \texttt{git\ pull\ -\/-ff-only}, which can change the checkout if executed. Neither declaration proves that synchronization ran, local and remote revisions agree, or an operation was authorized. Treat these as discovery and inspection metadata until execution evidence and resulting revisions are independently verified.\index{Federation}
+
+\subsubsection{The Return of the Word}\label{the-return-of-the-word}
+
+In the Forge, the Word returns as an interface that still remembers why it exists. Doctrine becomes a package, package becomes capability, capability becomes verified use, and verified use returns to the human builder without concealing what was inherited, what was changed, or who owns the next decision. That is how technical reuse remains covenant rather than conformity.
+
+\subsection{Engineering upgrade preparation}\label{engineering-upgrade-preparation}
+
+See the \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/UPGRADE-PREPARATION.md}{staged upgrade plan} for the reviewed
+baseline, repository-specific verification gates, integration sequence and
+acceptance criteria. This plan does not certify current readiness.
+
+The \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/COMMAND-CONTRACT.md}{engineering command contract} records prerequisites, side effects, failure meanings and verification limits.
+
+\subsection{Universal AIFT OS SDK Alignment (proposed)}\label{universal-aift-os-sdk-alignment-proposed}
+
+\href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/aift-universal-os-alignment.md}{Cross-platform application manifests, agent/capability contracts and test gates} describe Forge\textquotesingle s proposed role in the native, hosted and embodied AIFT platform. The architecture is under review in \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/pull/92}{AIFT-OS PR \#92}; these are not claims of shipping hardware or certified robot support.\index{AIFT-OS}
+
+\subsection{Federation-wide continuity and development policy}\label{federation-wide-continuity-and-development-policy}
+
+The \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/FEDERATION-PRIME-DIRECTIVE.md}{Federation Prime Directive} prioritizes perpetual continuity, integrity, sovereignty, and recoverability. Current architecture, workflows, capabilities, and deployment descriptions are provisional development-stage decisions, not permanent limitations. Do not claim unverified capabilities are operational.\index{Federation}
+
+Prefer direct commits to the configured default branch for reversible, low-risk work when protections permit. Where PRs are required, merge only after exact-head checks, required reviews, mergeability, and recovery gates pass. Eligible low-risk PRs may auto-merge. A default-branch commit is not authorization for production deployment or destructive changes. Use the existing AIFT Federation Automation GitHub App as the preferred shared automation identity.\index{Federation}

@@ -7,6 +7,8 @@ on:
       - 'docs/infinitarian-press/**'
       - 'scripts/aetherion/**'
       - 'library/glossary.md'
+      - 'library/concept-registry.json'
+      - 'scripts/isbnative/**'
       - '.github/workflows/aetherion-collected-edition-proof.yml'
   workflow_dispatch:
 
@@ -41,36 +43,45 @@ jobs:
           xelatex --version | head -1
           pandoc --version | head -1
 
-      - name: Build PDF and EPUB proof
+      - name: Build PDF, print PDF, cover, EPUB, HTML, illustrations and LaTeX archive
         run: bash scripts/aetherion/build-collected-edition.sh "$RUNNER_TEMP/aetherion"
 
       - name: Verify artifacts
         run: |
           cd "$RUNNER_TEMP/aetherion"
-          python3 - <<'PY'
+          N=Aetherion_Second_Genesis_Collected_Edition
+          python3 - "$N" <<'PY'
+          import json, sys, zipfile
           from pathlib import Path
-          import zipfile
-          pdf = Path('Aetherion_Second_Genesis_Collected_Proof.pdf').read_bytes()
-          assert pdf.startswith(b'%PDF-') and b'%%EOF' in pdf[-2048:], 'invalid PDF'
-          z = zipfile.ZipFile('Aetherion_Second_Genesis_Collected_Proof.epub')
+          n = sys.argv[1]
+          for f in (n + '.pdf', n + '_print.pdf', n + '_cover_wrap.pdf'):
+              b = Path(f).read_bytes()
+              assert b.startswith(b'%PDF-') and b'%%EOF' in b[-2048:], 'invalid PDF ' + f
+          z = zipfile.ZipFile(n + '.epub')
           assert z.namelist()[0] == 'mimetype' and z.read('mimetype') == b'application/epub+zip', 'invalid EPUB container'
-          print('PDF bytes', len(pdf), 'EPUB entries', len(z.namelist()))
+          html = Path(n + '.html').read_text(encoding='utf-8')
+          assert 'id="TOC"' in html and html.count('data:image/svg+xml') >= 11, 'HTML missing TOC or diagrams'
+          lib = json.load(open('illustrations/illustrations.json'))
+          assert len(lib['diagrams']) >= 11 and len(lib['recovered']) >= 6, 'illustration library incomplete'
+          man = json.load(open('artifact-manifest.json'))
+          print('artifacts', len(man['artifacts']))
           PY
           pages=$(awk '/^Pages:/{print $2}' pdfinfo.txt)
-          test "$pages" -ge 200
+          test "$pages" -ge 350
+          grep -q '0 errors' epubcheck.txt
           {
-            echo '## Aetherion collected edition proof'
+            echo '## Aetherion collected edition (candidate)'
             echo "Pages: $pages"
             echo '```'
             cat SHA256SUMS.txt
             echo '```'
-            echo 'Proof only. Not a released edition; no ISBN or rights notice asserted.'
+            echo 'Candidate only. Not a released edition. Publishing identity subject to founder confirmation of legal rights. No ISBN.'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload proof artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: aetherion-collected-edition-proof
+          name: aetherion-collected-edition-candidate
           path: ${{ runner.temp }}/aetherion
           if-no-files-found: error
           retention-days: 90

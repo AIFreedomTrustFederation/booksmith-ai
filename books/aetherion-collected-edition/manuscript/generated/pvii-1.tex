@@ -4,7 +4,7 @@ Status: \textbf{draft implementation} --- tested in headless Chromium and Node; 
 
 Reference page: \href{https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/blob/fedc268de7b8d87a0dbf3b833f56bb090dd21a0b/living-spectrum.html}{\texttt{/living-spectrum}} · Source: \href{https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/blob/fedc268de7b8d87a0dbf3b833f56bb090dd21a0b/assets/living-spectrum}{\texttt{assets/living-spectrum/}}
 
-The Living Spectrum is the shared visual language for Federation websites, the Universal Desktop (\texttt{/os/}) and the Aetherion Android app. Its central figure is the \textbf{Tree of Emergence}, generated procedurally so that the toroidal circulation \emph{is} the tree rather than a ring drawn behind it.
+The Living Spectrum is the shared visual language for Federation websites, the Universal Desktop (\texttt{/os/}) and the Aetherion Android app. Its central figure is the \textbf{Tree of Emergence}, generated procedurally so that the toroidal circulation \emph{is} the tree rather than a ring drawn behind it.\index{Aetherion}\index{Living Spectrum}\index{Tree of Emergence}\index{Emergence}\index{Federation}
 
 The toroidal cosmology, chakra correspondences and colour meanings are an artistic and philosophical framework. They are not scientific claims about consciousness or space-time, and no colour or stage ever grants permission, signals health, or changes runtime admission.
 
@@ -42,7 +42,7 @@ Every structure comes from one axisymmetric Stokes stream function in the meridi
 \item
   \textbf{Field lines}: level sets of ψ at golden-ratio-spaced levels, traced with RK4, resampled by arc length and closed exactly. Field line \emph{k} starts at azimuth \texttt{k\ ·\ 137.508°}. The lines nearest the separatrix bundle into the trunk and the returning envelope.
 \item
-  \textbf{Trunk}: helical fibres around the axis that flare into the root crown at the Greenshift equilibrium.
+  \textbf{Trunk}: helical fibres around the axis that flare into the root crown at the Greenshift equilibrium.\index{Greenshift}
 \item
   \textbf{Branches}: grown from Fibonacci-spaced trunk heights. Each step blends the current heading with the local flow, so branches rise, arc outward and fold back down as returning field lines. Children start at 1 − φ⁻ᵏ along the parent, their length is scaled by 1/φ, and their width is φ⁻ᵈᵉᵖᵗʰ.
 \item
@@ -50,12 +50,12 @@ Every structure comes from one axisymmetric Stokes stream function in the meridi
 \item
   \textbf{Leaves}: Fibonacci phyllotaxis (golden-angle rotation) along the outer canopy branches.
 \item
-  \textbf{Seeds}: Vogel spiral \texttt{r\ =\ c√n,\ θ\ =\ n\ ·\ 137.508°} on the Greenshift equilibrium plane.
+  \textbf{Seeds}: Vogel spiral \texttt{r\ =\ c√n,\ θ\ =\ n\ ·\ 137.508°} on the Greenshift equilibrium plane.\index{Greenshift}
 \item
   \textbf{Fruits}: self-similar miniature tori at branch tips.
 \end{itemize}
 
-\textbf{Circulation phase} \texttt{u\ ∈\ {[}0,\ 1)} is a piecewise-linear normalised angle about the circulation eye:
+\textbf{Circulation phase} \texttt{u\ ∈\ {[}0,\ 1)} is a piecewise-linear normalised angle about the circulation eye:\index{Circulation}
 
 \begin{longtable}[]{@{}lll@{}}
 \toprule\noalign{}
@@ -64,20 +64,20 @@ u & where & colour \\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-0 & trunk axis at the equilibrium & Greenshift \\
+0 & trunk axis at the equilibrium & Greenshift\index{Greenshift} \\
 0 → 0.25 & rising up the trunk & cyan → blue → indigo → violet \\
-0.25 → 0.5 & crown arcing over the canopy & violet → Whiteshift seam \\
-0.5 → 0.75 & outer root lobe descending & white → amber → vermilion → crimson → Blackshift \\
-0.75 → 1 & root axis rising & crimson → vermilion → amber → Greenshift \\
+0.25 → 0.5 & crown arcing over the canopy & violet → Whiteshift seam\index{Whiteshift} \\
+0.5 → 0.75 & outer root lobe descending & white → amber → vermilion → crimson → Blackshift\index{Blackshift} \\
+0.75 → 1 & root axis rising & crimson → vermilion → amber → Greenshift\index{Greenshift} \\
 \end{longtable}
 
-So the trunk carries the familiar bottom-to-top chakra progression, while each loop shows both pathways from the directive. Expansion runs Green → Yellow → Orange → Red → Black, and convergence runs Green → Cyan → Blue → Indigo → Violet → White. Each returns to Greenshift. Colours are interpolated in OKLab, and tests bound the largest step between adjacent samples, so there are no stripes.
+So the trunk carries the familiar bottom-to-top chakra progression, while each loop shows both pathways from the directive. Expansion runs Green → Yellow → Orange → Red → Black, and convergence runs Green → Cyan → Blue → Indigo → Violet → White. Each returns to Greenshift. Colours are interpolated in OKLab, and tests bound the largest step between adjacent samples, so there are no stripes.\index{Greenshift}\index{Cyan}\index{Indigo}
 
 \textbf{Determinism.} The \texttt{mulberry32} PRNG is seeded with the FNV-1a hash of \texttt{seed\textbar{}tier}. \texttt{geometryDigest()} is a regression guard for JavaScript. Native ports should match the sampled coordinates in \texttt{parity-v1.json} within 1e-6, because transcendental functions are not bit-identical across runtimes.
 
 \subsection{Phases and tokens}\label{phases-and-tokens}
 
-Phase ids and \textbf{pigment} colours match \texttt{SpectralPhase.java} from AIFT-Runtime PR \#31/\#37, so web and native surfaces share one vocabulary. \textbf{Luminous} colours are a separate set used for emitted light on obsidian, starting from the master directive palette. Cyan is transitional and is not a Movement. Purpleshift always sits between Blueshift and Whiteshift. The movement names used in PR \#31 are not repeated here as doctrine. They still need to be reconciled with canonical sources before any Federation-wide use.
+Phase ids and \textbf{pigment} colours match \texttt{SpectralPhase.java} from AIFT-Runtime PR \#31/\#37, so web and native surfaces share one vocabulary. \textbf{Luminous} colours are a separate set used for emitted light on obsidian, starting from the master directive palette. Cyan is transitional and is not a Movement. Purpleshift always sits between Blueshift and Whiteshift. The movement names used in PR \#31 are not repeated here as doctrine. They still need to be reconciled with canonical sources before any Federation-wide use.\index{AIFT-Runtime}\index{Blueshift}\index{Purpleshift}\index{Whiteshift}\index{Cyan}\index{Federation}
 
 \subsection{Awakening contract}\label{awakening-contract}
 
@@ -90,15 +90,15 @@ Stage & Phase & Check & Gate \\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Dormancy & Blackshift & \texttt{state.discovered} & \\
-Foundation & Redshift & \texttt{device.compatible} & \\
-Formation & Sacral & \texttt{storage.ready} & \\
-Illumination & Solar & \texttt{artifacts.verified} & \texttt{passed} requires a 64-hex \texttt{sha256} \\
-Emergence & Greenshift & \texttt{runtime.started} & \\
-Communication & Blueshift & \texttt{inference.verified} & \texttt{passed} requires \texttt{generatedTokens\ \textgreater{}\ 0} and a \texttt{model} identity --- an HTTP 200 alone is rejected \\
-Understanding & Indigo & \texttt{session.restored} & \texttt{not-applicable} is allowed only on first awakening \\
-Integration & Purpleshift & \texttt{apps.initialized} & \\
-Awakening & Whiteshift & --- & reached only when every check above has passed \\
+Dormancy & Blackshift\index{Blackshift} & \texttt{state.discovered} & \\
+Foundation & Redshift\index{Redshift} & \texttt{device.compatible} & \\
+Formation & Sacral\index{Sacral} & \texttt{storage.ready} & \\
+Illumination & Solar\index{Solar} & \texttt{artifacts.verified} & \texttt{passed} requires a 64-hex \texttt{sha256} \\
+Emergence\index{Emergence} & Greenshift\index{Greenshift} & \texttt{runtime.started} & \\
+Communication & Blueshift\index{Blueshift} & \texttt{inference.verified} & \texttt{passed} requires \texttt{generatedTokens\ \textgreater{}\ 0} and a \texttt{model} identity --- an HTTP 200 alone is rejected \\
+Understanding & Indigo\index{Indigo} & \texttt{session.restored} & \texttt{not-applicable} is allowed only on first awakening \\
+Integration & Purpleshift\index{Purpleshift} & \texttt{apps.initialized} & \\
+Awakening & Whiteshift\index{Whiteshift} & --- & reached only when every check above has passed \\
 \end{longtable}
 
 Rules:
@@ -117,7 +117,7 @@ Rules:
   Lifecycle modes are \texttt{first-awakening}, \texttt{returning}, \texttt{resume}, \texttt{recovery} and \texttt{update}.
 \end{itemize}
 
-The renderer\textquotesingle s \texttt{setIllumination(snapshot.illumination)} lights the tree along \texttt{awakeningRank}, from roots up through Greenshift to the crown. The outer return path closes last.
+The renderer\textquotesingle s \texttt{setIllumination(snapshot.illumination)} lights the tree along \texttt{awakeningRank}, from roots up through Greenshift to the crown. The outer return path closes last.\index{Greenshift}
 
 \texttt{ANDROID\_RUNTIME\_STATE\_HINTS} is a \emph{proposed} mapping from the Android \texttt{RuntimeState} to check events. \texttt{READY} maps only to \texttt{runtime.started}, never to verified inference.
 
@@ -218,9 +218,9 @@ The browser test runs at 360, 390, 768 and 1280 CSS px. It checks:
 \begin{itemize}
 \tightlist
 \item
-  \texttt{/os/} desktop wallpaper and Aetherion window (PR \#69/\#72/\#75 owners): import \texttt{tree-renderer.mjs} and map gateway state to Awakening checks.
+  \texttt{/os/} desktop wallpaper and Aetherion window (PR \#69/\#72/\#75 owners): import \texttt{tree-renderer.mjs} and map gateway state to Awakening checks.\index{Aetherion}
 \item
-  AIFT-Runtime Android (PR \#25/\#31 owners): a Java port of \texttt{tree-engine} using the parity vectors, plus a native Awakening screen driven by the service\textquotesingle s real states.
+  AIFT-Runtime Android (PR \#25/\#31 owners): a Java port of \texttt{tree-engine} using the parity vectors, plus a native Awakening screen driven by the service\textquotesingle s real states.\index{AIFT-Runtime}
 \item
-  Other Federation sites: import tokens and the renderer from this origin instead of copying them.
+  Other Federation sites: import tokens and the renderer from this origin instead of copying them.\index{Federation}
 \end{itemize}

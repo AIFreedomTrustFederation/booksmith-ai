@@ -1,46 +1,63 @@
 {
   "schema": "aift.infinitarian-press.edition-record.v0",
-  "status": "proof-not-released",
+  "status": "candidate-not-released",
   "work": {
     "title": "Aetherion: The Internet of Living Relationships",
-    "subtitle": "Second Genesis Edition. Definitive Collected Research Publication",
+    "subtitle": "Second Genesis Collected Research Edition",
     "language": "en",
-    "originatingInstitution": "AI Freedom Trust Federation"
+    "originatingInstitution": "AI Freedom Trust Federation",
+    "author": "Zechariah Daniel Edwards",
+    "authorStatus": "founding author as directed by the founder; subject to founder confirmation of legal rights"
   },
   "edition": {
-    "name": "Second Genesis Edition",
-    "stage": "collected research proof",
-    "date": "2026-12"
+    "name": "Second Genesis Collected Research Edition",
+    "stage": "candidate (proof)",
+    "date": "2026-12",
+    "structure": "provisional, pending founder's original nine-part list"
   },
   "publisher": {
-    "imprint": "Infinitarian Press",
-    "mark": "claimed (TM), no registration asserted",
-    "production": "Booksmith AI, BookForge profile (claimed mark)"
+    "imprint": "Infinitarian Press™",
+    "mark": "claimed mark (™); no registration asserted; subject to founder confirmation of legal rights",
+    "production": "BookForge™ and BookSmith AI (claimed marks)",
+    "originatingInstitution": "AI Freedom Trust Federation"
   },
   "rights": {
     "copyrightHolder": null,
-    "copyrightHolderStatus": "pending verification",
+    "copyrightHolderStatus": "pending founder confirmation",
     "notice": null,
-    "thirdParty": "source notices preserved; illustration rights pending verification"
+    "manifest": "books/aetherion-collected-edition/rights-manifest.json",
+    "metadataNotice": "Candidate edition, subject to founder confirmation of legal rights. No copyright notice asserted. No ISBN assigned."
   },
   "identifiers": {
     "isbn": null,
     "isbnStatus": "none assigned; no ISBN purchased or registered",
-    "isbnative": null,
-    "isbnativeStatus": "pending allocation: namespace specified in docs/infinitarian-press/PUBLISHING-IDENTITY-AND-REGISTRY.md, but no allocator or registry exists; illustrative example IP-AETHERION-2026-0001-E02-PDF is unassigned and must not be printed"
+    "isbnative": "IP-AETHERION-2026-0001-E01",
+    "isbnativeStatus": "provisional candidate in books/aetherion-collected-edition/isbnative/registry.journal.json; no owner key, no receipt; subject to founder confirmation of legal rights"
   },
   "manifestations": [
     {
-      "format": "pdf",
-      "path": "(CI artifact aetherion-collected-edition-proof)"
+      "format": "PDF",
+      "isbnative": "IP-AETHERION-2026-0001-E01-PDF"
     },
     {
-      "format": "epub",
-      "path": "(built by scripts/aetherion/build-collected-edition.sh)"
+      "format": "PRINTPDF",
+      "isbnative": "IP-AETHERION-2026-0001-E01-PRINTPDF"
     },
     {
-      "format": "latex-source",
-      "path": "books/aetherion-collected-edition/manuscript"
+      "format": "EPUB",
+      "isbnative": "IP-AETHERION-2026-0001-E01-EPUB"
+    },
+    {
+      "format": "HTML",
+      "isbnative": "IP-AETHERION-2026-0001-E01-HTML"
+    },
+    {
+      "format": "LATEX",
+      "isbnative": "IP-AETHERION-2026-0001-E01-LATEX"
+    },
+    {
+      "format": "COVER",
+      "isbnative": "IP-AETHERION-2026-0001-E01-COVER"
     }
   ],
   "release": {

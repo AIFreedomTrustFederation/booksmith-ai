@@ -1,0 +1,9 @@
+% Source: AI-Freedom-Trust docs/aetherion-flight-paper-post-quantum-sovereign-network.md @39070879, Native table (lines 41-54). Names verbatim; order as in the table.
+\begin{tikzpicture}[every node/.style={font=\scriptsize}]
+\foreach \n [count=\i] in {Genesis,Generation,Witness,Remembrance,Consent,Harmony,Circulation,Regeneration,Restoration,Reflection,Emergence,Continuity} {
+  \pgfmathsetmacro\a{90-(\i-1)*30}
+  \node[draw=ls-indigo,circle,fill=ls-whiteshift,minimum size=19mm,text width=18mm,font=\scriptsize,align=center,inner sep=0pt] (n\i) at (\a:40mm) {\n};
+}
+\foreach \i [evaluate=\i as \j using {int(mod(\i,12)+1)}] in {1,...,12} { \draw[ls-cyan,thick] (n\i) -- (n\j); }
+\node[align=center,text width=30mm] at (0,0) {\textbf{Twelve Natives}\\[2pt]versioned application / protocol operations, not novel security algorithms};
+\end{tikzpicture}

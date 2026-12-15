@@ -1,0 +1,11 @@
+% Source: VPS ops/federation-cloud.md @e6771a66, section 2 "Implemented modules" and "Key properties". Module names verbatim. Locally tested; no production acceptance claimed by the source.
+\begin{tikzpicture}[node distance=6mm, every node/.style={font=\scriptsize,align=center}, box/.style={draw=ls-ink,rounded corners=2pt,fill=ls-whiteshift,minimum height=9mm,text width=30mm}, ar/.style={-{Stealth[length=2mm]},draw=ls-blueshift,thick}]
+\node[box] (rel) {verified release\\(exact commit, SHA-256)};
+\node[box,below=of rel] (ing) {\texttt{ops/artifacts/ingest.py}\\verified release $\to$ storage $\to$ receipt};
+\node[box,right=10mm of ing] (sto) {\texttt{ops/storage/objects.py}\\encrypted objects (AES-256-GCM per chunk)};
+\node[box,below=of ing] (srv) {\texttt{ops/cortex/serve.py}\\binds only if commit + root digest match};
+\node[box,below=of srv] (pro) {\texttt{ops/cortex/promote.py}\\blue/green swap of \texttt{active.json} after \texttt{/healthz}};
+\node[box,right=10mm of pro] (gw) {\texttt{ops/gateway/gateway.py}\\resolves \texttt{active.json} per request};
+\node[box,below=of pro,fill=ls-redshift!8] (rb) {rollback restarts the previous verified bundle};
+\draw[ar] (rel)--(ing); \draw[ar] (ing)--(sto); \draw[ar] (ing)--(srv); \draw[ar] (srv)--(pro); \draw[ar] (pro)--(gw); \draw[ar] (pro)--node[right]{failed candidate}(rb);
+\end{tikzpicture}

@@ -1,0 +1,80 @@
+{
+  "schema": "aift.infinitarian-press.rights-manifest.v1",
+  "status": "subject to founder confirmation of legal rights",
+  "note": "Founder-supplied publishing identity. Every field is kept distinct and none is a legal registration. Nothing here is a registration, a filing or a verified ownership determination.",
+  "authorship": {
+    "statement": "Founding author: Zechariah Daniel Edwards",
+    "status": "founder-directed; subject to founder confirmation of legal rights",
+    "scope": "the founding manuscript (Part I) and the founding vision of the work"
+  },
+  "copyright": {
+    "statement": "Copyright holder not yet determined",
+    "holder": null,
+    "status": "pending founder confirmation; no copyright notice is printed",
+    "registrations": []
+  },
+  "publishingRights": {
+    "statement": "Publishing house: Infinitarian Press™ (claimed mark)",
+    "status": "founder-directed; subject to founder confirmation of legal rights",
+    "trademarkRegistrations": []
+  },
+  "originatingInstitution": {
+    "statement": "AI Freedom Trust Federation",
+    "status": "founder-directed"
+  },
+  "production": {
+    "statement": "Publishing production: BookForge™ and BookSmith AI",
+    "status": "claimed marks; no registration asserted"
+  },
+  "contributorCredits": [
+    {
+      "role": "founding author",
+      "name": "Zechariah Daniel Edwards",
+      "status": "subject to founder confirmation of legal rights"
+    },
+    {
+      "role": "collected source documents",
+      "name": "Authors and agents recorded in each source repository's commit history",
+      "status": "credited by repository and commit in source-manifest.json; individual attribution not re-derived"
+    },
+    {
+      "role": "editorial compilation, new editorial chapter and vector diagrams",
+      "name": "Grok Engineering (AI agent, BookForge production)",
+      "status": "AI-assisted editorial work; no exclusive rights asserted over solely AI-generated material"
+    }
+  ],
+  "thirdPartyLicences": [
+    {
+      "component": "VPS repository sources",
+      "licence": "Unlicense (repository licence)"
+    },
+    {
+      "component": "AIFT-Genesis sources (Tree of Emergence and the manifest)",
+      "licence": "Unlicense (repository licence)"
+    },
+    {
+      "component": "AIFT-Runtime README",
+      "licence": "MIT (repository licence)"
+    },
+    {
+      "component": "Other Federation repositories (AI-Freedom-Trust, AIFT-OS, AIFT-Forge, www.aifreedomtrust.com, Aether_Coin_biozonecurrency, biozone-harmony-boost, booksmith-ai)",
+      "licence": "no licence declared on GitHub; Federation-owned, subject to founder confirmation of legal rights"
+    },
+    {
+      "component": "Fonts: DejaVu",
+      "licence": "Bitstream Vera / DejaVu licence (free)"
+    },
+    {
+      "component": "Fonts: TeX Gyre Pagella and TeX Gyre DejaVu Math",
+      "licence": "GUST Font License"
+    },
+    {
+      "component": "Recovered illustrations",
+      "licence": "rights pending verification (see parts.json figures[].rights)"
+    }
+  ],
+  "identifiers": {
+    "isbn": null,
+    "isbnative": "IP-AETHERION-2026-0001-E01 (provisional candidate)"
+  }
+}
