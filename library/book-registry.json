@@ -124,6 +124,13 @@
       "series": "Publishing",
       "status": "seed",
       "purpose": "Knowledge preservation, archives, memory systems, canonical references, and federated learning networks."
+    },
+    {
+      "slug": "aetherion-collected-edition",
+      "title": "Aetherion: The Internet of Living Relationships",
+      "series": "Infinitarian Press Collected Research Editions",
+      "status": "drafting",
+      "purpose": "Collected, provenance-verified edition of the Aetherion research corpus in nine parts, reproducing admitted Federation sources verbatim with explicit coverage gaps."
     }
   ]
 }

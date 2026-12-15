@@ -1,0 +1,75 @@
+name: Aetherion Collected Edition Proof
+
+on:
+  push:
+    paths:
+      - 'books/aetherion-collected-edition/**'
+      - 'docs/infinitarian-press/**'
+      - 'scripts/aetherion/**'
+      - 'library/glossary.md'
+      - '.github/workflows/aetherion-collected-edition-proof.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aetherion-collected-edition-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-proof:
+    name: Build Aetherion collected edition proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify admitted sources against manifest
+        run: python3 scripts/aetherion/build_collected_edition.py --verify-only
+
+      - name: Install pinned distribution TeX and pandoc
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended \
+            tex-gyre fonts-dejavu-core fonts-dejavu-extra lmodern latexmk pandoc poppler-utils
+          xelatex --version | head -1
+          pandoc --version | head -1
+
+      - name: Build PDF and EPUB proof
+        run: bash scripts/aetherion/build-collected-edition.sh "$RUNNER_TEMP/aetherion"
+
+      - name: Verify artifacts
+        run: |
+          cd "$RUNNER_TEMP/aetherion"
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          pdf = Path('Aetherion_Second_Genesis_Collected_Proof.pdf').read_bytes()
+          assert pdf.startswith(b'%PDF-') and b'%%EOF' in pdf[-2048:], 'invalid PDF'
+          z = zipfile.ZipFile('Aetherion_Second_Genesis_Collected_Proof.epub')
+          assert z.namelist()[0] == 'mimetype' and z.read('mimetype') == b'application/epub+zip', 'invalid EPUB container'
+          print('PDF bytes', len(pdf), 'EPUB entries', len(z.namelist()))
+          PY
+          pages=$(awk '/^Pages:/{print $2}' pdfinfo.txt)
+          test "$pages" -ge 200
+          {
+            echo '## Aetherion collected edition proof'
+            echo "Pages: $pages"
+            echo '```'
+            cat SHA256SUMS.txt
+            echo '```'
+            echo 'Proof only. Not a released edition; no ISBN or rights notice asserted.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload proof artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: aetherion-collected-edition-proof
+          path: ${{ runner.temp }}/aetherion
+          if-no-files-found: error
+          retention-days: 90

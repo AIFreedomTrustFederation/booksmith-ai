@@ -18,3 +18,21 @@ The sources directory preserves eight full source snapshots, not summaries. Sour
 | Historical appendix | AI-Freedom-Trust | docs/aetherion-flight-paper-original.md | f2f1aa3143c67b0f9a7ae063bb8db7b733b780cf |
 
 Preserve historical and proposed claims as such; no monetary activation or quantum-security certification. Reconcile current CircleUnchain branches and additional theory papers before final release. Use the existing Infinitarian Press emblem and visual identity from the website assets/infinitarian directory. Recover original historical artwork with provenance and rights, resolve all figure references, and use native Booksmith LaTeX proof and release gates. No ISBN, copyright ownership assertion, completed PDF or live publication is claimed by this intake.
+
+## Collected edition build (Booksmith project `books/aetherion-collected-edition`)
+
+The nine-part collected research proof is a registered Booksmith project. `parts.json` maps every admitted source (repository, path, commit, Git blob, SHA-256, status) to one of nine parts; `scripts/aetherion/build_collected_edition.py` verifies each digest, converts the verbatim Markdown to LaTeX with pandoc, and `scripts/aetherion/build-collected-edition.sh` compiles the PDF with XeLaTeX (no shell escape), builds an EPUB, checks glyph coverage and font embedding, and writes `SHA256SUMS.txt`. CI: `.github/workflows/aetherion-collected-edition-proof.yml` (read-only token, artifact upload only, no release or deployment).
+
+| Part | Title | Coverage |
+|---|---|---|
+| I | The Founding Vision | Gap: founding 2024 manuscript exists only as a Drive PDF; not admitted |
+| II | Genesis | Genesis White Paper (Alpha) |
+| III | The Flight Paper: Second Genesis | Post-Quantum Sovereign Network Flight Paper |
+| IV | The Tree of Emergence and the Living Atlas | AIFT-Genesis Tree of Emergence, Tree of Life, Living Atlas, Emergence |
+| V | Biozoe, Biozoegraphics and CircleUnchain | V70, Biozoe Civilization Engine, CircleUnchain Standard v0.1, FDR-0001, source summary |
+| VI | Restorative Civilization Economy and Holographic Trusts | Restorative economy, holographic trust architecture, constitutional chapter, living mathematics |
+| VII | Living Spectrum and the Holographic UXI | Living Spectrum design system; UXI-HLS-001 (candidate, unmerged) |
+| VIII | Sovereign Systems, Security and Living Knowledge | Partial: OS alignment, security and privacy, Mysterion; no OS/Runtime/VPS long-form source yet |
+| IX | The Historical Record | Original Flight Paper (historical edition) |
+
+Encyclopedia: seed appendix only (recovered Federation Library Glossary plus six recovered illustrations); no encyclopedia manuscript exists in the repositories. Copyright holder pending verification; no ISBN; ISBNative identifier pending allocation. Proof only, not released.

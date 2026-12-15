@@ -1,0 +1,42 @@
+% Infinitarian Press / Living Spectrum identity for Booksmith (BookForge profile)
+% Colour values are copied from www.aifreedomtrust.com assets/living-spectrum/tokens.json
+% (contract aift.living-spectrum.tokens.v1) and assets/infinitarian/emblem.svg.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{infinitarian-press}[2026/12/15 Infinitarian Press collected-edition identity]
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{tikz}
+\definecolor{ls-blackshift}{HTML}{000000}
+\definecolor{ls-redshift}{HTML}{B00020}
+\definecolor{ls-sacral}{HTML}{D94A00}
+\definecolor{ls-solar}{HTML}{E5B900}
+\definecolor{ls-greenshift}{HTML}{00852C}
+\definecolor{ls-cyan}{HTML}{00838F}
+\definecolor{ls-blueshift}{HTML}{0047CC}
+\definecolor{ls-indigo}{HTML}{24118F}
+\definecolor{ls-violet}{HTML}{800080}
+\definecolor{ls-ink}{HTML}{070A12}
+\definecolor{ls-obsidian}{HTML}{020305}
+\definecolor{ls-whiteshift}{HTML}{F5F8FF}
+% Emblem gradient stops
+\definecolor{ip-red}{HTML}{E0213F}\definecolor{ip-gold}{HTML}{E5A000}\definecolor{ip-green}{HTML}{00B34A}\definecolor{ip-blue}{HTML}{2F6BFF}\definecolor{ip-violet}{HTML}{9A2BE6}
+\colorlet{partaccent}{ls-greenshift}
+\newcommand{\spectrumrule}[1][\linewidth]{%
+  \begin{tikzpicture}\shade[left color=ip-red,right color=ip-gold] (0,0) rectangle (0.25*#1,1.2pt);
+  \shade[left color=ip-gold,right color=ip-green] (0.25*#1,0) rectangle (0.5*#1,1.2pt);
+  \shade[left color=ip-green,right color=ip-blue] (0.5*#1,0) rectangle (0.75*#1,1.2pt);
+  \shade[left color=ip-blue,right color=ip-violet] (0.75*#1,0) rectangle (#1,1.2pt);\end{tikzpicture}}
+\titleformat{\part}[display]{\centering\normalfont\Huge\bfseries\color{partaccent}}{\large\displayfont\scshape Part \thepart}{14pt}{\Huge}[{\vspace{10pt}\spectrumrule[0.6\linewidth]}]
+\titleformat{\chapter}[display]{\normalfont\bfseries}{\color{partaccent}\large\displayfont\scshape Chapter \thechapter}{8pt}{\LARGE\raggedright}[\vspace{4pt}{\color{partaccent}\titlerule[1.2pt]}]
+\titleformat{\section}{\normalfont\Large\bfseries\color{ls-ink}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{ls-ink}}{\thesubsection}{0.8em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE]{\small\displayfont\scshape Aetherion}
+\fancyhead[RO]{\small\displayfont\scshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newenvironment{provenance}{\par\small\noindent\begin{minipage}{\linewidth}\color{ls-ink}\setlength{\parskip}{2pt}\noindent{\color{partaccent}\rule{\linewidth}{0.6pt}}\par}{\par\noindent{\color{partaccent}\rule{\linewidth}{0.6pt}}\end{minipage}\par\medskip}
+\newenvironment{gapnotice}{\par\begin{center}\begin{minipage}{0.9\linewidth}\color{ls-redshift}\noindent\textbf{Coverage gap.}\ }{\end{minipage}\end{center}\par}
+\endinput

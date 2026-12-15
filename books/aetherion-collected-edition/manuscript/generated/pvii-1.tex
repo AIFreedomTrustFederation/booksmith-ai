@@ -1,0 +1,226 @@
+\section{AIFT Living Spectrum --- design system v1 (proposed)}\label{aift-living-spectrum--design-system-v1-proposed}
+
+Status: \textbf{draft implementation} --- tested in headless Chromium and Node; not yet adopted by any production surface, not verified on a physical Android device.
+
+Reference page: \href{../../living-spectrum.html}{\texttt{/living-spectrum}} · Source: \href{../../assets/living-spectrum/}{\texttt{assets/living-spectrum/}}
+
+The Living Spectrum is the shared visual language for Federation websites, the Universal Desktop (\texttt{/os/}) and the Aetherion Android app. Its central figure is the \textbf{Tree of Emergence}, generated procedurally so that the toroidal circulation \emph{is} the tree rather than a ring drawn behind it.
+
+The toroidal cosmology, chakra correspondences and colour meanings are an artistic and philosophical framework. They are not scientific claims about consciousness or space-time, and no colour or stage ever grants permission, signals health, or changes runtime admission.
+
+\subsection{Package}\label{package}
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+File & Contract & Purpose \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{tokens.json} & \texttt{aift.living-spectrum.tokens.v1} & Phases, circulation stops, surface colours, typography, Fibonacci spacing, motion, quality tiers \\
+\texttt{spectrum.mjs} & mirrors \texttt{tokens.json} (test-enforced) & OKLab circulation colour \texttt{spectrumAt(u)}, contrast helpers, \texttt{awakeningRank(u)} \\
+\texttt{tree-engine.mjs} & \texttt{aift.living-spectrum.geometry.v1} & Pure, deterministic geometry: field lines, trunk, branches, roots, leaves, fruits, seeds \\
+\texttt{tree-renderer.mjs} & --- & Dependency-free Canvas 2D renderer with adaptive quality \\
+\texttt{awakening-controller.mjs} & \texttt{aift.living-spectrum.awakening.v1} & Event-driven Awakening state machine \\
+\texttt{parity-v1.json} & --- & Cross-platform parity vectors (regenerate with \texttt{node\ scripts/generate-living-spectrum-parity.mjs}) \\
+\end{longtable}
+
+Everything is plain ES modules with no third-party dependencies and no network access, so any surface can import it directly: \texttt{import\ \{\ generateTree\ \}\ from\ \textquotesingle{}/assets/living-spectrum/tree-engine.mjs\textquotesingle{}}. Please don\textquotesingle t copy it into other repositories; import it, or port it against \texttt{parity-v1.json}.
+
+\subsection{Geometry: how the torus becomes the tree}\label{geometry-how-the-torus-becomes-the-tree}
+
+Every structure comes from one axisymmetric Stokes stream function in the meridional (r, y) plane:
+
+\begin{verbatim}
+ψ(r, y) = r² · (1 − r²/A(y)² − y²/B(y)²)
+\end{verbatim}
+
+\texttt{A} and \texttt{B} blend smoothly (logistic in y) between a tall, wide canopy lobe and a shallower root lobe. The region where ψ \textgreater{} 0 is a horn torus whose inner edge is the vertical axis. The poloidal velocity \texttt{(−∂ψ/∂y,\ ∂ψ/∂r)/r} runs up the axis, out over the crown, down the outside and back in at the root tip. A small toroidal twist \texttt{τ/(r\ +\ 0.18)} makes field lines spiral, most tightly around the trunk.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Field lines}: level sets of ψ at golden-ratio-spaced levels, traced with RK4, resampled by arc length and closed exactly. Field line \emph{k} starts at azimuth \texttt{k\ ·\ 137.508°}. The lines nearest the separatrix bundle into the trunk and the returning envelope.
+\item
+  \textbf{Trunk}: helical fibres around the axis that flare into the root crown at the Greenshift equilibrium.
+\item
+  \textbf{Branches}: grown from Fibonacci-spaced trunk heights. Each step blends the current heading with the local flow, so branches rise, arc outward and fold back down as returning field lines. Children start at 1 − φ⁻ᵏ along the parent, their length is scaled by 1/φ, and their width is φ⁻ᵈᵉᵖᵗʰ.
+\item
+  \textbf{Roots}: grown along the \emph{reversed} flow, so they descend, spread and curl back up into the outer return.
+\item
+  \textbf{Leaves}: Fibonacci phyllotaxis (golden-angle rotation) along the outer canopy branches.
+\item
+  \textbf{Seeds}: Vogel spiral \texttt{r\ =\ c√n,\ θ\ =\ n\ ·\ 137.508°} on the Greenshift equilibrium plane.
+\item
+  \textbf{Fruits}: self-similar miniature tori at branch tips.
+\end{itemize}
+
+\textbf{Circulation phase} \texttt{u\ ∈\ {[}0,\ 1)} is a piecewise-linear normalised angle about the circulation eye:
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+u & where & colour \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & trunk axis at the equilibrium & Greenshift \\
+0 → 0.25 & rising up the trunk & cyan → blue → indigo → violet \\
+0.25 → 0.5 & crown arcing over the canopy & violet → Whiteshift seam \\
+0.5 → 0.75 & outer root lobe descending & white → amber → vermilion → crimson → Blackshift \\
+0.75 → 1 & root axis rising & crimson → vermilion → amber → Greenshift \\
+\end{longtable}
+
+So the trunk carries the familiar bottom-to-top chakra progression, while each loop shows both pathways from the directive. Expansion runs Green → Yellow → Orange → Red → Black, and convergence runs Green → Cyan → Blue → Indigo → Violet → White. Each returns to Greenshift. Colours are interpolated in OKLab, and tests bound the largest step between adjacent samples, so there are no stripes.
+
+\textbf{Determinism.} The \texttt{mulberry32} PRNG is seeded with the FNV-1a hash of \texttt{seed\textbar{}tier}. \texttt{geometryDigest()} is a regression guard for JavaScript. Native ports should match the sampled coordinates in \texttt{parity-v1.json} within 1e-6, because transcendental functions are not bit-identical across runtimes.
+
+\subsection{Phases and tokens}\label{phases-and-tokens}
+
+Phase ids and \textbf{pigment} colours match \texttt{SpectralPhase.java} from AIFT-Runtime PR \#31/\#37, so web and native surfaces share one vocabulary. \textbf{Luminous} colours are a separate set used for emitted light on obsidian, starting from the master directive palette. Cyan is transitional and is not a Movement. Purpleshift always sits between Blueshift and Whiteshift. The movement names used in PR \#31 are not repeated here as doctrine. They still need to be reconciled with canonical sources before any Federation-wide use.
+
+\subsection{Awakening contract}\label{awakening-contract}
+
+The controller exposes \texttt{apply(\{\ check,\ status,\ detail?,\ progress?\ \})}, \texttt{retry(check)}, \texttt{cancel()}, \texttt{snapshot()} and \texttt{subscribe(fn)}.
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Stage & Phase & Check & Gate \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dormancy & Blackshift & \texttt{state.discovered} & \\
+Foundation & Redshift & \texttt{device.compatible} & \\
+Formation & Sacral & \texttt{storage.ready} & \\
+Illumination & Solar & \texttt{artifacts.verified} & \texttt{passed} requires a 64-hex \texttt{sha256} \\
+Emergence & Greenshift & \texttt{runtime.started} & \\
+Communication & Blueshift & \texttt{inference.verified} & \texttt{passed} requires \texttt{generatedTokens\ \textgreater{}\ 0} and a \texttt{model} identity --- an HTTP 200 alone is rejected \\
+Understanding & Indigo & \texttt{session.restored} & \texttt{not-applicable} is allowed only on first awakening \\
+Integration & Purpleshift & \texttt{apps.initialized} & \\
+Awakening & Whiteshift & --- & reached only when every check above has passed \\
+\end{longtable}
+
+Rules:
+
+\begin{itemize}
+\tightlist
+\item
+  Stages are a strict prefix. A later pass never lights a stage while an earlier check is outstanding.
+\item
+  A failure blocks at the affected stage. \texttt{retry} resets that check and every later one.
+\item
+  Progress must be a real \texttt{\{received,\ total\}}, and invalid progress is rejected.
+\item
+  Nothing advances on time.
+\item
+  Lifecycle modes are \texttt{first-awakening}, \texttt{returning}, \texttt{resume}, \texttt{recovery} and \texttt{update}.
+\end{itemize}
+
+The renderer\textquotesingle s \texttt{setIllumination(snapshot.illumination)} lights the tree along \texttt{awakeningRank}, from roots up through Greenshift to the crown. The outer return path closes last.
+
+\texttt{ANDROID\_RUNTIME\_STATE\_HINTS} is a \emph{proposed} mapping from the Android \texttt{RuntimeState} to check events. \texttt{READY} maps only to \texttt{runtime.started}, never to verified inference.
+
+\subsection{Rendering and performance}\label{rendering-and-performance}
+
+\begin{itemize}
+\tightlist
+\item
+  Additive light on obsidian. Strokes are batched by colour and alpha into \texttt{Path2D} groups, and bloom is a cheap quarter-resolution copy.
+\item
+  \textbf{Modes}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Cinematic}: animated, with slow rotation and particles circulating along the actual field lines.
+  \item
+    \emph{Calm}: a static render with no animation loop and the calm geometry tier.
+  \item
+    \texttt{prefers-reduced-motion} selects Calm.
+  \end{itemize}
+\item
+  \textbf{Adaptive quality} responds to the measured frame interval, which includes rasterisation, not to draw-call time. It steps down from cinematic to standard, then to 1× resolution, then drops bloom. It steps back up only on devices with at least 8 cores and 8 GB that sustain a fast frame interval.
+\item
+  The animation loop stops when the document is hidden.
+\item
+  \texttt{setActivity(\textquotesingle{}active\textquotesingle{})} speeds up circulation. Call it only while a real generation stream is being observed. The animation is not a claim of consciousness or emotion.
+\item
+  Input: drag to rotate, pinch or wheel to zoom, and arrows / \texttt{+} / \texttt{-} / \texttt{0} on the focused canvas.
+\end{itemize}
+
+Headless Chromium measurements in a container with no GPU (software rasterisation), standard tier:
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Viewport & Measured & Notes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+390×844 @2× & ≈ 37 fps & \\
+1280×800 @2× & ≈ 19 fps & before adaptation \\
+1280×800 @2× & ≈ 35 fps & after adaptation drops to 1× resolution \\
+\end{longtable}
+
+Physical-device numbers are still needed.
+
+\subsection{Verification}\label{verification}
+
+\begin{verbatim}
+node --test tests/living-spectrum.test.mjs
+node scripts/generate-living-spectrum-parity.mjs --check
+python3 -m http.server 4178 --bind 127.0.0.1 &
+node tests/living-spectrum-browser.mjs   # needs playwright + Chromium; screenshots in artifacts/living-spectrum/
+\end{verbatim}
+
+The browser test runs at 360, 390, 768 and 1280 CSS px. It checks:
+
+\begin{itemize}
+\tightlist
+\item
+  no console errors and no remote requests;
+\item
+  Awakening completes only through recorded events, and the lit canvas area grows;
+\item
+  failure → blocked → retry;
+\item
+  keyboard input;
+\item
+  no horizontal overflow;
+\item
+  reduced motion → Calm with no animation loop;
+\item
+  a hidden tab stops the loop.
+\end{itemize}
+
+\subsection{Physical-device acceptance checklist (not yet performed)}\label{physical-device-acceptance-checklist-not-yet-performed}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Open \texttt{/living-spectrum} on the operator\textquotesingle s ARM64 Android phone (Chrome and WebView). Record the device, OS, screen size and source SHA.
+\item
+  Check portrait and landscape, and confirm the panel never covers the root lobe.
+\item
+  Drag, pinch, rotate the device, background and resume, and check frame-rate stability. Report the \texttt{Quality:} readout after 10 s.
+\item
+  Turn on TalkBack and read through the canvas description, the stage list and the controls in order. Test large fonts and system reduced-motion.
+\item
+  Watch battery and thermal behaviour over 5 minutes in Cinematic mode against Calm.
+\item
+  Native port: implement \texttt{SpectralTreeView} against \texttt{parity-v1.json} (samples within 1e-6). Feed its illumination from \texttt{AwakeningController} events produced by \texttt{AetherionService} checks, never from a timer.
+\end{enumerate}
+
+\subsection{Next integration steps}\label{next-integration-steps}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{/os/} desktop wallpaper and Aetherion window (PR \#69/\#72/\#75 owners): import \texttt{tree-renderer.mjs} and map gateway state to Awakening checks.
+\item
+  AIFT-Runtime Android (PR \#25/\#31 owners): a Java port of \texttt{tree-engine} using the parity vectors, plus a native Awakening screen driven by the service\textquotesingle s real states.
+\item
+  Other Federation sites: import tokens and the renderer from this origin instead of copying them.
+\end{itemize}

@@ -1,0 +1,46 @@
+{
+  "slug": "aetherion-collected-edition",
+  "title": "Aetherion: The Internet of Living Relationships",
+  "subtitle": "Second Genesis Edition. Definitive Collected Research Publication",
+  "series": "Infinitarian Press Collected Research Editions",
+  "status": "drafting",
+  "version": "0.1.0-proof",
+  "edition": "Second Genesis Edition, collected research proof",
+  "publisher": "Infinitarian Press (claimed mark)",
+  "imprint": "Infinitarian Press, an AI Freedom Trust Federation imprint",
+  "preparedWith": "Booksmith AI (BookForge profile)",
+  "purpose": "Collected, provenance-verified edition of the Aetherion research corpus in nine parts, reproducing admitted Federation sources verbatim with explicit coverage gaps.",
+  "publishingTargets": [
+    "latex",
+    "pdf",
+    "epub"
+  ],
+  "provenanceRequired": true,
+  "relatedBooks": [
+    "aetherion-genesis-roadmap"
+  ],
+  "canonicalTerms": [
+    "Aetherion",
+    "Biozoe",
+    "CircleUnchain",
+    "Living Spectrum",
+    "Holographic Trust",
+    "Tree of Emergence"
+  ],
+  "claimBoundaries": [
+    "collected-research-proof",
+    "verbatim-sources-only",
+    "no-isbn-assigned",
+    "rights-holder-pending-verification",
+    "no-quantum-security-certification",
+    "no-monetary-activation",
+    "implementation-status-must-be-explicit"
+  ],
+  "build": {
+    "script": "scripts/aetherion/build-collected-edition.sh",
+    "engine": "xelatex via latexmk",
+    "generator": "scripts/aetherion/build_collected_edition.py",
+    "parts": "books/aetherion-collected-edition/parts.json",
+    "manifest": "books/aetherion-collected-edition/source-manifest.json"
+  }
+}

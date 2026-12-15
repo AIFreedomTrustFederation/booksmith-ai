@@ -1,0 +1,127 @@
+\section{AI Freedom Trust Security And Privacy}\label{ai-freedom-trust-security-and-privacy}
+
+This document records security, privacy, data, and public-claim boundaries for \texttt{AI-Freedom-Trust}.
+
+\subsection{Security status}\label{security-status}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Area & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Formal security audit & Not audited \\
+Raw data handling & Raw datasets are local-only and ignored by git \\
+Public research data & Processed country-level outputs are tracked for review \\
+Public site & Static GitHub Pages site \\
+Secret requirement & No committed secrets required \\
+External review & Awaiting independent review \\
+\end{longtable}
+
+\subsection{No secrets or private data in public source}\label{no-secrets-or-private-data-in-public-source}
+
+Do not commit:
+
+\begin{itemize}
+\tightlist
+\item
+  private reviewer correspondence;
+\item
+  private reviewer contact lists unless already approved for publication;
+\item
+  raw licensed survey files;
+\item
+  account credentials or API keys;
+\item
+  private owner notes;
+\item
+  local \texttt{.env} files;
+\item
+  local virtual environments or caches.
+\end{itemize}
+
+\subsection{Raw data policy}\label{raw-data-policy}
+
+Raw data belongs under:
+
+\begin{verbatim}
+research/aethercore-test-001/data_raw/
+\end{verbatim}
+
+That path is ignored by git. Some source datasets may require registration, licensing, or archive-specific access. Public source should document how to acquire them without redistributing restricted raw files.
+
+\subsection{Public claim boundaries}\label{public-claim-boundaries}
+
+The repo may claim:
+
+\begin{itemize}
+\tightlist
+\item
+  exploratory empirical findings;
+\item
+  reproducible scripts and tracked processed outputs;
+\item
+  public PDFs generated from source documents;
+\item
+  review packet readiness.
+\end{itemize}
+
+The repo must not claim without evidence:
+
+\begin{itemize}
+\tightlist
+\item
+  causal proof;
+\item
+  peer review;
+\item
+  independent replication;
+\item
+  audited security;
+\item
+  production deployment;
+\item
+  verified revenue, order volume, or customer outcomes for applied projects.
+\end{itemize}
+
+\subsection{Research integrity boundaries}\label{research-integrity-boundaries}
+
+When analysis outputs change, preserve:
+
+\begin{itemize}
+\tightlist
+\item
+  sample counts;
+\item
+  control sets;
+\item
+  model limitations;
+\item
+  raw data caveats;
+\item
+  distinction between correlation and causation;
+\item
+  distinction between AetherCore as a tested hypothesis and AetherCore as a broader doctrine.
+\end{itemize}
+
+\subsection{Incident response}\label{incident-response}
+
+If private data, raw licensed files, or unsupported claims are published:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Stop publication or release promotion.
+\item
+  Record the affected files and public surface.
+\item
+  Remove or correct the exposed material.
+\item
+  Rotate any exposed credential outside the repository if applicable.
+\item
+  Add a regression check or review checklist item where practical.
+\item
+  Report what remains unknown.
+\end{enumerate}

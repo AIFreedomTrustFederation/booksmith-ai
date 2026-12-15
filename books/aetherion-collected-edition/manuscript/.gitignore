@@ -1,0 +1,10 @@
+local/
+*.aux
+*.log
+*.toc
+*.lof
+*.out
+*.fls
+*.fdb_latexmk
+*.xdv
+main.pdf

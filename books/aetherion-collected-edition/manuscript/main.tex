@@ -1,0 +1,72 @@
+% Aetherion: The Internet of Living Relationships -- Second Genesis Edition
+% Collected research proof. Booksmith production engine, BookForge profile, Infinitarian Press identity.
+% Build: scripts/aetherion/build-collected-edition.sh (XeLaTeX via latexmk). No shell escape.
+\documentclass[11pt,twoside,openright]{book}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\usepackage{microtype}
+\usepackage[paperwidth=6in,paperheight=9in,inner=0.85in,outer=0.7in,top=0.8in,bottom=0.85in]{geometry}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyvrb}
+\usepackage[normalem]{ulem}
+\usepackage{seqsplit}
+\usepackage{etoolbox}
+\usepackage{setspace}
+\usepackage{csquotes}
+\usepackage{infinitarian-press}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{bookmark}
+\setmainfont{DejaVu Serif}[Scale=0.95]
+\setsansfont{DejaVu Sans}[Scale=0.95]
+\setmonofont{DejaVu Sans Mono}[Scale=0.8]
+\setmathfont{TeX Gyre DejaVu Math}
+\newfontfamily\displayfont{TeX Gyre Pagella}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{0}
+\sloppy
+\hypersetup{pdftitle={Aetherion: The Internet of Living Relationships -- Second Genesis Edition (Collected Research Proof)},pdfauthor={AI Freedom Trust Federation},pdfsubject={Collected research edition},pdfcreator={Booksmith AI (BookForge profile)},pdfproducer={XeLaTeX}}
+\begin{document}
+\frontmatter
+\pagestyle{empty}
+\begin{titlepage}
+\centering
+\vspace*{0.4in}
+\includegraphics[width=1.5in]{../assets/infinitarian-emblem.pdf}\par
+\vspace{0.35in}
+{\displayfont\fontsize{34}{38}\selectfont Aetherion\par}
+\vspace{0.12in}
+{\displayfont\Large The Internet of Living Relationships\par}
+\vspace{0.2in}
+\spectrumrule[0.7\linewidth]\par
+\vspace{0.2in}
+{\large Second Genesis Edition\par}
+{\normalsize Definitive Collected Research Publication\par}
+\vspace{0.12in}
+{\small\color{ls-redshift}\textsc{Collected research proof --- not a released edition}\par}
+\vfill
+{\large AI Freedom Trust Federation\par}
+\vspace{0.1in}
+{\displayfont\large Infinitarian Press\texttrademark\par}
+{\small Produced with Booksmith AI, BookForge\texttrademark\ profile\par}
+\end{titlepage}
+\input{copyright.tex}
+\cleardoublepage
+\pagestyle{fancy}
+\tableofcontents
+\input{editorial-note.tex}
+\mainmatter
+\input{generated/parts.tex}
+\appendix
+\colorlet{partaccent}{ls-greenshift}
+\chapter{Illustrated Encyclopedia (Seed Edition)}
+\begin{gapnotice}No dedicated Aetherion encyclopedia manuscript was found in any Federation repository or in the searched Drive titles. This appendix reproduces the recovered Federation Library Glossary verbatim and indexes the recovered illustrations; the full illustrated encyclopedia remains to be authored and reviewed.\end{gapnotice}
+\input{generated/encyclopedia.tex}
+\section{Register of recovered illustrations}
+\listoffigures
+\chapter{Source and Provenance Register}
+Every admitted source, its repository, commit, Git blob and SHA-256 digest is recorded in \texttt{books/aetherion-collected-edition/source-manifest.json} and summarised at the head of each chapter. Builds fail if any source digest changes without the manifest being regenerated.
+\end{document}

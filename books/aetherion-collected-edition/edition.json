@@ -1,0 +1,50 @@
+{
+  "schema": "aift.infinitarian-press.edition-record.v0",
+  "status": "proof-not-released",
+  "work": {
+    "title": "Aetherion: The Internet of Living Relationships",
+    "subtitle": "Second Genesis Edition. Definitive Collected Research Publication",
+    "language": "en",
+    "originatingInstitution": "AI Freedom Trust Federation"
+  },
+  "edition": {
+    "name": "Second Genesis Edition",
+    "stage": "collected research proof",
+    "date": "2026-12"
+  },
+  "publisher": {
+    "imprint": "Infinitarian Press",
+    "mark": "claimed (TM), no registration asserted",
+    "production": "Booksmith AI, BookForge profile (claimed mark)"
+  },
+  "rights": {
+    "copyrightHolder": null,
+    "copyrightHolderStatus": "pending verification",
+    "notice": null,
+    "thirdParty": "source notices preserved; illustration rights pending verification"
+  },
+  "identifiers": {
+    "isbn": null,
+    "isbnStatus": "none assigned; no ISBN purchased or registered",
+    "isbnative": null,
+    "isbnativeStatus": "pending allocation: namespace specified in docs/infinitarian-press/PUBLISHING-IDENTITY-AND-REGISTRY.md, but no allocator or registry exists; illustrative example IP-AETHERION-2026-0001-E02-PDF is unassigned and must not be printed"
+  },
+  "manifestations": [
+    {
+      "format": "pdf",
+      "path": "(CI artifact aetherion-collected-edition-proof)"
+    },
+    {
+      "format": "epub",
+      "path": "(built by scripts/aetherion/build-collected-edition.sh)"
+    },
+    {
+      "format": "latex-source",
+      "path": "books/aetherion-collected-edition/manuscript"
+    }
+  ],
+  "release": {
+    "authorizedReleaseReceipt": null,
+    "independentProofReview": null
+  }
+}
