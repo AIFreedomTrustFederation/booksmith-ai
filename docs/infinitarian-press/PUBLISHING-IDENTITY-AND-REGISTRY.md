@@ -12,4 +12,21 @@ Proposed ISBNative identifier namespace, distinct from official ISBN. Example IP
 Include complete eight imported source manuscripts; discover additional theory papers and latest CircleUnchain candidate and canonical developments; retain exact source revisions and statuses. Apply official emblem, consistent cover/spine/title/copyright pages, TOC, running heads, cross-references, glossary, index, bibliography, figure register and edition colophon. Use original historical artwork only when recovered and authorized; label new vector diagrams. Diagram each substantive architectural section: Tree of Life, twelve Natives, circle lifecycle, consensus/finality, holographic inheritance, Fractal Memory, intelligence routing, authority leases, native services, reverse pyramid, treasury and value exchange, threat model, commissioning. Preserve all text, tables, equations, references and code; resolve relative links and figures against original repositories. Produce PDF and LaTeX source bundle; optional EPUB separately. Build via existing Booksmith production jobs, verify rendered pages, missing glyphs, links, source coverage, rights and independent exact-artifact acceptance before public release. No fabricated ISBN, legal claims, historical imagery, or production evidence.
 
 ## Acceptance
-Registry tests: concurrent allocation, duplicate rejection, invalid official ISBN, unverified assignment, immutable edition, withdrawal, recovery, export round-trip, unauthorized mutation, receipt replay. Publication tests: complete source coverage, figure rights/provenance, PDF rendering, font embedding, metadata, checksum, independent proof and public readback. Current status: specification only.
+Registry tests: concurrent allocation, duplicate rejection, invalid official ISBN, unverified assignment, immutable edition, withdrawal, recovery, export round-trip, unauthorized mutation, receipt replay. Publication tests: complete source coverage, figure rights/provenance, PDF rendering, font embedding, metadata, checksum, independent proof and public readback. Current status: registry implemented with CI tests; candidate identity provisional (see Implementation).
+
+## Implementation (ISBNative registry v1, December 2026)
+- `scripts/isbnative/registry.mjs`: an append-only, hash-chained journal (profile `aift.isbnative.registry.v1`).
+  - Record types: work, edition, manifestation (format), artifact, supersede, withdraw, official-isbn and receipt.
+  - Each entry carries a Biozoegraphic Native label (Genesis, Emergence, Witness, Restoration). The labels are vocabulary only; the Natives are not invoked as running code.
+  - Allocation and validation:
+    - Identifiers are allocated under optimistic concurrency against the journal head.
+    - Idempotency keys, collision checks and duplicate-fingerprint checks apply.
+    - Official ISBNs live in separate records and need both a valid checksum and agency assignment evidence.
+    - Native identifiers that look like ISBN-13 are rejected.
+  - Publication receipts are verified with Ed25519 against the registry owner key, and replayed nonces are rejected. A registry without an owner key cannot accept receipts.
+  - The CircleUnchain evidence event is shaped like the `aift.circle.evidence.v1` tuple of `@aift/circle-core`. That package is on unmerged Aether_Coin_biozonecurrency PR #56, so it is mirrored here, not imported or duplicated.
+- `tests/isbnative-registry.test.mjs`: covers every acceptance case listed above. CI runs it in `.github/workflows/isbnative-registry.yml`.
+- `scripts/isbnative/candidate-aetherion.mjs`: deterministically generates `books/aetherion-collected-edition/isbnative/registry.journal.json` and `registry.csv`.
+  - The work is IP-AETHERION-2026-0001, with edition E01, "Second Genesis Collected Research Edition".
+  - The journal has seven format manifestations and three artifacts from the preserved `aetherion-proof-45099df` milestone.
+  - Status: a provisional candidate, subject to founder confirmation of legal rights. It has no owner key, no receipts and no official ISBN.

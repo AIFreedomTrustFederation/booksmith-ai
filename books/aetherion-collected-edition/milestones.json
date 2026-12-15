@@ -1,0 +1,54 @@
+{
+  "schema": "aift.booksmith.edition-milestones.v1",
+  "note": "Immutable proof milestones and editorial candidates, recorded by digest. Binaries are not committed.",
+  "milestones": [
+    {
+      "tag": "aetherion-proof-45099df",
+      "commit": "45099dff477c5568769ebea3ad2886e297d4f2f3",
+      "status": "immutable-proof-milestone",
+      "ciRun": {
+        "workflow": "Aetherion Collected Edition Proof",
+        "runId": 49670638542,
+        "pdf": {
+          "sha256": "4554bf3c8e8a2149a16d1d12f11c50718d55d8edd4287635174b9a63cdd55a52",
+          "pages": 279
+        },
+        "epub": {
+          "sha256": "212e6264e6fda611b7dacc37aabf2d43e5aec9fea31319ad5ae05462128655e5"
+        }
+      },
+      "registeredArtifacts": [
+        {
+          "format": "PDF",
+          "file": "Aetherion_Second_Genesis_Collected_Proof.pdf",
+          "sha256": "49f85ee3542e2449f2bd59ddc4f1148f227b0c885b398c76e5baf32332f17403",
+          "bytes": 2120333,
+          "pages": 279,
+          "builder": "operator box build of 45099df (local TeX Live)"
+        },
+        {
+          "format": "EPUB",
+          "file": "Aetherion_Second_Genesis_Collected_Proof.epub",
+          "sha256": "5e55c8b036f5621182c238b22b6ad1bacdf3af8bd13678a5b3b9c2b578489891",
+          "bytes": 1745516,
+          "builder": "operator box build of 45099df (pandoc EPUB3, epubcheck clean)"
+        },
+        {
+          "format": "LATEX",
+          "file": "Aetherion_LaTeX_source_bundle.tar.gz",
+          "sha256": "0fd6cc6cec4df84538b0134742cde323881ba9a40f080d790d52171dec751f2f",
+          "bytes": 1720740,
+          "builder": "operator box build of 45099df"
+        }
+      ],
+      "digestNote": "CI and box digests differ because the TeX Live builds differ (Ubuntu 24.04 distribution packages versus the box toolchain). Both builds are 279 pages."
+    },
+    {
+      "label": "unverified-expanded-361p",
+      "status": "UNVERIFIED-EDITORIAL-CANDIDATE",
+      "pages": 361,
+      "sha256": "f83748c08b52cfd6b5c0d2cae6ff14ddc74469e5de5befa7f34e1ccbf5c19c61",
+      "note": "Not for release. Its Part I came from a provisional decode of a lossy Drive text extraction. Superseded by recovery of the original PDF (see founding-recovery.json). Its text is not committed."
+    }
+  ]
+}
