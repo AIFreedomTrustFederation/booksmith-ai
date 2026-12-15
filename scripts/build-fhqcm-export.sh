@@ -1,64 +1,39 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-ROOT="$(pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SLUG="${1:-fhqcm}"
+[[ "$SLUG" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]] || { echo "Invalid book slug" >&2; exit 1; }
 EXPORT_DIR="$ROOT/books/$SLUG/exports/latex"
 OUT_DIR="$ROOT/books/$SLUG/exports/pdf"
-
+test -f "$EXPORT_DIR/main.tex"
 mkdir -p "$OUT_DIR"
-
-echo "Building $SLUG export:"
-echo "  cwd:  $EXPORT_DIR"
-echo "  out:  $OUT_DIR"
-
+STAGE="$(mktemp -d "$OUT_DIR/.latex-build.XXXXXX")"
+trap 'rm -rf "$STAGE"' EXIT
 cd "$EXPORT_DIR"
-
-run_engine() {
-  "$1" -interaction=nonstopmode -halt-on-error -output-directory="$OUT_DIR" main.tex
-}
-
-if command -v tectonic >/dev/null 2>&1; then
-  echo "Using tectonic"
-  tectonic --outdir "$OUT_DIR" main.tex
-elif command -v xelatex >/dev/null 2>&1; then
-  echo "Using xelatex"
-  run_engine xelatex
-
-  if command -v bibtex >/dev/null 2>&1 && [ -f "$OUT_DIR/main.aux" ]; then
-    echo "Running bibtex"
-    (cd "$OUT_DIR" && bibtex main) || true
-  fi
-
-  run_engine xelatex
-  run_engine xelatex
-elif command -v pdflatex >/dev/null 2>&1; then
-  echo "Using pdflatex"
-  run_engine pdflatex
-
-  if command -v bibtex >/dev/null 2>&1 && [ -f "$OUT_DIR/main.aux" ]; then
-    echo "Running bibtex"
-    (cd "$OUT_DIR" && bibtex main) || true
-  fi
-
-  run_engine pdflatex
-  run_engine pdflatex
-elif command -v lualatex >/dev/null 2>&1; then
-  echo "Using lualatex"
-  run_engine lualatex
-
-  if command -v bibtex >/dev/null 2>&1 && [ -f "$OUT_DIR/main.aux" ]; then
-    echo "Running bibtex"
-    (cd "$OUT_DIR" && bibtex main) || true
-  fi
-
-  run_engine lualatex
-  run_engine lualatex
-else
-  echo "No TeX engine found."
+# Preserve diagnostics even on failure; never promote an old PDF.
+trap 'if [ -f "$STAGE/main.log" ]; then cp "$STAGE/main.log" "$OUT_DIR/last-build.log"; fi; rm -rf "$STAGE"' EXIT
+ENGINE="${BOOKSMITH_LATEX_ENGINE:-xelatex}"
+case "$ENGINE" in
+  xelatex) MODE=-pdfxe ;;
+  lualatex) MODE=-pdflua ;;
+  pdflatex) MODE=-pdf ;;
+  *) echo "Unsupported engine: $ENGINE" >&2; exit 1 ;;
+esac
+command -v "$ENGINE" >/dev/null || { echo "Missing $ENGINE" >&2; exit 1; }
+command -v latexmk >/dev/null || { echo "Missing latexmk (required for bibliography and reference convergence)" >&2; exit 1; }
+command -v pdfinfo >/dev/null || { echo "Missing pdfinfo" >&2; exit 1; }
+latexmk -norc "$MODE" -interaction=nonstopmode -halt-on-error -file-line-error -outdir="$STAGE" main.tex
+test -s "$STAGE/main.pdf"
+pdfinfo "$STAGE/main.pdf" > "$STAGE/pdfinfo.txt"
+grep -Eq '^Pages:[[:space:]]+[1-9][0-9]*' "$STAGE/pdfinfo.txt"
+if grep -Eiq 'There were undefined (references|citations)|Citation .* undefined|Reference .* undefined|Missing character:' "$STAGE/main.log"; then
+  echo "Unresolved references, citations or glyphs; refusing PDF promotion" >&2
   exit 1
 fi
-
-echo
-echo "PDF build files:"
-find "$OUT_DIR" -maxdepth 1 -type f | sort
+for f in "$STAGE"/main.* "$STAGE/pdfinfo.txt"; do
+  [ -f "$f" ] || continue
+  [ "$f" != "$STAGE/main.pdf" ] || continue
+  cp "$f" "$OUT_DIR/"
+done
+mv -f "$STAGE/main.pdf" "$OUT_DIR/main.pdf"
+echo "Verified fresh PDF: $OUT_DIR/main.pdf"
