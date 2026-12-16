@@ -82,6 +82,68 @@
         }
       },
       "note": "Head of PR 45 when the Dec 16, 2026 directive was issued. Recorded from the review on PR 45: reading and print PDFs 521 pages, EPUBCheck 0 errors, 0 warnings, 38 overfull boxes, 117 index headwords. Part I printed as a recovery record only; the full founding manuscript was not typeset."
+    },
+    {
+      "label": "second-genesis-part-i-db7f76c",
+      "commit": "db7f76c8e8222fb43019398a62e2fc2fa47092c4",
+      "branch": "aetherion/second-genesis-part-i",
+      "status": "unreleased-publication-candidate",
+      "ciRun": {
+        "workflow": "Aetherion Collected Edition Proof",
+        "runId": 49888915192,
+        "artifactId": 17042595904,
+        "artifactZipDigest": "sha256:120b3455b189c1a8c4301ea3f8f959cf6074edc68b00b4f4bf2af0ed633cab4d",
+        "toolchain": "XeTeX TeX Live 2023/Debian, pandoc 3.1.3",
+        "pdf": {
+          "sha256": "d15c5eeddc938f99972f8673a4859d551f2e50d37491490ac8c1377a7b5cc253",
+          "bytes": 3325819,
+          "pages": 631
+        },
+        "printPdf": {
+          "sha256": "6e0b75331a3bf550ec4a950bc1c1ee2bcbff50337b061c49681dfd78608d30e2",
+          "bytes": 3521839,
+          "pages": 631
+        },
+        "coverWrap": {
+          "sha256": "219c6e52f47030a086f4f6f382715dc5093b2a50acbbeb11950ab67055d26dad"
+        },
+        "epub": {
+          "sha256": "9e8358954c8d85bbf986475296ba8cbf9a3c4bc73ff383898b3371d12d416dae",
+          "bytes": 2538929
+        },
+        "html": {
+          "sha256": "c7b782b82720c1d126df217fd622f2212c79d33e9f6ba0aba23a2ae4875f441e",
+          "bytes": 5954599
+        },
+        "latexSource": {
+          "sha256": "7e57575f86bbf06f27be2b6e38889333bb4b945f3c8988d15215f2aa2a19e9c2",
+          "bytes": 3190394
+        },
+        "illustrationLibrary": {
+          "sha256": "c6b65490545177a2d706f068a960643281ccba66ada5b47a72227630cedb1776"
+        }
+      },
+      "part1": {
+        "included": true,
+        "pdfPages": [
+          19,
+          116
+        ],
+        "pageLabels": [
+          "7",
+          "104"
+        ],
+        "comparison": "PASS",
+        "originalCharacters": 138791,
+        "matchedCharacters": 138791
+      },
+      "layoutWarnings": {
+        "overfullHbox": 0,
+        "multiplyDefinedLabels": 0,
+        "undefinedReferences": 0,
+        "other": 0
+      },
+      "note": "First candidate with the founding manuscript typeset in full as Part I. Values read from the hosted run's log. Not released and not definitive: editorial acceptance, rights verification, publication identity, signing authority and independent final acceptance are open; part titles are provisional."
     }
   ]
 }
