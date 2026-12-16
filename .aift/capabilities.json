@@ -1,6 +1,6 @@
 {
   "repo": "booksmith-ai",
-  "path": "/data/data/com.termux/files/home/AIFT/booksmith-ai",
+  "path": "${AIFT_WORKSPACE}/booksmith-ai",
   "capabilities": [
     {
       "name": "status",

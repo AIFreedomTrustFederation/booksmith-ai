@@ -3,21 +3,101 @@
   "name": "booksmith-ai",
   "layer": "publishing",
   "role": "author-first writing, editing, publishing, and launch studio",
-  "workspacePath": "/data/data/com.termux/files/home/AIFT/booksmith-ai",
+  "workspacePath": "${AIFT_WORKSPACE}/booksmith-ai",
   "federation": {
     "workspace": "AIFT",
-    "controlPlane": "/data/data/com.termux/files/home/AIFT/aift-os.sh",
-    "manifest": "/data/data/com.termux/files/home/AIFT/manifests/workspace.json"
+    "controlPlane": "${AIFT_WORKSPACE}/aift-os.sh",
+    "manifest": "${AIFT_WORKSPACE}/manifests/workspace.json",
+    "workspaceDefault": "$HOME/AIFT"
   },
   "commands": {
     "status": "git status --short",
     "pull": "git pull --ff-only",
-    "verify": "npm run lint --if-present && npm run typecheck --if-present && npm run test --if-present && npm run build --if-present"
+    "verify": "npm run lint && npm run build && npm run validate:library"
   },
   "standards": {
     "localFirst": true,
     "inspectable": true,
     "sovereignByDefault": true,
     "aiBehindProviderInterfaces": true
+  },
+  "module": {
+    "id": "federation:module:aift.booksmith.studio",
+    "kind": "publishing-studio",
+    "revision": {
+      "binding": "exact-git-head",
+      "recordedBy": "AIFT-OS registry observed_head; acceptance receipts name the exact head they tested"
+    },
+    "provides": [
+      "federation:capability:aift.booksmith.library.registry",
+      "federation:capability:aift.booksmith.publishing-packet"
+    ],
+    "requires": [],
+    "dependencies": {
+      "native": [],
+      "external": [
+        {
+          "name": "npm registry",
+          "kind": "package-registry",
+          "purpose": "dependency install (lockfile pinned)",
+          "required": true
+        },
+        {
+          "name": "GitHub Actions",
+          "kind": "ci",
+          "purpose": "hosted verification; the same gates run locally",
+          "required": false
+        },
+        {
+          "name": "TeX distribution",
+          "kind": "toolchain",
+          "purpose": "PDF proofing (LaTeX workflows)",
+          "required": false
+        }
+      ]
+    },
+    "lifecycle": {
+      "install": "npm ci",
+      "lint": "npm run lint",
+      "build": "npm run build",
+      "validate": "npm run validate:library",
+      "verify": "npm run lint && npm run build && npm run validate:library"
+    },
+    "resources": {
+      "runtimes": [
+        {
+          "name": "node",
+          "version": ">=22"
+        }
+      ],
+      "network": "install-only",
+      "secrets": [],
+      "permissions": []
+    },
+    "offline": {
+      "operable": "full",
+      "detail": "Local-first by design; AI providers stay optional behind provider interfaces."
+    },
+    "recovery": {
+      "source": "Re-clone the default branch from GitHub or any federation git mirror; all source is in git.",
+      "verifyAfterRestore": "lifecycle.verify"
+    },
+    "acceptance": {
+      "gates": [
+        {
+          "id": "verify",
+          "command": "lifecycle.verify",
+          "kind": "executable"
+        }
+      ],
+      "ledger": "AIFT-OS:registry/acceptance-baseline.json",
+      "classification": [
+        "verified",
+        "partial",
+        "failed",
+        "unverified"
+      ]
+    },
+    "visibility": "public"
   }
 }
