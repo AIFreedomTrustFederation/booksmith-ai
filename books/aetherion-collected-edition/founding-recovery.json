@@ -42,5 +42,12 @@
     "Chapters 1-8",
     "References"
   ],
-  "publication": "Transcription is held box-local and is not committed. It enters the edition only after the founder confirms the manuscript text and the rights."
+  "publication": "The page-aligned transcription is committed at manuscript/founding/transcript.md (SHA-256 7278bdbfa58528d0a5de01a995a7bcf24f300dc1bb8d3c405e69887a0388fbd0) and extraction records show no material pypdf/PyMuPDF differences. It is included in the candidate pending founder confirmation of text and publication rights; it is not release-ready.",
+  "transcription": {
+    "path": "books/aetherion-collected-edition/manuscript/founding/transcript.md",
+    "sha256": "7278bdbfa58528d0a5de01a995a7bcf24f300dc1bb8d3c405e69887a0388fbd0",
+    "bytes": 171211,
+    "pages": 66,
+    "reviewRequired": []
+  }
 }

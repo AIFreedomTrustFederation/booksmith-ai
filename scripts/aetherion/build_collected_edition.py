@@ -13,8 +13,7 @@ cited machine-readable sources; only their arrangement is editorial.
 
 Usage: build_collected_edition.py [--verify-only] [--update-editorial-digests]
          [--founding-transcript PATH] [--epub OUT] [--html OUT] [--library DIR]
---founding-transcript is for box-local proofs only; it writes manuscript/local/,
-which is git-ignored and never committed. Part I stays withheld until the founder confirms the text and the rights.
+--founding-transcript is optional; when omitted the committed Part I transcription is used. BOX_LOCAL=1 marks a box-local proof, prefixes the artifact name with LOCAL-ONLY_, and uses the supplied transcript only.
 """
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -286,7 +285,7 @@ def bibliography_md(spec):
         if part.get('recovery'):
             rec = json.load(open(os.path.join(ROOT, part['recovery']), encoding='utf-8'))
             src = rec['source']
-            out.append('- Edwards, Zechariah Daniel (2024). *%s.* Unpublished manuscript, PDF, %d pages, %d bytes, SHA-256 %s. Recovered from the original file; the text is withheld pending founder confirmation.\n' % (rec['title'], src['pages'], src['bytes'], src['sha256']))
+            out.append('- Edwards, Zechariah Daniel (2024). *%s.* Unpublished manuscript, PDF, %d pages, %d bytes, SHA-256 %s. Recovered from the original file; the transcription is included in the candidate pending founder confirmation and is not release-ready.\n' % (rec['title'], src['pages'], src['bytes'], src['sha256']))
         for s in part['sources']:
             if s['status'] == 'new-editorial':
                 out.append('- *%s.* New editorial chapter, this edition (%s).\n' % (s['editorialTitle'], s['path']))
@@ -454,7 +453,7 @@ def toc_md(spec):
         out.append('## Part %s: %s' % (part['n'], part['title']))
         out.append('')
         if part.get('recovery'):
-            out.append('- **Founding manuscript:** recovered, verified, and pending founder confirmation (BT%sBT). The text is withheld from the repository build.' % part['recovery'])
+            out.append('- **Founding manuscript:** recovered, verified, and included in the candidate pending founder confirmation (BT%sBT); it is not release-ready.' % part['recovery'])
         for i, s in enumerate(part['sources'], 1):
             k = kind.get(s['status'], s['status'])
             if s['status'] == 'new-editorial':
@@ -473,7 +472,7 @@ def toc_md(spec):
     out += ['## Appendices', '', '- A. Illustrated Encyclopedia (entries reproduced verbatim from the Flight Paper Native table, the Living Spectrum tokens, the Tree of Emergence manifest and the library concept registry; the arrangement is editorial)',
             '- B. Federation Library Glossary (verbatim)', '- C. Publication Identity and Rights (ISBNative candidate journal and rights manifest), with the diagram "%s"' % spec['diagrams']['isbnative-hierarchy']['caption'],
             '- D. Source Bibliography', '- E. Register of Figures', '- F. Source and Provenance Register', '- Index', '',
-            '**Coverage:** %d verbatim source chapters and %d new editorial chapter(s), plus the Part I founding manuscript, which is withheld pending confirmation.' % (tv, te), '']
+            '**Coverage:** %d verbatim source chapters and %d new editorial chapter(s), plus the Part I founding manuscript, included in the candidate pending founder confirmation.' % (tv, te), '']
     return '\n'.join(out).replace('BT', '`')
 
 def constrain_tables():
@@ -489,7 +488,7 @@ def founding_provenance(box_local=False):
         return ('\\begin{provenance}\\textbf{Recovered founding manuscript.} Page-aligned transcription recovered from the original PDF; '
                 'pending founder confirmation of text and rights.\\end{provenance}\n')
     d = json.load(open(p, encoding='utf-8'))
-    label = 'Recovered founding manuscript (box-local proof only).'
+    label = 'Recovered founding manuscript (committed transcription).' if not box_local else 'Recovered founding manuscript (box-local proof only).'
     return ('\\begin{provenance}\\textbf{%s} Transcribed page by page from the original PDF, SHA-256 %s, %d pages; '
             'transcription SHA-256 %s. Pending founder confirmation of text and publication rights.\\end{provenance}\n') % (
         label, d['source']['sha256'], d['source']['pages'], d['transcription']['sha256'])
@@ -502,6 +501,10 @@ def main():
     ap.add_argument('--founding-transcript')
     ap.add_argument('--epub'); ap.add_argument('--html'); ap.add_argument('--library')
     a = ap.parse_args()
+    committed_transcript = os.path.join(BOOK, 'manuscript/founding/transcript.md')
+    if (not a.founding_transcript and os.path.exists(committed_transcript)
+            and os.environ.get('AETHERION_BOX_LOCAL') != '1'):
+        a.founding_transcript = committed_transcript
     spec = json.load(open(PARTS, encoding='utf-8'))
     if a.update_editorial_digests:
         update_editorial_digests(spec); print('updated new-editorial digests'); return
