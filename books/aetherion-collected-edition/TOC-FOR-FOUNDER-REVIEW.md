@@ -13,8 +13,8 @@ To re-map the edition, edit `parts[].title`, the order of `parts[]` and `parts[]
 
 ## Part I: The Founding Vision
 
-- **Founding manuscript:** recovered, verified, and pending founder confirmation (`books/aetherion-collected-edition/founding-recovery.json`). The text is withheld from the repository build.
-- *Coverage gap.* The founding manuscript "A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality: The Intelligent Expansion of Sovereignty Facilitated by AI Freedom Trust" (Edwards, 2024) was recovered from its original PDF in the founder's Google Drive (573,585 bytes, 66 pages, SHA-256 1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae) and transcribed page by page from the PDF text layer, with an independent OCR cross-check (98.8 percent word agreement) and visual comparison. The transcription awaits founder confirmation of the text and of publication rights, so it is not reproduced in this repository build. Method and statistics: books/aetherion-collected-edition/founding-recovery.json.
+- **Founding manuscript:** recovered, verified, and pending founder confirmation (`books/aetherion-collected-edition/founding-recovery.json`). The text is preserved in the repository but withheld from the printed candidate pending founder confirmation.
+- *Recovery note.* The founding manuscript "A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality: The Intelligent Expansion of Sovereignty Facilitated by AI Freedom Trust" (Edwards, 2024) was recovered from its original PDF in the founder's Google Drive (573,585 bytes, 66 pages, SHA-256 1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae) and transcribed page by page from the PDF text layer, with an independent OCR cross-check (98.8 percent word agreement) and visual comparison. The transcription awaits founder confirmation of the text and of publication rights, so it is preserved in the repository but withheld from the printed candidate pending founder confirmation. Method and statistics: books/aetherion-collected-edition/founding-recovery.json.
 
 ## Part II: Genesis
 
@@ -99,4 +99,4 @@ To re-map the edition, edit `parts[].title`, the order of `parts[]` and `parts[]
 - F. Source and Provenance Register
 - Index
 
-**Coverage:** 32 verbatim source chapters and 1 new editorial chapter(s), plus the Part I founding manuscript, which is withheld pending confirmation.
+**Coverage:** 32 verbatim source chapters and 1 new editorial chapter(s), plus the Part I founding manuscript, preserved in the repository but withheld from the printed candidate pending confirmation.

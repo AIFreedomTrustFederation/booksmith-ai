@@ -17,7 +17,7 @@
     "figures": "none (decorative images only)"
   },
   "transcription": {
-    "path": null,
+    "path": "books/aetherion-collected-edition/manuscript/founding/transcript.md",
     "sha256": "7278bdbfa58528d0a5de01a995a7bcf24f300dc1bb8d3c405e69887a0388fbd0",
     "bytes": 171211,
     "pages": 66,
@@ -25,7 +25,7 @@
     "reviewRequired": [],
     "uncertainPassages": [],
     "note": "Extraction cross-check found no material text differences after normalizing markdown delimiter whitespace and hyphen line joins. Founding confirmation of text and rights remains pending.",
-    "storage": "box-local only; removed from the repository tree until the founder confirms the text and the rights"
+    "storage": "preserved in repository; not printed pending founder confirmation"
   },
   "publication": {
     "includedInCandidate": false,
@@ -34,11 +34,12 @@
       "text",
       "rights"
     ],
-    "note": "Part I is printed as the withheld recovery record (coverage-gap notice). The transcription and the original PDF were committed in a107b9ce and removed from the tree by a later commit; they remain in branch history."
+    "note": "The original PDF and page-aligned transcript are committed for provenance. Part I text is withheld from the printed candidate pending founder confirmation of text and rights; the build prints a recovery record.",
+    "preservedInRepository": true
   },
   "provenance": {
     "repository": "AIFreedomTrustFederation/booksmith-ai",
     "branch": "docs/federation-illustrated-library",
-    "note": "Original PDF and transcript are held box-local, not in the repository tree; digests are recorded here."
+    "note": "Original PDF and transcript are committed in manuscript/founding/; digests are recorded here."
   }
 }

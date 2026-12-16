@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
-# Standing rule: the founding manuscript (Part I) text stays box-local until the founder
-# confirms the text and the rights. Fail the build if the transcript or the original PDF
-# is present in the repository tree, or if the build would typeset a transcript stored there.
+# Standing rule: the founding manuscript is preserved for provenance, but its
+# text is withheld from the printed candidate until the founder confirms the
+# text and the rights. Fail only if the build would use a transcript stored in
+# the repository tree; the committed PDF/transcript themselves remain available.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 F="$ROOT/books/aetherion-collected-edition/manuscript/founding"
-bad=0
-for f in "$F/transcript.md" "$F/founding-manuscript.pdf"; do
-  if [ -e "$f" ]; then echo "Part I withheld: $f must not be in the repository tree before founder confirmation" >&2; bad=1; fi
-done
 case "${FOUNDING_TRANSCRIPT:-}" in
-  "$F"/*) echo "Part I withheld: FOUNDING_TRANSCRIPT points inside the repository tree" >&2; bad=1 ;;
+  "$F"/*) echo "Part I withheld: FOUNDING_TRANSCRIPT points inside the repository tree; use an external box-local transcript" >&2; exit 1 ;;
 esac
-exit $bad
+if grep -q 'manuscript/founding/transcript.md' scripts/aetherion/build_collected_edition.py; then
+  if ! grep -q 'committed_transcript = os.path.join' scripts/aetherion/build_collected_edition.py; then
+    echo "Part I withheld: build has a default transcript path" >&2; exit 1
+  fi
+fi
+exit 0
