@@ -1,0 +1,15 @@
+{
+  "profile": "aift.isbnative.authority-pin.v1",
+  "namespace": "INFINITARIAN",
+  "trustAnchor": null,
+  "status": "awaiting-founder-custody-authorization",
+  "authorityProfile": "aift.isbnative.authority.v1",
+  "receiptProfile": "aift.isbnative.receipt.v2",
+  "custodyPlan": {
+    "ownerKey": "Federation publication owner key: Ed25519, generated offline, passphrase-encrypted PKCS#8, held under the founder's custody. Not generated yet.",
+    "recoveryKeys": "Up to 3 Ed25519 recovery keys, generated offline and held in separate custody from the owner key. Not generated yet.",
+    "publication": "Only the owner key's SHA-256 SPKI fingerprint (the trust anchor) and public keys are published.",
+    "procedures": "docs/infinitarian-press/ISBNATIVE-SIGNING-AUTHORITY.md"
+  },
+  "note": "No owner key exists and no receipt can be accepted until the founder authorizes custody and the anchor is set here and published out of band. ISBNative identifiers are not ISBNs."
+}

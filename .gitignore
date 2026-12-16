@@ -78,3 +78,8 @@ yarn-error.log*
 
 __pycache__/
 *.pyc
+
+# ISBNative signing keys: never commit private keys (see docs/infinitarian-press/ISBNATIVE-SIGNING-AUTHORITY.md)
+*.key
+*DISPOSABLE-TEST-ONLY*
+isbnative-*.key
