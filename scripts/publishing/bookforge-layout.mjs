@@ -11,6 +11,16 @@ import path from 'node:path';
 
 const TABLE_OPEN = /\\begin\{longtable\}(\[[^\]]*\])?\{((?:[^{}]|\{[^{}]*\})*)\}/g;
 const COLUMN = /[lcrXpb]/g;
+const PICTOGRAPHS = [
+  ['🛠', '[tool]'], ['✅', '[ok]'], ['❌', '[fail]'], ['⬜', '[todo]'],
+  ['📜', '[document]'], ['🧾', '[receipt]'], ['🟡', '[pending]'],
+];
+
+export function sanitizePictographs(text) {
+  let out = String(text);
+  for (const [glyph, label] of PICTOGRAPHS) out = out.split(glyph).join(label);
+  return out.replace(/\uFE0F/g, '').replace(/\u200D/g, '');
+}
 
 const WIDTH_SETS = {
   1: [1],
@@ -44,7 +54,7 @@ export function constrainedColumnSpec(spec) {
 }
 
 export function constrainLatexTables(latex) {
-  return latex.replace(TABLE_OPEN, (match, position, spec) => {
+  return sanitizePictographs(latex).replace(TABLE_OPEN, (match, position, spec) => {
     const next = constrainedColumnSpec(spec);
     return `\\begin{longtable}${position || ''}{${next}}`;
   });

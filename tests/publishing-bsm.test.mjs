@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-import { constrainLatexTables, auditLatexTables } from '../scripts/publishing/bookforge-layout.mjs';
+import { constrainLatexTables, auditLatexTables, sanitizePictographs } from '../scripts/publishing/bookforge-layout.mjs';
 import { buildRegistry } from '../scripts/publishing/manuscript-registry.mjs';
 import { compareFidelity } from '../scripts/publishing/fidelity-engine.mjs';
 import { evaluateRights } from '../scripts/publishing/rights-registry.mjs';
@@ -37,6 +37,11 @@ f&g&h&i\\
   const audit = auditLatexTables(out);
   assert.equal(audit.unrestricted, 0);
   assert.equal(audit.total, 3);
+});
+
+test('layout: pictographs are replaced with stable ASCII labels before TeX', () => {
+  assert.equal(sanitizePictographs('🛠 ✅ ❌ ⬜ 📜 🧾 🟡\uFE0F\u200D'), '[tool] [ok] [fail] [todo] [document] [receipt] [pending]');
+  assert.equal(constrainLatexTables('\\begin{longtable}{@{}ll@{}}\n🛠&✅\\\\\\end{longtable}\n').includes('[tool]'), true);
 });
 
 test('layout: --check fails on an unrestricted table and passes after constraining', () => {
