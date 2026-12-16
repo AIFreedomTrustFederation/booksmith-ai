@@ -10,7 +10,7 @@ Editorial work is limited to these tasks:
 
 All other text is reproduced verbatim from the repository revision recorded at the head of each chapter. Where a part has no admitted source, or covers its subject only partially, the gap is stated rather than filled.
 
-**Part I** is reserved for the founding manuscript, *A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality* (2024). It has been recovered from its original PDF and verified against an independent OCR reading. Its text is published only after the founder confirms the text and the rights.
+**Part I** is reserved for the founding manuscript, *A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality* (2024). It has been recovered from its original PDF and verified against an independent OCR reading. On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository. Whether the Part I text is typeset in the printed edition has not been decided.
 
 The other parts include material with a qualified status:
 

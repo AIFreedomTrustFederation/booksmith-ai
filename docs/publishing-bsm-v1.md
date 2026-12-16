@@ -19,7 +19,7 @@ Status: implementation increment on `docs/federation-illustrated-library`. This 
 
 ## Build change
 
-`scripts/aetherion/build_collected_edition.py` now calls `constrain_tables()` after generating LaTeX. `scripts/aetherion/build-collected-edition.sh` includes Part I only when `FOUNDING_TRANSCRIPT` points to a box-local transcription; the repository build prints the withheld Part I recovery record.
+`scripts/aetherion/build_collected_edition.py` now calls `constrain_tables()` after generating LaTeX. `scripts/aetherion/build-collected-edition.sh` includes Part I only when `FOUNDING_TRANSCRIPT` points to a box-local transcription; the repository build prints the Part I recovery record. The founding PDF and transcript stay in the repository under the founder's Dec 15, 2026 authorization.
 
 The generated `manuscript/generated/*.tex` files in this increment have been constrained in place. A fresh build regenerates them and re-runs the constraint, so unrestricted `l/c/r` longtable columns cannot silently reappear.
 
@@ -31,7 +31,7 @@ Part VIII now carries exact-revision implementation evidence for Monolithic0de/U
 - Page-aligned transcript: held box-local, not in the repository tree (SHA-256 `7278bdbf…88fbd0`; 171,211 bytes).
 - Extraction record: `manuscript/founding/founding-extraction.json` — pypdf primary, pdfminer/PyMuPDF cross-check, 0 review pages after normalizing markdown delimiter whitespace and hyphen line joins.
 - Record: `founding.json` and `founding-recovery.json`.
-- Status: recovered and verified, **pending founder confirmation of text and publication rights**. The transcript and original PDF stay box-local and Part I prints the withheld recovery record until then. They were committed in a107b9ce and removed from the tree later; they remain in branch history.
+- Status: recovered and verified. On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository (`books/aetherion-collected-edition/PART-I-AUTHORIZATION.md`). Whether the Part I text is typeset in the printed edition has not been decided; the default build prints the Part I recovery record.
 
 ## Tests
 

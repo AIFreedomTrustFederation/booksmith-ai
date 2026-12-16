@@ -1,7 +1,7 @@
 {
   "schema": "aift.booksmith.manuscript-recovery.v1",
   "title": "A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality (founding manuscript)",
-  "status": "recovered-verified-pending-founder-confirmation",
+  "status": "recovered-verified-publication-authorized",
   "source": {
     "connector": "Google Drive (founder's Drive, authorized connector)",
     "driveFileId": "1pF4mCqypCc73kRfMasAMJQj7BJXo00vS",
@@ -42,5 +42,5 @@
     "Chapters 1-8",
     "References"
   ],
-  "publication": "The original PDF and page-aligned transcription are preserved in manuscript/founding/ for provenance. Part I is withheld from the printed candidate pending founder confirmation of the manuscript text and rights."
+  "publication": "The original PDF and page-aligned transcription are preserved in manuscript/founding/. On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository. Whether the Part I text is typeset in the printed edition has not been decided; this candidate prints the Part I recovery record."
 }
