@@ -1,5 +1,5 @@
 \#!/usr/bin/env bash
-set -Eeuo pipefail
+set -Eeuo \seqsplit{pipefail}
 
 cd \textasciitilde/AIFT/AIFT-OS\index{AIFT-OS}
 
@@ -7,14 +7,14 @@ STAMP="\((date -u +%Y%m%dT%H%M%SZ)"
 BIN="bin/aiftd"
 REPORT="reports/event-bus-\)STAMP.md"
 
-mkdir -p internal/eventbus docs tests schemas reports registry var/events \seqsplit{AI-Code-Training/scripts/phase-scripts} bin
+mkdir -p \seqsplit{internal/eventbus} docs tests schemas reports \seqsplit{registry} \seqsplit{var/events} \seqsplit{AI-Code-Training/scripts/phase-scripts} bin
 
 echo "== AIFT Event Bus =="
 
 TMP\_GO="\$(mktemp)"
 
 cat \textgreater{} "\$TMP\_GO" \textless\textless\textquotesingle GO\textquotesingle{}
-package eventbus
+package \seqsplit{eventbus}
 
 import (
 "bufio"
@@ -38,20 +38,20 @@ Source string \texttt{json:"source"}
 Message string \texttt{json:"message"}
 Status string \texttt{json:"status"}
 Payload map{[}string{]}string \texttt{json:"payload"}
-Evidence {[}{]}Evidence \texttt{json:"evidence"}
-GeneratedAt string \texttt{json:"generatedAt"}
+\seqsplit{Evidence} {[}{]}Evidence \texttt{json:"evidence"}
+\seqsplit{GeneratedAt} string \texttt{json:"generatedAt"}
 \}
 
-type Evidence struct \{
+type \seqsplit{Evidence} struct \{
 Kind string \texttt{json:"kind"}
 Path string \texttt{json:"path"}
-Description string \texttt{json:"description"}
-ObservedAt string \texttt{json:"observedAt"}
+\seqsplit{Description} string \texttt{json:"description"}
+\seqsplit{ObservedAt} string \texttt{json:"observedAt"}
 \}
 
 type Summary struct \{
-SchemaVersion string \texttt{json:"schemaVersion"}
-GeneratedAt string \texttt{json:"generatedAt"}
+\seqsplit{SchemaVersion} string \texttt{json:"schemaVersion"}
+\seqsplit{GeneratedAt} string \texttt{json:"generatedAt"}
 LogPath string \texttt{json:"logPath"}
 Count int \texttt{json:"count"}
 Topics {[}{]}string \texttt{json:"topics"}
@@ -79,18 +79,18 @@ Schema: "aift.event.v1",
 Topic: topic,
 Kind: kind,
 Source: source,
-Message: message,
+\seqsplit{Message:} message,
 Status: "detected",
-Payload: payload,
-Evidence: {[}{]}Evidence\{
+\seqsplit{Payload:} payload,
+\seqsplit{Evidence:} {[}{]}Evidence\{
 \{
 Kind: "command",
-Path: "aiftd event-bus publish",
-Description: "Event was published through the local AIFT event bus command.",
-ObservedAt: now,
+Path: "aiftd \seqsplit{event-bus} publish",
+\seqsplit{Description:} "Event was \seqsplit{published} through the local AIFT event bus command.",
+\seqsplit{ObservedAt:} now,
 \},
 \},
-GeneratedAt: now,
+\seqsplit{GeneratedAt:} now,
 \}
 
 return appendEvent(cfg, event)
@@ -116,8 +116,8 @@ return err
 \}
 
 for \_, event := range events \{
-if topic != "" \&\& event.Topic != topic \{
-continue
+if topic != "" \&\& \seqsplit{event.Topic} != topic \{
+\seqsplit{continue}
 \}
 data, err := json.MarshalIndent(event, "", " ")
 if err != nil \{
@@ -154,21 +154,21 @@ return Summary\{\}, err
 topics := map{[}string{]}bool\{\}
 sources := map{[}string{]}bool\{\}
 for \_, event := range events \{
-if event.Topic != "" \{
+if \seqsplit{event.Topic} != "" \{
 topics{[}event.Topic{]} = true
 \}
-if event.Source != "" \{
+if \seqsplit{event.Source} != "" \{
 sources{[}event.Source{]} = true
 \}
 \}
 
 return Summary\{
-SchemaVersion: "aift.eventbus.summary.v1",
-GeneratedAt: time.Now().UTC().Format(time.RFC3339),
-LogPath: logPath(cfg),
+\seqsplit{SchemaVersion:} "aift.eventbus.summary.v1",
+\seqsplit{GeneratedAt:} time.Now().UTC().Format(time.RFC3339),
+\seqsplit{LogPath:} logPath(cfg),
 Count: len(events),
 Topics: sortedKeys(topics),
-Sources: sortedKeys(sources),
+\seqsplit{Sources:} sortedKeys(sources),
 \}, nil
 \}
 
@@ -187,12 +187,12 @@ out := {[}{]}Event\{\}
 scanner := bufio.NewScanner(file)
 scanner.Buffer(make({[}{]}byte, 0, 64\emph{1024), 8}1024*1024)
 
-lineNumber := 0
+\seqsplit{lineNumber} := 0
 for scanner.Scan() \{
-lineNumber++
+\seqsplit{lineNumber++}
 line := strings.TrimSpace(scanner.Text())
 if line == "" \{
-continue
+\seqsplit{continue}
 \}
 
 var event Event
@@ -220,13 +220,13 @@ if err != nil \{
 return err
 \}
 
-var b strings.Builder
+var b \seqsplit{strings.Builder}
 b.WriteString("\# AIFT Event Bus\textbackslash n\textbackslash n")
-b.WriteString("The event bus is append-only runtime state. It records observed actions without treating them as source truth.\textbackslash n\textbackslash n")
+b.WriteString("The event bus is \seqsplit{append-only} runtime state. It records \seqsplit{observed} actions without \seqsplit{treating} them as source truth.\textbackslash n\textbackslash n")
 b.WriteString("\#\# Summary\textbackslash n\textbackslash n")
 b.WriteString(fmt.Sprintf("- Events: \%d\textbackslash n", summary.Count))
 b.WriteString(fmt.Sprintf("- Topics: \%s\textbackslash n", strings.Join(summary.Topics, ", ")))
-b.WriteString(fmt.Sprintf("- Sources: \%s\textbackslash n", strings.Join(summary.Sources, ", ")))
+b.WriteString(fmt.Sprintf("- \seqsplit{Sources:} \%s\textbackslash n", strings.Join(summary.Sources, ", ")))
 b.WriteString(fmt.Sprintf("- Log: \texttt{\%s}\textbackslash n\textbackslash n", summary.LogPath))
 
 b.WriteString("\#\# Events\textbackslash n\textbackslash n")
@@ -275,7 +275,7 @@ return filepath.Join(cfg.OSHome, "var", "events", "event-bus.jsonl")
 func eventID(now string, source string, topic string) string \{
 raw := now + "." + source + "." + topic
 raw = strings.ToLower(raw)
-replacer := strings.NewReplacer(":", "-", "/", ".", " ", "-", "\_", "-", "+", "-", "z", "z")
+\seqsplit{replacer} := strings.NewReplacer(":", "-", "/", ".", " ", "-", "\_", "-", "+", "-", "z", "z")
 raw = replacer.Replace(raw)
 raw = strings.Trim(raw, ".-")
 if len(raw) \textgreater{} 96 \{
@@ -300,7 +300,7 @@ return value
 \}
 GO
 
-echo "== Validate generated Go before installing =="
+echo "== \seqsplit{Validate} \seqsplit{generated} Go before \seqsplit{installing} =="
 gofmt -w "\(TMP_GO"
 cp "\)TMP\_GO" \seqsplit{internal/eventbus/eventbus.go}
 rm -f "\$TMP\_GO"
@@ -319,9 +319,9 @@ if marker not in s:
 marker = \textquotesingle"github.com/AIFreedomTrustFederation/AIFT-OS/internal/config"\textquotesingle{}
 s = s.replace(marker, marker + "\textbackslash n\textbackslash t" + imp, 1)
 
-help\_line = \textquotesingle fmt.Println(" event-bus publish\textbar list\textbar replay\textbar report")\textquotesingle{}
-if help\_line not in s:
-marker = \textquotesingle fmt.Println(" discovery scan\textbar list\textbar object\textbar report")\textquotesingle{}
+\seqsplit{help\_line} = \textquotesingle fmt.Println(" \seqsplit{event-bus} publish\textbar list\textbar replay\textbar report")\textquotesingle{}
+if \seqsplit{help\_line} not in s:
+marker = \textquotesingle fmt.Println(" \seqsplit{discovery} scan\textbar list\textbar object\textbar report")\textquotesingle{}
 if marker in s:
 s = s.replace(marker, marker + "\textbackslash n\textbackslash t" + help\_line, 1)
 
@@ -334,7 +334,7 @@ s = s.replace(marker, \textquotesingle case "event-bus":\textbackslash n\textbac
 if \textquotesingle func runEventBus(\textquotesingle{} not in s:
 marker = \textquotesingle func verify(cfg config.Config) error \{\textquotesingle{}
 if marker not in s:
-raise SystemExit("missing verify function marker")
+raise SystemExit("missing verify \seqsplit{function} marker")
 block = r\textquotesingle\textquotesingle\textquotesingle{}
 func runEventBus(cfg config.Config, args {[}{]}string) error \{
 if len(args) == 0 \textbar\textbar{} args{[}0{]} == "list" \{
@@ -344,7 +344,7 @@ return eventbus.List(cfg)
 switch args{[}0{]} \{
 case "publish":
 if len(args) \textless{} 3 \{
-return fmt.Errorf("usage: aift event-bus publish {[}key=value...{]}")
+return fmt.Errorf("usage: aift \seqsplit{event-bus} publish {[}key=value...{]}")
 \}
 payload := map{[}string{]}string\{\}
 for \_, item := range args{[}3:{]} \{
@@ -364,8 +364,8 @@ topic = args{[}1{]}
 return eventbus.Replay(cfg, topic)
 case "report":
 return eventbus.Report(cfg)
-default:
-return fmt.Errorf("usage: aift event-bus publish\textbar list\textbar replay\textbar report")
+\seqsplit{default:}
+return fmt.Errorf("usage: aift \seqsplit{event-bus} publish\textbar list\textbar replay\textbar report")
 \}
 \}
 
@@ -384,28 +384,28 @@ cat \textgreater{} \seqsplit{tests/event-bus-smoke.sh} \textless\textless\textqu
 set -eu
 
 go test ./...
-go build -o bin/aiftd ./cmd/aift
+go build -o \seqsplit{bin/aiftd} \seqsplit{./cmd/aift}
 
-bin/aiftd event-bus publish system.test "event bus smoke" source=smoke \textgreater/dev/null
-bin/aiftd event-bus list \textgreater/dev/null
-bin/aiftd event-bus replay system.test \textgreater/dev/null
-bin/aiftd event-bus report \textgreater/dev/null
+\seqsplit{bin/aiftd} \seqsplit{event-bus} publish \seqsplit{system.test} "event bus smoke" \seqsplit{source=smoke} \textgreater/dev/null
+\seqsplit{bin/aiftd} \seqsplit{event-bus} list \textgreater/dev/null
+\seqsplit{bin/aiftd} \seqsplit{event-bus} replay \seqsplit{system.test} \textgreater/dev/null
+\seqsplit{bin/aiftd} \seqsplit{event-bus} report \textgreater/dev/null
 
 test -f \seqsplit{var/events/event-bus.jsonl}
-test -f reports/event-bus.md
+test -f \seqsplit{reports/event-bus.md}
 
 echo "OK: event bus smoke passed"
 SH
 chmod +x \seqsplit{tests/event-bus-smoke.sh}
 
-cat \textgreater{} docs/EVENT-BUS.md \textless\textless\textquotesingle DOC\textquotesingle{}
+cat \textgreater{} \seqsplit{docs/EVENT-BUS.md} \textless\textless\textquotesingle DOC\textquotesingle{}
 
 \hypertarget{aift-event-bus}{%
 \section{AIFT Event Bus}\label{aift-event-bus}}
 
-The Event Bus is the nervous system of AIFT-OS.\index{AIFT-OS}
+The Event Bus is the nervous system of \seqsplit{AIFT-OS.}\index{AIFT-OS}
 
-It records meaningful operating-system activity as append-only runtime evidence.
+It records \seqsplit{meaningful} \seqsplit{operating-system} \seqsplit{activity} as \seqsplit{append-only} runtime \seqsplit{evidence.}
 
 \hypertarget{principles}{%
 \subsection{Principles}\label{principles}}
@@ -415,13 +415,13 @@ It records meaningful operating-system activity as append-only runtime evidence.
 \item
   Events are runtime state, not source truth.
 \item
-  Events should be append-only.
+  Events should be \seqsplit{append-only.}
 \item
   Events should support replay.
 \item
-  Events should be generated from observable actions.
+  Events should be \seqsplit{generated} from \seqsplit{observable} \seqsplit{actions.}
 \item
-  Events should not pretend a capability is active unless validation proves it.
+  Events should not pretend a \seqsplit{capability} is active unless \seqsplit{validation} proves it.
 \end{itemize}
 
 \hypertarget{commands}{%
@@ -450,7 +450,7 @@ It records meaningful operating-system activity as append-only runtime evidence.
   \texttt{reports/event-bus.md}
 \end{itemize}
 
-These are intentionally ignored generated runtime artifacts.
+These are \seqsplit{intentionally} ignored \seqsplit{generated} runtime \seqsplit{artifacts.}
 DOC
 
 cat \textgreater{} \seqsplit{schemas/event-bus.schema.json} \textless\textless\textquotesingle JSON\textquotesingle{}
@@ -478,7 +478,7 @@ cat \textgreater{} \seqsplit{schemas/event-bus.schema.json} \textless\textless\t
 JSON
 
 echo "== Verify =="
-gofmt -w \seqsplit{internal/eventbus/eventbus.go} cmd/aift/main.go
+gofmt -w \seqsplit{internal/eventbus/eventbus.go} \seqsplit{cmd/aift/main.go}
 go test ./...
 go build -o "\(BIN" ./cmd/aift
 chmod +x "\)BIN"
@@ -489,7 +489,7 @@ cat \textgreater{} "\$REPORT" \textless\textless EOF
 \hypertarget{event-bus-implementation-report}{%
 \section{Event Bus Implementation Report}\label{event-bus-implementation-report}}
 
-Generated: \$STAMP
+\seqsplit{Generated:} \$STAMP
 
 Passed:
 
@@ -500,19 +500,19 @@ Passed:
 \item
   go test ./...
 \item
-  go build ./cmd/aift
+  go build \seqsplit{./cmd/aift}
 \item
   \seqsplit{tests/event-bus-smoke.sh}
 \end{itemize}
 
-Generated runtime artifacts are intentionally ignored:
+\seqsplit{Generated} runtime \seqsplit{artifacts} are \seqsplit{intentionally} \seqsplit{ignored:}
 
 \begin{itemize}
 \tightlist
 \item
   \seqsplit{var/events/event-bus.jsonl}
 \item
-  reports/event-bus.md
+  \seqsplit{reports/event-bus.md}
   EOF
 \end{itemize}
 
@@ -521,14 +521,14 @@ cp "\$0" \seqsplit{AI-Code-Training/scripts/phase-scripts/phase20-event-bus.sh} 
 echo "== Stage source files only =="
 git add\\
 \seqsplit{internal/eventbus/eventbus.go}\\
-cmd/aift/main.go\\
+\seqsplit{cmd/aift/main.go}\\
 \seqsplit{tests/event-bus-smoke.sh}\\
-docs/EVENT-BUS.md\\
+\seqsplit{docs/EVENT-BUS.md}\\
 \seqsplit{schemas/event-bus.schema.json}\\
 \seqsplit{AI-Code-Training/scripts/phase-scripts/phase20-event-bus.sh}
 
 echo "== Commit and push =="
-if git diff -\/-cached -\/-quiet; then
+if git diff \seqsplit{--cached} -\/-quiet; then
 echo "Nothing staged."
 else
 git commit -m "Implement event bus foundation"

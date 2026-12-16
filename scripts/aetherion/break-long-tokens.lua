@@ -20,3 +20,6 @@ function Str(el)
   end
   return nil
 end
+
+-- Skip headings: seqsplit is fragile inside sectioning commands and PDF bookmarks.
+return { { traverse = 'topdown', Header = function(el) return el, false end, Str = Str } }
