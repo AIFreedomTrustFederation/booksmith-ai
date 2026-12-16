@@ -1,44 +1,44 @@
 \#!/data/data/com.termux/files/usr/bin/bash
-set -euo \seqsplit{pipefail}
+set -euo pipefail
 
-echo "[tool] \seqsplit{AIFT-Forge}\index{AIFT-Forge} Phase 10: Tool \seqsplit{Execution} and \seqsplit{Permission} System"
+echo "[tool] AIFT-Forge\index{AIFT-Forge} Phase 10: Tool Execution and Permission System"
 
 mkdir -p \seqsplit{packages/forge-core/src/tools}
 mkdir -p \seqsplit{packages/forge-core/src/commands}
 mkdir -p docs
 mkdir -p scripts
-mkdir -p \seqsplit{.forge/tools/runs}
-mkdir -p \seqsplit{.forge/tools/approvals}
-mkdir -p \seqsplit{.forge/tools/policies}
+mkdir -p .forge/tools/runs
+mkdir -p .forge/tools/approvals
+mkdir -p .forge/tools/policies
 
 cat \textgreater{} \seqsplit{packages/forge-core/src/tools/store.mjs} \textless\textless\textquotesingle JS\textquotesingle{}
-import \{ existsSync, mkdirSync, readdirSync, readFileSync, \seqsplit{writeFileSync} \} from "node:fs";
+import \{ existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync \} from "node:fs";
 import \{ join \} from "node:path";
 
-export \seqsplit{function} toolsDir(paths) \{
+export function toolsDir(paths) \{
 return join(paths.repoRoot, ".forge", "tools");
 \}
 
-export \seqsplit{function} toolRunsDir(paths) \{
+export function toolRunsDir(paths) \{
 return join(toolsDir(paths), "runs");
 \}
 
-export \seqsplit{function} approvalsDir(paths) \{
+export function approvalsDir(paths) \{
 return join(toolsDir(paths), "approvals");
 \}
 
-export \seqsplit{function} policiesDir(paths) \{
+export function policiesDir(paths) \{
 return join(toolsDir(paths), "policies");
 \}
 
-export \seqsplit{function} ensureToolStore(paths) \{
-mkdirSync(toolsDir(paths), \{ \seqsplit{recursive:} true \});
-mkdirSync(toolRunsDir(paths), \{ \seqsplit{recursive:} true \});
-mkdirSync(approvalsDir(paths), \{ \seqsplit{recursive:} true \});
-mkdirSync(policiesDir(paths), \{ \seqsplit{recursive:} true \});
+export function ensureToolStore(paths) \{
+mkdirSync(toolsDir(paths), \{ recursive: true \});
+mkdirSync(toolRunsDir(paths), \{ recursive: true \});
+mkdirSync(approvalsDir(paths), \{ recursive: true \});
+mkdirSync(policiesDir(paths), \{ recursive: true \});
 \}
 
-export \seqsplit{function} normalizeId(id) \{
+export function normalizeId(id) \{
 return String(id)
 .trim()
 .toLowerCase()
@@ -46,37 +46,37 @@ return String(id)
 .replace(/\^{}-+\textbar-+\$/g, "");
 \}
 
-export \seqsplit{function} readJson(file) \{
+export function readJson(file) \{
 return JSON.parse(readFileSync(file, "utf8"));
 \}
 
-export \seqsplit{function} writeJson(file, value) \{
+export function writeJson(file, value) \{
 writeFileSync(file, JSON.stringify(value, null, 2) + "\textbackslash n");
 \}
 
-export \seqsplit{function} toolRunFile(paths, id) \{
+export function toolRunFile(paths, id) \{
 return join(toolRunsDir(paths), \texttt{\$\{normalizeId(id)\}.json});
 \}
 
-export \seqsplit{function} approvalFile(paths, id) \{
+export function approvalFile(paths, id) \{
 return join(approvalsDir(paths), \texttt{\$\{normalizeId(id)\}.json});
 \}
 
-export \seqsplit{function} policyFile(paths, id = "default") \{
+export function policyFile(paths, id = "default") \{
 return join(policiesDir(paths), \texttt{\$\{normalizeId(id)\}.json});
 \}
 
-export \seqsplit{function} defaultToolPolicy() \{
+export function defaultToolPolicy() \{
 return \{
 schema: "aift.forge.tool-policy.v1",
 id: "default",
 mode: "local-first",
-\seqsplit{network:} "local-only",
-\seqsplit{defaultDecision:} "deny",
-\seqsplit{allowReadOnlyTools:} true,
+network: "local-only",
+defaultDecision: "deny",
+allowReadOnlyTools: true,
 \seqsplit{requireApprovalForWrite:} true,
 \seqsplit{requireApprovalForShell:} true,
-\seqsplit{allowedTools:} {[}
+allowedTools: {[}
 "repo.status",
 "repo.files",
 "repo.read",
@@ -86,18 +86,18 @@ mode: "local-first",
 "knowledge.search",
 "knowledge.status"
 {]},
-\seqsplit{deniedTools:} {[}
+deniedTools: {[}
 "shell.exec",
 "git.commit",
 "git.push",
 "file.write"
 {]},
-\seqsplit{createdAt:} new Date().toISOString(),
-\seqsplit{updatedAt:} new Date().toISOString()
+createdAt: new Date().toISOString(),
+updatedAt: new Date().toISOString()
 \};
 \}
 
-export \seqsplit{function} ensureDefaultToolPolicy(paths) \{
+export function ensureDefaultToolPolicy(paths) \{
 ensureToolStore(paths);
 
 const file = policyFile(paths, "default");
@@ -109,7 +109,7 @@ writeJson(file, defaultToolPolicy());
 return readJson(file);
 \}
 
-export \seqsplit{function} readToolPolicy(paths, id = "default") \{
+export function readToolPolicy(paths, id = "default") \{
 ensureToolStore(paths);
 
 const file = policyFile(paths, id);
@@ -118,23 +118,23 @@ if (!existsSync(file)) return null;
 return readJson(file);
 \}
 
-export \seqsplit{function} writeToolPolicy(paths, policy) \{
+export function writeToolPolicy(paths, policy) \{
 ensureToolStore(paths);
 
 const next = \{
 ...policy,
 schema: "aift.forge.tool-policy.v1",
-id: \seqsplit{policy.id} ?? "default",
-\seqsplit{updatedAt:} new Date().toISOString()
+id: policy.id ?? "default",
+updatedAt: new Date().toISOString()
 \};
 
-if (!next.createdAt) \seqsplit{next.createdAt} = new Date().toISOString();
+if (!next.createdAt) next.createdAt = new Date().toISOString();
 
 writeJson(policyFile(paths, next.id), next);
 return next;
 \}
 
-export \seqsplit{function} createToolRun(paths, run) \{
+export function createToolRun(paths, run) \{
 ensureToolStore(paths);
 
 const id = normalizeId(run.id ?? \texttt{tool-run-\$\{Date.now()\}});
@@ -143,21 +143,21 @@ const next = \{
 schema: "aift.forge.tool-run.v1",
 id,
 toolId: run.toolId,
-actor: \seqsplit{run.actor} ?? "local-user",
-status: \seqsplit{run.status} ?? "running",
-input: \seqsplit{run.input} ?? \{\},
-output: \seqsplit{run.output} ?? null,
-error: \seqsplit{run.error} ?? null,
-\seqsplit{approvalId:} \seqsplit{run.approvalId} ?? null,
-\seqsplit{startedAt:} new Date().toISOString(),
-\seqsplit{finishedAt:} null
+actor: run.actor ?? "local-user",
+status: run.status ?? "running",
+input: run.input ?? \{\},
+output: run.output ?? null,
+error: run.error ?? null,
+approvalId: run.approvalId ?? null,
+startedAt: new Date().toISOString(),
+finishedAt: null
 \};
 
 writeJson(toolRunFile(paths, id), next);
 return next;
 \}
 
-export \seqsplit{function} readToolRun(paths, id) \{
+export function readToolRun(paths, id) \{
 ensureToolStore(paths);
 
 const file = toolRunFile(paths, id);
@@ -166,22 +166,22 @@ if (!existsSync(file)) return null;
 return readJson(file);
 \}
 
-export \seqsplit{function} finishToolRun(paths, id, patch = \{\}) \{
-const \seqsplit{existing} = readToolRun(paths, id);
+export function finishToolRun(paths, id, patch = \{\}) \{
+const existing = readToolRun(paths, id);
 if (!existing) throw new Error(\texttt{Tool\ run\ not\ found:\ \$\{id\}});
 
 const next = \{
 ...existing,
 ...patch,
-status: \seqsplit{patch.status} ?? "complete",
-\seqsplit{finishedAt:} new Date().toISOString()
+status: patch.status ?? "complete",
+finishedAt: new Date().toISOString()
 \};
 
 writeJson(toolRunFile(paths, id), next);
 return next;
 \}
 
-export \seqsplit{function} listToolRuns(paths) \{
+export function listToolRuns(paths) \{
 ensureToolStore(paths);
 
 return readdirSync(toolRunsDir(paths))
@@ -190,7 +190,7 @@ return readdirSync(toolRunsDir(paths))
 .sort((a, b) =\textgreater{} String(b.startedAt).localeCompare(String(a.startedAt)));
 \}
 
-export \seqsplit{function} createApproval(paths, approval) \{
+export function createApproval(paths, approval) \{
 ensureToolStore(paths);
 
 const id = normalizeId(approval.id ?? \texttt{approval-\$\{Date.now()\}});
@@ -199,19 +199,19 @@ const next = \{
 schema: "aift.forge.tool-approval.v1",
 id,
 toolId: approval.toolId,
-actor: \seqsplit{approval.actor} ?? "local-user",
-\seqsplit{decision:} \seqsplit{approval.decision} ?? "pending",
-reason: \seqsplit{approval.reason} ?? "",
-input: \seqsplit{approval.input} ?? \{\},
-\seqsplit{createdAt:} new Date().toISOString(),
-\seqsplit{decidedAt:} \seqsplit{approval.decision} \&\& \seqsplit{approval.decision} !== "pending" ? new Date().toISOString() : null
+actor: approval.actor ?? "local-user",
+decision: approval.decision ?? "pending",
+reason: approval.reason ?? "",
+input: approval.input ?? \{\},
+createdAt: new Date().toISOString(),
+decidedAt: approval.decision \&\& approval.decision !== "pending" ? new Date().toISOString() : null
 \};
 
 writeJson(approvalFile(paths, id), next);
 return next;
 \}
 
-export \seqsplit{function} readApproval(paths, id) \{
+export function readApproval(paths, id) \{
 ensureToolStore(paths);
 
 const file = approvalFile(paths, id);
@@ -220,22 +220,22 @@ if (!existsSync(file)) return null;
 return readJson(file);
 \}
 
-export \seqsplit{function} decideApproval(paths, id, decision, reason = "") \{
-const \seqsplit{existing} = readApproval(paths, id);
+export function decideApproval(paths, id, decision, reason = "") \{
+const existing = readApproval(paths, id);
 if (!existing) throw new Error(\texttt{Approval\ not\ found:\ \$\{id\}});
 
 const next = \{
 ...existing,
 decision,
 reason,
-\seqsplit{decidedAt:} new Date().toISOString()
+decidedAt: new Date().toISOString()
 \};
 
 writeJson(approvalFile(paths, id), next);
 return next;
 \}
 
-export \seqsplit{function} listApprovals(paths) \{
+export function listApprovals(paths) \{
 ensureToolStore(paths);
 
 return readdirSync(approvalsDir(paths))
@@ -246,19 +246,19 @@ return readdirSync(approvalsDir(paths))
 JS
 
 cat \textgreater{} \seqsplit{packages/forge-core/src/tools/registry.mjs} \textless\textless\textquotesingle JS\textquotesingle{}
-import \{ existsSync, readdirSync, \seqsplit{readFileSync} \} from "node:fs";
-import \{ join, \seqsplit{relative} \} from "node:path";
-import \{ \seqsplit{spawnSync} \} from "node:child\_process";
-import \{ \seqsplit{searchKnowledge} \} from "../knowledge/indexer.mjs";
+import \{ existsSync, readdirSync, readFileSync \} from "node:fs";
+import \{ join, relative \} from "node:path";
+import \{ spawnSync \} from "node:child\_process";
+import \{ searchKnowledge \} from "../knowledge/indexer.mjs";
 
-\seqsplit{function} safeLimit(value, \seqsplit{fallback} = 50) \{
+function safeLimit(value, fallback = 50) \{
 const number = Number(value ?? fallback);
 if (!Number.isFinite(number) \textbar\textbar{} number \textless= 0) return fallback;
 return Math.min(number, 500);
 \}
 
-\seqsplit{function} listFiles(root, dir = ".", out = {[}{]}, limit = 200) \{
-const \seqsplit{absolute} = join(root, dir);
+function listFiles(root, dir = ".", out = {[}{]}, limit = 200) \{
+const absolute = join(root, dir);
 if (!existsSync(absolute)) return out;
 
 for (const name of readdirSync(absolute)) \{
@@ -288,88 +288,88 @@ try {
 return out;
 \}
 
-export const \seqsplit{TOOL\_DEFINITIONS} = {[}
+export const TOOL\_DEFINITIONS = {[}
 \{
 id: "repo.status",
 title: "Repository Status",
-\seqsplit{description:} "Return current \seqsplit{repository} package and file overview.",
+description: "Return current repository package and file overview.",
 risk: "read",
-\seqsplit{requiresApproval:} false
+requiresApproval: false
 \},
 \{
 id: "repo.files",
 title: "Repository Files",
-\seqsplit{description:} "List \seqsplit{repository} files.",
+description: "List repository files.",
 risk: "read",
-\seqsplit{requiresApproval:} false
+requiresApproval: false
 \},
 \{
 id: "repo.read",
 title: "Read File",
-\seqsplit{description:} "Read a local \seqsplit{repository} file.",
+description: "Read a local repository file.",
 risk: "read",
-\seqsplit{requiresApproval:} false
+requiresApproval: false
 \},
 \{
 id: "git.status",
 title: "Git Status",
-\seqsplit{description:} "Run git status -\/-short.",
+description: "Run git status -\/-short.",
 risk: "read",
-\seqsplit{requiresApproval:} false
+requiresApproval: false
 \},
 \{
 id: "git.diff",
 title: "Git Diff",
-\seqsplit{description:} "Run git diff -\/-stat.",
+description: "Run git diff -\/-stat.",
 risk: "read",
-\seqsplit{requiresApproval:} false
+requiresApproval: false
 \},
 \{
 id: "git.log",
 title: "Git Log",
-\seqsplit{description:} "Show recent git commits.",
+description: "Show recent git commits.",
 risk: "read",
-\seqsplit{requiresApproval:} false
+requiresApproval: false
 \},
 \{
 id: "knowledge.search",
 title: "Knowledge Search",
-\seqsplit{description:} "Search local Forge \seqsplit{knowledge} graph.",
+description: "Search local Forge knowledge graph.",
 risk: "read",
-\seqsplit{requiresApproval:} false
+requiresApproval: false
 \},
 \{
 id: "knowledge.status",
 title: "Knowledge Status",
-\seqsplit{description:} "Return local \seqsplit{knowledge} graph counts.",
+description: "Return local knowledge graph counts.",
 risk: "read",
-\seqsplit{requiresApproval:} false
+requiresApproval: false
 \},
 \{
 id: "shell.exec",
 title: "Shell Exec",
-\seqsplit{description:} "Run a local shell \seqsplit{command.} \seqsplit{Disabled} by default.",
+description: "Run a local shell command. Disabled by default.",
 risk: "write",
-\seqsplit{requiresApproval:} true
+requiresApproval: true
 \}
 {]};
 
-export \seqsplit{function} listTools() \{
+export function listTools() \{
 return TOOL\_DEFINITIONS;
 \}
 
-export \seqsplit{function} readToolDefinition(id) \{
+export function readToolDefinition(id) \{
 return TOOL\_DEFINITIONS.find((tool) =\textgreater{} tool.id === id) ?? null;
 \}
 
-export async \seqsplit{function} executeTool(paths, toolId, input = \{\}) \{
+export async function executeTool(paths, toolId, input = \{\}) \{
 if (toolId === "repo.status") \{
 return \{
 ok: true,
 output: \{
-\seqsplit{repoRoot:} paths.repoRoot,
-\seqsplit{hasPackageJson:} existsSync(join(paths.repoRoot, "package.json")),
-\seqsplit{hasForgeDir:} existsSync(join(paths.repoRoot, ".forge"))
+repoRoot: paths.repoRoot,
+hasPackageJson: existsSync(join(paths.repoRoot, "package.json")),
+hasForgeDir: existsSync(join(paths.repoRoot, ".forge"))
 \}
 \};
 \}
@@ -378,7 +378,7 @@ if (toolId === "repo.files") \{
 return \{
 ok: true,
 output: \{
-files: listFiles(paths.repoRoot, \seqsplit{input.dir} ?? ".", {[}{]}, safeLimit(input.limit, 100))
+files: listFiles(paths.repoRoot, input.dir ?? ".", {[}{]}, safeLimit(input.limit, 100))
 \}
 \};
 \}
@@ -412,7 +412,7 @@ return {
 if (toolId === "git.status") \{
 const result = spawnSync("git", {[}"status", "-\/-short"{]}, \{
 cwd: paths.repoRoot,
-\seqsplit{encoding:} "utf8"
+encoding: "utf8"
 \});
 
 \begin{verbatim}
@@ -428,7 +428,7 @@ return {
 if (toolId === "git.diff") \{
 const result = spawnSync("git", {[}"diff", "-\/-stat"{]}, \{
 cwd: paths.repoRoot,
-\seqsplit{encoding:} "utf8"
+encoding: "utf8"
 \});
 
 \begin{verbatim}
@@ -444,7 +444,7 @@ return {
 if (toolId === "git.log") \{
 const result = spawnSync("git", {[}"log", "-\/-oneline", \texttt{-\$\{safeLimit(input.limit,\ 10)\}}{]}, \{
 cwd: paths.repoRoot,
-\seqsplit{encoding:} "utf8"
+encoding: "utf8"
 \});
 
 \begin{verbatim}
@@ -458,7 +458,7 @@ return {
 \}
 
 if (toolId === "knowledge.search") \{
-const query = \seqsplit{input.query} ?? "";
+const query = input.query ?? "";
 
 \begin{verbatim}
 return {
@@ -473,7 +473,7 @@ return {
 \}
 
 if (toolId === "knowledge.status") \{
-const \{ listNodes, listEdges, \seqsplit{listObservations} \} = await import("../knowledge/store.mjs");
+const \{ listNodes, listEdges, listObservations \} = await import("../knowledge/store.mjs");
 
 \begin{verbatim}
 return {
@@ -521,7 +521,7 @@ python3 - \textless\textless\textquotesingle PY\textquotesingle{}
 from pathlib import Path
 p = Path("packages/forge-core/src/tools/registry.mjs")
 s = p.read\_text()
-s = s.replace(\textquotesingle import \{ existsSync, readdirSync, \seqsplit{readFileSync} \} from "node:fs";\textquotesingle, \textquotesingle import \{ existsSync, readdirSync, readFileSync, \seqsplit{statSync} \} from "node:fs";\textquotesingle)
+s = s.replace(\textquotesingle import \{ existsSync, readdirSync, readFileSync \} from "node:fs";\textquotesingle, \textquotesingle import \{ existsSync, readdirSync, readFileSync, statSync \} from "node:fs";\textquotesingle)
 s = s.replace(""" try \{
 const stat = require("node:fs").statSync(full);
 
@@ -545,25 +545,25 @@ import \{
 createApproval,
 ensureDefaultToolPolicy,
 readApproval,
-\seqsplit{readToolPolicy}
+readToolPolicy
 \} from "./store.mjs";
-import \{ \seqsplit{readToolDefinition} \} from "./registry.mjs";
+import \{ readToolDefinition \} from "./registry.mjs";
 
-export \seqsplit{function} evaluateToolPermission(paths, toolId, input = \{\}, options = \{\}) \{
+export function evaluateToolPermission(paths, toolId, input = \{\}, options = \{\}) \{
 const policy = readToolPolicy(paths) ?? ensureDefaultToolPolicy(paths);
-const \seqsplit{definition} = readToolDefinition(toolId);
+const definition = readToolDefinition(toolId);
 
 if (!definition) \{
 return \{
 ok: false,
-\seqsplit{decision:} "deny",
+decision: "deny",
 reason: \texttt{Unknown\ tool:\ \$\{toolId\}}
 \};
 \}
 
 if ((policy.deniedTools ?? {[}{]}).includes(toolId)) \{
 if (options.approvalId) \{
-const \seqsplit{approval} = readApproval(paths, options.approvalId);
+const approval = readApproval(paths, options.approvalId);
 
 \begin{verbatim}
   if (approval?.decision === "approved" && approval.toolId === toolId) {
@@ -604,7 +604,7 @@ return {
 if ((policy.allowedTools ?? {[}{]}).includes(toolId)) \{
 return \{
 ok: true,
-\seqsplit{decision:} "allow",
+decision: "allow",
 reason: "Tool is allowed by policy."
 \};
 \}
@@ -612,17 +612,17 @@ reason: "Tool is allowed by policy."
 if (definition.risk === "read" \&\& policy.allowReadOnlyTools) \{
 return \{
 ok: true,
-\seqsplit{decision:} "allow",
+decision: "allow",
 reason: "Read-only tool allowed by policy."
 \};
 \}
 
-if (definition.requiresApproval \textbar\textbar{} \seqsplit{definition.risk} !== "read") \{
-const \seqsplit{approval} = createApproval(paths, \{
+if (definition.requiresApproval \textbar\textbar{} definition.risk !== "read") \{
+const approval = createApproval(paths, \{
 toolId,
-actor: \seqsplit{options.actor} ?? "local-user",
+actor: options.actor ?? "local-user",
 input,
-reason: "Tool \seqsplit{requires} \seqsplit{explicit} approval."
+reason: "Tool requires explicit approval."
 \});
 
 \begin{verbatim}
@@ -638,34 +638,34 @@ return {
 
 return \{
 ok: false,
-\seqsplit{decision:} \seqsplit{policy.defaultDecision} ?? "deny",
-reason: "No \seqsplit{matching} allow rule."
+decision: policy.defaultDecision ?? "deny",
+reason: "No matching allow rule."
 \};
 \}
 JS
 
 cat \textgreater{} \seqsplit{packages/forge-core/src/tools/runtime.mjs} \textless\textless\textquotesingle JS\textquotesingle{}
-import \{ createToolRun, \seqsplit{finishToolRun} \} from "./store.mjs";
-import \{ \seqsplit{executeTool} \} from "./registry.mjs";
-import \{ \seqsplit{evaluateToolPermission} \} from "./policy.mjs";
+import \{ createToolRun, finishToolRun \} from "./store.mjs";
+import \{ executeTool \} from "./registry.mjs";
+import \{ evaluateToolPermission \} from "./policy.mjs";
 
-export async \seqsplit{function} runTool(paths, toolId, input = \{\}, options = \{\}) \{
-const \seqsplit{permission} = evaluateToolPermission(paths, toolId, input, options);
+export async function runTool(paths, toolId, input = \{\}, options = \{\}) \{
+const permission = evaluateToolPermission(paths, toolId, input, options);
 
 if (!permission.ok) \{
 return \{
 ok: false,
 status: permission.decision,
 reason: permission.reason,
-\seqsplit{approvalId:} \seqsplit{permission.approvalId} ?? null
+approvalId: permission.approvalId ?? null
 \};
 \}
 
 const run = createToolRun(paths, \{
 toolId,
-actor: \seqsplit{options.actor} ?? "local-user",
+actor: options.actor ?? "local-user",
 input,
-\seqsplit{approvalId:} \seqsplit{permission.approvalId} ?? \seqsplit{options.approvalId} ?? null
+approvalId: permission.approvalId ?? options.approvalId ?? null
 \});
 
 try \{
@@ -689,7 +689,7 @@ return {
 \} catch (error) \{
 finishToolRun(paths, run.id, \{
 status: "failed",
-error: \seqsplit{error.message}
+error: error.message
 \});
 
 \begin{verbatim}
@@ -705,7 +705,7 @@ return {
 JS
 
 cat \textgreater{} \seqsplit{packages/forge-core/src/commands/tool.mjs} \textless\textless\textquotesingle JS\textquotesingle{}
-import \{ \seqsplit{getForgePaths} \} from "../lib/paths.mjs";
+import \{ getForgePaths \} from "../lib/paths.mjs";
 import \{
 decideApproval,
 ensureDefaultToolPolicy,
@@ -713,18 +713,18 @@ listApprovals,
 listToolRuns,
 readApproval,
 readToolPolicy,
-\seqsplit{writeToolPolicy}
+writeToolPolicy
 \} from "../tools/store.mjs";
-import \{ listTools, \seqsplit{readToolDefinition} \} from "../tools/registry.mjs";
+import \{ listTools, readToolDefinition \} from "../tools/registry.mjs";
 import \{ runTool \} from "../tools/runtime.mjs";
 
-\seqsplit{function} readFlag(args, name, \seqsplit{fallback} = undefined) \{
+function readFlag(args, name, fallback = undefined) \{
 const index = args.indexOf(name);
 if (index === -1) return fallback;
 return args{[}index + 1{]} ?? fallback;
 \}
 
-\seqsplit{function} parseInput(raw) \{
+function parseInput(raw) \{
 if (!raw) return \{\};
 
 try \{
@@ -743,7 +743,7 @@ return Object.fromEntries(entries.map(([key, ...value]) => [key, value.join("=")
 \}
 \}
 
-export default async \seqsplit{function} tool(args = {[}{]}) \{
+export default async function tool(args = {[}{]}) \{
 const action = args{[}0{]} ?? "list";
 const paths = getForgePaths(import.meta.url);
 
@@ -847,7 +847,7 @@ return;
 if (action === "run") \{
 const toolId = args{[}1{]};
 const input = parseInput(readFlag(args, "-\/-input", "\{\}"));
-const \seqsplit{approvalId} = readFlag(args, "-\/-approval", null);
+const approvalId = readFlag(args, "-\/-approval", null);
 
 \begin{verbatim}
 if (!toolId) {
@@ -905,7 +905,7 @@ return;
 \}
 
 if (action === "approvals") \{
-const \seqsplit{approvals} = listApprovals(paths);
+const approvals = listApprovals(paths);
 
 \begin{verbatim}
 console.log("[receipt] Tool Approvals");
@@ -930,7 +930,7 @@ return;
 
 if (action === "approval-show") \{
 const id = args{[}1{]};
-const \seqsplit{approval} = readApproval(paths, id);
+const approval = readApproval(paths, id);
 
 \begin{verbatim}
 if (!approval) {
@@ -946,7 +946,7 @@ return;
 
 if (action === "approve") \{
 const id = args{[}1{]};
-const \seqsplit{approval} = decideApproval(paths, id, "approved", "Approved locally by user.");
+const approval = decideApproval(paths, id, "approved", "Approved locally by user.");
 
 \begin{verbatim}
 console.log(`[ok] Approval granted: ${approval.id}`);
@@ -957,7 +957,7 @@ return;
 
 if (action === "deny-approval") \{
 const id = args{[}1{]};
-const \seqsplit{approval} = decideApproval(paths, id, "denied", "Denied locally by user.");
+const approval = decideApproval(paths, id, "denied", "Denied locally by user.");
 
 \begin{verbatim}
 console.log(`[fail] Approval denied: ${approval.id}`);
@@ -966,31 +966,31 @@ return;
 
 \}
 
-console.log("Forge Tool \seqsplit{Execution} and Permissions");
+console.log("Forge Tool Execution and Permissions");
 console.log("");
 console.log("Usage:");
-console.log(" \seqsplit{aift-forge} tool init");
-console.log(" \seqsplit{aift-forge} tool list");
-console.log(" \seqsplit{aift-forge} tool policy");
-console.log(" \seqsplit{aift-forge} tool run git.status");
-console.log(" \seqsplit{aift-forge} tool run \seqsplit{repo.read} -\/-input file=README.md");
-console.log(" \seqsplit{aift-forge} tool approvals");
-console.log(" \seqsplit{aift-forge} tool approve approval-id");
-console.log(" \seqsplit{aift-forge} tool runs");
+console.log(" aift-forge tool init");
+console.log(" aift-forge tool list");
+console.log(" aift-forge tool policy");
+console.log(" aift-forge tool run git.status");
+console.log(" aift-forge tool run repo.read -\/-input file=README.md");
+console.log(" aift-forge tool approvals");
+console.log(" aift-forge tool approve approval-id");
+console.log(" aift-forge tool runs");
 \}
 JS
 
 cat \textgreater{} \seqsplit{scripts/aift-tool-smoke.mjs} \textless\textless\textquotesingle JS\textquotesingle{}
 import \{ strict as assert \} from "node:assert";
 import \{ rmSync \} from "node:fs";
-import \{ ensureDefaultToolPolicy, listApprovals, \seqsplit{listToolRuns} \} from "../packages/forge-core/src/tools/store.mjs";
-import \{ \seqsplit{listTools} \} from "../packages/forge-core/src/tools/registry.mjs";
-import \{ \seqsplit{evaluateToolPermission} \} from "../packages/forge-core/src/tools/policy.mjs";
+import \{ ensureDefaultToolPolicy, listApprovals, listToolRuns \} from "../packages/forge-core/src/tools/store.mjs";
+import \{ listTools \} from "../packages/forge-core/src/tools/registry.mjs";
+import \{ evaluateToolPermission \} from "../packages/forge-core/src/tools/policy.mjs";
 import \{ runTool \} from "../packages/forge-core/src/tools/runtime.mjs";
 
-const paths = \{ \seqsplit{repoRoot:} process.cwd() \};
+const paths = \{ repoRoot: process.cwd() \};
 
-rmSync(".forge/tools", \{ \seqsplit{recursive:} true, force: true \});
+rmSync(".forge/tools", \{ recursive: true, force: true \});
 
 const policy = ensureDefaultToolPolicy(paths);
 assert.equal(policy.id, "default");
@@ -1001,7 +1001,7 @@ assert.ok(tools.some((tool) =\textgreater{} tool.id === "git.status"));
 const allowed = evaluateToolPermission(paths, "git.status", \{\});
 assert.equal(allowed.ok, true);
 
-const denied = evaluateToolPermission(paths, "shell.exec", \{ \seqsplit{command:} "echo hello" \});
+const denied = evaluateToolPermission(paths, "shell.exec", \{ command: "echo hello" \});
 assert.equal(denied.ok, false);
 assert.equal(denied.decision, "approval-required");
 assert.ok(denied.approvalId);
@@ -1010,13 +1010,13 @@ const result = await runTool(paths, "repo.status", \{\});
 assert.equal(result.ok, true);
 assert.ok(result.runId);
 
-const \seqsplit{approvals} = listApprovals(paths);
+const approvals = listApprovals(paths);
 assert.ok(approvals.length \textgreater= 1);
 
 const runs = listToolRuns(paths);
-assert.ok(runs.some((run) =\textgreater{} \seqsplit{run.toolId} === "repo.status"));
+assert.ok(runs.some((run) =\textgreater{} run.toolId === "repo.status"));
 
-console.log("[ok] Tool \seqsplit{execution} and \seqsplit{permission} smoke test passed.");
+console.log("[ok] Tool execution and permission smoke test passed.");
 JS
 
 cat \textgreater{} \seqsplit{docs/TOOL\_EXECUTION\_PHASE\_10.md} \textless\textless\textquotesingle MD\textquotesingle{}
@@ -1024,9 +1024,9 @@ cat \textgreater{} \seqsplit{docs/TOOL\_EXECUTION\_PHASE\_10.md} \textless\textl
 \hypertarget{aift-forge-phase-10-tool-execution-and-permission-system}{%
 \section{AIFT-Forge Phase 10: Tool Execution and Permission System}\label{aift-forge-phase-10-tool-execution-and-permission-system}}
 
-Phase 10 adds local tool \seqsplit{execution} with \seqsplit{explicit} \seqsplit{governance.}
+Phase 10 adds local tool execution with explicit governance.
 
-This lets agents and \seqsplit{workflows} request tools safely without gaining \seqsplit{unrestricted} access.
+This lets agents and workflows request tools safely without gaining unrestricted access.
 
 \hypertarget{storage}{%
 \subsection{Storage}\label{storage}}
@@ -1037,7 +1037,7 @@ Tool records live under:
 .forge/tools/
 \end{verbatim}
 
-\seqsplit{Subdirectories:}
+Subdirectories:
 
 \begin{verbatim}
 runs/
@@ -1053,21 +1053,21 @@ Default policy:
 \begin{itemize}
 \tightlist
 \item
-  \seqsplit{read-only} tools allowed
+  read-only tools allowed
 \item
-  \seqsplit{write/shell} tools require \seqsplit{approval}
+  write/shell tools require approval
 \item
-  no cloud \seqsplit{fallback}
+  no cloud fallback
 \item
-  \seqsplit{local-only} network posture
+  local-only network posture
 \item
-  \seqsplit{denied-by-default} for unknown tools
+  denied-by-default for unknown tools
 \end{itemize}
 
 \hypertarget{built-in-tools}{%
 \subsection{Built-In Tools}\label{built-in-tools}}
 
-\seqsplit{Read-only:}
+Read-only:
 
 \begin{itemize}
 \tightlist
@@ -1089,7 +1089,7 @@ Default policy:
   \texttt{knowledge.status}
 \end{itemize}
 
-\seqsplit{Restricted:}
+Restricted:
 
 \begin{itemize}
 \tightlist
@@ -1100,7 +1100,7 @@ Default policy:
 \hypertarget{commands}{%
 \subsection{Commands}\label{commands}}
 
-\seqsplit{Initialize} policy:
+Initialize policy:
 
 \begin{verbatim}
 aift-forge tool init
@@ -1118,7 +1118,7 @@ Show policy:
 aift-forge tool policy
 \end{verbatim}
 
-Run a \seqsplit{read-only} tool:
+Run a read-only tool:
 
 \begin{verbatim}
 aift-forge tool run git.status
@@ -1130,13 +1130,13 @@ Read a file:
 aift-forge tool run repo.read --input file=README.md
 \end{verbatim}
 
-List \seqsplit{approvals:}
+List approvals:
 
 \begin{verbatim}
 aift-forge tool approvals
 \end{verbatim}
 
-Approve a pending tool \seqsplit{request:}
+Approve a pending tool request:
 
 \begin{verbatim}
 aift-forge tool approve approval-id
@@ -1151,26 +1151,26 @@ aift-forge tool runs
 \hypertarget{governance}{%
 \subsection{Governance}\label{governance}}
 
-Tool \seqsplit{execution} is:
+Tool execution is:
 
 \begin{itemize}
 \tightlist
 \item
-  \seqsplit{local-first}
+  local-first
 \item
-  \seqsplit{policy-gated}
+  policy-gated
 \item
-  \seqsplit{approval-backed}
+  approval-backed
 \item
-  JSON \seqsplit{recorded}
+  JSON recorded
 \item
-  \seqsplit{audit-friendly}
+  audit-friendly
 \item
   no hidden writes
 \item
-  no silent shell \seqsplit{execution}
+  no silent shell execution
 \item
-  no cloud \seqsplit{fallback}
+  no cloud fallback
   MD
 \end{itemize}
 
@@ -1183,20 +1183,20 @@ node -\/-check \seqsplit{scripts/aift-tool-smoke.mjs}
 node \seqsplit{scripts/aift-tool-smoke.mjs}
 
 echo ""
-echo "[ok] Phase 10 Tool \seqsplit{Execution} and \seqsplit{Permission} System complete."
+echo "[ok] Phase 10 Tool Execution and Permission System complete."
 echo ""
 echo "IMPORTANT:"
-echo "Wire the new command into your \seqsplit{aift-forge} command router:"
+echo "Wire the new command into your aift-forge command router:"
 echo " tool -\textgreater{} packages/forge-core/src/commands/tool.mjs"
 echo ""
 echo "Then test:"
-echo " \seqsplit{aift-forge} tool init"
-echo " \seqsplit{aift-forge} tool list"
-echo " \seqsplit{aift-forge} tool run git.status"
-echo " \seqsplit{aift-forge} tool approvals"
+echo " aift-forge tool init"
+echo " aift-forge tool list"
+echo " aift-forge tool run git.status"
+echo " aift-forge tool approvals"
 echo ""
 echo "Commit:"
 echo " git status"
 echo " git add ."
-echo " git commit -m "Add Phase 10 tool \seqsplit{execution} permissions""
+echo " git commit -m "Add Phase 10 tool execution permissions""
 echo " git push origin main"

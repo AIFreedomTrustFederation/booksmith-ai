@@ -1,7 +1,7 @@
 \hypertarget{ai-freedom-trust-security-and-privacy}{%
 \section{AI Freedom Trust Security And Privacy}\label{ai-freedom-trust-security-and-privacy}}
 
-This \seqsplit{document} records security, privacy, data, and \seqsplit{public-claim} \seqsplit{boundaries} for \texttt{AI-Freedom-Trust}.
+This document records security, privacy, data, and public-claim boundaries for \texttt{AI-Freedom-Trust}.
 
 \hypertarget{security-status}{%
 \subsection{Security status}\label{security-status}}
@@ -19,12 +19,12 @@ Status
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Formal \seqsplit{security} audit & Not audited \\
-Raw data \seqsplit{handling} & Raw \seqsplit{datasets} are \seqsplit{local-only} and ignored by git \\
-Public \seqsplit{research} data & \seqsplit{Processed} \seqsplit{country-level} outputs are tracked for review \\
+Formal security audit & Not audited \\
+Raw data handling & Raw datasets are local-only and ignored by git \\
+Public research data & Processed country-level outputs are tracked for review \\
 Public site & Static GitHub Pages site \\
-Secret \seqsplit{requirement} & No \seqsplit{committed} secrets \seqsplit{required} \\
-\seqsplit{External} review & \seqsplit{Awaiting} \seqsplit{independent} review \\
+Secret requirement & No committed secrets required \\
+External review & Awaiting independent review \\
 \end{longtable}
 
 \hypertarget{no-secrets-or-private-data-in-public-source}{%
@@ -35,19 +35,19 @@ Do not commit:
 \begin{itemize}
 \tightlist
 \item
-  private \seqsplit{reviewer} correspondence;
+  private reviewer correspondence;
 \item
-  private \seqsplit{reviewer} contact lists unless already \seqsplit{approved} for publication;
+  private reviewer contact lists unless already approved for publication;
 \item
-  raw \seqsplit{licensed} survey files;
+  raw licensed survey files;
 \item
-  account \seqsplit{credentials} or API keys;
+  account credentials or API keys;
 \item
   private owner notes;
 \item
   local \texttt{.env} files;
 \item
-  local virtual \seqsplit{environments} or caches.
+  local virtual environments or caches.
 \end{itemize}
 
 \hypertarget{raw-data-policy}{%
@@ -59,7 +59,7 @@ Raw data belongs under:
 research/aethercore-test-001/data_raw/
 \end{verbatim}
 
-That path is ignored by git. Some source \seqsplit{datasets} may require registration, licensing, or \seqsplit{archive-specific} access. Public source should \seqsplit{document} how to acquire them without \seqsplit{redistributing} \seqsplit{restricted} raw files.
+That path is ignored by git. Some source datasets may require registration, licensing, or archive-specific access. Public source should document how to acquire them without redistributing restricted raw files.
 
 \hypertarget{public-claim-boundaries}{%
 \subsection{Public claim boundaries}\label{public-claim-boundaries}}
@@ -69,16 +69,16 @@ The repo may claim:
 \begin{itemize}
 \tightlist
 \item
-  \seqsplit{exploratory} \seqsplit{empirical} findings;
+  exploratory empirical findings;
 \item
-  \seqsplit{reproducible} scripts and tracked \seqsplit{processed} outputs;
+  reproducible scripts and tracked processed outputs;
 \item
-  public PDFs \seqsplit{generated} from source documents;
+  public PDFs generated from source documents;
 \item
-  review packet \seqsplit{readiness.}
+  review packet readiness.
 \end{itemize}
 
-The repo must not claim without \seqsplit{evidence:}
+The repo must not claim without evidence:
 
 \begin{itemize}
 \tightlist
@@ -87,19 +87,19 @@ The repo must not claim without \seqsplit{evidence:}
 \item
   peer review;
 \item
-  \seqsplit{independent} replication;
+  independent replication;
 \item
   audited security;
 \item
-  \seqsplit{production} deployment;
+  production deployment;
 \item
-  \seqsplit{verified} revenue, order volume, or \seqsplit{customer} \seqsplit{outcomes} for applied \seqsplit{projects.}
+  verified revenue, order volume, or customer outcomes for applied projects.
 \end{itemize}
 
 \hypertarget{research-integrity-boundaries}{%
 \subsection{Research integrity boundaries}\label{research-integrity-boundaries}}
 
-When \seqsplit{analysis} outputs change, \seqsplit{preserve:}
+When analysis outputs change, preserve:
 
 \begin{itemize}
 \tightlist
@@ -112,29 +112,29 @@ When \seqsplit{analysis} outputs change, \seqsplit{preserve:}
 \item
   raw data caveats;
 \item
-  \seqsplit{distinction} between \seqsplit{correlation} and causation;
+  distinction between correlation and causation;
 \item
-  \seqsplit{distinction} between \seqsplit{AetherCore} as a tested \seqsplit{hypothesis} and \seqsplit{AetherCore} as a broader \seqsplit{doctrine.}
+  distinction between AetherCore as a tested hypothesis and AetherCore as a broader doctrine.
 \end{itemize}
 
 \hypertarget{incident-response}{%
 \subsection{Incident response}\label{incident-response}}
 
-If private data, raw \seqsplit{licensed} files, or \seqsplit{unsupported} claims are \seqsplit{published:}
+If private data, raw licensed files, or unsupported claims are published:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  Stop \seqsplit{publication} or release \seqsplit{promotion.}
+  Stop publication or release promotion.
 \item
-  Record the \seqsplit{affected} files and public \seqsplit{surface.}
+  Record the affected files and public surface.
 \item
-  Remove or correct the exposed \seqsplit{material.}
+  Remove or correct the exposed material.
 \item
-  Rotate any exposed \seqsplit{credential} outside the \seqsplit{repository} if \seqsplit{applicable.}
+  Rotate any exposed credential outside the repository if applicable.
 \item
-  Add a \seqsplit{regression} check or review \seqsplit{checklist} item where \seqsplit{practical.}
+  Add a regression check or review checklist item where practical.
 \item
-  Report what remains \seqsplit{unknown.}
+  Report what remains unknown.
 \end{enumerate}
