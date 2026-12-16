@@ -92,9 +92,8 @@ export function constrainDirectory(dir, { check = false } = {}) {
   for (const file of files) {
     const before = readFileSync(file, 'utf8');
     const audit = auditLatexTables(before);
-    if (audit.unrestricted === 0) continue;
     if (check) {
-      blocked.push({ file, unrestricted: audit.unrestricted });
+      if (audit.unrestricted > 0) blocked.push({ file, unrestricted: audit.unrestricted });
       continue;
     }
     const after = constrainLatexTables(before);

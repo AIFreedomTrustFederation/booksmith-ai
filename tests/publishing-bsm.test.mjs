@@ -42,6 +42,7 @@ f&g&h&i\\
 test('layout: pictographs are replaced with stable ASCII labels before TeX', () => {
   assert.equal(sanitizePictographs('🛠 ✅ ❌ ⬜ 📜 🧾 🟡\uFE0F\u200D'), '[tool] [ok] [fail] [todo] [document] [receipt] [pending]');
   assert.equal(constrainLatexTables('\\begin{longtable}{@{}ll@{}}\n🛠&✅\\\\\\end{longtable}\n').includes('[tool]'), true);
+  assert.equal(constrainLatexTables('plain text with 🛠 and ✅').includes('[tool]'), true);
 });
 
 test('layout: --check fails on an unrestricted table and passes after constraining', () => {
