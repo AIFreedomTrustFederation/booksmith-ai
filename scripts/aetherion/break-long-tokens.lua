@@ -5,7 +5,7 @@
 -- without changing the canonical source. Code blocks are deliberately not
 -- touched: their layout is controlled by the code wrapper.
 local function is_long_token(s)
-  if #s < 8 then return false end
+  if #s < 24 then return false end
   if s:match('%s') then return false end
   return s:match('^[%w_%-%=%+./:]+$') ~= nil
 end
