@@ -1,4 +1,5 @@
-\section{AIFT Living Spectrum --- design system v1 (proposed)}\label{aift-living-spectrum--design-system-v1-proposed}
+\hypertarget{aift-living-spectrum--design-system-v1-proposed}{%
+\section{AIFT Living Spectrum --- design system v1 (proposed)}\label{aift-living-spectrum--design-system-v1-proposed}}
 
 Status: \textbf{draft implementation} --- tested in headless Chromium and Node; not yet adopted by any production surface, not verified on a physical Android device.
 
@@ -8,7 +9,8 @@ The Living Spectrum\index{Living Spectrum} is the shared visual language for Fed
 
 The toroidal cosmology, chakra correspondences and colour meanings are an artistic and philosophical framework. They are not scientific claims about consciousness or space-time, and no colour or stage ever grants permission, signals health, or changes runtime admission.
 
-\subsection{Package}\label{package}
+\hypertarget{package}{%
+\subsection{Package}\label{package}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2326}}
@@ -36,7 +38,8 @@ Purpose
 
 Everything is plain ES modules with no third-party dependencies and no network access, so any surface can import it directly: \texttt{import\ \{\ generateTree\ \}\ from\ \textquotesingle{}/assets/living-spectrum/tree-engine.mjs\textquotesingle{}}. Please don\textquotesingle t copy it into other repositories; import it, or port it against \texttt{parity-v1.json}.
 
-\subsection{Geometry: how the torus becomes the tree}\label{geometry-how-the-torus-becomes-the-tree}
+\hypertarget{geometry-how-the-torus-becomes-the-tree}{%
+\subsection{Geometry: how the torus becomes the tree}\label{geometry-how-the-torus-becomes-the-tree}}
 
 Every structure comes from one axisymmetric Stokes stream function in the meridional (r, y) plane:
 
@@ -93,11 +96,13 @@ So the trunk carries the familiar bottom-to-top chakra progression, while each l
 
 \textbf{Determinism.} The \texttt{mulberry32} PRNG is seeded with the FNV-1a hash of \texttt{seed\textbar{}tier}. \texttt{geometryDigest()} is a regression guard for JavaScript. Native ports should match the sampled coordinates in \texttt{parity-v1.json} within 1e-6, because transcendental functions are not bit-identical across runtimes.
 
-\subsection{Phases and tokens}\label{phases-and-tokens}
+\hypertarget{phases-and-tokens}{%
+\subsection{Phases and tokens}\label{phases-and-tokens}}
 
 Phase ids and \textbf{pigment} colours match \texttt{SpectralPhase.java} from AIFT-Runtime\index{AIFT-Runtime} PR \#31/\#37, so web and native surfaces share one vocabulary. \textbf{Luminous} colours are a separate set used for emitted light on obsidian, starting from the master directive palette. Cyan\index{Cyan} is transitional and is not a Movement. Purpleshift\index{Purpleshift} always sits between Blueshift\index{Blueshift} and Whiteshift.\index{Whiteshift} The movement names used in PR \#31 are not repeated here as doctrine. They still need to be reconciled with canonical sources before any Federation-wide\index{Federation} use.
 
-\subsection{Awakening contract}\label{awakening-contract}
+\hypertarget{awakening-contract}{%
+\subsection{Awakening contract}\label{awakening-contract}}
 
 The controller exposes \texttt{apply(\{\ check,\ status,\ detail?,\ progress?\ \})}, \texttt{retry(check)}, \texttt{cancel()}, \texttt{snapshot()} and \texttt{subscribe(fn)}.
 
@@ -151,7 +156,8 @@ The renderer\textquotesingle s \texttt{setIllumination(snapshot.illumination)} l
 
 \texttt{ANDROID\_RUNTIME\_STATE\_HINTS} is a \emph{proposed} mapping from the Android \texttt{RuntimeState} to check events. \texttt{READY} maps only to \texttt{runtime.started}, never to verified inference.
 
-\subsection{Rendering and performance}\label{rendering-and-performance}
+\hypertarget{rendering-and-performance}{%
+\subsection{Rendering and performance}\label{rendering-and-performance}}
 
 \begin{itemize}
 \tightlist
@@ -204,7 +210,8 @@ Notes
 
 Physical-device numbers are still needed.
 
-\subsection{Verification}\label{verification}
+\hypertarget{verification}{%
+\subsection{Verification}\label{verification}}
 
 \begin{verbatim}
 node --test tests/living-spectrum.test.mjs
@@ -233,7 +240,8 @@ The browser test runs at 360, 390, 768 and 1280 CSS px. It checks:
   a hidden tab stops the loop.
 \end{itemize}
 
-\subsection{Physical-device acceptance checklist (not yet performed)}\label{physical-device-acceptance-checklist-not-yet-performed}
+\hypertarget{physical-device-acceptance-checklist-not-yet-performed}{%
+\subsection{Physical-device acceptance checklist (not yet performed)}\label{physical-device-acceptance-checklist-not-yet-performed}}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -252,7 +260,8 @@ The browser test runs at 360, 390, 768 and 1280 CSS px. It checks:
   Native port: implement \texttt{SpectralTreeView} against \texttt{parity-v1.json} (samples within 1e-6). Feed its illumination from \texttt{AwakeningController} events produced by \texttt{AetherionService} checks, never from a timer.
 \end{enumerate}
 
-\subsection{Next integration steps}\label{next-integration-steps}
+\hypertarget{next-integration-steps}{%
+\subsection{Next integration steps}\label{next-integration-steps}}
 
 \begin{itemize}
 \tightlist

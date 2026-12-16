@@ -1,6 +1,7 @@
 \emph{New editorial chapter, written for this collected edition (December 2026). This is not a historical manuscript. Every statement points to a repository path at a recorded commit. Where no implementation exists, the chapter says so. Verbatim source documents follow in the next chapters of this part.}
 
-\subsection{Sources consulted}\label{sources-consulted}
+\hypertarget{sources-consulted}{%
+\subsection{Sources consulted}\label{sources-consulted}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1948}}
@@ -26,11 +27,13 @@ AI-Freedom-Trust & \texttt{39070879a32e} & \texttt{docs/aetherion-flight-paper-p
 Aether\_Coin\_biozonecurrency & \texttt{e060fdd4d365} (branch \texttt{feat/circleunchain-native-foundation}, PR \#56, unmerged) & \texttt{packages/circle-core/} \\
 \end{longtable}
 
-\subsection{The layered architecture as the Flight Paper states it}\label{the-layered-architecture-as-the-flight-paper-states-it}
+\hypertarget{the-layered-architecture-as-the-flight-paper-states-it}{%
+\subsection{The layered architecture as the Flight Paper states it}\label{the-layered-architecture-as-the-flight-paper-states-it}}
 
 The Flight Paper (section 7) assigns responsibilities as follows. AIFT-Genesis\index{AIFT-Genesis}\index{Genesis} supplies constitutional identity and inheritance. AIFT-OS\index{AIFT-OS} discovers services and governs orchestration. AIFT-Runtime\index{AIFT-Runtime} supplies local execution. Forge supplies packages and provenance. Monolithic0de\index{Monolithic0de} coordinates bounded engineering work. Sovereign Cloud\index{Sovereign Cloud} and VPS supply hosting, storage, compute and relay. CircleUnchain\index{CircleUnchain} and Biozoe\index{Biozoe} keep their own protocol and monetary authority. The diagram of this flow (Figure: \emph{Federation architecture flow}\index{Federation}) redraws the Flight Paper\textquotesingle s own flowchart, with its labels unchanged.
 
-\subsection{Component status}\label{component-status}
+\hypertarget{component-status}{%
+\subsection{Component status}\label{component-status}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1762}}
@@ -62,10 +65,12 @@ Universal Federation\index{Federation} Artifact Gateway\index{Universal Federati
 CircleUnchain\index{CircleUnchain} reference kernel & Yes, on an unmerged branch & \texttt{packages/circle-core} 0.4.0 has owner-signed evidence, a local store, a grant/revocation journal and a limited Consent,\index{Consent} Reflection\index{Reflection} and Witness\index{Witness} dispatcher. & Candidate (PR \#56) \\
 \end{longtable}
 
-\subsection{The Sovereign Cloud release path}\label{the-sovereign-cloud-release-path}
+\hypertarget{the-sovereign-cloud-release-path}{%
+\subsection{The Sovereign Cloud release path}\label{the-sovereign-cloud-release-path}}
 
 \texttt{ops/federation-cloud.md} (section 2) describes a fail-closed path. A verified release is ingested into encrypted storage, and a receipt is issued. A staged candidate is served only when its marker commit and root digest match. Promotion swaps \texttt{active.json} atomically, and only after the candidate passes \texttt{/healthz} with the exact commit and digest. Rollback restarts the previous verified bundle. The gateway resolves \texttt{active.json} per request. The figure \emph{Sovereign Cloud verified release path}\index{Sovereign Cloud} draws this sequence using the module names given in that document.
 
-\subsection{What this edition does not claim}\label{what-this-edition-does-not-claim}
+\hypertarget{what-this-edition-does-not-claim}{%
+\subsection{What this edition does not claim}\label{what-this-edition-does-not-claim}}
 
 This chapter does not certify production operation, hosting independence, distributed consensus, post-quantum security or monetary capability for any component. Repository presence and README descriptions are not runtime acceptance. Where the Flight Paper calls a component \emph{proposed}, it is reported as proposed.

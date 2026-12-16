@@ -412,6 +412,81 @@
       "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-10.tex"
     },
     {
+      "repo": "AIFT-OS",
+      "path": "docs/monolithic0de-ulpl001.md",
+      "commit": "70a52eb1a1d255a64603a4b2bcb1809ac27e9bae",
+      "blob": "cfee348ab74de6033957ba472d86c60b71828032",
+      "sha256": "d48536c5bca6a46216f7ac3a41a9dc948e594bbc0d698d06af317e30bd268690",
+      "bytes": 6527,
+      "branch": "monolithic0de-ulpl001",
+      "gitBlobVerified": true,
+      "file": "docs/infinitarian-press/sources/aift-os-monolithic0de-ulpl001.md",
+      "status": "canonical-main",
+      "editorialTitle": "Monolithic0de and ULP-001: Implementation and Contracts",
+      "part": "VIII",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-11.tex"
+    },
+    {
+      "repo": "AIFT-OS",
+      "path": "docs/monolithic0de-capability-inventory.json",
+      "commit": "70a52eb1a1d255a64603a4b2bcb1809ac27e9bae",
+      "blob": "0a83118913db588cc55592862906638bc3269323",
+      "sha256": "9f69460299af398de003e3f3bfb6af0fe981192226ba5115a0c48fb0d30c2fe6",
+      "bytes": 17010,
+      "branch": "monolithic0de-ulpl001",
+      "gitBlobVerified": true,
+      "file": "docs/infinitarian-press/sources/aift-os-monolithic0de-capability-inventory.json",
+      "status": "canonical-main",
+      "editorialTitle": "Monolithic0de Capability Inventory",
+      "part": "VIII",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-12.tex"
+    },
+    {
+      "repo": "AIFT-OS",
+      "path": "AI-Code-Training/scripts/phase-scripts/phase20-event-bus.sh",
+      "commit": "4091519872a7f7a63def8ebe98d1ff50b5f1b48e",
+      "blob": "24e2c66455194db5ae2528c282c615fab3376f6e",
+      "sha256": "caf6098991a8daf176619314105bf353d4febdc97115057fe3ec26f3fba45a7c",
+      "bytes": 11912,
+      "branch": "main",
+      "gitBlobVerified": true,
+      "file": "docs/infinitarian-press/sources/aift-os-event-bus-phase20.sh",
+      "status": "canonical-main",
+      "editorialTitle": "Federation Nervous System: Event Bus Phase 20",
+      "part": "VIII",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-13.tex"
+    },
+    {
+      "repo": "AIFT-Forge",
+      "path": "phase10-tool-execution-permissions.sh",
+      "commit": "cb44464f93beafbd0eaa76493d5ebea8b626a11e",
+      "blob": "53ca0317d2dffaa3c0c1ca3d5e81d1c6574316e2",
+      "sha256": "4289c8f892a1bca76b5d5d9d24ed472e00e4a4622baffae2ceb876e6bcde7e62",
+      "bytes": 26034,
+      "branch": "main",
+      "gitBlobVerified": true,
+      "file": "docs/infinitarian-press/sources/aift-forge-tool-execution-phase10.sh",
+      "status": "canonical-main",
+      "editorialTitle": "Tool Execution and Permission System",
+      "part": "VIII",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-14.tex"
+    },
+    {
+      "repo": "AIFT-Forge",
+      "path": "docs/PUBLIC-ARTIFACT-PREFLIGHT.md",
+      "commit": "cb44464f93beafbd0eaa76493d5ebea8b626a11e",
+      "blob": "1369d12a8236435769d2a2471fe8f08f862b7da1",
+      "sha256": "1cd479a0ac2022e5bb2585b2343a00982fd044a7c071f4543c49f442b4bf5b02",
+      "bytes": 2700,
+      "branch": "main",
+      "gitBlobVerified": true,
+      "file": "docs/infinitarian-press/sources/aift-forge-public-artifact-preflight.md",
+      "status": "canonical-main",
+      "editorialTitle": "Public Artifact Preflight for the Artifact Gateway",
+      "part": "VIII",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pviii-15.tex"
+    },
+    {
       "repo": "AI-Freedom-Trust",
       "path": "docs/aetherion-flight-paper-original.md",
       "commit": "39070879a32ed6164a302462f30fa39a1eea2107",
@@ -971,7 +1046,7 @@
     },
     {
       "part": "VIII",
-      "note": "Monolithic0de, the Federation Nervous System and the Universal Federation Artifact Gateway have no repositories; the Flight Paper (sections 8 to 10) defines them as proposed. Mysterion Cortex application source is in a private repository and is not admitted; only its public hosting slice (VPS ops/cortex) is reproduced."
+      "note": "Monolithic0de is implemented and documented in AIFT-OS branch monolithic0de-ulpl001 (commit 70a52eb1a1d255a64603a4b2bcb1809ac27e9bae), the Federation Nervous System has a phase-20 event-bus implementation in AIFT-OS, and the Artifact Gateway has public-artifact preflight plus tool-execution permission evidence in AIFT-Forge. Mysterion Cortex application source is in a private repository and is not admitted; only its public hosting slice (VPS ops/cortex) is reproduced. These implementation records are cited at their exact commits; production commissioning and independent acceptance remain pending."
     }
   ],
   "encyclopedia": {
@@ -986,6 +1061,6 @@
     "editorialTitle": "Federation Library Glossary"
   },
   "generator": {
-    "pandoc": "pandoc 3.1.11.1"
+    "pandoc": "pandoc 3.1.3"
   }
 }

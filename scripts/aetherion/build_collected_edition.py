@@ -13,7 +13,8 @@ cited machine-readable sources; only their arrangement is editorial.
 
 Usage: build_collected_edition.py [--verify-only] [--update-editorial-digests]
          [--founding-transcript PATH] [--epub OUT] [--html OUT] [--library DIR]
---founding-transcript PATH is optional; when omitted the committed Part I transcript is used. BOX_LOCAL=1 marks a box-local proof and prefixes the artifact name.
+--founding-transcript is for box-local proofs only; it writes manuscript/local/,
+which is git-ignored and never committed. Part I stays withheld until the founder confirms the text and the rights.
 """
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -88,7 +89,33 @@ def link_args(s):
     base = '%s/blob/%s%s' % (s['repo'], s['commit'], ('/' + d) if d else '')
     return ['--lua-filter=' + LUA, '-M', 'source-base=' + base]
 
+def strip_duplicate_source_heading(path, s):
+    """For a new editorial chapter whose own top-level Markdown heading repeats the editorial chapter
+    title, return a temporary Markdown file without that heading (source-level removal, independent of
+    the LaTeX writer and pandoc version). Otherwise return the path unchanged."""
+    if not s or s.get('status') != 'new-editorial':
+        return path, None
+    lines = open(path, encoding='utf-8').read().split('\n')
+    k = next((i for i, l in enumerate(lines) if l.strip()), None)
+    if k is None or not re.match(r'#{1,6}\s', lines[k]):
+        return path, None
+    h = lines[k].lstrip('#').strip().rstrip('#').strip()
+    if not (norm_title(h) and norm_title(s['editorialTitle']).startswith(norm_title(h))):
+        return path, None
+    fd, tmp = tempfile.mkstemp(suffix='.md', prefix='aetherion-editorial-')
+    with os.fdopen(fd, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines[k + 1:]).lstrip('\n'))
+    return tmp, tmp
+
 def pandoc_tex(path, prefix, s, shift=1, fmt='gfm+tex_math_dollars-raw_html', division='chapter'):
+    path, tmp = strip_duplicate_source_heading(path, s)
+    try:
+        return _pandoc_tex(path, prefix, s, shift, fmt, division)
+    finally:
+        if tmp:
+            os.unlink(tmp)
+
+def _pandoc_tex(path, prefix, s, shift=1, fmt='gfm+tex_math_dollars-raw_html', division='chapter'):
     args = ['pandoc', path, '--from=' + fmt, '--to=latex', '--wrap=preserve', '--shift-heading-level-by=%d' % shift,
             '--top-level-division=' + division, '--id-prefix=' + prefix + '-', '--no-highlight']
     args.append('--lua-filter=' + TABLE_LUA)
@@ -444,7 +471,7 @@ def toc_md(spec):
     out += ['## Appendices', '', '- A. Illustrated Encyclopedia (entries reproduced verbatim from the Flight Paper Native table, the Living Spectrum tokens, the Tree of Emergence manifest and the library concept registry; the arrangement is editorial)',
             '- B. Federation Library Glossary (verbatim)', '- C. Publication Identity and Rights (ISBNative candidate journal and rights manifest), with the diagram "%s"' % spec['diagrams']['isbnative-hierarchy']['caption'],
             '- D. Source Bibliography', '- E. Register of Figures', '- F. Source and Provenance Register', '- Index', '',
-            '**Coverage:** %d verbatim source chapters and %d new editorial chapter(s), plus the Part I founding manuscript, included in the candidate pending founder confirmation.' % (tv, te), '']
+            '**Coverage:** %d verbatim source chapters and %d new editorial chapter(s), plus the Part I founding manuscript, which is withheld pending confirmation.' % (tv, te), '']
     return '\n'.join(out).replace('BT', '`')
 
 def constrain_tables():
@@ -460,7 +487,7 @@ def founding_provenance(box_local=False):
         return ('\\begin{provenance}\\textbf{Recovered founding manuscript.} Page-aligned transcription recovered from the original PDF; '
                 'pending founder confirmation of text and rights.\\end{provenance}\n')
     d = json.load(open(p, encoding='utf-8'))
-    label = 'Recovered founding manuscript (committed transcription).' if not box_local else 'Recovered founding manuscript (box-local proof only).'
+    label = 'Recovered founding manuscript (box-local proof only).'
     return ('\\begin{provenance}\\textbf{%s} Transcribed page by page from the original PDF, SHA-256 %s, %d pages; '
             'transcription SHA-256 %s. Pending founder confirmation of text and publication rights.\\end{provenance}\n') % (
         label, d['source']['sha256'], d['source']['pages'], d['transcription']['sha256'])

@@ -1,8 +1,10 @@
-\section{Sovereign Cortex hosting --- first slice (staging only)}\label{sovereign-cortex-hosting--first-slice-staging-only}
+\hypertarget{sovereign-cortex-hosting--first-slice-staging-only}{%
+\section{Sovereign Cortex hosting --- first slice (staging only)}\label{sovereign-cortex-hosting--first-slice-staging-only}}
 
 Founder objective: replace mandatory R2/Pages storage and application hosting with the Federation-operated\index{Federation} VPS network, keeping GitHub as canonical source, review, release identity and evidence. No paid service or new billing activation. This branch does not commission a host or change DNS.
 
-\subsection{Reuse and boundaries}\label{reuse-and-boundaries}
+\hypertarget{reuse-and-boundaries}{%
+\subsection{Reuse and boundaries}\label{reuse-and-boundaries}}
 
 \begin{itemize}
 \tightlist
@@ -16,7 +18,8 @@ Founder objective: replace mandatory R2/Pages storage and application hosting wi
   GitHub releases may carry bounded release artifacts and signed manifests; GitHub is not an unrestricted object store or an always-on VPS. CI can be hosted or isolated self-hosted, and must not run untrusted PRs with host credentials.
 \end{itemize}
 
-\subsection{Executable staging component}\label{executable-staging-component}
+\hypertarget{executable-staging-component}{%
+\subsection{Executable staging component}\label{executable-staging-component}}
 
 On an authorized Linux host with Python 3.10+, provide an immutable operator-owned copy of the accepted Cortex release-bundle (dist/, preflight.json, commit.txt). Independently authenticate the expected commit and SHA-256 of the preflight report through the release verification/approval chain. Do not derive trust from untrusted bundle contents alone. Use a private, pre-created staging directory, serialize invocations with the existing deployment lock, and keep the incoming bundle inaccessible to other writers. Run:
 
@@ -26,7 +29,8 @@ python3 ops/cortex/stage.py /path/to/accepted/release-bundle /path/to/private/st
 
 The script verifies the preflight report digest and schema, exact commit marker, complete per-file inventory, path safety and size bounds; stages a separate candidate directory; rejects replacement of an existing candidate. It does not activate a route or grant a release. No source archive extraction or execution occurs here. Staged files are not automatically web-accessible. Tests: python3 -m unittest discover -s ops/cortex -p \textquotesingle test\_stage.py\textquotesingle{} -v.
 
-\subsection{\texorpdfstring{Origin integrity model (\texttt{serve.py}, \texttt{promote.py})}{Origin integrity model (serve.py, promote.py)}}\label{origin-integrity-model-servepy-promotepy}
+\hypertarget{origin-integrity-model-servepy-promotepy}{%
+\subsection{\texorpdfstring{Origin integrity model (\texttt{serve.py}, \texttt{promote.py})}{Origin integrity model (serve.py, promote.py)}}\label{origin-integrity-model-servepy-promotepy}}
 
 \begin{itemize}
 \tightlist
@@ -46,7 +50,8 @@ The script verifies the preflight report digest and schema, exact commit marker,
 
 Tests: \texttt{python3\ -B\ ops/cortex/test\_serve.py\ -v} and \texttt{python3\ -B\ ops/cortex/test\_promote.py\ -v}; as root, \texttt{python3\ -B\ ops/cortex/test\_serve.py\ -v\ WriteBoundaryAcceptanceTest}.
 
-\subsection{Protected promotion and rollback (candidate)}\label{protected-promotion-and-rollback-candidate}
+\hypertarget{protected-promotion-and-rollback-candidate}{%
+\subsection{Protected promotion and rollback (candidate)}\label{protected-promotion-and-rollback-candidate}}
 
 The existing promotion engine now requires an explicit mode. Use
 \texttt{-\/-fixture-mode} only for an isolated runtime beneath \texttt{/tmp}; the optional
@@ -121,7 +126,8 @@ and preserve the existing Pages route until authorized end-to-end recovery is
 proven. Do not enable a privileged GitHub branch runner or automatic production
 routing based solely on these tests.
 
-\subsection{Remaining physical commissioning and integration}\label{remaining-physical-commissioning-and-integration}
+\hypertarget{remaining-physical-commissioning-and-integration}{%
+\subsection{Remaining physical commissioning and integration}\label{remaining-physical-commissioning-and-integration}}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}

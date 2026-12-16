@@ -19,7 +19,7 @@ Status: implementation increment on `docs/federation-illustrated-library`. This 
 
 ## Build change
 
-`scripts/aetherion/build_collected_edition.py` now calls `constrain_tables()` after generating LaTeX. `scripts/aetherion/build-collected-edition.sh` defaults to the committed Part I transcript (`books/aetherion-collected-edition/manuscript/founding/transcript.md`); `BOX_LOCAL=1` marks a box-local proof and prefixes `LOCAL-ONLY_`.
+`scripts/aetherion/build_collected_edition.py` now calls `constrain_tables()` after generating LaTeX. `scripts/aetherion/build-collected-edition.sh` includes Part I only when `FOUNDING_TRANSCRIPT` points to a box-local transcription; the repository build prints the withheld Part I recovery record.
 
 The generated `manuscript/generated/*.tex` files in this increment have been constrained in place. A fresh build regenerates them and re-runs the constraint, so unrestricted `l/c/r` longtable columns cannot silently reappear.
 
@@ -27,11 +27,11 @@ Part VIII now carries exact-revision implementation evidence for Monolithic0de/U
 
 ## Part I recovery
 
-- Original PDF bytes: `manuscript/founding/founding-manuscript.pdf` (573,585 bytes; SHA-256 `1953bd99…f06d78bf8ae`; 66 pages).
-- Page-aligned transcript: `manuscript/founding/transcript.md` (SHA-256 `7278bdbf…88fbd0`; 171,211 bytes).
+- Original PDF bytes: held box-local, not in the repository tree (573,585 bytes; SHA-256 `1953bd99…f06d78bf8ae`; 66 pages).
+- Page-aligned transcript: held box-local, not in the repository tree (SHA-256 `7278bdbf…88fbd0`; 171,211 bytes).
 - Extraction record: `manuscript/founding/founding-extraction.json` — pypdf primary, pdfminer/PyMuPDF cross-check, 0 review pages after normalizing markdown delimiter whitespace and hyphen line joins.
 - Record: `founding.json` and `founding-recovery.json`.
-- Status: recovered and included in the candidate **pending founder confirmation of text and publication rights**. This is not release-ready and does not assert independent verification of the manuscript by the founder.
+- Status: recovered and verified, **pending founder confirmation of text and publication rights**. The transcript and original PDF stay box-local and Part I prints the withheld recovery record until then. They were committed in a107b9ce and removed from the tree later; they remain in branch history.
 
 ## Tests
 

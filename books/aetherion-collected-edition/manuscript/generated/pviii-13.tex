@@ -1,0 +1,538 @@
+\#!/usr/bin/env bash
+set -Eeuo pipefail
+
+cd \textasciitilde/AIFT/AIFT-OS\index{AIFT-OS}
+
+STAMP="\((date -u +%Y%m%dT%H%M%SZ)"
+BIN="bin/aiftd"
+REPORT="reports/event-bus-\)STAMP.md"
+
+mkdir -p internal/eventbus docs tests schemas reports registry var/events AI-Code-Training/scripts/phase-scripts bin
+
+echo "== AIFT Event Bus =="
+
+TMP\_GO="\$(mktemp)"
+
+cat \textgreater{} "\$TMP\_GO" \textless\textless\textquotesingle GO\textquotesingle{}
+package eventbus
+
+import (
+"bufio"
+"encoding/json"
+"fmt"
+"os"
+"path/filepath"
+"sort"
+"strings"
+"time"
+
+"github.com/AIFreedomTrustFederation/AIFT-OS/internal/config"\index{AIFT-OS}
+)
+
+type Event struct \{
+ID string \texttt{json:"id"}
+Schema string \texttt{json:"schema"}
+Topic string \texttt{json:"topic"}
+Kind string \texttt{json:"kind"}
+Source string \texttt{json:"source"}
+Message string \texttt{json:"message"}
+Status string \texttt{json:"status"}
+Payload map{[}string{]}string \texttt{json:"payload"}
+Evidence {[}{]}Evidence \texttt{json:"evidence"}
+GeneratedAt string \texttt{json:"generatedAt"}
+\}
+
+type Evidence struct \{
+Kind string \texttt{json:"kind"}
+Path string \texttt{json:"path"}
+Description string \texttt{json:"description"}
+ObservedAt string \texttt{json:"observedAt"}
+\}
+
+type Summary struct \{
+SchemaVersion string \texttt{json:"schemaVersion"}
+GeneratedAt string \texttt{json:"generatedAt"}
+LogPath string \texttt{json:"logPath"}
+Count int \texttt{json:"count"}
+Topics {[}{]}string \texttt{json:"topics"}
+Sources {[}{]}string \texttt{json:"sources"}
+\}
+
+func Publish(cfg config.Config, topic string, kind string, source string, message string, payload map{[}string{]}string) error \{
+if strings.TrimSpace(topic) == "" \{
+return fmt.Errorf("event topic is required")
+\}
+if strings.TrimSpace(kind) == "" \{
+kind = "event"
+\}
+if strings.TrimSpace(source) == "" \{
+source = "aiftd"
+\}
+if payload == nil \{
+payload = map{[}string{]}string\{\}
+\}
+
+now := time.Now().UTC().Format(time.RFC3339Nano)
+event := Event\{
+ID: eventID(now, source, topic),
+Schema: "aift.event.v1",
+Topic: topic,
+Kind: kind,
+Source: source,
+Message: message,
+Status: "detected",
+Payload: payload,
+Evidence: {[}{]}Evidence\{
+\{
+Kind: "command",
+Path: "aiftd event-bus publish",
+Description: "Event was published through the local AIFT event bus command.",
+ObservedAt: now,
+\},
+\},
+GeneratedAt: now,
+\}
+
+return appendEvent(cfg, event)
+\}
+
+func List(cfg config.Config) error \{
+events, err := Load(cfg)
+if err != nil \{
+return err
+\}
+
+fmt.Printf("\%-40s \%-28s \%-20s \%s\textbackslash n", "ID", "TOPIC", "SOURCE", "MESSAGE")
+for \_, event := range events \{
+fmt.Printf("\%-40s \%-28s \%-20s \%s\textbackslash n", event.ID, event.Topic, event.Source, event.Message)
+\}
+return nil
+\}
+
+func Replay(cfg config.Config, topic string) error \{
+events, err := Load(cfg)
+if err != nil \{
+return err
+\}
+
+for \_, event := range events \{
+if topic != "" \&\& event.Topic != topic \{
+continue
+\}
+data, err := json.MarshalIndent(event, "", " ")
+if err != nil \{
+return err
+\}
+fmt.Println(string(data))
+\}
+return nil
+\}
+
+func Report(cfg config.Config) error \{
+events, err := Load(cfg)
+if err != nil \{
+return err
+\}
+if err := WriteReport(cfg, events); err != nil \{
+return err
+\}
+
+data, err := os.ReadFile(filepath.Join(cfg.OSHome, "reports", "event-bus.md"))
+if err != nil \{
+return err
+\}
+fmt.Print(string(data))
+return nil
+\}
+
+func Snapshot(cfg config.Config) (Summary, error) \{
+events, err := Load(cfg)
+if err != nil \{
+return Summary\{\}, err
+\}
+
+topics := map{[}string{]}bool\{\}
+sources := map{[}string{]}bool\{\}
+for \_, event := range events \{
+if event.Topic != "" \{
+topics{[}event.Topic{]} = true
+\}
+if event.Source != "" \{
+sources{[}event.Source{]} = true
+\}
+\}
+
+return Summary\{
+SchemaVersion: "aift.eventbus.summary.v1",
+GeneratedAt: time.Now().UTC().Format(time.RFC3339),
+LogPath: logPath(cfg),
+Count: len(events),
+Topics: sortedKeys(topics),
+Sources: sortedKeys(sources),
+\}, nil
+\}
+
+func Load(cfg config.Config) ({[}{]}Event, error) \{
+path := logPath(cfg)
+file, err := os.Open(path)
+if err != nil \{
+if os.IsNotExist(err) \{
+return {[}{]}Event\{\}, nil
+\}
+return nil, err
+\}
+defer file.Close()
+
+out := {[}{]}Event\{\}
+scanner := bufio.NewScanner(file)
+scanner.Buffer(make({[}{]}byte, 0, 64\emph{1024), 8}1024*1024)
+
+lineNumber := 0
+for scanner.Scan() \{
+lineNumber++
+line := strings.TrimSpace(scanner.Text())
+if line == "" \{
+continue
+\}
+
+var event Event
+if err := json.Unmarshal({[}{]}byte(line), \&event); err != nil \{
+return nil, fmt.Errorf("invalid event log json at line \%d: \%w", lineNumber, err)
+\}
+out = append(out, event)
+\}
+
+if err := scanner.Err(); err != nil \{
+return nil, err
+\}
+
+return out, nil
+\}
+
+func WriteReport(cfg config.Config, events {[}{]}Event) error \{
+out := filepath.Join(cfg.OSHome, "reports", "event-bus.md")
+if err := os.MkdirAll(filepath.Dir(out), 0755); err != nil \{
+return err
+\}
+
+summary, err := Snapshot(cfg)
+if err != nil \{
+return err
+\}
+
+var b strings.Builder
+b.WriteString("\# AIFT Event Bus\textbackslash n\textbackslash n")
+b.WriteString("The event bus is append-only runtime state. It records observed actions without treating them as source truth.\textbackslash n\textbackslash n")
+b.WriteString("\#\# Summary\textbackslash n\textbackslash n")
+b.WriteString(fmt.Sprintf("- Events: \%d\textbackslash n", summary.Count))
+b.WriteString(fmt.Sprintf("- Topics: \%s\textbackslash n", strings.Join(summary.Topics, ", ")))
+b.WriteString(fmt.Sprintf("- Sources: \%s\textbackslash n", strings.Join(summary.Sources, ", ")))
+b.WriteString(fmt.Sprintf("- Log: \texttt{\%s}\textbackslash n\textbackslash n", summary.LogPath))
+
+b.WriteString("\#\# Events\textbackslash n\textbackslash n")
+b.WriteString("\textbar{} ID \textbar{} Topic \textbar{} Source \textbar{} Status \textbar{} Message \textbar\textbackslash n")
+b.WriteString("\textbar-\/-\/-\textbar-\/-\/-\textbar-\/-\/-\textbar-\/-\/-\textbar-\/-\/-\textbar\textbackslash n")
+for \_, event := range events \{
+b.WriteString(fmt.Sprintf("\textbar{} \texttt{\%s} \textbar{} \texttt{\%s} \textbar{} \texttt{\%s} \textbar{} \texttt{\%s} \textbar{} \%s \textbar\textbackslash n",
+event.ID,
+event.Topic,
+event.Source,
+event.Status,
+escapeTable(event.Message),
+))
+\}
+
+return os.WriteFile(out, {[}{]}byte(b.String()), 0644)
+\}
+
+func appendEvent(cfg config.Config, event Event) error \{
+path := logPath(cfg)
+if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil \{
+return err
+\}
+
+data, err := json.Marshal(event)
+if err != nil \{
+return err
+\}
+
+file, err := os.OpenFile(path, os.O\_CREATE\textbar os.O\_APPEND\textbar os.O\_WRONLY, 0644)
+if err != nil \{
+return err
+\}
+defer file.Close()
+
+if \_, err := file.Write(append(data, \textquotesingle\textbackslash n\textquotesingle)); err != nil \{
+return err
+\}
+return nil
+\}
+
+func logPath(cfg config.Config) string \{
+return filepath.Join(cfg.OSHome, "var", "events", "event-bus.jsonl")
+\}
+
+func eventID(now string, source string, topic string) string \{
+raw := now + "." + source + "." + topic
+raw = strings.ToLower(raw)
+replacer := strings.NewReplacer(":", "-", "/", ".", " ", "-", "\_", "-", "+", "-", "z", "z")
+raw = replacer.Replace(raw)
+raw = strings.Trim(raw, ".-")
+if len(raw) \textgreater{} 96 \{
+raw = raw{[}:96{]}
+\}
+return raw
+\}
+
+func sortedKeys(values map{[}string{]}bool) {[}{]}string \{
+out := {[}{]}string\{\}
+for value := range values \{
+out = append(out, value)
+\}
+sort.Strings(out)
+return out
+\}
+
+func escapeTable(value string) string \{
+value = strings.ReplaceAll(value, "\textbar", "\textbackslash\textbar")
+value = strings.ReplaceAll(value, "\textbackslash n", " ")
+return value
+\}
+GO
+
+echo "== Validate generated Go before installing =="
+gofmt -w "\(TMP_GO"
+cp "\)TMP\_GO" internal/eventbus/eventbus.go
+rm -f "\$TMP\_GO"
+
+echo "== Patch CLI =="
+python3 - \textless\textless\textquotesingle PY\textquotesingle{}
+from pathlib import Path
+
+p = Path("cmd/aift/main.go")
+s = p.read\_text()
+
+imp = \textquotesingle"github.com/AIFreedomTrustFederation/AIFT-OS/internal/eventbus"\textquotesingle{}\index{AIFT-OS}
+if imp not in s:
+marker = \textquotesingle"github.com/AIFreedomTrustFederation/AIFT-OS/internal/discoveryengine"\textquotesingle{}
+if marker not in s:
+marker = \textquotesingle"github.com/AIFreedomTrustFederation/AIFT-OS/internal/config"\textquotesingle{}
+s = s.replace(marker, marker + "\textbackslash n\textbackslash t" + imp, 1)
+
+help\_line = \textquotesingle fmt.Println(" event-bus publish\textbar list\textbar replay\textbar report")\textquotesingle{}
+if help\_line not in s:
+marker = \textquotesingle fmt.Println(" discovery scan\textbar list\textbar object\textbar report")\textquotesingle{}
+if marker in s:
+s = s.replace(marker, marker + "\textbackslash n\textbackslash t" + help\_line, 1)
+
+if \textquotesingle case "event-bus":\textquotesingle{} not in s:
+marker = \textquotesingle case "verify":\textbackslash n\textbackslash t\textbackslash terr = verify(cfg)\textquotesingle{}
+if marker not in s:
+raise SystemExit("missing verify case marker")
+s = s.replace(marker, \textquotesingle case "event-bus":\textbackslash n\textbackslash t\textbackslash terr = runEventBus(cfg, args)\textbackslash n\textbackslash t\textquotesingle{} + marker, 1)
+
+if \textquotesingle func runEventBus(\textquotesingle{} not in s:
+marker = \textquotesingle func verify(cfg config.Config) error \{\textquotesingle{}
+if marker not in s:
+raise SystemExit("missing verify function marker")
+block = r\textquotesingle\textquotesingle\textquotesingle{}
+func runEventBus(cfg config.Config, args {[}{]}string) error \{
+if len(args) == 0 \textbar\textbar{} args{[}0{]} == "list" \{
+return eventbus.List(cfg)
+\}
+
+switch args{[}0{]} \{
+case "publish":
+if len(args) \textless{} 3 \{
+return fmt.Errorf("usage: aift event-bus publish {[}key=value...{]}")
+\}
+payload := map{[}string{]}string\{\}
+for \_, item := range args{[}3:{]} \{
+parts := strings.SplitN(item, "=", 2)
+if len(parts) == 2 \{
+payload{[}parts{[}0{]}{]} = parts{[}1{]}
+\}
+\}
+return eventbus.Publish(cfg, args{[}1{]}, "manual", "aiftd", args{[}2{]}, payload)
+case "list":
+return eventbus.List(cfg)
+case "replay":
+topic := ""
+if len(args) \textgreater{} 1 \{
+topic = args{[}1{]}
+\}
+return eventbus.Replay(cfg, topic)
+case "report":
+return eventbus.Report(cfg)
+default:
+return fmt.Errorf("usage: aift event-bus publish\textbar list\textbar replay\textbar report")
+\}
+\}
+
+\textquotesingle\textquotesingle\textquotesingle{}
+s = s.replace(marker, block + marker, 1)
+
+if \textquotesingle"strings"\textquotesingle{} not in s:
+s = s.replace(\textquotesingle"fmt"\textquotesingle, \textquotesingle"fmt"\textbackslash n\textbackslash t"strings"\textquotesingle, 1)
+
+p.write\_text(s)
+PY
+
+echo "== Write docs, schema, smoke test =="
+cat \textgreater{} tests/event-bus-smoke.sh \textless\textless\textquotesingle SH\textquotesingle{}
+\#!/usr/bin/env sh
+set -eu
+
+go test ./...
+go build -o bin/aiftd ./cmd/aift
+
+bin/aiftd event-bus publish system.test "event bus smoke" source=smoke \textgreater/dev/null
+bin/aiftd event-bus list \textgreater/dev/null
+bin/aiftd event-bus replay system.test \textgreater/dev/null
+bin/aiftd event-bus report \textgreater/dev/null
+
+test -f var/events/event-bus.jsonl
+test -f reports/event-bus.md
+
+echo "OK: event bus smoke passed"
+SH
+chmod +x tests/event-bus-smoke.sh
+
+cat \textgreater{} docs/EVENT-BUS.md \textless\textless\textquotesingle DOC\textquotesingle{}
+
+\hypertarget{aift-event-bus}{%
+\section{AIFT Event Bus}\label{aift-event-bus}}
+
+The Event Bus is the nervous system of AIFT-OS.\index{AIFT-OS}
+
+It records meaningful operating-system activity as append-only runtime evidence.
+
+\hypertarget{principles}{%
+\subsection{Principles}\label{principles}}
+
+\begin{itemize}
+\tightlist
+\item
+  Events are runtime state, not source truth.
+\item
+  Events should be append-only.
+\item
+  Events should support replay.
+\item
+  Events should be generated from observable actions.
+\item
+  Events should not pretend a capability is active unless validation proves it.
+\end{itemize}
+
+\hypertarget{commands}{%
+\subsection{Commands}\label{commands}}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{aiftd\ event-bus\ publish\ \textless{}topic\textgreater{}\ \textless{}message\textgreater{}\ {[}key=value...{]}}
+\item
+  \texttt{aiftd\ event-bus\ list}
+\item
+  \texttt{aiftd\ event-bus\ replay\ {[}topic{]}}
+\item
+  \texttt{aiftd\ event-bus\ report}
+\end{itemize}
+
+\hypertarget{runtime-artifacts}{%
+\subsection{Runtime artifacts}\label{runtime-artifacts}}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{var/events/event-bus.jsonl}
+\item
+  \texttt{reports/event-bus.md}
+\end{itemize}
+
+These are intentionally ignored generated runtime artifacts.
+DOC
+
+cat \textgreater{} schemas/event-bus.schema.json \textless\textless\textquotesingle JSON\textquotesingle{}
+\{
+"\$schema": "\url{https://json-schema.org/draft/2020-12/schema\%22},
+"title": "AIFT Event Bus Event",
+"type": "object",
+"required": {[}"id", "schema", "topic", "kind", "source", "message", "status", "payload", "evidence", "generatedAt"{]},
+"properties": \{
+"id": \{ "type": "string" \},
+"schema": \{ "type": "string" \},
+"topic": \{ "type": "string" \},
+"kind": \{ "type": "string" \},
+"source": \{ "type": "string" \},
+"message": \{ "type": "string" \},
+"status": \{
+"type": "string",
+"enum": {[}"planned", "detected", "ready", "active", "deprecated", "removed"{]}
+\},
+"payload": \{ "type": "object" \},
+"evidence": \{ "type": "array" \},
+"generatedAt": \{ "type": "string" \}
+\}
+\}
+JSON
+
+echo "== Verify =="
+gofmt -w internal/eventbus/eventbus.go cmd/aift/main.go
+go test ./...
+go build -o "\(BIN" ./cmd/aift
+chmod +x "\)BIN"
+sh tests/event-bus-smoke.sh
+
+cat \textgreater{} "\$REPORT" \textless\textless EOF
+
+\hypertarget{event-bus-implementation-report}{%
+\section{Event Bus Implementation Report}\label{event-bus-implementation-report}}
+
+Generated: \$STAMP
+
+Passed:
+
+\begin{itemize}
+\tightlist
+\item
+  gofmt
+\item
+  go test ./...
+\item
+  go build ./cmd/aift
+\item
+  tests/event-bus-smoke.sh
+\end{itemize}
+
+Generated runtime artifacts are intentionally ignored:
+
+\begin{itemize}
+\tightlist
+\item
+  var/events/event-bus.jsonl
+\item
+  reports/event-bus.md
+  EOF
+\end{itemize}
+
+cp "\$0" AI-Code-Training/scripts/phase-scripts/phase20-event-bus.sh 2\textgreater/dev/null \textbar\textbar{} true
+
+echo "== Stage source files only =="
+git add\\
+internal/eventbus/eventbus.go\\
+cmd/aift/main.go\\
+tests/event-bus-smoke.sh\\
+docs/EVENT-BUS.md\\
+schemas/event-bus.schema.json\\
+AI-Code-Training/scripts/phase-scripts/phase20-event-bus.sh
+
+echo "== Commit and push =="
+if git diff -\/-cached -\/-quiet; then
+echo "Nothing staged."
+else
+git commit -m "Implement event bus foundation"
+git push origin main
+fi
+
+echo "DONE"

@@ -1,4 +1,5 @@
-\section{AIFT-Runtime --- Local Intelligence and Execution}\label{aift-runtime--local-intelligence-and-execution}
+\hypertarget{aift-runtime--local-intelligence-and-execution}{%
+\section{AIFT-Runtime --- Local Intelligence and Execution}\label{aift-runtime--local-intelligence-and-execution}}
 
 \textbf{The runtime layer of the AI Freedom Trust Federation: local runtime intelligence, repository awareness, graph, health, governed synchronization, and execution services.}\index{Federation}\index{AI Freedom Trust Federation}
 
@@ -31,13 +32,15 @@ The covenant is carried in the \href{https://aifreedomtrustfederation.github.io/
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{Book I --- Intelligence Close to the Ground}\label{book-i--intelligence-close-to-the-ground}
+\hypertarget{book-i--intelligence-close-to-the-ground}{%
+\subsection{Book I --- Intelligence Close to the Ground}\label{book-i--intelligence-close-to-the-ground}}
 
 A federation cannot be truthful if its central model knows more about a repository than the machine actually running it. AIFT-Runtime\index{AIFT-Runtime} therefore begins close to the ground: local paths, local Git state, available commands, repository awareness, health, graph relationships, and actual execution results.
 
 Its \texttt{runtime/} tree contains the services through which that awareness becomes operational. \texttt{doctor.sh} examines the runtime environment. \texttt{status.sh} reports state. \texttt{registry.sh} and \texttt{repo.sh} work with local repository awareness. \texttt{graph.sh} exposes relationships. \texttt{intel.sh} and the \texttt{intelligence/} and \texttt{ai/} paths carry the intelligence layer. \texttt{pull.sh} and \texttt{push.sh} govern synchronization rather than treating Git mutation as an invisible background act. \texttt{verify.sh} closes the loop by checking that the runtime remains coherent after work is performed.
 
-\subsubsection{Illuminated passage --- memory that remains attributable}\label{illuminated-passage--memory-that-remains-attributable}
+\hypertarget{illuminated-passage--memory-that-remains-attributable}{%
+\subsubsection{Illuminated passage --- memory that remains attributable}\label{illuminated-passage--memory-that-remains-attributable}}
 
 \includegraphics[width=1\textwidth,height=\textheight]{../assets/figures/circleunchain-memory-network.png}
 
@@ -45,7 +48,8 @@ For Runtime, the memory-network image represents local awareness with provenance
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{Book II --- Runtime in the Federation Architecture}\label{book-ii--runtime-in-the-federation-architecture}
+\hypertarget{book-ii--runtime-in-the-federation-architecture}{%
+\subsection{Book II --- Runtime in the Federation Architecture}\label{book-ii--runtime-in-the-federation-architecture}}
 
 The Runtime occupies the boundary between federation-wide orchestration and machine-local reality.
 
@@ -71,7 +75,8 @@ The distinction matters: \textbf{AIFT-OS decides across the federation; AIFT-Run
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{Book III --- SOP-ALOHA-001 at Runtime}\label{book-iii--sop-aloha-001-at-runtime}
+\hypertarget{book-iii--sop-aloha-001-at-runtime}{%
+\subsection{Book III --- SOP-ALOHA-001 at Runtime}\label{book-iii--sop-aloha-001-at-runtime}}
 
 The covenant loop becomes a machine-local execution discipline:
 
@@ -81,11 +86,13 @@ Receive → Inspect → Name → Propose → Consent → Act → Verify → Reco
 
 \textbf{Receive} accepts a requested local operation or federation query. \textbf{Inspect} reads the actual environment, repository awareness, health, and state before mutation. \textbf{Name} identifies the repository, command, risk, dependencies, and expected result. \textbf{Propose} describes the operation when judgment or risk is involved. \textbf{Consent}\index{Consent} is required when the command exceeds delegated synchronization, verification, or low-risk execution boundaries. \textbf{Act} calls the real local operation. \textbf{Verify} checks the resulting runtime and repository state. \textbf{Record} leaves inspectable output, graph/state information, or Git evidence appropriate to the action. \textbf{Return} sends the result back to AIFT-OS\index{AIFT-OS} or the human operator without converting uncertainty into success.
 
-\subsubsection{Execution prerequisites and verification limits}\label{execution-prerequisites-and-verification-limits}
+\hypertarget{execution-prerequisites-and-verification-limits}{%
+\subsubsection{Execution prerequisites and verification limits}\label{execution-prerequisites-and-verification-limits}}
 
 The checked-in scripts currently have two distinct invocation styles. \texttt{bootstrap.sh} and \texttt{health.sh} contain top-level commands and are intended to run from the repository root in a Termux environment. Bootstrap requires \texttt{git-lfs}, pulls LFS objects, checks for \texttt{runtime/ai/models/aetherion.gguf}, and invokes \texttt{runtime/ai/start.sh} only if it is executable. Health prints Git/LFS/model information and queries the local \texttt{127.0.0.1:8080/health} endpoint; its output is diagnostic, not proof of service readiness.
 
-\subsubsection{Local model artifact and startup checks}\label{local-model-artifact-and-startup-checks}
+\hypertarget{local-model-artifact-and-startup-checks}{%
+\subsubsection{Local model artifact and startup checks}\label{local-model-artifact-and-startup-checks}}
 
 The source-validation gate in \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/qa-local.sh}{\texttt{qa-local.sh}} checks that tracked \texttt{*.gguf} entries are well-formed Git LFS pointers; it does not download model bytes or test inference. \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/bootstrap.sh}{\texttt{bootstrap.sh}} invokes \texttt{git\ lfs\ pull}, then checks only that \texttt{runtime/ai/models/aetherion.gguf} exists. It does not independently verify that the file contains a loadable GGUF model. Successful source CI or a "Bootstrap complete" message therefore does not prove that the model is loaded or serving requests.
 
@@ -115,7 +122,8 @@ Repository discovery in \texttt{runtime/common.sh} recognizes both ordinary Git 
 
 The dependency-free \texttt{bash\ qa-local.sh} source gate runs isolated regression tests for verification exit status and repository discovery; it does not execute live workspace builds or runtime health checks.
 
-\subsubsection{Commit-bound source-verification evidence}\label{commit-bound-source-verification-evidence}
+\hypertarget{commit-bound-source-verification-evidence}{%
+\subsubsection{Commit-bound source-verification evidence}\label{commit-bound-source-verification-evidence}}
 
 The \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/.github/workflows/qa.yml}{Runtime Source Validation workflow} runs \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/scripts/run_runtime_verification.py}{\texttt{scripts/run\_runtime\_verification.py}}, which executes \texttt{bash\ qa-local.sh}, checks the Git worktree before and after QA, and writes an \texttt{aift.verification.v1} JSON record outside the checkout. In GitHub Actions, the workflow attempts to upload that record as the \texttt{aift-runtime-verification} artifact, even if the QA step fails; an early identity or output-path failure can leave no artifact (\texttt{if-no-files-found:\ warn}). The record identifies the checked-out commit and rejects mismatched \texttt{GITHUB\_SHA} or \texttt{GITHUB\_REPOSITORY} values. Source-QA or worktree failures produce failed evidence and a nonzero exit. For local generation from a clean checkout, run \texttt{python3\ -B\ scripts/run\_runtime\_verification.py\ -\/-output\ /tmp/aift-runtime-verification.json} (the output must be outside the repository).
 
@@ -156,7 +164,8 @@ The registry generator is also function-only. From a configured workspace, \text
 
 Synchronization deserves particular care. Pull and push are not morally neutral merely because Git makes them easy. A governed runtime should know which repository it is changing, whether local work would be overwritten, whether the remote has diverged, and whether the operator has delegated the action.
 
-\subsubsection{Risk-based delegation for automation}\label{risk-based-delegation-for-automation}
+\hypertarget{risk-based-delegation-for-automation}{%
+\subsubsection{Risk-based delegation for automation}\label{risk-based-delegation-for-automation}}
 
 Routine, reversible operations such as documentation corrections, diagnostics, tests, and safe synchronization may run without per-action approval when covered by standing operator delegation, repository permissions, and automated checks. Verify relevant tests and repository state before publishing changes; respect branch protections and record the resulting commit or failure. Escalate major doctrinal or constitutional revisions, trust-identity and governing-authority changes, security-sensitive policy changes, destructive resets, and other high-impact operations for explicit review. Delegation is an intended governance policy, \textbf{not} an authorization gate currently enforced by \texttt{runtime/pull.sh}, \texttt{runtime/push.sh}, or \texttt{runtime/workflow.sh}; those scripts must not be treated as implementing this classification merely because the README describes it. \texttt{aift\_pull} now refuses to switch branches: each discovered repository must be on its detected remote default branch with a clean working tree. It reports and skips non-default branches, detached HEADs, and uncommitted changes; it returns nonzero when any repository is blocked, fetch fails, or a pull cannot fast-forward. \texttt{aift\_update} stops before later stages, including push, when the pull stage fails, even when called inside a conditional shell expression. Repositories without an \texttt{origin} remain skipped. This safety preflight does not govern standalone \texttt{aift\_push} calls or provide a general approval gate. Run \texttt{python3\ -m\ unittest\ discover\ -s\ tests\ -p\ \textquotesingle{}test\_pull\_safety.py\textquotesingle{}} to exercise isolated Git fixtures; live Termux synchronization and external remote availability are not established by these tests.
 
@@ -166,17 +175,20 @@ Routine, reversible operations such as documentation corrections, diagnostics, t
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{Book IV --- The Local Body of the Federation}\label{book-iv--the-local-body-of-the-federation}
+\hypertarget{book-iv--the-local-body-of-the-federation}{%
+\subsection{Book IV --- The Local Body of the Federation}\label{book-iv--the-local-body-of-the-federation}}
 
 AIFT-Runtime\index{AIFT-Runtime} allows one device to participate in a larger federation without becoming a dumb terminal. Local state remains visible. Local repositories remain sovereign. Local models and tools can be integrated behind provider interfaces. Federation-wide\index{Federation} intelligence can ask the machine what it knows without requiring the machine to surrender all of its data to a centralized service.
 
 That is why runtime awareness is a constitutional feature as well as an engineering feature. Local-first systems preserve the possibility of refusal, inspection, repair, and continued operation even when a remote service is unavailable.
 
-\subsubsection{The Return of the Word}\label{the-return-of-the-word}
+\hypertarget{the-return-of-the-word}{%
+\subsubsection{The Return of the Word}\label{the-return-of-the-word}}
 
 In AIFT-Runtime,\index{AIFT-Runtime} the Word returns as local truth made reportable. A request reaches the machine, the machine inspects itself, an approved command acts upon reality, verification tests the result, and the result returns with enough evidence to remain understandable. Intelligence becomes trustworthy because it stays close enough to the ground to know when it is wrong.
 
-\subsection{Engineering upgrade preparation}\label{engineering-upgrade-preparation}
+\hypertarget{engineering-upgrade-preparation}{%
+\subsection{Engineering upgrade preparation}\label{engineering-upgrade-preparation}}
 
 See the \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/docs/UPGRADE-PREPARATION.md}{staged upgrade plan} for the reviewed
 baseline, repository-specific verification gates, integration sequence and
@@ -184,17 +196,20 @@ acceptance criteria. This plan does not certify current readiness.
 
 The \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/docs/COMMAND-CONTRACT.md}{engineering command contract} records prerequisites, side effects, failure meanings and verification limits.
 
-\subsection{Proposed AIFT Universal OS Integration}\label{proposed-aift-universal-os-integration}
+\hypertarget{proposed-aift-universal-os-integration}{%
+\subsection{Proposed AIFT Universal OS Integration}\label{proposed-aift-universal-os-integration}}
 
 \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/docs/aift-universal-os-alignment.md}{Runtime role, interfaces and evidence gates} describes the future native/hosted/embodied integration. This is a \textbf{design target}, not a claim that the runtime boots hardware or exposes production services. See the \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/pull/92}{architecture draft}.
 
-\subsection{Federation-wide continuity and development policy}\label{federation-wide-continuity-and-development-policy}
+\hypertarget{federation-wide-continuity-and-development-policy}{%
+\subsection{Federation-wide continuity and development policy}\label{federation-wide-continuity-and-development-policy}}
 
 The \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/FEDERATION-PRIME-DIRECTIVE.md}{Federation Prime Directive}\index{Federation} prioritizes perpetual continuity, integrity, sovereignty, and recoverability. Current architecture, workflows, capabilities, and deployment descriptions are provisional development-stage decisions, not permanent limitations. Do not claim unverified capabilities are operational.
 
 Prefer direct commits to the configured default branch for reversible, low-risk work when protections permit. Where PRs are required, merge only after exact-head checks, required reviews, mergeability, and recovery gates pass. Eligible low-risk PRs may auto-merge. A default-branch commit is not authorization for production deployment or destructive changes. Use the existing AIFT Federation\index{Federation} Automation GitHub App as the preferred shared automation identity.
 
-\subsection{Living Genome read-only runtime adapter}\label{living-genome-read-only-runtime-adapter}
+\hypertarget{living-genome-read-only-runtime-adapter}{%
+\subsection{Living Genome read-only runtime adapter}\label{living-genome-read-only-runtime-adapter}}
 
 \texttt{runtime/living\_genome.py} provides read-only discovery, retrieval, source
 attribution, and evidence classification for the AIFT-Forge\index{AIFT-Forge} Living Genome

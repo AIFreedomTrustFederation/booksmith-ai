@@ -77,8 +77,13 @@ To re-map the edition, edit `parts[].title`, the order of `parts[]` and `parts[]
    - Diagram (new vector): Sovereign Cloud verified release path
 9. **Mysterion Cortex Hosting Slice**: verbatim, VPS `ops/cortex/README.md` @ `e6771a663306`
 10. **Federation Network Architecture**: verbatim, VPS `docs/federation-network-architecture.md` @ `e6771a663306`
+11. **Monolithic0de and ULP-001: Implementation and Contracts**: verbatim, AIFT-OS `docs/monolithic0de-ulpl001.md` @ `70a52eb1a1d2`
+12. **Monolithic0de Capability Inventory**: verbatim, AIFT-OS `docs/monolithic0de-capability-inventory.json` @ `70a52eb1a1d2`
+13. **Federation Nervous System: Event Bus Phase 20**: verbatim, AIFT-OS `AI-Code-Training/scripts/phase-scripts/phase20-event-bus.sh` @ `4091519872a7`
+14. **Tool Execution and Permission System**: verbatim, AIFT-Forge `phase10-tool-execution-permissions.sh` @ `cb44464f93be`
+15. **Public Artifact Preflight for the Artifact Gateway**: verbatim, AIFT-Forge `docs/PUBLIC-ARTIFACT-PREFLIGHT.md` @ `cb44464f93be`
 - Recovered illustration: Security and Privacy Shield
-- *Coverage note.* Monolithic0de, the Federation Nervous System and the Universal Federation Artifact Gateway have no repositories; the Flight Paper (sections 8 to 10) defines them as proposed. Mysterion Cortex application source is in a private repository and is not admitted; only its public hosting slice (VPS ops/cortex) is reproduced.
+- *Coverage note.* Monolithic0de is implemented and documented in AIFT-OS branch monolithic0de-ulpl001 (commit 70a52eb1a1d255a64603a4b2bcb1809ac27e9bae), the Federation Nervous System has a phase-20 event-bus implementation in AIFT-OS, and the Artifact Gateway has public-artifact preflight plus tool-execution permission evidence in AIFT-Forge. Mysterion Cortex application source is in a private repository and is not admitted; only its public hosting slice (VPS ops/cortex) is reproduced. These implementation records are cited at their exact commits; production commissioning and independent acceptance remain pending.
 
 ## Part IX: The Historical Record
 
@@ -94,4 +99,4 @@ To re-map the edition, edit `parts[].title`, the order of `parts[]` and `parts[]
 - F. Source and Provenance Register
 - Index
 
-**Coverage:** 27 verbatim source chapters and 1 new editorial chapter(s), plus the Part I founding manuscript, which is withheld pending confirmation.
+**Coverage:** 32 verbatim source chapters and 1 new editorial chapter(s), plus the Part I founding manuscript, which is withheld pending confirmation.

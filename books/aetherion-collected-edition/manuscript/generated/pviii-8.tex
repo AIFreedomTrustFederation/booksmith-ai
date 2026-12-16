@@ -1,10 +1,12 @@
-\section{AIFT Sovereign Cloud --- first implementation slice (native, verified)}\label{aift-sovereign-cloud--first-implementation-slice-native-verified}
+\hypertarget{aift-sovereign-cloud--first-implementation-slice-native-verified}{%
+\section{AIFT Sovereign Cloud --- first implementation slice (native, verified)}\label{aift-sovereign-cloud--first-implementation-slice-native-verified}}
 
 This document records what was actually implemented and verified on 2026-12-11, what is
 only locally tested, and what remains blocked. It does not claim hosted, independent,
 physical or production acceptance.
 
-\subsection{1. Reuse inventory (evidence-backed)}\label{1-reuse-inventory-evidence-backed}
+\hypertarget{1-reuse-inventory-evidence-backed}{%
+\subsection{1. Reuse inventory (evidence-backed)}\label{1-reuse-inventory-evidence-backed}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3199}}
@@ -34,7 +36,8 @@ Hermes/Forge/OS orchestration & AIFT-OS,\index{AIFT-OS} AIFT-Forge,\index{AIFT-F
 Duplicates avoided: no second scheduler, identity database, storage daemon or gateway
 framework was created. The new modules are adapters/supervisors over existing concepts.
 
-\subsection{2. Implemented modules (all native; no Docker)}\label{2-implemented-modules-all-native-no-docker}
+\hypertarget{2-implemented-modules-all-native-no-docker}{%
+\subsection{2. Implemented modules (all native; no Docker)}\label{2-implemented-modules-all-native-no-docker}}
 
 \begin{verbatim}
 ops/cortex/serve.py          verified static origin (commit + root digest, ranges,
@@ -75,7 +78,8 @@ Key properties:
   ciphertext chunks by CID; reads fall back to Kubo when a local chunk is missing.
 \end{itemize}
 
-\subsection{3. Acceptance actually executed (local)}\label{3-acceptance-actually-executed-local}
+\hypertarget{3-acceptance-actually-executed-local}{%
+\subsection{3. Acceptance actually executed (local)}\label{3-acceptance-actually-executed-local}}
 
 \texttt{python3\ ops/acceptance/run.py} with the staged Cortex bundle exported:
 
@@ -117,7 +121,8 @@ Real artifacts used:
   Staged with PR \#70 \texttt{stage.py} into a private store; the staged target is the served root.
 \end{itemize}
 
-\subsection{4. Status distinctions (not conflated)}\label{4-status-distinctions-not-conflated}
+\hypertarget{4-status-distinctions-not-conflated}{%
+\subsection{4. Status distinctions (not conflated)}\label{4-status-distinctions-not-conflated}}
 
 \begin{itemize}
 \tightlist
@@ -138,7 +143,8 @@ Real artifacts used:
   \textbf{Production deployed:} not achieved. No authorized VPS/DNS/TLS change was performed.
 \end{itemize}
 
-\subsection{5. Blockers and exact next actions}\label{5-blockers-and-exact-next-actions}
+\hypertarget{5-blockers-and-exact-next-actions}{%
+\subsection{5. Blockers and exact next actions}\label{5-blockers-and-exact-next-actions}}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -169,7 +175,8 @@ Real artifacts used:
   \textbf{Studio AI\textquotesingle s eight modified files} are not reconstructed and are not claimed recovered.
 \end{enumerate}
 
-\subsection{6. Reproduce}\label{6-reproduce}
+\hypertarget{6-reproduce}{%
+\subsection{6. Reproduce}\label{6-reproduce}}
 
 \begin{verbatim}
 export AIFT_CORTEX_STAGE=/path/to/staged/release
@@ -194,7 +201,8 @@ python3 ops/artifacts/ingest.py --manifest manifest.json --source-dir ./release 
   --storage http://127.0.0.1:8090 --token "$TOKEN" --tenant alice --out receipt.json
 \end{verbatim}
 
-\subsection{7. Corrections and current execution (2026-12-11)}\label{7-corrections-and-current-execution-2026-12-11}
+\hypertarget{7-corrections-and-current-execution-2026-12-11}{%
+\subsection{7. Corrections and current execution (2026-12-11)}\label{7-corrections-and-current-execution-2026-12-11}}
 
 The previously tested 52-file bundle\textquotesingle s root digest is
 \texttt{36aa14fc5521146504223ee96f161d82f8d35bd81a4d3a42e67763117e8a7d0a}; the earlier
@@ -245,7 +253,8 @@ The previously tested 52-file bundle\textquotesingle s root digest is
   and production deployed are not claimed.
 \end{itemize}
 
-\subsection{8. Ephemeral worker and trusted main-only release broker (2026-12-12)}\label{8-ephemeral-worker-and-trusted-main-only-release-broker-2026-12-12}
+\hypertarget{8-ephemeral-worker-and-trusted-main-only-release-broker-2026-12-12}{%
+\subsection{8. Ephemeral worker and trusted main-only release broker (2026-12-12)}\label{8-ephemeral-worker-and-trusted-main-only-release-broker-2026-12-12}}
 
 The VPS repo now implements the privileged execution side that c-848263 PR \#33
 cannot use safely on a persistent release runner:
@@ -295,7 +304,8 @@ no recorded SSH user/IP, local terminal backend). Real isolation, worker
 enrollment, host restart, interrupted build and production acceptance require
 authorized VPS access; no paid service is activated.
 
-\subsubsection{8.1 Security correction candidate (PR \#76; not commissioned)}\label{81-security-correction-candidate-pr-76-not-commissioned}
+\hypertarget{81-security-correction-candidate-pr-76-not-commissioned}{%
+\subsubsection{8.1 Security correction candidate (PR \#76; not commissioned)}\label{81-security-correction-candidate-pr-76-not-commissioned}}
 
 The original section above describes the merged \#75 baseline. PR \#76 supersedes
 its execution assumptions, but is \textbf{not} live infrastructure.
@@ -355,7 +365,8 @@ publication, activate billing, or provision production secrets to this candidate
 until the security, physical host, exact bundle provenance, protected main,
 independent acceptance and operator authorization gates are met.
 
-\subsubsection{8.2 Independent sovereign bundle provenance (PR \#76 candidate)}\label{82-independent-sovereign-bundle-provenance-pr-76-candidate}
+\hypertarget{82-independent-sovereign-bundle-provenance-pr-76-candidate}{%
+\subsubsection{8.2 Independent sovereign bundle provenance (PR \#76 candidate)}\label{82-independent-sovereign-bundle-provenance-pr-76-candidate}}
 
 Live broker invocation now additionally requires \texttt{-\/-provenance},
 \texttt{-\/-producer-keys}, and \texttt{-\/-verifier-keys}. The operator must provision two
@@ -391,7 +402,8 @@ change. The regression suite uses freshly generated real Ed25519 signatures
 and synthetic registry/API fixtures; it does not establish actual trust
 registry deployment or independent execution. Production stays disabled.
 
-\subsubsection{8.3 Executable independent check runner (unsigned)}\label{83-executable-independent-check-runner-unsigned}
+\hypertarget{83-executable-independent-check-runner-unsigned}{%
+\subsubsection{8.3 Executable independent check runner (unsigned)}\label{83-executable-independent-check-runner-unsigned}}
 
 \texttt{ops/sovereign-runner/verify-cortex.py} runs the concrete Cortex release
 checks, not a user-supplied list of successful check names. Use only a
@@ -427,7 +439,8 @@ Canonical QA exercises real local Git, digest and process primitives
 with synthetic fixtures; it does not execute the complete live Cortex
 verifier on a physical host.
 
-\subsubsection{8.4 Supervised verifier observation (not signing authority)}\label{84-supervised-verifier-observation-not-signing-authority}
+\hypertarget{84-supervised-verifier-observation-not-signing-authority}{%
+\subsubsection{8.4 Supervised verifier observation (not signing authority)}\label{84-supervised-verifier-observation-not-signing-authority}}
 
 \texttt{ops/sovereign-runner/supervise-verifier.py} adds a root-operator-only
 systemd launch path for the existing unsigned verifier, with a distinct
@@ -456,7 +469,8 @@ an observed report merely because the service exited zero. The local tests
 exercise real bounded subprocess capture and report rejection plus mocked
 systemd command wiring; they do not establish live cgroup or host acceptance.
 
-\subsubsection{8.5 Private artifact transport into quarantine (candidate)}\label{85-private-artifact-transport-into-quarantine-candidate}
+\hypertarget{85-private-artifact-transport-into-quarantine-candidate}{%
+\subsubsection{8.5 Private artifact transport into quarantine (candidate)}\label{85-private-artifact-transport-into-quarantine-candidate}}
 
 The operator-only \texttt{ops/artifacts/cortex\_transfer.py} adapter reuses the
 existing authenticated encrypted Sovereign Cloud\index{Sovereign Cloud} object service at
@@ -501,7 +515,8 @@ signed producer/verifier evidence, authenticated control-channel binding,
 private intake migration, protected broker publication, and physical
 commissioning remain outstanding. No automatic signing or publication.
 
-\subsubsection{8.6 Existing promotion and rollback hardening (candidate)}\label{86-existing-promotion-and-rollback-hardening-candidate}
+\hypertarget{86-existing-promotion-and-rollback-hardening-candidate}{%
+\subsubsection{8.6 Existing promotion and rollback hardening (candidate)}\label{86-existing-promotion-and-rollback-hardening-candidate}}
 
 The existing \texttt{ops/cortex/promote.py} now requires the exact accepted origin
 digest at promotion, rejects reuse of the active origin port, writes state
@@ -528,7 +543,8 @@ demonstrated that Python -B is not inherited by child interpreters; the job
 now exports PYTHONDONTWRITEBYTECODE=1 and reports the reason for SHA or
 dirty-tree rejection without weakening either gate. New-head QA is required.
 
-\subsubsection{8.7 Serialized local promotion and origin identity (candidate)}\label{87-serialized-local-promotion-and-origin-identity-candidate}
+\hypertarget{87-serialized-local-promotion-and-origin-identity-candidate}{%
+\subsubsection{8.7 Serialized local promotion and origin identity (candidate)}\label{87-serialized-local-promotion-and-origin-identity-candidate}}
 
 Both promotion and rollback CLI operations now take the same exclusive
 per-application lock in an operator-managed runtime directory. Existing
@@ -551,7 +567,8 @@ after an uncertain transition. No production origin or signing authority
 is commissioned by this candidate. Exact-head hosted results and
 independent review are required before integration.
 
-\subsubsection{8.8 Fixed broker-to-Cortex private staging (candidate)}\label{88-fixed-broker-to-cortex-private-staging-candidate}
+\hypertarget{88-fixed-broker-to-cortex-private-staging-candidate}{%
+\subsubsection{8.8 Fixed broker-to-Cortex private staging (candidate)}\label{88-fixed-broker-to-cortex-private-staging-candidate}}
 
 The broker now supports \texttt{-\/-stage-store\ /absolute/private/staging} as a
 mutually exclusive alternative to the old fixture-only \texttt{-\/-publish-command}.
@@ -578,7 +595,8 @@ checkpoint passed both hosted workflows (49060133959 / 49060133941),
 including the final clean-checkout gate; this new candidate requires
 fresh exact-head QA and independent review.
 
-\subsubsection{8.9 Tenant-scoped Cortex storage identity (candidate)}\label{89-tenant-scoped-cortex-storage-identity-candidate}
+\hypertarget{89-tenant-scoped-cortex-storage-identity-candidate}{%
+\subsubsection{8.9 Tenant-scoped Cortex storage identity (candidate)}\label{89-tenant-scoped-cortex-storage-identity-candidate}}
 
 Cortex now requires the explicit tenant-v1 object API:
 \texttt{POST\ /v1/tenant-objects} and

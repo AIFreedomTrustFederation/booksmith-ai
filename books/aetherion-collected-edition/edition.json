@@ -72,5 +72,10 @@
       "note": "An earlier report gave 119 headwords; the correct count is 117."
     },
     "enlargedDetails": "19 enlarged detail crops of the recovered Tree of Emergence figure follow it, so node labels are readable at print size"
+  },
+  "build": {
+    "pandocCI": "pandoc 3.1.3 (Ubuntu package on the GitHub Actions runner, TeX Live 2023)",
+    "pandocLocalReview": "pandoc 3.1.11.1",
+    "note": "Generated LaTeX differs between these pandoc versions (3.1.3 wraps headings in \\hypertarget). Editorial duplicate-heading removal is done on the Markdown source before pandoc, so it does not depend on the pandoc version."
   }
 }
