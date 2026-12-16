@@ -14,7 +14,7 @@ cited machine-readable sources; only their arrangement is editorial.
 Usage: build_collected_edition.py [--verify-only] [--update-editorial-digests]
          [--founding-transcript PATH] [--epub OUT] [--html OUT] [--library DIR]
 --founding-transcript is for box-local proofs only; it writes manuscript/local/,
-which is git-ignored and never committed. Part I stays withheld until the founder confirms the text and the rights.
+which is git-ignored and never committed. The committed PDF and transcript are preserved for provenance, but Part I text is withheld from the printed candidate until the founder confirms the text and the rights.
 """
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -483,7 +483,7 @@ def toc_md(spec):
         out.append('## Part %s: %s' % (part['n'], part['title']))
         out.append('')
         if part.get('recovery'):
-            out.append('- **Founding manuscript:** recovered, verified, and pending founder confirmation (BT%sBT). The text is withheld from the repository build.' % part['recovery'])
+            out.append('- **Founding manuscript:** recovered, verified, and pending founder confirmation (BT%sBT). The text is preserved in the repository but withheld from the printed candidate pending founder confirmation.' % part['recovery'])
         for i, s in enumerate(part['sources'], 1):
             k = kind.get(s['status'], s['status'])
             if s['status'] == 'new-editorial':
@@ -502,7 +502,7 @@ def toc_md(spec):
     out += ['## Appendices', '', '- A. Illustrated Encyclopedia (entries reproduced verbatim from the Flight Paper Native table, the Living Spectrum tokens, the Tree of Emergence manifest and the library concept registry; the arrangement is editorial)',
             '- B. Federation Library Glossary (verbatim)', '- C. Publication Identity and Rights (ISBNative candidate journal and rights manifest), with the diagram "%s"' % spec['diagrams']['isbnative-hierarchy']['caption'],
             '- D. Source Bibliography', '- E. Register of Figures', '- F. Source and Provenance Register', '- Index', '',
-            '**Coverage:** %d verbatim source chapters and %d new editorial chapter(s), plus the Part I founding manuscript, which is withheld pending confirmation.' % (tv, te), '']
+            '**Coverage:** %d verbatim source chapters and %d new editorial chapter(s), plus the Part I founding manuscript, preserved in the repository but withheld from the printed candidate pending confirmation.' % (tv, te), '']
     return '\n'.join(out).replace('BT', '`')
 
 def constrain_tables():

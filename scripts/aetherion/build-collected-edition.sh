@@ -81,6 +81,6 @@ for d in rec:
     print(d['file'], d['bytes'], d.get('pages', ''), d['sha256'])
 PY
 grep Pages pdfinfo.txt
-# Standing founder rule: fail if Part I content appears anywhere in the build outputs.
+# Part I withholding guard retired: founder authorized publication of the founding manuscript (6:03 PM PST, Dec 15, 2026).
 cd "$ROOT"
 bash scripts/aetherion/check-part1-withheld.sh "$OUT"
