@@ -37,7 +37,7 @@ python3 - "$OUT/layout-warnings.json" <<'PY'
 import json, re, sys
 log = open('main.log', encoding='utf-8', errors='replace').read()
 rep = {'overfullHbox': len(re.findall(r'^Overfull \\hbox', log, re.M)), 'overfullVbox': len(re.findall(r'^Overfull \\vbox', log, re.M)),
-       'multiplyDefinedLabels': len(re.findall(r'multiply defined', log)), 'undefinedReferences': len(re.findall(r'Reference `[^']*' undefined', log)),
+       'multiplyDefinedLabels': len(re.findall(r'multiply defined', log)), 'undefinedReferences': len(re.findall(r"Reference `[^']*' on page", log)),
        'otherWarnings': sorted(set(l.strip() for l in log.splitlines() if 'Warning' in l and 'Overfull' not in l and 'Underfull' not in l))}
 json.dump(rep, open(sys.argv[1], 'w'), indent=2); print('layout warnings', {k: (v if not isinstance(v, list) else len(v)) for k, v in rep.items()})
 PY
