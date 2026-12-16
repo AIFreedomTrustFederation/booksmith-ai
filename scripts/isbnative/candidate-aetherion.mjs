@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRegistry, loadJournal } from './registry.mjs';
+import { genomeProjection } from './genome-projection.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIR = join(ROOT, 'books', 'aetherion-collected-edition', 'isbnative');
@@ -49,13 +50,17 @@ export function build() {
 const reg = build();
 const json = JSON.stringify(reg.exportJson(), null, 2) + '\n';
 const csv = reg.exportCsv();
+const pin = JSON.parse(readFileSync(join(DIR, 'authority.json'), 'utf8'));
+const projection = JSON.stringify(genomeProjection(reg, { journalPath: 'books/aetherion-collected-edition/isbnative/registry.journal.json', pin }), null, 2) + '\n';
 if (process.argv.includes('--check')) {
   const committed = readFileSync(join(DIR, 'registry.journal.json'), 'utf8');
-  if (committed !== json || readFileSync(join(DIR, 'registry.csv'), 'utf8') !== csv) { console.error('ISBNative candidate journal is stale; regenerate it.'); process.exit(1); }
+  if (pin.trustAnchor !== null) { console.error('authority.json sets a trust anchor; this generator only builds the ownerless candidate journal.'); process.exit(1); }
+  if (committed !== json || readFileSync(join(DIR, 'registry.csv'), 'utf8') !== csv || readFileSync(join(DIR, 'genome-projection.json'), 'utf8') !== projection) { console.error('ISBNative candidate journal is stale; regenerate it.'); process.exit(1); }
   const replay = loadJournal(join(DIR, 'registry.journal.json'), null);
   console.log('ISBNative journal verified: revision', replay.head().revision, 'head', replay.head().previous);
 } else {
   writeFileSync(join(DIR, 'registry.journal.json'), json);
   writeFileSync(join(DIR, 'registry.csv'), csv);
+  writeFileSync(join(DIR, 'genome-projection.json'), projection);
   console.log('wrote journal revision', reg.head().revision);
 }

@@ -30,3 +30,9 @@ Registry tests: concurrent allocation, duplicate rejection, invalid official ISB
   - The work is IP-AETHERION-2026-0001, with edition E01, "Second Genesis Collected Research Edition".
   - The journal has seven format manifestations and three artifacts from the preserved `aetherion-proof-45099df` milestone.
   - Status: a provisional candidate, subject to founder confirmation of legal rights. It has no owner key, no receipts and no official ISBN.
+
+## Signing authority (authority v1, December 16, 2026)
+- The receipt authority is now a key history in the journal: trust anchor pinned out of band, `key-register`, `key-rotate` and `key-revoke` entries, recovery keys, and receipt v2 bound to the anchor, key, exact digest and byte length.
+- `scripts/isbnative/verify.mjs` is an independent verifier and the gateway admission check. The Booksmith facade counts only valid receipts and requires it to agree with the writer.
+- `books/aetherion-collected-edition/isbnative/authority.json` records custody state. The trust anchor is `null`: no owner key has been generated, pending the founder's custody authorization.
+- Procedures and design: [ISBNATIVE-SIGNING-AUTHORITY.md](ISBNATIVE-SIGNING-AUTHORITY.md).

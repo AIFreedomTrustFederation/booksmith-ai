@@ -5,6 +5,8 @@ on:
     paths:
       - 'scripts/isbnative/**'
       - 'tests/isbnative-registry.test.mjs'
+      - 'tests/isbnative-authority.test.mjs'
+      - 'scripts/publishing/isbnative-facade.mjs'
       - 'books/aetherion-collected-edition/isbnative/**'
       - 'books/aetherion-collected-edition/milestones.json'
       - '.github/workflows/isbnative-registry.yml'
@@ -12,6 +14,8 @@ on:
     paths:
       - 'scripts/isbnative/**'
       - 'tests/isbnative-registry.test.mjs'
+      - 'tests/isbnative-authority.test.mjs'
+      - 'scripts/publishing/isbnative-facade.mjs'
       - 'books/aetherion-collected-edition/isbnative/**'
   workflow_dispatch:
 
@@ -32,7 +36,9 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      - name: Registry tests
-        run: node --test tests/isbnative-registry.test.mjs
+      - name: Registry and signing-authority tests (disposable keys only)
+        run: node --test tests/isbnative-registry.test.mjs tests/isbnative-authority.test.mjs
+      - name: Independent verifier on the committed journal
+        run: node scripts/isbnative/verify.mjs --journal books/aetherion-collected-edition/isbnative/registry.journal.json --provisional
       - name: Verify committed candidate journal replays and is up to date
         run: node scripts/isbnative/candidate-aetherion.mjs --check
