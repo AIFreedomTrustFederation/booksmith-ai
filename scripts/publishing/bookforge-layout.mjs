@@ -54,11 +54,34 @@ export function constrainedColumnSpec(spec) {
     .join('') + '@{}';
 }
 
+const VERBATIM = /\\begin\{verbatim\}([\s\S]*?)\\end\{verbatim\}/g;
+
+function splitCodeLine(line, max) {
+  const indent = line.match(/^\s*/)[0];
+  let best = -1;
+  for (let i = max; i < line.length - 1; i += 1) {
+    if (line[i] === ' ') {
+      best = i;
+      if (i > Math.floor(max * 1.4)) break;
+    }
+  }
+  if (best < 0) return line;
+  return `${line.slice(0, best)}\n${indent}${line.slice(best + 1)}`;
+}
+
+function wrapCodeBlocks(latex) {
+  return latex.replace(VERBATIM, (match, body) => {
+    const lines = body.split('\n');
+    if (lines.every((line) => line.length <= 100)) return match;
+    return `\\begin{verbatim}${lines.map((line) => (line.length > 100 ? splitCodeLine(line, 100) : line)).join('\n')}\\end{verbatim}`;
+  });
+}
+
 export function constrainLatexTables(latex) {
-  return sanitizePictographs(latex).replace(TABLE_OPEN, (match, position, spec) => {
+  return wrapCodeBlocks(sanitizePictographs(latex).replace(TABLE_OPEN, (match, position, spec) => {
     const next = constrainedColumnSpec(spec);
     return `\\begin{longtable}${position || ''}{${next}}`;
-  });
+  }));
 }
 
 export function auditLatexTables(latex) {
