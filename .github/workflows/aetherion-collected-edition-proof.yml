@@ -39,7 +39,7 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
             texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended \
             texlive-pictures texlive-plain-generic fonts-texgyre fonts-texgyre-math \
-            fonts-dejavu-core fonts-dejavu-extra lmodern latexmk pandoc poppler-utils epubcheck
+            fonts-dejavu-core fonts-dejavu-extra lmodern latexmk pandoc poppler-utils epubcheck python3-pypdf
           xelatex --version | head -1
           pandoc --version | head -1
 
@@ -65,6 +65,10 @@ jobs:
           assert len(lib['diagrams']) >= 11 and len(lib['recovered']) >= 6, 'illustration library incomplete'
           man = json.load(open('artifact-manifest.json'))
           print('artifacts', len(man['artifacts']))
+          cmp = json.load(open('part1-comparison.json'))
+          assert cmp['result'] == 'PASS' and cmp['unexplainedDifferences'] == 0, 'Part I differs from the original PDF'
+          assert cmp['characters']['originalMatched'] == cmp['characters']['original'], 'Part I characters missing'
+          print('Part I', cmp['renderedPdf']['physicalPages'], cmp['characters'])
           PY
           pages=$(awk '/^Pages:/{print $2}' pdfinfo.txt)
           test "$pages" -ge 350
@@ -72,6 +76,8 @@ jobs:
           {
             echo '## Aetherion collected edition (candidate)'
             echo "Pages: $pages"
+            python3 -c "import json; c=json.load(open('part1-comparison.json')); print('Part I against the original PDF: %s, %d of %d characters, PDF pages %s' % (c['result'], c['characters']['originalMatched'], c['characters']['original'], c['renderedPdf']['physicalPages']))"
+            python3 -c "import json; w=json.load(open('layout-warnings.json')); print('Layout warnings: %d overfull lines, %d duplicate labels, %d undefined references, %d other' % (w['overfullHbox'], w['multiplyDefinedLabels'], w['undefinedReferences'], len(w['otherWarnings'])))"
             echo '```'
             cat SHA256SUMS.txt
             echo '```'

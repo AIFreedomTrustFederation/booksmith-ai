@@ -25,20 +25,31 @@
     "reviewRequired": [],
     "uncertainPassages": [],
     "note": "Extraction cross-check found no material text differences after normalizing markdown delimiter whitespace and hyphen line joins.",
-    "storage": "preserved in repository; publication authorized by the founder on Dec 15, 2026 (6:03 PM PST); whether the Part I text is typeset in the printed edition has not been decided"
+    "storage": "preserved in repository; publication authorized by the founder on Dec 15, 2026 (6:03 PM PST); integration as Part I directed on Dec 16, 2026"
   },
   "publication": {
-    "includedInCandidate": false,
+    "includedInCandidate": true,
     "releaseReady": false,
     "pendingFounderConfirmation": [],
-    "note": "The original PDF and page-aligned transcript are committed and stay in the repository. On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository. Whether the Part I text is typeset in the printed edition has not been decided; the build prints a recovery record. Rights, the nine part titles and the ISBNative signing key are recorded separately.",
+    "note": "The original PDF and page-aligned transcript are committed and stay in the repository. On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript. On Dec 16, 2026, the founder directed that it be integrated as Part I of a new, unreleased publication candidate. The candidate typesets it verbatim (status historical-original) and checks the rendered text against the original PDF (part1-comparison.json). It is not released: editorial acceptance, rights verification, publication identity, signing authority and independent final acceptance remain open. Rights, the nine part titles and the ISBNative signing key are recorded separately.",
     "preservedInRepository": true,
     "founderAuthorization": {
       "at": "2026-12-15T18:03:00-08:00",
       "statement": "The founding manuscript may be published; Hermes can keep it in the repo.",
       "record": "books/aetherion-collected-edition/PART-I-AUTHORIZATION.md"
     },
-    "typesetInPrintedEdition": "not decided by the founder"
+    "typesetInPrintedEdition": "typeset in full as Part I in the unreleased Second Genesis publication candidate, per the founder's directive of Dec 16, 2026",
+    "founderDirective": {
+      "at": "2026-12-16",
+      "statement": "Integrate the original founding manuscript as Part I into a new, unreleased publication candidate.",
+      "record": "books/aetherion-collected-edition/PART-I-AUTHORIZATION.md"
+    },
+    "typesetting": {
+      "generator": "scripts/aetherion/founding_text.py",
+      "editorialNote": "books/aetherion-collected-edition/editorial/part-i-founding-note.md",
+      "proofreadingNotes": "books/aetherion-collected-edition/editorial/part-i-proofreading-notes.md",
+      "comparison": "scripts/aetherion/compare_part1.py"
+    }
   },
   "provenance": {
     "repository": "AIFreedomTrustFederation/booksmith-ai",

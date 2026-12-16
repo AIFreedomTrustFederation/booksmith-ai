@@ -38,9 +38,18 @@
 \titleformat{\subsection}{\normalfont\large\bfseries\color{ls-ink}}{\thesubsection}{0.8em}{}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[LE]{\small\displayfont\scshape Aetherion}
-\fancyhead[RO]{\small\displayfont\scshape\nouppercase{\leftmark}}
+% Running heads stay on one line: a long chapter title is shortened with an ellipsis.
+\RequirePackage[fit]{truncate}
+\fancyhead[RO]{\small\displayfont\scshape\nouppercase{\truncate{\headwidth}{\leftmark}}}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newenvironment{provenance}{\par\small\noindent\begin{minipage}{\linewidth}\color{ls-ink}\setlength{\parskip}{2pt}\noindent{\color{partaccent}\rule{\linewidth}{0.6pt}}\par}{\par\noindent{\color{partaccent}\rule{\linewidth}{0.6pt}}\end{minipage}\par\medskip}
 \newenvironment{gapnotice}{\par\begin{center}\begin{minipage}{0.9\linewidth}\color{ls-redshift}\noindent\textbf{Coverage gap.}\ }{\end{minipage}\end{center}\par}
+% Hyphenation for names that the US English patterns leave unbroken in narrow table columns.
+\hyphenation{Sov-er-eign Fed-er-a-tion Free-dom book-smith Book-Smith}
+% Original page numbers of the founding manuscript (Part I), set in the outer margin.
+\setlength{\marginparwidth}{0.5in}
+\setlength{\marginparsep}{0.08in}
+\RequirePackage{marginnote}
+\newcommand{\origpage}[1]{\ifinner\textsuperscript{\tiny\sffamily\color{gray}[orig.\,p.\,#1]}\else\leavevmode\marginnote{\raggedright\tiny\sffamily\color{gray}orig.\\p.\,#1}\fi\ignorespaces}
 \endinput

@@ -14,9 +14,11 @@ cited machine-readable sources; only their arrangement is editorial.
 Usage: build_collected_edition.py [--verify-only] [--update-editorial-digests]
          [--founding-transcript PATH] [--epub OUT] [--html OUT] [--library DIR]
 --founding-transcript is for box-local proofs only; it writes manuscript/local/,
-which is git-ignored and never committed. The founder authorized publication of the founding manuscript on Dec 15, 2026 (6:03 PM PST) and directed that it stay in the repository. Whether the Part I text is typeset in the printed edition has not been decided; the default build prints the Part I recovery record.
+which is git-ignored and never committed. The founder authorized publication of the founding manuscript on Dec 15, 2026 (6:03 PM PST) and directed that it stay in the repository. On Dec 16, 2026, the founder's publication and production directive ordered the founding manuscript integrated as Part I of a new, unreleased publication candidate; the default build typesets it from the page-aligned transcription (status "historical-original") with its original page numbers in the margin.
 """
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import founding_text  # noqa: E402  Part I typesetting model (reflow, headings, emphasis, original pagination)
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 BOOK = os.path.join(ROOT, 'books', 'aetherion-collected-edition')
 MS = os.path.join(BOOK, 'manuscript')
@@ -84,7 +86,7 @@ def update_editorial_digests(spec):
         json.dump(spec, f, indent=2, ensure_ascii=False); f.write('\n')
 
 def link_args(s):
-    if s['status'] == 'new-editorial':
+    if s['status'] in ('new-editorial', 'historical-original'):
         return []
     d = os.path.dirname(s['path'])
     base = '%s/blob/%s%s' % (s['repo'], s['commit'], ('/' + d) if d else '')
@@ -126,7 +128,22 @@ def fenced_code_copy(path):
         f.write(fence + lang + chr(10) + text + ('' if text.endswith(chr(10)) else chr(10)) + fence + chr(10))
     return tmp
 
+def is_historical_original(s):
+    return bool(s) and s.get('status') == 'historical-original'
+
+def founding_md_copy(path, target):
+    fd, tmp = tempfile.mkstemp(suffix='.md', prefix='aetherion-founding-')
+    with os.fdopen(fd, 'w', encoding='utf-8') as f:
+        f.write(founding_text.to_markdown(path, target))
+    return tmp
+
 def pandoc_tex(path, prefix, s, shift=1, fmt='gfm+tex_math_dollars-raw_html', division='chapter'):
+    if is_historical_original(s):
+        tmp = founding_md_copy(path, 'latex')
+        try:
+            return _pandoc_tex(tmp, prefix, s, 0, 'markdown-smart-implicit_figures-auto_identifiers', division)
+        finally:
+            os.unlink(tmp)
     if is_code_source(s):
         code_tmp = fenced_code_copy(path)
         try:
@@ -149,7 +166,20 @@ def _pandoc_tex(path, prefix, s, shift=1, fmt='gfm+tex_math_dollars-raw_html', d
         args.append('--lua-filter=' + INDEX_LUA)
     args.append('--lua-filter=' + BREAK_TOKENS_LUA)
     env = dict(os.environ, AETHERION_FIGURE_REF='../assets/figures')
-    return subprocess.check_output(args + (link_args(s) if s else []), env=env).decode('utf-8')
+    tex = subprocess.check_output(args + (link_args(s) if s else []), env=env).decode('utf-8')
+    return prefix_labels(tex, prefix)
+
+def prefix_labels(tex, prefix):
+    """Pandoc's LaTeX writer ignores --id-prefix, so identically named headings in different sources
+    (for example two chapters with a heading "Abstract") produce duplicate labels. Prefix every label
+    defined in this source, and the in-source links that point to it, with the source's own prefix."""
+    labels = set(re.findall(r'\\label\{([^}]+)\}', tex)) | set(re.findall(r'\\hypertarget\{([^}]+)\}', tex))
+    labels = {l for l in labels if not l.startswith(prefix + '-')}
+    if not labels:
+        return tex
+    def sub(m):
+        return m.group(1) + (prefix + '-' + m.group(2) if m.group(2) in labels else m.group(2)) + m.group(3)
+    return re.sub(r'(\\(?:label|ref|pageref|autoref|hypertarget|hyperlink)\{|\\hyperref\[)([^}\]]+)([}\]])', sub, tex)
 
 def figure_tex(spec, key):
     f = spec['figures'][key]
@@ -190,7 +220,8 @@ def diagrams_at(spec, **where):
     k, v = next(iter(where.items()))
     return [key for key, d in spec.get('diagrams', {}).items() if d['placement'].get(k) == v]
 
-STATUS = {'canonical-main': 'canonical, default branch', 'candidate-branch-unmerged': 'candidate, unmerged branch',
+STATUS = {'historical-original': 'historical original writing (2024), reproduced verbatim from the page-aligned transcription of the original PDF',
+          'canonical-main': 'canonical, default branch', 'candidate-branch-unmerged': 'candidate, unmerged branch',
           'historical-edition': 'historical edition, preserved verbatim', 'new-editorial': 'new editorial chapter for this edition'}
 
 def norm_title(t):
@@ -203,7 +234,19 @@ def drop_duplicate_heading(tex, title):
         return tex[m.end():]
     return tex
 
+def founding_record():
+    return json.load(open(FOUNDING_JSON, encoding='utf-8'))
+
 def provenance_tex(s):
+    if is_historical_original(s):
+        d = founding_record()
+        return ('\\begin{provenance}\\textbf{Historical original writing (%d).} The founding manuscript by %s, reproduced verbatim. '
+                'It is not editorial text and has not been modernised or corrected. Its scientific, technological, governance and theological statements are the author\'s '
+                'ideas and hypotheses as written in %d. They are preserved as historical record and are not claims of verified implementation or established science.\\\\\n'
+                'Original PDF: %d pages, SHA-256 \\texttt{\\seqsplit{%s}}\\\\\n'
+                'Page-aligned transcription: \\texttt{%s}, SHA-256 \\texttt{\\seqsplit{%s}}\\\\\n'
+                'Original page numbers are given in the margin. Typesetting conventions are set out in the editorial note that opens this part.\\end{provenance}\n') % (
+            d['year'], tex_escape(d['author']), d['year'], d['source']['pages'], d['source']['sha256'], tex_escape(s['path']), s['sha256'])
     if s['status'] == 'new-editorial':
         return ('\\begin{provenance}\\textbf{New editorial chapter.} Written for this collected edition; it is not a historical manuscript and is not verbatim source text. '
                 'Every statement cites a repository path at a recorded commit.\\\\\nFile \\texttt{%s}, SHA-256 \\texttt{\\seqsplit{%s}}\\end{provenance}\n') % (tex_escape(s['path']), s['sha256'])
@@ -213,6 +256,12 @@ def provenance_tex(s):
         tex_escape(s['repo']), tex_escape(s['path']), tex_escape(s.get('branch', 'main')), s['commit'][:12], s['blob'][:12], s['sha256'], tex_escape(STATUS.get(s['status'], s['status'])))
 
 def provenance_md(s):
+    if is_historical_original(s):
+        d = founding_record()
+        return ('> **Historical original writing (%d).** The founding manuscript by %s, reproduced verbatim; not editorial text, not modernised or corrected. '
+                'Its scientific, technological, governance and theological statements are the author\'s ideas and hypotheses as written in %d, preserved as historical record, '
+                'not claims of verified implementation or established science. Original PDF: %d pages, SHA-256 %s. Transcription %s, SHA-256 %s. '
+                'Original page numbers appear in brackets.\n') % (d['year'], d['author'], d['year'], d['source']['pages'], d['source']['sha256'], s['path'], s['sha256'])
     if s['status'] == 'new-editorial':
         return '> **New editorial chapter.** Written for this collected edition; not a historical manuscript and not verbatim source text. File %s, SHA-256 %s.\n' % (s['path'], s['sha256'])
     return '> **Source.** AIFreedomTrustFederation/%s, %s, branch %s, commit %s, SHA-256 %s. Status: %s. Text reproduced verbatim.\n' % (
@@ -311,10 +360,12 @@ def bibliography_md(spec):
         if part.get('recovery'):
             rec = json.load(open(os.path.join(ROOT, part['recovery']), encoding='utf-8'))
             src = rec['source']
-            out.append('- Edwards, Zechariah Daniel (2024). *%s.* Unpublished manuscript, PDF, %d pages, %d bytes, SHA-256 %s. Recovered from the original file; Publication authorized by the founder on Dec 15, 2026 (6:03 PM PST); preserved in the repository.\n' % (rec['title'], src['pages'], src['bytes'], src['sha256']))
+            out.append('- Edwards, Zechariah Daniel (2024). *%s.* Unpublished manuscript, PDF, %d pages, %d bytes, SHA-256 %s. Recovered from the original file and preserved in the repository; publication authorized by the founder on Dec 15, 2026 (6:03 PM PST).\n' % (rec['title'], src['pages'], src['bytes'], src['sha256']))
         for s in part['sources']:
             if s['status'] == 'new-editorial':
                 out.append('- *%s.* New editorial chapter, this edition (%s).\n' % (s['editorialTitle'], s['path']))
+            elif s['status'] == 'historical-original':
+                out.append('- Page-aligned transcription of the founding manuscript, typeset in full as Part I. AIFreedomTrustFederation/%s, %s, commit %s, SHA-256 %s.\n' % (s['repo'], s['path'], s['commit'][:12], s['sha256']))
             else:
                 out.append('- *%s.* AIFreedomTrustFederation/%s, %s, commit %s (%s).\n' % (s['editorialTitle'], s['repo'], s['path'], s['commit'][:12], STATUS.get(s['status'], s['status'])))
     out.append('## Data sources and reference material\n')
@@ -372,6 +423,7 @@ h1 { color: #00852C; text-align: center; border-bottom: 2px solid #2F6BFF; paddi
 h2 { color: #24118F; } h3, h4 { color: #070A12; }
 blockquote { font-size: .85em; color: #3a4256; border-left: 3px solid #00852C; padding-left: .6em; margin-left: 0; }
 .gap { color: #B00020; font-weight: bold; }
+.origpage { font-family: sans-serif; font-size: .7em; color: #6b7280; white-space: nowrap; }
 figure { text-align: center; margin: 1.5em 0; } figure img { max-width: 100%; height: auto; }
 figcaption { font-size: .85em; color: #3a4256; }
 table { border-collapse: collapse; font-size: .85em; } td, th { border: 1px solid #c8cedb; padding: .2em .4em; vertical-align: top; }
@@ -397,6 +449,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
 def source_md(s, shift):
     src_path = os.path.join(ROOT, s['file'])
+    if is_historical_original(s):
+        tmp = founding_md_copy(src_path, 'html')
+        try:
+            return subprocess.check_output(['pandoc', tmp, '--from=markdown-smart-implicit_figures', '--to=markdown-raw_html-raw_attribute-smart',
+                                            '--shift-heading-level-by=%d' % (shift - 1), '--wrap=preserve']).decode('utf-8')
+        finally:
+            os.unlink(tmp)
     code_tmp = fenced_code_copy(src_path) if is_code_source(s) else None
     md = subprocess.check_output(['pandoc', code_tmp or src_path, '--from=gfm+tex_math_dollars-raw_html', '--to=markdown-raw_html-raw_attribute',
                                     '--shift-heading-level-by=%d' % shift, '--wrap=preserve'] + link_args(s)).decode('utf-8')
@@ -424,6 +483,11 @@ def assemble_md(spec, svgs):
             chunks.append('![%s. Recovered original from %s/%s at commit %s; conceptual illustration; rights pending verification.](%s)\n' % (f['caption'], f['repo'], f['path'], f['commit'][:12], os.path.join(ROOT, f['asset'])))
             chunks += figure_details_md(spec, key)
         for s in part['sources']:
+            if is_historical_original(s):
+                md = source_md(s, 2)
+                first, _, rest = md.partition('\n')
+                chunks.append('%s\n\n%s\n%s\n' % (first, provenance_md(s), rest))
+                continue
             chunks.append('## %s\n\n%s\n%s\n' % (s['editorialTitle'], provenance_md(s), source_md(s, 2)))
             chunks += [diag(k) for k in diagrams_at(spec, source=s['path'])]
     chunks.append('# Appendix A: Illustrated Encyclopedia\n')
@@ -471,7 +535,7 @@ def build_library(spec, outdir, svgs):
 
 def toc_md(spec):
     st = spec.get('structure', {})
-    kind = {'new-editorial': 'NEW EDITORIAL', 'canonical-main': 'verbatim', 'candidate-branch-unmerged': 'verbatim (unmerged candidate)', 'historical-edition': 'verbatim (historical edition)'}
+    kind = {'historical-original': 'HISTORICAL ORIGINAL (2024), verbatim', 'new-editorial': 'NEW EDITORIAL', 'canonical-main': 'verbatim', 'candidate-branch-unmerged': 'verbatim (unmerged candidate)', 'historical-edition': 'verbatim (historical edition)'}
     out = ['# Aetherion: Table of Contents for Founder Review', '',
            '**Structure status: %s.** %s' % (st.get('status', 'provisional'), st.get('note', '')), '',
            'This file is generated from BTparts.jsonBT by BTscripts/aetherion/build_collected_edition.pyBT. Do not edit it by hand.',
@@ -483,7 +547,10 @@ def toc_md(spec):
         out.append('## Part %s: %s' % (part['n'], part['title']))
         out.append('')
         if part.get('recovery'):
-            out.append('- **Founding manuscript:** recovered, verified, and pending founder confirmation (BT%sBT). On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository.' % part['recovery'])
+            if any(x['status'] == 'historical-original' for x in part['sources']):
+                out.append('- **Founding manuscript:** recovered, verified and typeset in full as historical original writing (recovery record BT%sBT). Publication authorized by the founder on Dec 15, 2026 (6:03 PM PST); integration as Part I directed on Dec 16, 2026. The part title remains provisional.' % part['recovery'])
+            else:
+                out.append('- **Founding manuscript:** recovered and verified, not typeset in this build (BT%sBT).' % part['recovery'])
         for i, s in enumerate(part['sources'], 1):
             k = kind.get(s['status'], s['status'])
             if s['status'] == 'new-editorial':
@@ -522,6 +589,30 @@ def founding_provenance(box_local=False):
     return ('\\begin{provenance}\\textbf{%s} Transcribed page by page from the original PDF, SHA-256 %s, %d pages; '
             'transcription SHA-256 %s. Publication authorized by the founder on Dec 15, 2026 (6:03 PM PST).\\end{provenance}\n') % (
         label, d['source']['sha256'], d['source']['pages'], d['transcription']['sha256'])
+
+def founding_chapter_tex(tex, s):
+    """Part I: the manuscript's own title is its opening chapter heading. Give it a short running
+    head, put the provenance block directly under it, and bracket the original text with labels
+    that compare_part1.py uses to find the typeset pages."""
+    # The original prints straight double quotes in places; with TeX ligatures a bare " would be set
+    # as a closing curly quote, so set it explicitly as a straight quote.
+    tex = tex.replace('"', '\\textquotedbl{}')
+    m = re.search(r'\\chapter\{', tex)
+    if not m:
+        raise SystemExit('founding manuscript produced no opening chapter')
+    j, depth = m.end(), 1
+    while depth:
+        depth += {'{': 1, '}': -1}.get(tex[j], 0); j += 1
+    title = tex[m.end():j - 1]
+    head = '\\chapter[%s]{%s}\\chaptermark{%s}' % (title, title, tex_escape(s.get('runningHead', 'The Founding Manuscript')))
+    rest = tex[j:]
+    lab = re.match(r'(\\label\{[^}]*\})?\}?', rest)
+    k = lab.end() if lab else 0
+    prov = provenance_tex(s)
+    # Plain text of the provenance block, which compare_part1.py accepts as the one addition to the original text.
+    plain = re.sub(r'\\(?:begin|end)\{provenance\}|\\(?:textbf|texttt|seqsplit)\{|[{}]|\\\\', ' ', prov)
+    open(os.path.join(GEN, 'part1-provenance.txt'), 'w', encoding='utf-8').write(re.sub(r'\s+', ' ', plain).strip() + '\n')
+    return tex[:m.start()] + head + rest[:k] + '\n' + prov + '\\label{founding-text-start}\n' + rest[k:] + '\n\\label{founding-text-end}\n'
 
 # ---------------------------------------------------------------- main
 def main():
@@ -572,6 +663,12 @@ def main():
             tex = pandoc_tex(os.path.join(ROOT, s['file']), prefix, s)
             if s['status'] == 'new-editorial':
                 tex = drop_duplicate_heading(tex, s['editorialTitle'])
+            if is_historical_original(s):
+                tex = founding_chapter_tex(tex, s)
+                open(os.path.join(GEN, fn), 'w', encoding='utf-8').write(tex)
+                body.append('\\input{generated/%s}\n' % fn)
+                manifest['sources'].append(dict(s, part=n, generated='books/aetherion-collected-edition/manuscript/generated/' + fn))
+                continue
             open(os.path.join(GEN, fn), 'w', encoding='utf-8').write(tex)
             body.append('\\chapter{%s}\n%s\\input{generated/%s}\n' % (tex_escape(s['editorialTitle']), provenance_tex(s), fn))
             body += [diagram_tex(spec, k) for k in diagrams_at(spec, source=s['path'])]

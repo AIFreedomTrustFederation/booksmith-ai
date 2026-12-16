@@ -49,6 +49,39 @@
       "pages": 361,
       "sha256": "f83748c08b52cfd6b5c0d2cae6ff14ddc74469e5de5befa7f34e1ccbf5c19c61",
       "note": "Not for release. Its Part I came from a provisional decode of a lossy Drive text extraction. Superseded by recovery of the original PDF (see founding-recovery.json). Its text is not committed."
+    },
+    {
+      "label": "hosted-candidate-495",
+      "commit": "b320352",
+      "status": "superseded-editorial-candidate",
+      "ciRun": {
+        "workflow": "Aetherion Collected Edition Proof",
+        "runId": 49695234169,
+        "pdf": {
+          "sha256": "34acb11306e99373c190faeca4052dac71c3d6f6648c52512ebb75ccf7740190",
+          "pages": 495
+        },
+        "epub": {
+          "sha256": "84e22b7e2bdfc03d1e96f370c365a49b2319b69d0d0f0765045032e47388e7f1"
+        }
+      },
+      "acceptance": "books/aetherion-collected-edition/acceptance/hosted-candidate-495.md",
+      "note": "Recorded from the acceptance record on PR 45. Failed the page-boundary gate (FAIL_PDF_PAGE_BOUNDARIES: 22 pages, 38 spans). Part I printed as a recovery record only."
+    },
+    {
+      "label": "proof-6346af3-521p",
+      "commit": "6346af34bc9245c7bd6e55ee45e3c79d3fbc9e82",
+      "status": "proof-milestone",
+      "ciRun": {
+        "workflow": "Aetherion Collected Edition Proof",
+        "runId": 49702600522,
+        "artifactId": 16956062799,
+        "pdf": {
+          "sha256": "a029d6ffa9725aa05f4927ab55722e3d2533f645490f71951e54575f825ea78d",
+          "pages": 521
+        }
+      },
+      "note": "Head of PR 45 when the Dec 16, 2026 directive was issued. Recorded from the review on PR 45: reading and print PDFs 521 pages, EPUBCheck 0 errors, 0 warnings, 38 overfull boxes, 117 index headwords. Part I printed as a recovery record only; the full founding manuscript was not typeset."
     }
   ]
 }

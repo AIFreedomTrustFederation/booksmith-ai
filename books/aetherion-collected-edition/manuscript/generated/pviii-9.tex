@@ -1,148 +1,148 @@
-\hypertarget{sovereign-cortex-hosting--first-slice-staging-only}{%
-\section{Sovereign Cortex hosting --- first slice (staging only)}\label{sovereign-cortex-hosting--first-slice-staging-only}}
+\hypertarget{pviii-9-sovereign-cortex-hosting--first-slice-staging-only}{%
+\section{Sovereign Cortex hosting --- first slice (staging only)}\label{pviii-9-sovereign-cortex-hosting--first-slice-staging-only}}
 
-Founder \seqsplit{objective:} replace \seqsplit{mandatory} \seqsplit{R2/Pages} storage and \seqsplit{application} hosting with the \seqsplit{Federation-operated}\index{Federation} VPS network, keeping GitHub as \seqsplit{canonical} source, review, release \seqsplit{identity} and \seqsplit{evidence.} No paid service or new billing \seqsplit{activation.} This branch does not \seqsplit{commission} a host or change DNS.
+Founder objective: replace mandatory \seqsplit{R2/Pages} storage and application hosting with the Federation-\hspace{0pt}operated\index{Federation} VPS network, keeping GitHub as canonical source, review, release identity and evidence. No paid service or new billing activation. This branch does not commission a host or change DNS.
 
-\hypertarget{reuse-and-boundaries}{%
-\subsection{Reuse and boundaries}\label{reuse-and-boundaries}}
+\hypertarget{pviii-9-reuse-and-boundaries}{%
+\subsection{Reuse and boundaries}\label{pviii-9-reuse-and-boundaries}}
 
 \begin{itemize}
 \tightlist
 \item
-  Source: private AIFreedomTrustFederation/c-848263; \seqsplit{existing} \seqsplit{artifact} gateway PR \#29 handles private \seqsplit{engineering} quarantine, not public \seqsplit{deployments.}
+  Source: private \seqsplit{AIFreedomTrustFederation/c-848263;} existing artifact gateway PR \#29 handles private engineering quarantine, not public deployments.
 \item
-  Keep the \seqsplit{existing} \seqsplit{accepted} public build path and \seqsplit{AIFT-Forge}\index{AIFT-Forge} \seqsplit{public-artifact} preflight; never deploy the private intake \seqsplit{archives} or \seqsplit{repository} source to a public web root.
+  Keep the existing accepted public build path and AIFT-Forge\index{AIFT-Forge} public-\hspace{0pt}artifact preflight; never deploy the private intake archives or repository source to a public web root.
 \item
-  Reuse VPS \seqsplit{ops/network} \seqsplit{Kubo/libp2p} and enrollment, the \seqsplit{existing} native site \seqsplit{registry} and \seqsplit{rollback/evidence} \seqsplit{interfaces.} The current lab has no public gateway, \seqsplit{cross-host} \seqsplit{replication} or tenant \seqsplit{encryption} \seqsplit{acceptance.} Do not expose its RPC or turn its private swarm into a public \seqsplit{network.}
+  Reuse VPS \seqsplit{ops/network} \seqsplit{Kubo/libp2p} and enrollment, the existing native site registry and \seqsplit{rollback/evidence} interfaces. The current lab has no public gateway, cross-host replication or tenant encryption acceptance. Do not expose its RPC or turn its private swarm into a public network.
 \item
-  GitHub \seqsplit{releases} may carry bounded release \seqsplit{artifacts} and signed manifests; GitHub is not an \seqsplit{unrestricted} object store or an \seqsplit{always-on} VPS. CI can be hosted or \seqsplit{isolated} self-hosted, and must not run \seqsplit{untrusted} PRs with host \seqsplit{credentials.}
+  GitHub releases may carry bounded release artifacts and signed manifests; GitHub is not an unrestricted object store or an always-on VPS. CI can be hosted or isolated self-\hspace{0pt}hosted, and must not run untrusted PRs with host credentials.
 \end{itemize}
 
-\hypertarget{executable-staging-component}{%
-\subsection{Executable staging component}\label{executable-staging-component}}
+\hypertarget{pviii-9-executable-staging-component}{%
+\subsection{Executable staging component}\label{pviii-9-executable-staging-component}}
 
-On an \seqsplit{authorized} Linux host with Python 3.10+, provide an \seqsplit{immutable} \seqsplit{operator-owned} copy of the \seqsplit{accepted} Cortex \seqsplit{release-bundle} (dist/, preflight.json, commit.txt). \seqsplit{Independently} \seqsplit{authenticate} the \seqsplit{expected} commit and SHA-256 of the \seqsplit{preflight} report through the release \seqsplit{verification/approval} chain. Do not derive trust from \seqsplit{untrusted} bundle \seqsplit{contents} alone. Use a private, \seqsplit{pre-created} staging directory, \seqsplit{serialize} \seqsplit{invocations} with the \seqsplit{existing} \seqsplit{deployment} lock, and keep the \seqsplit{incoming} bundle \seqsplit{inaccessible} to other \seqsplit{writers.} Run:
+On an authorized Linux host with Python 3.10+, provide an immutable operator-\hspace{0pt}owned copy of the accepted Cortex release-\hspace{0pt}bundle (dist/, \seqsplit{preflight.json,} \seqsplit{commit.txt).} Independently authenticate the expected commit and SHA-256 of the preflight report through the release \seqsplit{verification/approval} chain. Do not derive trust from untrusted bundle contents alone. Use a private, pre-created staging directory, serialize invocations with the existing deployment lock, and keep the incoming bundle inaccessible to other writers. Run:
 
 \begin{verbatim}
 python3 ops/cortex/stage.py /path/to/accepted/release-bundle /path/to/private/staging EXPECTED_COMMIT
 TRUSTED_PREFLIGHT_SHA256
 \end{verbatim}
 
-The script \seqsplit{verifies} the \seqsplit{preflight} report digest and schema, exact commit marker, \seqsplit{complete} \seqsplit{per-file} inventory, path safety and size bounds; stages a \seqsplit{separate} \seqsplit{candidate} directory; rejects \seqsplit{replacement} of an \seqsplit{existing} \seqsplit{candidate.} It does not \seqsplit{activate} a route or grant a \seqsplit{release.} No source archive \seqsplit{extraction} or \seqsplit{execution} occurs here. Staged files are not \seqsplit{automatically} \seqsplit{web-accessible.} Tests: python3 -m \seqsplit{unittest} \seqsplit{discover} -s \seqsplit{ops/cortex} -p \textquotesingle test\_stage.py\textquotesingle{} -v.
+The script verifies the preflight report digest and schema, exact commit marker, complete per-file inventory, path safety and size bounds; stages a separate candidate directory; rejects replacement of an existing candidate. It does not activate a route or grant a release. No source archive extraction or execution occurs here. Staged files are not automatically web-\hspace{0pt}accessible. Tests: python3 -m unittest discover -s \seqsplit{ops/cortex} -p \textquotesingle test\_stage.py\textquotesingle{} -v.
 
-\hypertarget{origin-integrity-model-servepy-promotepy}{%
-\subsection{\texorpdfstring{Origin integrity model (\texttt{serve.py}, \texttt{promote.py})}{Origin integrity model (serve.py, promote.py)}}\label{origin-integrity-model-servepy-promotepy}}
+\hypertarget{pviii-9-origin-integrity-model-servepy-promotepy}{%
+\subsection{\texorpdfstring{Origin integrity model (\texttt{serve.py}, \texttt{promote.py})}{Origin integrity model (serve.py, promote.py)}}\label{pviii-9-origin-integrity-model-servepy-promotepy}}
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Served bytes are the \seqsplit{verified} bytes.} At startup the origin reads every file once (directories opened with \texttt{O\_NOFOLLOW} \seqsplit{relative} to their parent, files with \texttt{O\_NOFOLLOW\textbar{}O\_NONBLOCK}), \seqsplit{computes} the \seqsplit{unchanged} root digest over exactly those bytes, and refuses to bind on any mismatch, symlink, FIFO/device, \seqsplit{unreadable} \seqsplit{directory} or bundle over \texttt{-\/-max-bundle-bytes} (default 256 MiB, same as \texttt{cortex-bundle-digest.sh}). \seqsplit{Requests} are \seqsplit{answered} only from that \seqsplit{in-memory} \seqsplit{snapshot.} Files rewritten, added, deleted or swapped for \seqsplit{symlinks} after startup are never served; ETags are the real content hash.
+  \textbf{Served bytes are the verified bytes.} At startup the origin reads every file once (directories opened with \texttt{O\_NOFOLLOW} relative to their parent, files with \texttt{O\allowbreak{}\_\allowbreak{}N\allowbreak{}O\allowbreak{}F\allowbreak{}O\allowbreak{}L\allowbreak{}L\allowbreak{}O\allowbreak{}W\allowbreak{}\textbar{}\allowbreak{}O\allowbreak{}\_\allowbreak{}N\allowbreak{}O\allowbreak{}N\allowbreak{}B\allowbreak{}L\allowbreak{}O\allowbreak{}C\allowbreak{}K\allowbreak{}}), computes the unchanged root digest over exactly those bytes, and refuses to bind on any mismatch, symlink, \seqsplit{FIFO/device,} unreadable directory or bundle over \texttt{-{}\allowbreak{}-{}\allowbreak{}m\allowbreak{}a\allowbreak{}x\allowbreak{}-{}\allowbreak{}b\allowbreak{}u\allowbreak{}n\allowbreak{}d\allowbreak{}l\allowbreak{}e\allowbreak{}-{}\allowbreak{}b\allowbreak{}y\allowbreak{}t\allowbreak{}e\allowbreak{}s\allowbreak{}} (default 256 MiB, same as \texttt{c\allowbreak{}o\allowbreak{}r\allowbreak{}t\allowbreak{}e\allowbreak{}x\allowbreak{}-{}\allowbreak{}b\allowbreak{}u\allowbreak{}n\allowbreak{}d\allowbreak{}l\allowbreak{}e\allowbreak{}-{}\allowbreak{}d\allowbreak{}i\allowbreak{}g\allowbreak{}e\allowbreak{}s\allowbreak{}t\allowbreak{}.\allowbreak{}s\allowbreak{}h\allowbreak{}}). Requests are answered only from that in-memory snapshot. Files rewritten, added, deleted or swapped for symlinks after startup are never served; ETags are the real content hash.
 \item
-  \textbf{\seqsplit{Continuous} \seqsplit{detection.}} A monitor \seqsplit{re-scans} the on-disk root every \texttt{-\/-integrity-interval} seconds (default 30). Any \seqsplit{divergence} latches \texttt{/healthz} to HTTP 503, \texttt{ready:\ false}, \texttt{integrity.state:\ "tampered"}; \seqsplit{restoring} the files does not clear it. \seqsplit{Recovery} is a restart against a \seqsplit{re-verified} \seqsplit{release.} Between a \seqsplit{mutation} and the next scan, \texttt{/healthz} can still report ready, but the served bytes never change.
+  \textbf{Continuous detection.} A monitor re-scans the on-disk root every \texttt{-{}\allowbreak{}-{}\allowbreak{}i\allowbreak{}n\allowbreak{}t\allowbreak{}e\allowbreak{}g\allowbreak{}r\allowbreak{}i\allowbreak{}t\allowbreak{}y\allowbreak{}-{}\allowbreak{}i\allowbreak{}n\allowbreak{}t\allowbreak{}e\allowbreak{}r\allowbreak{}v\allowbreak{}a\allowbreak{}l\allowbreak{}} seconds (default 30). Any divergence latches \texttt{/healthz} to HTTP 503, \texttt{ready:\ false}, \texttt{i\allowbreak{}n\allowbreak{}t\allowbreak{}e\allowbreak{}g\allowbreak{}r\allowbreak{}i\allowbreak{}t\allowbreak{}y\allowbreak{}.\allowbreak{}s\allowbreak{}t\allowbreak{}a\allowbreak{}t\allowbreak{}e\allowbreak{}:\allowbreak{}\ \allowbreak{}\textquotedbl{}\allowbreak{}t\allowbreak{}a\allowbreak{}m\allowbreak{}p\allowbreak{}e\allowbreak{}r\allowbreak{}e\allowbreak{}d\allowbreak{}\textquotedbl{}\allowbreak{}}; restoring the files does not clear it. Recovery is a restart against a re-verified release. Between a mutation and the next scan, \texttt{/healthz} can still report ready, but the served bytes never change.
 \item
-  \textbf{Write \seqsplit{boundary.}} \texttt{/healthz} reports \texttt{write\_boundary.origin\_can\_modify}: true when the origin runs as root, owns any entry in the release (owners can always \texttt{chmod}), has write \seqsplit{permission} on any file or \seqsplit{directory} in it or on its parent, unless the \seqsplit{filesystem} is mounted \seqsplit{read-only.} \texttt{promote.py} and \texttt{-\/-rollback} refuse a \seqsplit{candidate} that can modify its release (\texttt{origin\_can\_modify\_release}) unless \texttt{-\/-allow-origin-writable-root} is given; that opt-out exists for \seqsplit{same-user} \seqsplit{fixtures} and lab hosts and is \seqsplit{recorded} in the receipt\textquotesingle s \texttt{health}.
+  \textbf{Write boundary.} \texttt{/healthz} reports \texttt{w\allowbreak{}r\allowbreak{}i\allowbreak{}t\allowbreak{}e\allowbreak{}\_\allowbreak{}b\allowbreak{}o\allowbreak{}u\allowbreak{}n\allowbreak{}d\allowbreak{}a\allowbreak{}r\allowbreak{}y\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}i\allowbreak{}g\allowbreak{}i\allowbreak{}n\allowbreak{}\_\allowbreak{}c\allowbreak{}a\allowbreak{}n\allowbreak{}\_\allowbreak{}m\allowbreak{}o\allowbreak{}d\allowbreak{}i\allowbreak{}f\allowbreak{}y\allowbreak{}}: true when the origin runs as root, owns any entry in the release (owners can always \texttt{chmod}), has write permission on any file or directory in it or on its parent, unless the filesystem is mounted read-only. \texttt{promote.py} and \texttt{-\/-rollback} refuse a candidate that can modify its release (\texttt{o\allowbreak{}r\allowbreak{}i\allowbreak{}g\allowbreak{}i\allowbreak{}n\allowbreak{}\_\allowbreak{}c\allowbreak{}a\allowbreak{}n\allowbreak{}\_\allowbreak{}m\allowbreak{}o\allowbreak{}d\allowbreak{}i\allowbreak{}f\allowbreak{}y\allowbreak{}\_\allowbreak{}r\allowbreak{}e\allowbreak{}l\allowbreak{}e\allowbreak{}a\allowbreak{}s\allowbreak{}e\allowbreak{}}) unless \texttt{-{}\allowbreak{}-{}\allowbreak{}a\allowbreak{}l\allowbreak{}l\allowbreak{}o\allowbreak{}w\allowbreak{}-{}\allowbreak{}o\allowbreak{}r\allowbreak{}i\allowbreak{}g\allowbreak{}i\allowbreak{}n\allowbreak{}-{}\allowbreak{}w\allowbreak{}r\allowbreak{}i\allowbreak{}t\allowbreak{}a\allowbreak{}b\allowbreak{}l\allowbreak{}e\allowbreak{}-{}\allowbreak{}r\allowbreak{}o\allowbreak{}o\allowbreak{}t\allowbreak{}} is given; that opt-out exists for same-user fixtures and lab hosts and is recorded in the receipt\textquotesingle s \texttt{health}.
 \item
-  \textbf{\seqsplit{Promotion} \seqsplit{binding.}} \seqsplit{Promotion} and \seqsplit{rollback} accept a \seqsplit{candidate} only when \texttt{/healthz} is 200, \texttt{ready:\ true}, commit and digest equal the \seqsplit{expected} values, and \texttt{integrity} shows the \seqsplit{verified} memory \seqsplit{snapshot} with a \seqsplit{matching} disk digest.
+  \textbf{Promotion binding.} Promotion and rollback accept a candidate only when \texttt{/healthz} is 200, \texttt{ready:\ true}, commit and digest equal the expected values, and \texttt{integrity} shows the verified memory snapshot with a matching disk digest.
 \item
-  \textbf{\seqsplit{Production} \seqsplit{deployment} \seqsplit{requirement} (not yet \seqsplit{demonstrated} on a real host).} Release bundles must be owned by an \seqsplit{artifact} \seqsplit{identity} \seqsplit{distinct} from the origin\textquotesingle s \seqsplit{execution} \seqsplit{identity} (for example \texttt{root:root}, \seqsplit{directories} 0755, files 0644) and served \seqsplit{read-only} (for example a \seqsplit{read-only} bind mount or systemd \texttt{ReadOnlyPaths=}), with the origin running \seqsplit{unprivileged} without write access to the bundle or its parent. \texttt{WriteBoundaryAcceptanceTest} \seqsplit{exercises} this with real kernel \seqsplit{permission} checks (release owned by root, origin and \seqsplit{promotion} running as \texttt{nobody}); it needs root and is not a \seqsplit{physical-host} \seqsplit{acceptance.}
+  \textbf{Production deployment requirement (not yet demonstrated on a real host).} Release bundles must be owned by an artifact identity distinct from the origin\textquotesingle s execution identity (for example \texttt{root:root}, directories 0755, files 0644) and served read-only (for example a read-only bind mount or systemd \texttt{ReadOnlyPaths=}), with the origin running unprivileged without write access to the bundle or its parent. \texttt{W\allowbreak{}r\allowbreak{}i\allowbreak{}t\allowbreak{}e\allowbreak{}B\allowbreak{}o\allowbreak{}u\allowbreak{}n\allowbreak{}d\allowbreak{}a\allowbreak{}r\allowbreak{}y\allowbreak{}A\allowbreak{}c\allowbreak{}c\allowbreak{}e\allowbreak{}p\allowbreak{}t\allowbreak{}a\allowbreak{}n\allowbreak{}c\allowbreak{}e\allowbreak{}T\allowbreak{}e\allowbreak{}s\allowbreak{}t\allowbreak{}} exercises this with real kernel permission checks (release owned by root, origin and promotion running as \texttt{nobody}); it needs root and is not a physical-\hspace{0pt}host acceptance.
 \item
-  \textbf{\seqsplit{Authenticated} digest \seqsplit{binding.}} The broker now records the outer bundle, \seqsplit{preflight} and \seqsplit{independently} scanned \seqsplit{served-root} SHA-256 values in an \seqsplit{authenticated} stage \seqsplit{receipt.} The receipt is not \seqsplit{production} \seqsplit{authority.} A \seqsplit{distinct} \seqsplit{enrolled} \seqsplit{promotion} signer \seqsplit{authorizes} the exact subject; \seqsplit{rollback} uses a \seqsplit{separate} purpose and binds the \seqsplit{currently} active \seqsplit{transition.}
+  \textbf{Authenticated digest binding.} The broker now records the outer bundle, preflight and independently scanned served-root SHA-256 values in an authenticated stage receipt. The receipt is not production authority. A distinct enrolled promotion signer authorizes the exact subject; rollback uses a separate purpose and binds the currently active transition.
 \end{itemize}
 
-Tests: \texttt{python3\ -B\ ops/cortex/test\_serve.py\ -v} and \texttt{python3\ -B\ ops/cortex/test\_promote.py\ -v}; as root, \texttt{python3\ -B\ ops/cortex/test\_serve.py\ -v\ WriteBoundaryAcceptanceTest}.
+Tests: \texttt{p\allowbreak{}y\allowbreak{}t\allowbreak{}h\allowbreak{}o\allowbreak{}n\allowbreak{}3\allowbreak{}\ \allowbreak{}-{}\allowbreak{}B\allowbreak{}\ \allowbreak{}o\allowbreak{}p\allowbreak{}s\allowbreak{}/\allowbreak{}c\allowbreak{}o\allowbreak{}r\allowbreak{}t\allowbreak{}e\allowbreak{}x\allowbreak{}/\allowbreak{}t\allowbreak{}e\allowbreak{}s\allowbreak{}t\allowbreak{}\_\allowbreak{}s\allowbreak{}e\allowbreak{}r\allowbreak{}v\allowbreak{}e\allowbreak{}.\allowbreak{}p\allowbreak{}y\allowbreak{}\ \allowbreak{}-{}\allowbreak{}v\allowbreak{}} and \texttt{p\allowbreak{}y\allowbreak{}t\allowbreak{}h\allowbreak{}o\allowbreak{}n\allowbreak{}3\allowbreak{}\ \allowbreak{}-{}\allowbreak{}B\allowbreak{}\ \allowbreak{}o\allowbreak{}p\allowbreak{}s\allowbreak{}/\allowbreak{}c\allowbreak{}o\allowbreak{}r\allowbreak{}t\allowbreak{}e\allowbreak{}x\allowbreak{}/\allowbreak{}t\allowbreak{}e\allowbreak{}s\allowbreak{}t\allowbreak{}\_\allowbreak{}p\allowbreak{}r\allowbreak{}o\allowbreak{}m\allowbreak{}o\allowbreak{}t\allowbreak{}e\allowbreak{}.\allowbreak{}p\allowbreak{}y\allowbreak{}\ \allowbreak{}-{}\allowbreak{}v\allowbreak{}}; as root, \texttt{p\allowbreak{}y\allowbreak{}t\allowbreak{}h\allowbreak{}o\allowbreak{}n\allowbreak{}3\allowbreak{}\ \allowbreak{}-{}\allowbreak{}B\allowbreak{}\ \allowbreak{}o\allowbreak{}p\allowbreak{}s\allowbreak{}/\allowbreak{}c\allowbreak{}o\allowbreak{}r\allowbreak{}t\allowbreak{}e\allowbreak{}x\allowbreak{}/\allowbreak{}t\allowbreak{}e\allowbreak{}s\allowbreak{}t\allowbreak{}\_\allowbreak{}s\allowbreak{}e\allowbreak{}r\allowbreak{}v\allowbreak{}e\allowbreak{}.\allowbreak{}p\allowbreak{}y\allowbreak{}\ \allowbreak{}-{}\allowbreak{}v\allowbreak{}\ \allowbreak{}W\allowbreak{}r\allowbreak{}i\allowbreak{}t\allowbreak{}e\allowbreak{}B\allowbreak{}o\allowbreak{}u\allowbreak{}n\allowbreak{}d\allowbreak{}a\allowbreak{}r\allowbreak{}y\allowbreak{}A\allowbreak{}c\allowbreak{}c\allowbreak{}e\allowbreak{}p\allowbreak{}t\allowbreak{}a\allowbreak{}n\allowbreak{}c\allowbreak{}e\allowbreak{}T\allowbreak{}e\allowbreak{}s\allowbreak{}t\allowbreak{}}.
 
-\hypertarget{protected-promotion-and-rollback-candidate}{%
-\subsection{Protected promotion and rollback (candidate)}\label{protected-promotion-and-rollback-candidate}}
+\hypertarget{pviii-9-protected-promotion-and-rollback-candidate}{%
+\subsection{Protected promotion and rollback (candidate)}\label{pviii-9-protected-promotion-and-rollback-candidate}}
 
-The \seqsplit{existing} \seqsplit{promotion} engine now \seqsplit{requires} an \seqsplit{explicit} mode. Use
-\texttt{-\/-fixture-mode} only for an \seqsplit{isolated} runtime beneath \texttt{/tmp}; the \seqsplit{optional}
-\seqsplit{writable-origin} \seqsplit{exception} is \seqsplit{fixture-only.} \seqsplit{Production} refuses fixture \seqsplit{opt-outs}
-and legacy, \seqsplit{unaccepted} active state. The \seqsplit{production} \seqsplit{controller} runs as root
-from a \seqsplit{root-managed} \seqsplit{installation} outside any \seqsplit{builder-writable} \seqsplit{directory.} It
-\seqsplit{launches} the origin as a \seqsplit{dedicated} \seqsplit{non-root} account with no \seqsplit{supplemental} groups,
-no App credentials, and no \seqsplit{receipt/signing} keys in its \seqsplit{environment.}
+The existing promotion engine now requires an explicit mode. Use
+\texttt{-\/-fixture-mode} only for an isolated runtime beneath \texttt{/tmp}; the optional
+writable-\hspace{0pt}origin exception is fixture-\hspace{0pt}only. Production refuses fixture opt-outs
+and legacy, unaccepted active state. The production controller runs as root
+from a root-\hspace{0pt}managed installation outside any builder-\hspace{0pt}writable directory. It
+launches the origin as a dedicated non-root account with no supplemental groups,
+no App credentials, and no \seqsplit{receipt/signing} keys in its environment.
 
-Before commissioning, create \seqsplit{distinct} \seqsplit{root-owned} stage, origin, runtime and
-\seqsplit{promotion-reservation} \seqsplit{directories} with no \seqsplit{overlap.} \seqsplit{Stage/runtime/reservations}
-are mode 0700. The origin store is \seqsplit{traversable} by the \seqsplit{dedicated} origin account
-but not \seqsplit{writable} by it; the \seqsplit{controller} \seqsplit{installs} \seqsplit{verified} \seqsplit{releases} as root
-(directories 0555, files 0444). Keep \seqsplit{credential} files 0600 outside all public
-or \seqsplit{build-controlled} \seqsplit{storage.} The broker\textquotesingle s \texttt{-\/-stage-receipt-key-file} must use a
-\seqsplit{distinct} secret from the release \seqsplit{authorization} and webhook keys. Stage output
-from a fixture is never \seqsplit{accepted} as \seqsplit{production} \seqsplit{authority.} No keys or tokens
-belong in GitHub commits, \seqsplit{arguments} \seqsplit{containing} secret values, or logs.
+Before commissioning, create distinct root-owned stage, origin, runtime and
+promotion-\hspace{0pt}reservation directories with no overlap. \seqsplit{Stage/runtime/reservations}
+are mode 0700. The origin store is traversable by the dedicated origin account
+but not writable by it; the controller installs verified releases as root
+(directories 0555, files 0444). Keep credential files 0600 outside all public
+or build-\hspace{0pt}controlled storage. The broker\textquotesingle s \texttt{-{}\allowbreak{}-{}\allowbreak{}s\allowbreak{}t\allowbreak{}a\allowbreak{}g\allowbreak{}e\allowbreak{}-{}\allowbreak{}r\allowbreak{}e\allowbreak{}c\allowbreak{}e\allowbreak{}i\allowbreak{}p\allowbreak{}t\allowbreak{}-{}\allowbreak{}k\allowbreak{}e\allowbreak{}y\allowbreak{}-{}\allowbreak{}f\allowbreak{}i\allowbreak{}l\allowbreak{}e\allowbreak{}} must use a
+distinct secret from the release authorization and webhook keys. Stage output
+from a fixture is never accepted as production authority. No keys or tokens
+belong in GitHub commits, arguments containing secret values, or logs.
 
-\seqsplit{Production} \seqsplit{requires} these inputs to the \seqsplit{existing} \texttt{promote.py\ -\/-production}
-command, in \seqsplit{addition} to \texttt{-\/-runtime}, \texttt{-\/-app}, \texttt{-\/-bundle}, \texttt{-\/-expected-commit}
-and \texttt{-\/-expected-digest} for a forward \seqsplit{promotion:}
+Production requires these inputs to the existing \texttt{p\allowbreak{}r\allowbreak{}o\allowbreak{}m\allowbreak{}o\allowbreak{}t\allowbreak{}e\allowbreak{}.\allowbreak{}p\allowbreak{}y\allowbreak{}\ \allowbreak{}-{}\allowbreak{}-{}\allowbreak{}p\allowbreak{}r\allowbreak{}o\allowbreak{}d\allowbreak{}u\allowbreak{}c\allowbreak{}t\allowbreak{}i\allowbreak{}o\allowbreak{}n\allowbreak{}}
+command, in addition to \texttt{-\/-runtime}, \texttt{-\/-app}, \texttt{-\/-bundle}, \texttt{-{}\allowbreak{}-{}\allowbreak{}e\allowbreak{}x\allowbreak{}p\allowbreak{}e\allowbreak{}c\allowbreak{}t\allowbreak{}e\allowbreak{}d\allowbreak{}-{}\allowbreak{}c\allowbreak{}o\allowbreak{}m\allowbreak{}m\allowbreak{}i\allowbreak{}t\allowbreak{}}
+and \texttt{-{}\allowbreak{}-{}\allowbreak{}e\allowbreak{}x\allowbreak{}p\allowbreak{}e\allowbreak{}c\allowbreak{}t\allowbreak{}e\allowbreak{}d\allowbreak{}-{}\allowbreak{}d\allowbreak{}i\allowbreak{}g\allowbreak{}e\allowbreak{}s\allowbreak{}t\allowbreak{}} for a forward promotion:
 
 \begin{itemize}
 \tightlist
 \item
-  \texttt{-\/-stage-store}, \texttt{-\/-origin-store}, \texttt{-\/-promotion-state}, \texttt{-\/-origin-user};
+  \texttt{-\/-stage-store}, \texttt{-\/-origin-store}, \texttt{-{}\allowbreak{}-{}\allowbreak{}p\allowbreak{}r\allowbreak{}o\allowbreak{}m\allowbreak{}o\allowbreak{}t\allowbreak{}i\allowbreak{}o\allowbreak{}n\allowbreak{}-{}\allowbreak{}s\allowbreak{}t\allowbreak{}a\allowbreak{}t\allowbreak{}e\allowbreak{}}, \texttt{-\/-origin-user};
 \item
-  \texttt{-\/-stage-receipt}, \texttt{-\/-preflight}, \texttt{-\/-stage-receipt-key-file};
+  \texttt{-\/-stage-receipt}, \texttt{-\/-preflight}, \texttt{-{}\allowbreak{}-{}\allowbreak{}s\allowbreak{}t\allowbreak{}a\allowbreak{}g\allowbreak{}e\allowbreak{}-{}\allowbreak{}r\allowbreak{}e\allowbreak{}c\allowbreak{}e\allowbreak{}i\allowbreak{}p\allowbreak{}t\allowbreak{}-{}\allowbreak{}k\allowbreak{}e\allowbreak{}y\allowbreak{}-{}\allowbreak{}f\allowbreak{}i\allowbreak{}l\allowbreak{}e\allowbreak{}};
 \item
   \texttt{-\/-aift-os-root}, \texttt{-\/-app-key-file}, \texttt{-\/-producer-keys}, \texttt{-\/-verifier-keys},
-  \texttt{-\/-promotion-keys}, \texttt{-\/-promotion-authorization}.
+  \texttt{-{}\allowbreak{}-{}\allowbreak{}p\allowbreak{}r\allowbreak{}o\allowbreak{}m\allowbreak{}o\allowbreak{}t\allowbreak{}i\allowbreak{}o\allowbreak{}n\allowbreak{}-{}\allowbreak{}k\allowbreak{}e\allowbreak{}y\allowbreak{}s\allowbreak{}}, \texttt{-{}\allowbreak{}-{}\allowbreak{}p\allowbreak{}r\allowbreak{}o\allowbreak{}m\allowbreak{}o\allowbreak{}t\allowbreak{}i\allowbreak{}o\allowbreak{}n\allowbreak{}-{}\allowbreak{}a\allowbreak{}u\allowbreak{}t\allowbreak{}h\allowbreak{}o\allowbreak{}r\allowbreak{}i\allowbreak{}z\allowbreak{}a\allowbreak{}t\allowbreak{}i\allowbreak{}o\allowbreak{}n\allowbreak{}}.
 \end{itemize}
 
-The bundle path is the \seqsplit{configured} \seqsplit{origin-store} root \seqsplit{followed} by the exact
-commit and \seqsplit{preflight} hash joined with a hyphen. The \seqsplit{controller} \seqsplit{authenticates}
-the stage receipt, \seqsplit{verifies} the current \seqsplit{enrolled} roles and \seqsplit{independent}
-Ed25519 \seqsplit{authorization} against fresh \seqsplit{App-authenticated} main, \seqsplit{installs} and
-\seqsplit{recomputes} the origin digest, \seqsplit{launches} the \seqsplit{candidate} under the \seqsplit{dedicated} uid,
-checks \seqsplit{snapshot/read-only} health, then \seqsplit{verifies} main and \seqsplit{authorization} again
-before \seqsplit{creating} a durable \seqsplit{one-attempt} \seqsplit{reservation} and \seqsplit{switching} \seqsplit{active.json.}
-The signed \seqsplit{envelope} uses the \seqsplit{canonical} JSON and domain defined in
-\texttt{promotion\_contract.py}. It binds repository, ref, source commit, bundle ID,
-outer bundle hash, \seqsplit{preflight} hash, \seqsplit{served-root} hash, \seqsplit{verifier} \seqsplit{envelope} hash,
-purpose, signer \seqsplit{identity} and a maximum \seqsplit{five-minute} \seqsplit{lifetime.} Use the \seqsplit{existing}
-\seqsplit{independently} \seqsplit{enrolled} signing service; the \seqsplit{controller} has public signing
-keys only. A \seqsplit{failed/uncertain} attempt \seqsplit{requires} \seqsplit{operator} reconciliation; never
-delete the \seqsplit{reservation} to \seqsplit{manufacture} a retry. Before \seqsplit{changing} active.json,
-the \seqsplit{controller} also \seqsplit{persists} an \seqsplit{application-level} \seqsplit{pending-transition.json.}
-After the pointer and an \seqsplit{immutable} \seqsplit{transition} receipt are synced, and the
-\seqsplit{previous} origin\textquotesingle s pidfd \seqsplit{confirms} termination, it removes the pending hold.
-An \seqsplit{uncertain} switch, \seqsplit{incomplete} receipt or \seqsplit{unconfirmed} drain blocks all later
-\seqsplit{production} \seqsplit{transitions} for that app, \seqsplit{including} another commit. \seqsplit{Reconcile} the
-actual active pointer, exact running origins and \seqsplit{receipts} under the \seqsplit{promotion}
-lock before any \seqsplit{separately} \seqsplit{authorized} \seqsplit{recovery.} Do not clear the hold \seqsplit{blindly.}
+The bundle path is the configured origin-\hspace{0pt}store root followed by the exact
+commit and preflight hash joined with a hyphen. The controller authenticates
+the stage receipt, verifies the current enrolled roles and independent
+Ed25519 authorization against fresh App-\hspace{0pt}authenticated main, installs and
+recomputes the origin digest, launches the candidate under the dedicated uid,
+checks \seqsplit{snapshot/read-only} health, then verifies main and authorization again
+before creating a durable one-attempt reservation and switching \seqsplit{active.json.}
+The signed envelope uses the canonical JSON and domain defined in
+\texttt{p\allowbreak{}r\allowbreak{}o\allowbreak{}m\allowbreak{}o\allowbreak{}t\allowbreak{}i\allowbreak{}o\allowbreak{}n\allowbreak{}\_\allowbreak{}c\allowbreak{}o\allowbreak{}n\allowbreak{}t\allowbreak{}r\allowbreak{}a\allowbreak{}c\allowbreak{}t\allowbreak{}.\allowbreak{}p\allowbreak{}y\allowbreak{}}. It binds repository, ref, source commit, bundle ID,
+outer bundle hash, preflight hash, served-root hash, verifier envelope hash,
+purpose, signer identity and a maximum five-minute lifetime. Use the existing
+independently enrolled signing service; the controller has public signing
+keys only. A \seqsplit{failed/uncertain} attempt requires operator reconciliation; never
+delete the reservation to manufacture a retry. Before changing \seqsplit{active.json,}
+the controller also persists an application-\hspace{0pt}level \seqsplit{pending-transition.json.}
+After the pointer and an immutable transition receipt are synced, and the
+previous origin\textquotesingle s pidfd confirms termination, it removes the pending hold.
+An uncertain switch, incomplete receipt or unconfirmed drain blocks all later
+production transitions for that app, including another commit. Reconcile the
+actual active pointer, exact running origins and receipts under the promotion
+lock before any separately authorized recovery. Do not clear the hold blindly.
 
-For rollback, supply the \seqsplit{previously} \seqsplit{accepted} target\textquotesingle s \seqsplit{authenticated} receipt,
-\seqsplit{preflight} and a \seqsplit{separately} signed \seqsplit{rollback} \seqsplit{authorization} with the active
-\seqsplit{commit/root/transition} \seqsplit{identifier} and current \seqsplit{canonical} main. Invoke the same
-\seqsplit{controller} with \texttt{-\/-rollback} and no \texttt{-\/-bundle}. It \seqsplit{verifies} the prior \seqsplit{accepted}
-subject \seqsplit{recorded} in active state and \seqsplit{reserves} the \seqsplit{rollback} against that exact
-active \seqsplit{transition.} The state retains the former active release for \seqsplit{recovery.}
-Do not reuse a \seqsplit{forward-promotion} \seqsplit{signature} for \seqsplit{rollback.}
+For rollback, supply the previously accepted target\textquotesingle s authenticated receipt,
+preflight and a separately signed rollback authorization with the active
+\seqsplit{commit/root/transition} identifier and current canonical main. Invoke the same
+controller with \texttt{-\/-rollback} and no \texttt{-\/-bundle}. It verifies the prior accepted
+subject recorded in active state and reserves the rollback against that exact
+active transition. The state retains the former active release for recovery.
+Do not reuse a forward-\hspace{0pt}promotion signature for rollback.
 
-Hosted \seqsplit{acceptance} \seqsplit{exercises} real Ed25519 signatures, actual staged files,
-actual \seqsplit{root-owned} origin installation, real kernel UID separation, local HTTP,
-state \seqsplit{switching} and \seqsplit{rollback} with \seqsplit{synthetic} GitHub App \seqsplit{responses} and \seqsplit{enrolled}
-fixture \seqsplit{registries.} This is not a live App \seqsplit{authentication} or \seqsplit{physical}
-\seqsplit{production} \seqsplit{acceptance.} The actual gateway must consume the \seqsplit{protected} state file
-and verify the \seqsplit{expected} origin, remain \seqsplit{separated} from private staging/storage,
-and \seqsplit{preserve} the \seqsplit{existing} Pages route until \seqsplit{authorized} \seqsplit{end-to-end} \seqsplit{recovery} is
-proven. Do not enable a \seqsplit{privileged} GitHub branch runner or \seqsplit{automatic} \seqsplit{production}
+Hosted acceptance exercises real Ed25519 signatures, actual staged files,
+actual root-owned origin installation, real kernel UID separation, local HTTP,
+state switching and rollback with synthetic GitHub App responses and enrolled
+fixture registries. This is not a live App authentication or physical
+production acceptance. The actual gateway must consume the protected state file
+and verify the expected origin, remain separated from private \seqsplit{staging/storage,}
+and preserve the existing Pages route until authorized end-to-end recovery is
+proven. Do not enable a privileged GitHub branch runner or automatic production
 routing based solely on these tests.
 
-\hypertarget{remaining-physical-commissioning-and-integration}{%
-\subsection{Remaining physical commissioning and integration}\label{remaining-physical-commissioning-and-integration}}
+\hypertarget{pviii-9-remaining-physical-commissioning-and-integration}{%
+\subsection{Remaining physical commissioning and integration}\label{pviii-9-remaining-physical-commissioning-and-integration}}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  GitHub release \seqsplit{adapter:} publish only \seqsplit{independently} \seqsplit{approved} public dist plus a \seqsplit{digest-bound} release descriptor; private build \seqsplit{transport} remains \seqsplit{private.} Pull exact \seqsplit{accepted} \seqsplit{artifact} on the VPS with \seqsplit{narrowly} scoped \seqsplit{read-only} access or \seqsplit{existing} signed Hermes \seqsplit{transport.} \seqsplit{Validate} archive paths before \seqsplit{materializing} the bundle. \seqsplit{Preserve} \seqsplit{receipts} \seqsplit{independently} of \seqsplit{temporary} Actions \seqsplit{artifacts.}
+  GitHub release adapter: publish only independently approved public dist plus a digest-\hspace{0pt}bound release descriptor; private build transport remains private. Pull exact accepted artifact on the VPS with narrowly scoped read-only access or existing signed Hermes transport. Validate archive paths before materializing the bundle. Preserve receipts independently of temporary Actions artifacts.
 \item
-  R2 \seqsplit{replacement:} add an \seqsplit{authenticated} object adapter to the \seqsplit{existing} network (not another daemon). \seqsplit{Client-side} encrypt \seqsplit{confidential} objects with an audited tool such as age and \seqsplit{per-tenant} keys before adding to Kubo. Record \seqsplit{ciphertext} CID and \seqsplit{ciphertext} SHA-256 in \seqsplit{authorized} \seqsplit{metadata.} \seqsplit{Authenticate} \seqsplit{requests} via \seqsplit{existing} \seqsplit{identity/capability} layer, enforce disk quota, \seqsplit{retention} and replay rules. No \seqsplit{plaintext} private \seqsplit{archives} in public IPFS, public \seqsplit{discovery} or public \seqsplit{gateway.} Pin \seqsplit{approved} public release objects \seqsplit{separately.} At least two \seqsplit{enrolled} storage hosts must \seqsplit{independently} pin and \seqsplit{retrieve} \seqsplit{identical} \seqsplit{verified} content; \seqsplit{same-host} testing is not \seqsplit{production} \seqsplit{redundancy.} Verify recovery, repair, \seqsplit{revocation} and key \seqsplit{rotation.}
+  R2 replacement: add an authenticated object adapter to the existing network (not another daemon). Client-side encrypt confidential objects with an audited tool such as age and per-tenant keys before adding to Kubo. Record ciphertext CID and ciphertext SHA-256 in authorized metadata. Authenticate requests via existing \seqsplit{identity/capability} layer, enforce disk quota, retention and replay rules. No plaintext private archives in public IPFS, public discovery or public gateway. Pin approved public release objects separately. At least two enrolled storage hosts must independently pin and retrieve identical verified content; same-host testing is not production redundancy. Verify recovery, repair, revocation and key rotation.
 \item
-  Public \seqsplit{hosting:} extend \seqsplit{existing} native \seqsplit{registry} to serve \seqsplit{complete} static app bundles, not just an HTML file. Reuse \seqsplit{existing} site gateway or audited \seqsplit{open-source} HTTPS reverse proxy (e.g. Caddy); use an \seqsplit{isolated} origin for the Cortex SPA, verify client routes, asset MIME types, CSP and APIs, \seqsplit{preserve} \seqsplit{auth/session} \seqsplit{boundaries.} Do not enable \seqsplit{arbitrary} CID \seqsplit{proxying.} Public release route must not be able to access \seqsplit{quarantine} or private \seqsplit{storage.}
+  Public hosting: extend existing native registry to serve complete static app bundles, not just an HTML file. Reuse existing site gateway or audited open-source HTTPS reverse proxy (e.g. Caddy); use an isolated origin for the Cortex SPA, verify client routes, asset MIME types, CSP and APIs, preserve \seqsplit{auth/session} boundaries. Do not enable arbitrary CID proxying. Public release route must not be able to access quarantine or private storage.
 \item
-  Deploy \seqsplit{accepted} \seqsplit{exact-commit} \seqsplit{candidate} with \seqsplit{blue/green} \seqsplit{activation} and rollback, record \seqsplit{signed/versioned} \seqsplit{deployment} receipts, \seqsplit{exercise} \seqsplit{independent} browser and API \seqsplit{acceptance.} Test through a \seqsplit{separately} \seqsplit{authorized} staging \seqsplit{hostname} before \seqsplit{replacing} \seqsplit{existing} \seqsplit{mysterion.aifreedomtrust.com} Pages \seqsplit{deployment.}
+  Deploy accepted exact-\hspace{0pt}commit candidate with \seqsplit{blue/green} activation and rollback, record \seqsplit{signed/versioned} deployment receipts, exercise independent browser and API acceptance. Test through a separately authorized staging hostname before replacing existing \seqsplit{mysterion.aifreedomtrust.com} Pages deployment.
 \item
-  After healthy VPS operation, obtain scoped \seqsplit{authorization} for \seqsplit{production} routing, verify DNS/TLS and exact marker, \seqsplit{preserve} the Pages \seqsplit{deployment} as \seqsplit{rollback} until \seqsplit{recovery} \seqsplit{acceptance.} Website portal should \seqsplit{continue} linking to the stable Cortex \seqsplit{hostname.} \seqsplit{Existing} app source, page link and Pages \seqsplit{deployment} are \seqsplit{unchanged} by this slice.
+  After healthy VPS operation, obtain scoped authorization for production routing, verify DNS/TLS and exact marker, preserve the Pages deployment as rollback until recovery acceptance. Website portal should continue linking to the stable Cortex hostname. Existing app source, page link and Pages deployment are unchanged by this slice.
 \end{enumerate}
 
-No real host, \seqsplit{Docker/Kubo} peer, DNS or \seqsplit{production} \seqsplit{acceptance} is implied by fixture tests. Do not claim a \seqsplit{complete} R2 \seqsplit{replacement} until \seqsplit{authenticated} storage and \seqsplit{distinct-host} \seqsplit{recovery} have \seqsplit{executed.}
+No real host, \seqsplit{Docker/Kubo} peer, DNS or production acceptance is implied by fixture tests. Do not claim a complete R2 replacement until authenticated storage and distinct-\hspace{0pt}host recovery have executed.

@@ -32,7 +32,20 @@ PAGES=$(pdfinfo main.pdf | awk '/^Pages:/{print $2}')
 for i in 1 2; do xelatex -interaction=nonstopmode -halt-on-error "\def\pagecount{$PAGES}\input{cover.tex}" >/dev/null; done
 cp main.pdf "$OUT/$N.pdf"; cp print.pdf "$OUT/${N}_print.pdf"; cp cover.pdf "$OUT/${N}_cover_wrap.pdf"
 cp main.log "$OUT/build.log"
+# Layout warnings of the reading edition, recorded with the artifacts.
+python3 - "$OUT/layout-warnings.json" <<'PY'
+import json, re, sys
+log = open('main.log', encoding='utf-8', errors='replace').read()
+rep = {'overfullHbox': len(re.findall(r'^Overfull \\hbox', log, re.M)), 'overfullVbox': len(re.findall(r'^Overfull \\vbox', log, re.M)),
+       'multiplyDefinedLabels': len(re.findall(r'multiply defined', log)), 'undefinedReferences': len(re.findall(r'Reference `[^']*' undefined', log)),
+       'otherWarnings': sorted(set(l.strip() for l in log.splitlines() if 'Warning' in l and 'Overfull' not in l and 'Underfull' not in l))}
+json.dump(rep, open(sys.argv[1], 'w'), indent=2); print('layout warnings', {k: (v if not isinstance(v, list) else len(v)) for k, v in rep.items()})
+PY
 if grep -q 'Missing character' main.log; then echo 'missing glyphs in build log' >&2; exit 1; fi
+# Part I: independent comparison of the typeset founding manuscript against the original PDF.
+python3 "$ROOT/scripts/aetherion/compare_part1.py" --pdf main.pdf --aux main.aux \
+  --original "$BOOK/manuscript/founding/founding-manuscript.pdf" \
+  --provenance "$BOOK/manuscript/generated/part1-provenance.txt" --out "$OUT/part1-comparison.json"
 # Cover panels at 300 dpi: back | spine | front, each including its 0.125 in outer bleed.
 python3 - "$OUT" "$N" "$PAGES" <<'PY'
 import subprocess, sys
@@ -66,7 +79,7 @@ import hashlib, json, os, subprocess, sys
 n = sys.argv[1]
 def pages(p):
     return int([l.split()[1] for l in subprocess.check_output(['pdfinfo', p]).decode().splitlines() if l.startswith('Pages:')][0])
-files = [n + '.pdf', n + '_print.pdf', n + '_cover_wrap.pdf', n + '_cover_front.png', n + '_cover_spine.png', n + '_cover_back.png', n + '.epub', n + '.html', n + '_LaTeX_source.tar.gz', 'illustrations/illustrations.json']
+files = [n + '.pdf', n + '_print.pdf', n + '_cover_wrap.pdf', n + '_cover_front.png', n + '_cover_spine.png', n + '_cover_back.png', n + '.epub', n + '.html', n + '_LaTeX_source.tar.gz', 'illustrations/illustrations.json', 'part1-comparison.json', 'layout-warnings.json']
 rec = []
 for f in files:
     d = {'file': f, 'bytes': os.path.getsize(f), 'sha256': hashlib.sha256(open(f, 'rb').read()).hexdigest()}

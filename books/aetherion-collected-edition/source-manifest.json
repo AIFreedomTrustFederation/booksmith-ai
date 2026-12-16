@@ -7,6 +7,43 @@
   },
   "sources": [
     {
+      "repo": "booksmith-ai",
+      "path": "books/aetherion-collected-edition/editorial/part-i-founding-note.md",
+      "commit": "this-edition",
+      "blob": "68d1dddeceaeddacd1ee97769f6549b348093f96",
+      "sha256": "e24bb0cfb2eaacb0bebf838432956e12a672dc46a160e131289e346307bacdbc",
+      "bytes": 4485,
+      "branch": "aetherion/second-genesis-part-i",
+      "gitBlobVerified": true,
+      "file": "books/aetherion-collected-edition/editorial/part-i-founding-note.md",
+      "status": "new-editorial",
+      "editorialTitle": "About the Founding Manuscript (New Editorial Note)",
+      "part": "I",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pi-1.tex"
+    },
+    {
+      "repo": "booksmith-ai",
+      "path": "books/aetherion-collected-edition/manuscript/founding/transcript.md",
+      "commit": "6346af34bc9245c7bd6e55ee45e3c79d3fbc9e82",
+      "blob": "d95ba50f9123452a91d507d93b54865b6f805302",
+      "sha256": "7278bdbfa58528d0a5de01a995a7bcf24f300dc1bb8d3c405e69887a0388fbd0",
+      "bytes": 171211,
+      "branch": "docs/federation-illustrated-library",
+      "gitBlobVerified": true,
+      "file": "books/aetherion-collected-edition/manuscript/founding/transcript.md",
+      "status": "historical-original",
+      "editorialTitle": "A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality (founding manuscript, 2024)",
+      "runningHead": "The Founding Manuscript (2024)",
+      "originalPdf": {
+        "file": "books/aetherion-collected-edition/manuscript/founding/founding-manuscript.pdf",
+        "sha256": "1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae",
+        "bytes": 573585,
+        "pages": 66
+      },
+      "part": "I",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pi-2.tex"
+    },
+    {
       "repo": "AI-Freedom-Trust",
       "path": "docs/aetherion-genesis-whitepaper-alpha.md",
       "commit": "1835b1c0565740cbed28859ade3623592627ac93",
@@ -1040,10 +1077,6 @@
     }
   ],
   "gaps": [
-    {
-      "part": "I",
-      "note": "The founding manuscript \"A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality: The Intelligent Expansion of Sovereignty Facilitated by AI Freedom Trust\" (Edwards, 2024) was recovered from its original PDF in the founder's Google Drive (573,585 bytes, 66 pages, SHA-256 1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae) and transcribed page by page from the PDF text layer, with an independent OCR cross-check (98.8 percent word agreement) and visual comparison. On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository. Whether the Part I text is typeset in the printed edition has not been decided; this candidate prints this recovery record in its place. Part I is the original founding wording, distinct from the new editorial chapters. Method and statistics: books/aetherion-collected-edition/founding-recovery.json."
-    },
     {
       "part": "VIII",
       "note": "Monolithic0de is implemented and documented in AIFT-OS branch monolithic0de-ulpl001 (commit 70a52eb1a1d255a64603a4b2bcb1809ac27e9bae), the Federation Nervous System has a phase-20 event-bus implementation in AIFT-OS, and the Artifact Gateway has public-artifact preflight plus tool-execution permission evidence in AIFT-Forge. Mysterion Cortex application source is in a private repository and is not admitted; only its public hosting slice (VPS ops/cortex) is reproduced. These implementation records are cited at their exact commits; production commissioning and independent acceptance remain pending."
