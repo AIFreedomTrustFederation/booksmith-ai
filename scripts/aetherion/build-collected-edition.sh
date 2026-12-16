@@ -81,3 +81,6 @@ for d in rec:
     print(d['file'], d['bytes'], d.get('pages', ''), d['sha256'])
 PY
 grep Pages pdfinfo.txt
+# Standing founder rule: fail if Part I content appears anywhere in the build outputs.
+cd "$ROOT"
+bash scripts/aetherion/check-part1-withheld.sh "$OUT"

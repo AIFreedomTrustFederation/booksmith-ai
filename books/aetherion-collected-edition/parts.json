@@ -6,7 +6,7 @@
       "title": "The Founding Vision",
       "color": "redshift",
       "sources": [],
-      "gap": "The founding manuscript \"A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality: The Intelligent Expansion of Sovereignty Facilitated by AI Freedom Trust\" (Edwards, 2024) was recovered from its original PDF in the founder's Google Drive (573,585 bytes, 66 pages, SHA-256 1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae) and transcribed page by page from the PDF text layer, with an independent OCR cross-check (98.8 percent word agreement) and visual comparison. The transcription awaits founder confirmation of the text and of publication rights, so it is preserved in the repository but withheld from the printed candidate pending founder confirmation. Method and statistics: books/aetherion-collected-edition/founding-recovery.json.",
+      "gap": "The founding manuscript \"A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality: The Intelligent Expansion of Sovereignty Facilitated by AI Freedom Trust\" (Edwards, 2024) was recovered from its original PDF in the founder's Google Drive (573,585 bytes, 66 pages, SHA-256 1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae) and transcribed page by page from the PDF text layer, with an independent OCR cross-check (98.8 percent word agreement) and visual comparison. The transcription awaits founder confirmation of the text and of publication rights, so it is not reproduced in this repository build. Method and statistics: books/aetherion-collected-edition/founding-recovery.json.",
       "recovery": "books/aetherion-collected-edition/founding-recovery.json",
       "status": "recovered-verified-pending-founder-confirmation"
     },
@@ -428,10 +428,10 @@
           "blob": "cfee348ab74de6033957ba472d86c60b71828032",
           "sha256": "d48536c5bca6a46216f7ac3a41a9dc948e594bbc0d698d06af317e30bd268690",
           "bytes": 6527,
-          "branch": "monolithic0de-ulpl001",
+          "branch": "feat/monolithic0de-ulpl001",
           "gitBlobVerified": true,
           "file": "docs/infinitarian-press/sources/aift-os-monolithic0de-ulpl001.md",
-          "status": "canonical-main",
+          "status": "candidate-branch-unmerged",
           "editorialTitle": "Monolithic0de and ULP-001: Implementation and Contracts"
         },
         {
@@ -441,10 +441,10 @@
           "blob": "0a83118913db588cc55592862906638bc3269323",
           "sha256": "9f69460299af398de003e3f3bfb6af0fe981192226ba5115a0c48fb0d30c2fe6",
           "bytes": 17010,
-          "branch": "monolithic0de-ulpl001",
+          "branch": "feat/monolithic0de-ulpl001",
           "gitBlobVerified": true,
           "file": "docs/infinitarian-press/sources/aift-os-monolithic0de-capability-inventory.json",
-          "status": "canonical-main",
+          "status": "candidate-branch-unmerged",
           "editorialTitle": "Monolithic0de Capability Inventory"
         },
         {

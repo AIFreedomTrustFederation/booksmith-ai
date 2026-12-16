@@ -14,7 +14,7 @@ cited machine-readable sources; only their arrangement is editorial.
 Usage: build_collected_edition.py [--verify-only] [--update-editorial-digests]
          [--founding-transcript PATH] [--epub OUT] [--html OUT] [--library DIR]
 --founding-transcript is for box-local proofs only; it writes manuscript/local/,
-which is git-ignored and never committed. The committed PDF and transcript are preserved for provenance, but Part I text is withheld from the printed candidate until the founder confirms the text and the rights.
+which is git-ignored and never committed. Part I stays withheld until the founder confirms the text and the rights.
 """
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -108,7 +108,31 @@ def strip_duplicate_source_heading(path, s):
         f.write('\n'.join(lines[k + 1:]).lstrip('\n'))
     return tmp, tmp
 
+
+CODE_EXTENSIONS = ('.sh', '.bash', '.json', '.py', '.js', '.mjs', '.go', '.ts', '.yml', '.yaml', '.toml')
+
+def is_code_source(s):
+    """Shell scripts, JSON and other code files are reproduced verbatim as one fenced code block,
+    so Markdown/TeX parsing (e.g. $...$ math, autolinked URLs) never alters them."""
+    return bool(s) and str(s.get('file', '')).lower().endswith(CODE_EXTENSIONS)
+
+def fenced_code_copy(path):
+    text = open(path, encoding='utf-8').read()
+    longest = max([len(m) for m in re.findall(chr(96) + '+', text)] or [0])
+    fence = chr(96) * max(3, longest + 1)
+    lang = os.path.splitext(path)[1].lstrip('.').lower()
+    fd, tmp = tempfile.mkstemp(suffix='.md', prefix='aetherion-code-')
+    with os.fdopen(fd, 'w', encoding='utf-8') as f:
+        f.write(fence + lang + chr(10) + text + ('' if text.endswith(chr(10)) else chr(10)) + fence + chr(10))
+    return tmp
+
 def pandoc_tex(path, prefix, s, shift=1, fmt='gfm+tex_math_dollars-raw_html', division='chapter'):
+    if is_code_source(s):
+        code_tmp = fenced_code_copy(path)
+        try:
+            return _pandoc_tex(code_tmp, prefix, s, shift, fmt, division)
+        finally:
+            os.unlink(code_tmp)
     path, tmp = strip_duplicate_source_heading(path, s)
     try:
         return _pandoc_tex(path, prefix, s, shift, fmt, division)
@@ -372,8 +396,12 @@ document.addEventListener('DOMContentLoaded', function () {
 """
 
 def source_md(s, shift):
-    md = subprocess.check_output(['pandoc', os.path.join(ROOT, s['file']), '--from=gfm+tex_math_dollars-raw_html', '--to=markdown-raw_html-raw_attribute',
+    src_path = os.path.join(ROOT, s['file'])
+    code_tmp = fenced_code_copy(src_path) if is_code_source(s) else None
+    md = subprocess.check_output(['pandoc', code_tmp or src_path, '--from=gfm+tex_math_dollars-raw_html', '--to=markdown-raw_html-raw_attribute',
                                     '--shift-heading-level-by=%d' % shift, '--wrap=preserve'] + link_args(s)).decode('utf-8')
+    if code_tmp:
+        os.unlink(code_tmp)
     if s['status'] == 'new-editorial':
         lines = md.split('\n')
         k = next((i for i, l in enumerate(lines) if l.strip()), None)
@@ -455,7 +483,7 @@ def toc_md(spec):
         out.append('## Part %s: %s' % (part['n'], part['title']))
         out.append('')
         if part.get('recovery'):
-            out.append('- **Founding manuscript:** recovered, verified, and pending founder confirmation (BT%sBT). The text is preserved in the repository but withheld from the printed candidate pending founder confirmation.' % part['recovery'])
+            out.append('- **Founding manuscript:** recovered, verified, and pending founder confirmation (BT%sBT). The text is withheld from the repository build.' % part['recovery'])
         for i, s in enumerate(part['sources'], 1):
             k = kind.get(s['status'], s['status'])
             if s['status'] == 'new-editorial':
@@ -474,7 +502,7 @@ def toc_md(spec):
     out += ['## Appendices', '', '- A. Illustrated Encyclopedia (entries reproduced verbatim from the Flight Paper Native table, the Living Spectrum tokens, the Tree of Emergence manifest and the library concept registry; the arrangement is editorial)',
             '- B. Federation Library Glossary (verbatim)', '- C. Publication Identity and Rights (ISBNative candidate journal and rights manifest), with the diagram "%s"' % spec['diagrams']['isbnative-hierarchy']['caption'],
             '- D. Source Bibliography', '- E. Register of Figures', '- F. Source and Provenance Register', '- Index', '',
-            '**Coverage:** %d verbatim source chapters and %d new editorial chapter(s), plus the Part I founding manuscript, preserved in the repository but withheld from the printed candidate pending confirmation.' % (tv, te), '']
+            '**Coverage:** %d verbatim source chapters and %d new editorial chapter(s), plus the Part I founding manuscript, which is withheld pending confirmation.' % (tv, te), '']
     return '\n'.join(out).replace('BT', '`')
 
 def constrain_tables():
