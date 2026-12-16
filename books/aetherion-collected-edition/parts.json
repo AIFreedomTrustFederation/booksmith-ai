@@ -6,7 +6,7 @@
       "title": "The Founding Vision",
       "color": "redshift",
       "sources": [],
-      "gap": "The founding manuscript \"A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality: The Intelligent Expansion of Sovereignty Facilitated by AI Freedom Trust\" (Edwards, 2024) was recovered from its original PDF in the founder's Google Drive (573,585 bytes, 66 pages, SHA-256 1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae) and transcribed page by page from the PDF text layer, with an independent OCR cross-check (98.8 percent word agreement) and visual comparison. The transcription awaits founder confirmation of the text and of publication rights, so it is not reproduced in this repository build. Method and statistics: books/aetherion-collected-edition/founding-recovery.json.",
+      "gap": "The founding manuscript \"A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality: The Intelligent Expansion of Sovereignty Facilitated by AI Freedom Trust\" (Edwards, 2024) was recovered from its original PDF in the founder's Google Drive (573,585 bytes, 66 pages, SHA-256 1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae) and transcribed page by page from the PDF text layer, with an independent OCR cross-check (98.8 percent word agreement) and visual comparison. The transcription awaits founder confirmation of the text and of publication rights. A page-aligned transcription is committed at manuscript/founding/transcript.md (SHA-256 7278bdbfa58528d0a5de01a995a7bcf24f300dc1bb8d3c405e69887a0388fbd0, 66 pages, no extraction-review pages) and is included in the candidate pending confirmation; it is not release-ready. Method and statistics: books/aetherion-collected-edition/founding-recovery.json and founding.json.",
       "recovery": "books/aetherion-collected-edition/founding-recovery.json",
       "status": "recovered-verified-pending-founder-confirmation"
     },
@@ -420,12 +420,77 @@
           "file": "docs/infinitarian-press/sources/vps-federation-network-architecture.md",
           "status": "canonical-main",
           "editorialTitle": "Federation Network Architecture"
+        },
+        {
+          "repo": "AIFT-OS",
+          "path": "docs/monolithic0de-ulpl001.md",
+          "commit": "70a52eb1a1d255a64603a4b2bcb1809ac27e9bae",
+          "blob": "cfee348ab74de6033957ba472d86c60b71828032",
+          "sha256": "d48536c5bca6a46216f7ac3a41a9dc948e594bbc0d698d06af317e30bd268690",
+          "bytes": 6527,
+          "branch": "monolithic0de-ulpl001",
+          "gitBlobVerified": true,
+          "file": "docs/infinitarian-press/sources/aift-os-monolithic0de-ulpl001.md",
+          "status": "canonical-main",
+          "editorialTitle": "Monolithic0de and ULP-001: Implementation and Contracts"
+        },
+        {
+          "repo": "AIFT-OS",
+          "path": "docs/monolithic0de-capability-inventory.json",
+          "commit": "70a52eb1a1d255a64603a4b2bcb1809ac27e9bae",
+          "blob": "0a83118913db588cc55592862906638bc3269323",
+          "sha256": "9f69460299af398de003e3f3bfb6af0fe981192226ba5115a0c48fb0d30c2fe6",
+          "bytes": 17010,
+          "branch": "monolithic0de-ulpl001",
+          "gitBlobVerified": true,
+          "file": "docs/infinitarian-press/sources/aift-os-monolithic0de-capability-inventory.json",
+          "status": "canonical-main",
+          "editorialTitle": "Monolithic0de Capability Inventory"
+        },
+        {
+          "repo": "AIFT-OS",
+          "path": "AI-Code-Training/scripts/phase-scripts/phase20-event-bus.sh",
+          "commit": "4091519872a7f7a63def8ebe98d1ff50b5f1b48e",
+          "blob": "24e2c66455194db5ae2528c282c615fab3376f6e",
+          "sha256": "caf6098991a8daf176619314105bf353d4febdc97115057fe3ec26f3fba45a7c",
+          "bytes": 11912,
+          "branch": "main",
+          "gitBlobVerified": true,
+          "file": "docs/infinitarian-press/sources/aift-os-event-bus-phase20.sh",
+          "status": "canonical-main",
+          "editorialTitle": "Federation Nervous System: Event Bus Phase 20"
+        },
+        {
+          "repo": "AIFT-Forge",
+          "path": "phase10-tool-execution-permissions.sh",
+          "commit": "cb44464f93beafbd0eaa76493d5ebea8b626a11e",
+          "blob": "53ca0317d2dffaa3c0c1ca3d5e81d1c6574316e2",
+          "sha256": "4289c8f892a1bca76b5d5d9d24ed472e00e4a4622baffae2ceb876e6bcde7e62",
+          "bytes": 26034,
+          "branch": "main",
+          "gitBlobVerified": true,
+          "file": "docs/infinitarian-press/sources/aift-forge-tool-execution-phase10.sh",
+          "status": "canonical-main",
+          "editorialTitle": "Tool Execution and Permission System"
+        },
+        {
+          "repo": "AIFT-Forge",
+          "path": "docs/PUBLIC-ARTIFACT-PREFLIGHT.md",
+          "commit": "cb44464f93beafbd0eaa76493d5ebea8b626a11e",
+          "blob": "1369d12a8236435769d2a2471fe8f08f862b7da1",
+          "sha256": "1cd479a0ac2022e5bb2585b2343a00982fd044a7c071f4543c49f442b4bf5b02",
+          "bytes": 2700,
+          "branch": "main",
+          "gitBlobVerified": true,
+          "file": "docs/infinitarian-press/sources/aift-forge-public-artifact-preflight.md",
+          "status": "canonical-main",
+          "editorialTitle": "Public Artifact Preflight for the Artifact Gateway"
         }
       ],
       "figures": [
         "security-privacy-shield"
       ],
-      "gap": "Monolithic0de, the Federation Nervous System and the Universal Federation Artifact Gateway have no repositories; the Flight Paper (sections 8 to 10) defines them as proposed. Mysterion Cortex application source is in a private repository and is not admitted; only its public hosting slice (VPS ops/cortex) is reproduced."
+      "gap": "Monolithic0de is implemented and documented in AIFT-OS branch monolithic0de-ulpl001 (commit 70a52eb1a1d255a64603a4b2bcb1809ac27e9bae), the Federation Nervous System has a phase-20 event-bus implementation in AIFT-OS, and the Artifact Gateway has public-artifact preflight plus tool-execution permission evidence in AIFT-Forge. Mysterion Cortex application source is in a private repository and is not admitted; only its public hosting slice (VPS ops/cortex) is reproduced. These implementation records are cited at their exact commits; production commissioning and independent acceptance remain pending."
     },
     {
       "n": "IX",

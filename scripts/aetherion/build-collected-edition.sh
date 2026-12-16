@@ -6,7 +6,9 @@
 # interactive HTML, the illustration library and the LaTeX source archive, and writes
 # SHA-256 digests and page counts.
 # Usage: scripts/aetherion/build-collected-edition.sh [OUTDIR]
-# Box-local full proof (never committed): FOUNDING_TRANSCRIPT=/path/to/transcription.md
+# Box-local full proof (never committed): BOX_LOCAL=1 FOUNDING_TRANSCRIPT=/path/to/transcription.md
+# By default the committed manuscript/founding/transcript.md is included; set BOX_LOCAL=1
+# for a box-local proof artifact and LOCAL-ONLY_ naming.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 BOOK="$ROOT/books/aetherion-collected-edition"
@@ -19,7 +21,14 @@ export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct 2>/dev/null || echo 17658432
 export FORCE_SOURCE_DATE=1
 N=Aetherion_Second_Genesis_Collected_Edition
 EXTRA=()
-if [ -n "${FOUNDING_TRANSCRIPT:-}" ]; then EXTRA=(--founding-transcript "$FOUNDING_TRANSCRIPT"); N="LOCAL-ONLY_${N}_with_Part_I"; fi
+FOUNDING_TRANSCRIPT="${FOUNDING_TRANSCRIPT:-$BOOK/manuscript/founding/transcript.md}"
+if [ -f "$FOUNDING_TRANSCRIPT" ]; then
+  EXTRA=(--founding-transcript "$FOUNDING_TRANSCRIPT")
+  if [ "${BOX_LOCAL:-0}" = "1" ]; then
+    N="LOCAL-ONLY_${N}_with_Part_I"
+    export AETHERION_BOX_LOCAL=1
+  fi
+fi
 rm -rf "$OUT/illustrations"
 python3 scripts/aetherion/build_collected_edition.py ${EXTRA[@]+"${EXTRA[@]}"} --epub "$OUT/$N.epub" --html "$OUT/$N.html" --library "$OUT/illustrations"
 cd "$BOOK/manuscript"

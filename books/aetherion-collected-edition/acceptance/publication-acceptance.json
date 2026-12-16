@@ -1,0 +1,147 @@
+{
+  "schema": "aift.booksmith.publication-acceptance.v1",
+  "status": "FAIL_PDF_PAGE_DIAGNOSTICS",
+  "exitCode": 1,
+  "checks": [
+    {
+      "id": "PART_VIII_GAP",
+      "severity": "pending",
+      "pass": false,
+      "actual": "gap recorded",
+      "detail": "Monolithic0de is implemented and documented in AIFT-OS branch monolithic0de-ulpl001 (commit 70a52eb1a1d255a64603a4b2bcb1809ac27e9bae), the Federation Nervous System has a phase-20 event-bus implementation in AIFT-OS, and the Artifact Gateway has public-artifact preflight plus tool-execution permissi"
+    },
+    {
+      "id": "PART_I_FIDELITY",
+      "severity": "critical",
+      "pass": true,
+      "actual": "verified",
+      "detail": "PDF/transcript digests and extraction review required"
+    },
+    {
+      "id": "SOURCE_PROVENANCE",
+      "severity": "critical",
+      "pass": true,
+      "actual": "all sources exact-revision/blob/digest-bound",
+      "detail": "Each source needs repo/path, commit/blob, SHA-256, bytes and blob verification; new editorial is bound to the current revision."
+    },
+    {
+      "id": "ARTIFACT_MANIFEST",
+      "severity": "critical",
+      "pass": true,
+      "actual": "0 artifacts digest-bound",
+      "detail": "Every artifact needs SHA-256 and byte size."
+    },
+    {
+      "id": "CHECKSUMS",
+      "severity": "critical",
+      "pass": true,
+      "actual": "0 checksums verified",
+      "detail": "SHA-256SUMS must match the staged/publication files."
+    },
+    {
+      "id": "PDF_PAGE_DIAGNOSTICS",
+      "severity": "critical",
+      "pass": false,
+      "actual": "unavailable",
+      "detail": "Poppler/PyMuPDF tooling unavailable; refusing to claim page inspection."
+    },
+    {
+      "id": "TABLE_LAYOUT",
+      "severity": "critical",
+      "pass": true,
+      "actual": "0 unrestricted / 0 tables",
+      "detail": "All longtable columns must be width-constrained wrapping columns."
+    },
+    {
+      "id": "PROOF_COUNTS",
+      "severity": "pending",
+      "pass": false,
+      "actual": "{}",
+      "detail": "LaTeX proof must report zero errors, missing files, missing bibliography and duplicate labels."
+    },
+    {
+      "id": "EPUB_VALIDATION",
+      "severity": "pending",
+      "pass": false,
+      "actual": "unavailable",
+      "detail": "EPUBCheck result not supplied."
+    },
+    {
+      "id": "ACCESSIBILITY",
+      "severity": "pending",
+      "pass": false,
+      "actual": "unavailable",
+      "detail": "Accessibility audit not supplied."
+    },
+    {
+      "id": "PRINT_PREFLIGHT",
+      "severity": "pending",
+      "pass": false,
+      "actual": "unavailable",
+      "detail": "Print preflight not supplied."
+    },
+    {
+      "id": "RIGHTS",
+      "severity": "pending",
+      "pass": false,
+      "actual": "unknown=copyright-holder|illustration-rights|contributor-permissions reasons=copyright-status:pending founder confirmation; no copyright notice is printed|release-authorization-missing",
+      "detail": "Unknown rights block release; no holder, license or permission may be fabricated."
+    },
+    {
+      "id": "ISBNATIVE",
+      "severity": "pending",
+      "pass": false,
+      "actual": "provisional=true receipts=0",
+      "detail": "An accepted edition needs a non-provisional ISBNative record with a receipt."
+    },
+    {
+      "id": "INDEPENDENT_ACCEPTANCE",
+      "severity": "pending",
+      "pass": false,
+      "actual": "independent non-author reproduction/acceptance not recorded",
+      "detail": "A successful push, green CI or author review is not independent acceptance."
+    }
+  ],
+  "criticalFailures": [
+    "PDF_PAGE_DIAGNOSTICS"
+  ],
+  "pending": [
+    "PART_VIII_GAP",
+    "PROOF_COUNTS",
+    "EPUB_VALIDATION",
+    "ACCESSIBILITY",
+    "PRINT_PREFLIGHT",
+    "RIGHTS",
+    "ISBNATIVE",
+    "INDEPENDENT_ACCEPTANCE"
+  ],
+  "releaseBlocked": true,
+  "rights": {
+    "schema": "aift.booksmith.rights-registry.v1",
+    "releaseAllowed": false,
+    "unknownRights": [
+      "copyright-holder",
+      "illustration-rights",
+      "contributor-permissions"
+    ],
+    "reasons": [
+      "copyright-status:pending founder confirmation; no copyright notice is printed",
+      "release-authorization-missing"
+    ],
+    "copyrightHolder": null,
+    "illustrationRights": "pending",
+    "contributorPermissions": "pending",
+    "release": {
+      "authorizedBy": null,
+      "authorizationId": null,
+      "scope": null
+    },
+    "note": "Unknown rights block release. This module records permissions; it does not create them."
+  },
+  "summary": {
+    "checks": 14,
+    "passed": 5,
+    "criticalFailures": 1,
+    "pending": 8
+  }
+}

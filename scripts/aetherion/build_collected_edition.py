@@ -13,8 +13,7 @@ cited machine-readable sources; only their arrangement is editorial.
 
 Usage: build_collected_edition.py [--verify-only] [--update-editorial-digests]
          [--founding-transcript PATH] [--epub OUT] [--html OUT] [--library DIR]
---founding-transcript is for box-local proofs only; it writes manuscript/local/,
-which is git-ignored and never committed.
+--founding-transcript PATH is optional; when omitted the committed Part I transcript is used. BOX_LOCAL=1 marks a box-local proof and prefixes the artifact name.
 """
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -26,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LUA = os.path.join(HERE, 'resolve-links.lua')
 INDEX_LUA = os.path.join(HERE, 'index-terms.lua')
 TABLE_LUA = os.path.join(HERE, 'table-widths.lua')
+FOUNDING_JSON = os.path.join(BOOK, 'founding.json')
 PARTS = os.path.join(BOOK, 'parts.json')
 os.environ.setdefault('AETHERION_FIGURE_DIR', os.path.join(BOOK, 'assets', 'figures'))
 
@@ -444,8 +444,26 @@ def toc_md(spec):
     out += ['## Appendices', '', '- A. Illustrated Encyclopedia (entries reproduced verbatim from the Flight Paper Native table, the Living Spectrum tokens, the Tree of Emergence manifest and the library concept registry; the arrangement is editorial)',
             '- B. Federation Library Glossary (verbatim)', '- C. Publication Identity and Rights (ISBNative candidate journal and rights manifest), with the diagram "%s"' % spec['diagrams']['isbnative-hierarchy']['caption'],
             '- D. Source Bibliography', '- E. Register of Figures', '- F. Source and Provenance Register', '- Index', '',
-            '**Coverage:** %d verbatim source chapters and %d new editorial chapter(s), plus the Part I founding manuscript, which is withheld pending confirmation.' % (tv, te), '']
+            '**Coverage:** %d verbatim source chapters and %d new editorial chapter(s), plus the Part I founding manuscript, included in the candidate pending founder confirmation.' % (tv, te), '']
     return '\n'.join(out).replace('BT', '`')
+
+def constrain_tables():
+    try:
+        subprocess.check_call(['node', 'scripts/publishing/constrain-latex-tables.mjs', GEN], cwd=ROOT)
+    except FileNotFoundError:
+        print('node is required to constrain longtable columns', file=sys.stderr)
+        sys.exit(1)
+
+def founding_provenance(box_local=False):
+    p = FOUNDING_JSON
+    if not os.path.isfile(p):
+        return ('\\begin{provenance}\\textbf{Recovered founding manuscript.} Page-aligned transcription recovered from the original PDF; '
+                'pending founder confirmation of text and rights.\\end{provenance}\n')
+    d = json.load(open(p, encoding='utf-8'))
+    label = 'Recovered founding manuscript (committed transcription).' if not box_local else 'Recovered founding manuscript (box-local proof only).'
+    return ('\\begin{provenance}\\textbf{%s} Transcribed page by page from the original PDF, SHA-256 %s, %d pages; '
+            'transcription SHA-256 %s. Pending founder confirmation of text and publication rights.\\end{provenance}\n') % (
+        label, d['source']['sha256'], d['source']['pages'], d['transcription']['sha256'])
 
 # ---------------------------------------------------------------- main
 def main():
@@ -477,8 +495,9 @@ def main():
         if n == 'I' and a.founding_transcript:
             loc = os.path.join(MS, 'local'); os.makedirs(loc, exist_ok=True)
             tex = pandoc_tex(a.founding_transcript, 'founding', None, shift=-1, fmt='markdown-implicit_figures')
+            box_local = os.environ.get('AETHERION_BOX_LOCAL') == '1'
             open(os.path.join(loc, 'founding-transcript.tex'), 'w', encoding='utf-8').write(
-                '\\begin{provenance}\\textbf{Recovered founding manuscript (box-local proof only).} Transcribed page by page from the original PDF, SHA-256 1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae, with an OCR cross-check. Pending founder confirmation of text and rights.\\end{provenance}\n' + tex)
+                founding_provenance(box_local) + tex)
             body.append('\\input{local/founding-transcript.tex}\n')
         elif part.get('gap') and not part['sources']:
             gap = tex_escape(part['gap'])
@@ -510,6 +529,7 @@ def main():
     open(os.path.join(GEN, 'glossary.tex'), 'w', encoding='utf-8').write(provenance_tex(e) + pandoc_tex(os.path.join(ROOT, e['file']), 'gl', e))
     open(os.path.join(GEN, 'identity.tex'), 'w', encoding='utf-8').write(md_to_tex(identity_md(spec), 'id', shift=0) + ''.join(diagram_tex(spec, k) for k in diagrams_at(spec, appendix='identity')))
     open(os.path.join(GEN, 'bibliography.tex'), 'w', encoding='utf-8').write(md_to_tex(bibliography_md(spec), 'bib', shift=-1))
+    constrain_tables()
     manifest['encyclopedia'] = e
     manifest['generator'] = {'pandoc': subprocess.check_output(['pandoc', '--version']).decode().splitlines()[0]}
     json.dump(manifest, open(os.path.join(BOOK, 'source-manifest.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

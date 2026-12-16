@@ -1,0 +1,39 @@
+{
+  "schema": "aift.booksmith.founding-record.v1",
+  "title": "A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality: The Intelligent Expansion of Sovereignty Facilitated by AI Freedom Trust",
+  "author": "Zechariah Daniel Edwards",
+  "year": 2024,
+  "status": "recovered-verified-pending-founder-confirmation",
+  "source": {
+    "connector": "Google Drive (founder's Drive, authorized connector)",
+    "driveFileId": "1pF4mCqypCc73kRfMasAMJQj7BJXo00vS",
+    "bytes": 573585,
+    "sha256": "1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae",
+    "pages": 66,
+    "pageSize": "A4",
+    "producer": "iOS Quartz PDFContext",
+    "created": "2024-09-23",
+    "modifiedDate": "2024-09-26",
+    "figures": "none (decorative images only)"
+  },
+  "transcription": {
+    "path": "books/aetherion-collected-edition/manuscript/founding/transcript.md",
+    "sha256": "7278bdbfa58528d0a5de01a995a7bcf24f300dc1bb8d3c405e69887a0388fbd0",
+    "bytes": 171211,
+    "pages": 66,
+    "extractionProfile": "page-aligned, pypdf 7.4.0 primary; pdfminer.six 20260107 and PyMuPDF 1.28.6 cross-check",
+    "reviewRequired": [],
+    "uncertainPassages": [],
+    "note": "Extraction cross-check found no material text differences after normalizing markdown delimiter whitespace and hyphen line joins. Founding confirmation of text and rights remains pending."
+  },
+  "publication": {
+    "includedInCandidate": true,
+    "releaseReady": false,
+    "pendingFounderConfirmation": ["text", "rights"]
+  },
+  "provenance": {
+    "repository": "AIFreedomTrustFederation/booksmith-ai",
+    "branch": "docs/federation-illustrated-library",
+    "note": "Original bytes preserved in manuscript/founding/founding-manuscript.pdf; transcript and extraction record are registered beside it."
+  }
+}
