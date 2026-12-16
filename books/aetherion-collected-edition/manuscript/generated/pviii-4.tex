@@ -1,19 +1,19 @@
 \section{Mysterion: Living Knowledge}\label{mysterion-living-knowledge}
 
-This change adds the Biozoe research and education library at \texttt{/mysterion}, with separate pages for Timelessness, The Eternal Now, The Living Spectrum, Tree of Emergence, and Proof-of-Resurrection. It is a local, read-only curriculum, not an AI service, scientific instrument, or economic protocol.\index{Biozoe}\index{Living Spectrum}\index{Tree of Emergence}\index{Emergence}\index{Eternal Now}
+This change adds the Biozoe\index{Biozoe} research and education library at \texttt{/mysterion}, with separate pages for Timelessness, The Eternal Now,\index{Eternal Now} The Living Spectrum,\index{Living Spectrum} Tree of Emergence,\index{Tree of Emergence}\index{Emergence} and Proof-of-Resurrection. It is a local, read-only curriculum, not an AI service, scientific instrument, or economic protocol.
 
 \begin{itemize}
 \tightlist
 \item
   \textbf{Evidence and provenance:} Each lesson identifies established findings, mathematical models, original hypotheses, and philosophical interpretations. Scientific evidence links to public sources. The proposed comparisons describe what outcomes would count against them. Keep categories explicit when editing \texttt{src/features/mysterion/content.ts}.
 \item
-  \textbf{Visualizations:} Living Spectrum includes a driven, damped oscillator response. Tree of Emergence includes a parametrically generated torus. Each uses keyboard-operable controls, labeled numerical values, and no automatic motion or audio. Diagram colors do not claim optical, biological, or monetary measurements.\index{Living Spectrum}\index{Tree of Emergence}\index{Emergence}
+  \textbf{Visualizations:} Living Spectrum\index{Living Spectrum} includes a driven, damped oscillator response. Tree of Emergence\index{Tree of Emergence}\index{Emergence} includes a parametrically generated torus. Each uses keyboard-operable controls, labeled numerical values, and no automatic motion or audio. Diagram colors do not claim optical, biological, or monetary measurements.
 \item
   \textbf{Routes and discovery:} The existing React Router basename is retained. The home page, desktop Ecosystem menu, mobile header, and footer add links without removing existing destinations. The Vite build hook emits a directory index for each new route, using the same base-aware app shell as the existing app. The GitHub Pages workflow and its existing route handling are unchanged.
 \item
   \textbf{Authority:} No changes to monetary policy, wallets, keys, custody, token issuance, validators, consensus, API contracts, workflow permissions, production infrastructure, or publishing.
 \item
-  \textbf{Upstream sync:} The economy repository\textquotesingle s \href{https://github.com/AIFreedomTrustFederation/Aether_Coin_biozonecurrency/blob/f7076b842a7326ae5da381bcb10967eafde355f8/.github/workflows/frontend-sync.yml}{manual frontend sync} can replace Biozoe root build configuration and copy upstream frontend assets. It does not copy Biozoe\textquotesingle s \texttt{src/}. Preserve the one-line Vite plugin registration during a future reviewed sync; verify all six static route shells and rerun Biozoe QA against the resulting exact commit. No sync was requested or run here.\index{Biozoe}
+  \textbf{Upstream sync:} The economy repository\textquotesingle s \href{https://github.com/AIFreedomTrustFederation/Aether_Coin_biozonecurrency/blob/f7076b842a7326ae5da381bcb10967eafde355f8/.github/workflows/frontend-sync.yml}{manual frontend sync} can replace Biozoe\index{Biozoe} root build configuration and copy upstream frontend assets. It does not copy Biozoe\textquotesingle s \texttt{src/}. Preserve the one-line Vite plugin registration during a future reviewed sync; verify all six static route shells and rerun Biozoe QA against the resulting exact commit. No sync was requested or run here.
 \end{itemize}
 
 \subsection{Verify locally}\label{verify-locally}
@@ -31,7 +31,7 @@ With the Pages build, start at \texttt{/biozone-harmony-boost/}, then open Livin
 
 \subsection{Connected Eternal Now lab}\label{connected-eternal-now-lab}
 
-The Eternal Now lesson brings the two kinds of Now, the symbolic color lattice, and the phase rule together. Its Tree of Emergence places the toroidal return around the trunk rather than in a separate illustration. Controls and presets are evaluated locally, without network calls, persistence, wallets, validator simulation, or automatic movement.\index{Tree of Emergence}\index{Emergence}\index{Eternal Now}
+The Eternal Now\index{Eternal Now} lesson brings the two kinds of Now, the symbolic color lattice, and the phase rule together. Its Tree of Emergence\index{Tree of Emergence}\index{Emergence} places the toroidal return around the trunk rather than in a separate illustration. Controls and presets are evaluated locally, without network calls, persistence, wallets, validator simulation, or automatic movement.
 
 \begin{itemize}
 \tightlist
@@ -45,8 +45,8 @@ The Eternal Now lesson brings the two kinds of Now, the symbolic color lattice, 
 
 The examples intentionally separate local balance, zero model error, and eligibility. No dynamics or convergence proof is implied. Cross-links lead to the combined lab while the existing isolated oscillator and torus demos remain available.
 
-The \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/mysterion-bibliography-v1.md}{versioned bibliography} distinguishes Federation research provenance from external scientific sources. The original five channel names are retained; they are not operational measurements in this lab.\index{Federation}
+The \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/mysterion-bibliography-v1.md}{versioned bibliography} distinguishes Federation\index{Federation} research provenance from external scientific sources. The original five channel names are retained; they are not operational measurements in this lab.
 
 \subsection{Circleunchain integration review}\label{circleunchain-integration-review}
 
-The \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/decisions/FDR-CIRCLEUNCHAIN-0001.md}{Federation Decision Record} and \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/circleunchain/standard-v0.1.md}{Circleunchain Standard v0.1 review candidate} keep the implemented educational kernel distinct from a proposed authenticated integration. The portable vectors run through the same math as the lessons; no API, wallet, capability, authority, or deployment settings were added.\index{Federation}
+The \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/decisions/FDR-CIRCLEUNCHAIN-0001.md}{Federation Decision Record}\index{Federation} and \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/circleunchain/standard-v0.1.md}{Circleunchain Standard v0.1 review candidate} keep the implemented educational kernel distinct from a proposed authenticated integration. The portable vectors run through the same math as the lessons; no API, wallet, capability, authority, or deployment settings were added.

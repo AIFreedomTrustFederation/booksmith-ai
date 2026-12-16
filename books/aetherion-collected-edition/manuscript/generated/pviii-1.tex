@@ -1,12 +1,19 @@
-\section{Sovereign Systems: What Is Implemented, What Is Proposed}\label{sovereign-systems-what-is-implemented-what-is-proposed}
-
 \emph{New editorial chapter, written for this collected edition (December 2026). This is not a historical manuscript. Every statement points to a repository path at a recorded commit. Where no implementation exists, the chapter says so. Verbatim source documents follow in the next chapters of this part.}
 
 \subsection{Sources consulted}\label{sources-consulted}
 
-\begin{longtable}[]{@{}lll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1948}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3230}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4523}}@{}}
 \toprule\noalign{}
-Repository & Commit (captured) & Paths relied on \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Repository
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Commit (captured)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Paths relied on
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -21,13 +28,25 @@ Aether\_Coin\_biozonecurrency & \texttt{e060fdd4d365} (branch \texttt{feat/circl
 
 \subsection{The layered architecture as the Flight Paper states it}\label{the-layered-architecture-as-the-flight-paper-states-it}
 
-The Flight Paper (section 7) assigns responsibilities as follows. AIFT-Genesis supplies constitutional identity and inheritance. AIFT-OS discovers services and governs orchestration. AIFT-Runtime supplies local execution. Forge supplies packages and provenance. Monolithic0de coordinates bounded engineering work. Sovereign Cloud and VPS supply hosting, storage, compute and relay. CircleUnchain and Biozoe keep their own protocol and monetary authority. The diagram of this flow (Figure: \emph{Federation architecture flow}) redraws the Flight Paper\textquotesingle s own flowchart, with its labels unchanged.\index{AIFT-OS}\index{AIFT-Runtime}\index{AIFT-Genesis}\index{Monolithic0de}\index{Sovereign Cloud}\index{CircleUnchain}\index{Biozoe}\index{Genesis}\index{Federation}
+The Flight Paper (section 7) assigns responsibilities as follows. AIFT-Genesis\index{AIFT-Genesis}\index{Genesis} supplies constitutional identity and inheritance. AIFT-OS\index{AIFT-OS} discovers services and governs orchestration. AIFT-Runtime\index{AIFT-Runtime} supplies local execution. Forge supplies packages and provenance. Monolithic0de\index{Monolithic0de} coordinates bounded engineering work. Sovereign Cloud\index{Sovereign Cloud} and VPS supply hosting, storage, compute and relay. CircleUnchain\index{CircleUnchain} and Biozoe\index{Biozoe} keep their own protocol and monetary authority. The diagram of this flow (Figure: \emph{Federation architecture flow}\index{Federation}) redraws the Flight Paper\textquotesingle s own flowchart, with its labels unchanged.
 
 \subsection{Component status}\label{component-status}
 
-\begin{longtable}[]{@{}llll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1762}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1616}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4001}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2321}}@{}}
 \toprule\noalign{}
-Component & Repository located? & What exists at the recorded commit & Status \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Component
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Repository located?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What exists at the recorded commit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -36,16 +55,16 @@ AIFT-OS\index{AIFT-OS} & Yes, AIFT-OS\index{AIFT-OS} & The README describes a "t
 AIFT-Runtime\index{AIFT-Runtime} & Yes, AIFT-Runtime\index{AIFT-Runtime} & The README describes local runtime intelligence, repository awareness, health and governed synchronization. It includes the read-only Living Genome adapter \texttt{runtime/living\_genome.py}. & Implemented source \\
 AIFT-Forge\index{AIFT-Forge} & Yes, AIFT-Forge\index{AIFT-Forge} & The README describes the forge layer: repository, package and agent orchestration. The public-artifact preflight is \texttt{scripts/public-artifact-preflight.mjs}. & Implemented source \\
 VPS / Sovereign Cloud\index{Sovereign Cloud} & Yes, VPS & \texttt{ops/federation-cloud.md} records the first native slice, dated 2026-12-11. It covers a verified static origin (\texttt{ops/cortex/serve.py}), blue/green promotion with receipts (\texttt{ops/cortex/promote.py}), a host-routing gateway (\texttt{ops/gateway/gateway.py}), encrypted object storage (\texttt{ops/storage/objects.py}) and verified artifact ingest (\texttt{ops/artifacts/ingest.py}). The document states that it "does not claim hosted, independent, physical or production acceptance". & Locally tested implementation slice \\
-Mysterion Cortex\index{Mysterion} & No standalone public repository & Cortex source is in the private repository c-848263, which is not admitted to this edition. VPS \texttt{ops/cortex/README.md} documents a staging-only hosting slice: 8 Python files, three of which are test files with 64 test functions in total ( \texttt{test\_stage.py}, \texttt{test\_promote.py} and \texttt{test\_serve.py}). & Hosting slice only. The application source is private. \\
+Mysterion\index{Mysterion} Cortex & No standalone public repository & Cortex source is in the private repository c-848263, which is not admitted to this edition. VPS \texttt{ops/cortex/README.md} documents a staging-only hosting slice: 8 Python files, three of which are test files with 64 test functions in total ( \texttt{test\_stage.py}, \texttt{test\_promote.py} and \texttt{test\_serve.py}). & Hosting slice only. The application source is private. \\
 Monolithic0de\index{Monolithic0de} & No repository found & The Flight Paper (section 8) defines it as the \emph{proposed} native software-engineering capability. The Flight Paper evidence table points to ledger issue \#118. & Proposed \\
-Federation Nervous System\index{Federation Nervous System}\index{Federation} & No repository found & The Flight Paper (section 10) defines it as the \emph{proposed} authenticated event fabric. The Flight Paper evidence table cites a V63 receipt reporting durable outbox work, with lifecycle wiring still outstanding. AIFT-OS contains \texttt{internal/eventbus} and \texttt{internal/eventmesh}. This edition does not establish that they are the Nervous System.\index{AIFT-OS} & Proposed, with partial evidence \\
-Universal Federation Artifact Gateway\index{Universal Federation Artifact Gateway}\index{Federation} & No repository found & The Flight Paper (section 9) defines it as the \emph{proposed} common delivery contract. VPS \texttt{ops/cortex/README.md} notes that an existing private artifact gateway (c-848263 PR \#29) handles private engineering quarantine, not public deployments. & Proposed. A private precursor exists. \\
-CircleUnchain reference kernel\index{CircleUnchain} & Yes, on an unmerged branch & \texttt{packages/circle-core} 0.4.0 has owner-signed evidence, a local store, a grant/revocation journal and a limited Consent, Reflection and Witness dispatcher.\index{Witness}\index{Consent}\index{Reflection} & Candidate (PR \#56) \\
+Federation\index{Federation} Nervous System\index{Federation Nervous System} & No repository found & The Flight Paper (section 10) defines it as the \emph{proposed} authenticated event fabric. The Flight Paper evidence table cites a V63 receipt reporting durable outbox work, with lifecycle wiring still outstanding. AIFT-OS\index{AIFT-OS} contains \texttt{internal/eventbus} and \texttt{internal/eventmesh}. This edition does not establish that they are the Nervous System. & Proposed, with partial evidence \\
+Universal Federation\index{Federation} Artifact Gateway\index{Universal Federation Artifact Gateway} & No repository found & The Flight Paper (section 9) defines it as the \emph{proposed} common delivery contract. VPS \texttt{ops/cortex/README.md} notes that an existing private artifact gateway (c-848263 PR \#29) handles private engineering quarantine, not public deployments. & Proposed. A private precursor exists. \\
+CircleUnchain\index{CircleUnchain} reference kernel & Yes, on an unmerged branch & \texttt{packages/circle-core} 0.4.0 has owner-signed evidence, a local store, a grant/revocation journal and a limited Consent,\index{Consent} Reflection\index{Reflection} and Witness\index{Witness} dispatcher. & Candidate (PR \#56) \\
 \end{longtable}
 
 \subsection{The Sovereign Cloud release path}\label{the-sovereign-cloud-release-path}
 
-\texttt{ops/federation-cloud.md} (section 2) describes a fail-closed path. A verified release is ingested into encrypted storage, and a receipt is issued. A staged candidate is served only when its marker commit and root digest match. Promotion swaps \texttt{active.json} atomically, and only after the candidate passes \texttt{/healthz} with the exact commit and digest. Rollback restarts the previous verified bundle. The gateway resolves \texttt{active.json} per request. The figure \emph{Sovereign Cloud verified release path} draws this sequence using the module names given in that document.\index{Sovereign Cloud}
+\texttt{ops/federation-cloud.md} (section 2) describes a fail-closed path. A verified release is ingested into encrypted storage, and a receipt is issued. A staged candidate is served only when its marker commit and root digest match. Promotion swaps \texttt{active.json} atomically, and only after the candidate passes \texttt{/healthz} with the exact commit and digest. Rollback restarts the previous verified bundle. The gateway resolves \texttt{active.json} per request. The figure \emph{Sovereign Cloud verified release path}\index{Sovereign Cloud} draws this sequence using the module names given in that document.
 
 \subsection{What this edition does not claim}\label{what-this-edition-does-not-claim}
 

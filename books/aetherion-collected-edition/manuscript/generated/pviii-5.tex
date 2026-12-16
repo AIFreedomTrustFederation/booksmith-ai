@@ -2,9 +2,15 @@
 
 \textbf{The operating-system layer of the AI Freedom Trust Federation: federation control plane, discovery, runtime registry, intelligence, dashboards, scheduling, evidence, and orchestration.}\index{Federation}\index{AI Freedom Trust Federation}
 
-\begin{longtable}[]{@{}ll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3525}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6175}}@{}}
 \toprule\noalign{}
-Federation metadata\index{Federation} & Value \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Federation\index{Federation} metadata
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -16,7 +22,7 @@ Core principle & truth before automation \\
 Relationship to repositories & discovers and coordinates sovereign repositories; does not assume or absorb them \\
 \end{longtable}
 
-AIFT-OS exists because federation-wide automation becomes dangerous when the control plane begins with assumptions. Before it schedules, patches, reports, or coordinates anything, it must discover what actually exists: which repositories are present, what metadata they declare, which runtimes and commands are available, what state is verified, what is blocked, and what evidence supports the decision.\index{AIFT-OS}
+AIFT-OS\index{AIFT-OS} exists because federation-wide automation becomes dangerous when the control plane begins with assumptions. Before it schedules, patches, reports, or coordinates anything, it must discover what actually exists: which repositories are present, what metadata they declare, which runtimes and commands are available, what state is verified, what is blocked, and what evidence supports the decision.
 
 The constitutional reason for that design comes from the \href{https://aifreedomtrustfederation.github.io/AI-Freedom-Trust/docs/pdf/one-eternal-scroll-of-aloha.pdf}{One Eternal Scroll of ALO\textquotesingle ha}. Its operational discipline is \href{https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust/blob/main/SOP-ALOHA-001.md}{SOP-ALOHA-001}.
 
@@ -24,7 +30,7 @@ The constitutional reason for that design comes from the \href{https://aifreedom
 
 \subsection{Book I --- Truth Before Automation}\label{book-i--truth-before-automation}
 
-AIFT-OS treats truthfulness as an operating-system feature. A capability that is planned is not reported as ready. A repository that cannot be found is not invented. A failed command does not become a green status because the desired state was obvious. The operating system begins with evidence and builds its runtime model from that evidence.\index{AIFT-OS}
+AIFT-OS\index{AIFT-OS} treats truthfulness as an operating-system feature. A capability that is planned is not reported as ready. A repository that cannot be found is not invented. A failed command does not become a green status because the desired state was obvious. The operating system begins with evidence and builds its runtime model from that evidence.
 
 This is the technical expression of ALO\textquotesingle ha inside the control plane: relationship begins by seeing what is actually present. A sovereign repository is not merely a row in a central database. It has its own Git history, metadata, commands, dependencies, maintainers, risks, and purpose. The OS may coordinate that repository because it can inspect and name those facts, not because it has erased the repository into a generic federation object.
 
@@ -32,7 +38,7 @@ This is the technical expression of ALO\textquotesingle ha inside the control pl
 
 \includegraphics[width=1\textwidth,height=\textheight]{../assets/figures/harmonic-krystal-torus.png}
 
-For AIFT-OS the torus is an execution diagram: observation moves inward to a runtime model; planning moves outward toward action; verification closes the circuit; reporting returns the result to human authority. The control plane is incomplete if the loop does not return.\index{AIFT-OS}
+For AIFT-OS\index{AIFT-OS} the torus is an execution diagram: observation moves inward to a runtime model; planning moves outward toward action; verification closes the circuit; reporting returns the result to human authority. The control plane is incomplete if the loop does not return.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -67,15 +73,15 @@ Its integration boundaries follow the current repository metadata:
 \begin{itemize}
 \tightlist
 \item
-  \textbf{AIFT-Genesis → OS:} Genesis defines trust identity, constitutional genome, schemas, and inheritance patterns. The OS discovers instantiated systems; it does not invent their identity.\index{AIFT-Genesis}\index{Genesis}
+  \textbf{AIFT-Genesis → OS:}\index{AIFT-Genesis}\index{Genesis} Genesis defines trust identity, constitutional genome, schemas, and inheritance patterns. The OS discovers instantiated systems; it does not invent their identity.
 \item
-  \textbf{AIFT-Forge → OS:} Forge provides reusable coordination, package, build, and agent patterns. The OS determines which patterns are actually present and executable in a repository.\index{AIFT-Forge}
+  \textbf{AIFT-Forge → OS:}\index{AIFT-Forge} Forge provides reusable coordination, package, build, and agent patterns. The OS determines which patterns are actually present and executable in a repository.
 \item
-  \textbf{AIFT-Runtime ↔ OS:} Runtime supplies local execution, intelligence, registry, graph, status, pull/push, doctor, and verification behavior. AIFT-OS is the higher control plane that can reason across repositories.\index{AIFT-OS}\index{AIFT-Runtime}
+  \textbf{AIFT-Runtime ↔ OS:}\index{AIFT-Runtime} Runtime supplies local execution, intelligence, registry, graph, status, pull/push, doctor, and verification behavior. AIFT-OS\index{AIFT-OS} is the higher control plane that can reason across repositories.
 \item
-  \textbf{VPS ↔ OS:} VPS owns nodes, deployment, relay, and server infrastructure. AIFT-OS can discover infrastructure state and schedule governed work without becoming the infrastructure provider itself.\index{AIFT-OS}
+  \textbf{VPS ↔ OS:} VPS owns nodes, deployment, relay, and server infrastructure. AIFT-OS\index{AIFT-OS} can discover infrastructure state and schedule governed work without becoming the infrastructure provider itself.
 \item
-  \textbf{Aetherion ↔ OS:} the economy layer may expose governed capabilities to the OS, but wallet, custody, transaction, and value authority remain in Aetherion and the human consent model.\index{Aetherion}
+  \textbf{Aetherion ↔ OS:}\index{Aetherion} the economy layer may expose governed capabilities to the OS, but wallet, custody, transaction, and value authority remain in Aetherion and the human consent model.
 \item
   \textbf{BookSmith / TheMindofAll / portals ↔ OS:} each declares its own federation role and commands. The OS coordinates only what metadata and evidence make available.
 \end{itemize}
@@ -92,7 +98,7 @@ The shared loop becomes a concrete operating-system lifecycle:
 Receive → Inspect → Name → Propose → Consent → Act → Verify → Record → Return
 \end{verbatim}
 
-\textbf{Receive} accepts a repository, command, mission, event, or desired state. \textbf{Inspect} runs discovery rather than assumption. \textbf{Name} classifies repositories, capabilities, runtimes, dependencies, status, risk, and readiness. \textbf{Propose} builds a plan and assigns an explicit next action. \textbf{Consent} gates work that exceeds delegated authority or touches high-risk domains. \textbf{Act} invokes the real repository or runtime command rather than a simulated success. \textbf{Verify} checks the resulting state and architectural invariants. \textbf{Record} preserves evidence, reports, registry state, and learning. \textbf{Return} reports what happened, what remains blocked, and who owns the next step.\index{Consent}
+\textbf{Receive} accepts a repository, command, mission, event, or desired state. \textbf{Inspect} runs discovery rather than assumption. \textbf{Name} classifies repositories, capabilities, runtimes, dependencies, status, risk, and readiness. \textbf{Propose} builds a plan and assigns an explicit next action. \textbf{Consent}\index{Consent} gates work that exceeds delegated authority or touches high-risk domains. \textbf{Act} invokes the real repository or runtime command rather than a simulated success. \textbf{Verify} checks the resulting state and architectural invariants. \textbf{Record} preserves evidence, reports, registry state, and learning. \textbf{Return} reports what happened, what remains blocked, and who owns the next step.
 
 The current Go CLI exposes a smaller \textbf{implemented} command set than the full architecture envisions. From the repository root, after building \texttt{./aift} as shown below, use:
 
@@ -107,7 +113,7 @@ make verify             # broader repository verification
 go run ./tools/architecture --ci
 \end{verbatim}
 
-\textbf{CLI status and verification scope:} \texttt{./aift\ status} and \texttt{./aift\ verify} run bootstrap checks relative to the \textbf{invoking working directory}: expected paths, \texttt{git}/\texttt{go} availability, and \texttt{go\ build\ ./cmd/aift}. They do not run \texttt{git\ status}, authenticate the repository or commit identity, check remote CI, or prove operational inference. Missing expected paths are marked \texttt{planned}, which yields aggregate \texttt{partial} unless another check fails; \texttt{./aift\ verify} exits zero for both \texttt{pass} and \texttt{partial} and fails only for \texttt{fail}. A zero exit therefore does not establish a clean, correctly identified, or fully verified Federation checkout. See \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/cmd/aift/main.go}{\texttt{cmd/aift/main.go}}.\index{Federation}
+\textbf{CLI status and verification scope:} \texttt{./aift\ status} and \texttt{./aift\ verify} run bootstrap checks relative to the \textbf{invoking working directory}: expected paths, \texttt{git}/\texttt{go} availability, and \texttt{go\ build\ ./cmd/aift}. They do not run \texttt{git\ status}, authenticate the repository or commit identity, check remote CI, or prove operational inference. Missing expected paths are marked \texttt{planned}, which yields aggregate \texttt{partial} unless another check fails; \texttt{./aift\ verify} exits zero for both \texttt{pass} and \texttt{partial} and fails only for \texttt{fail}. A zero exit therefore does not establish a clean, correctly identified, or fully verified Federation\index{Federation} checkout. See \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/cmd/aift/main.go}{\texttt{cmd/aift/main.go}}.
 
 \textbf{Not yet exposed by this CLI:} \texttt{aift\ introspect\ scan}, \texttt{aift\ capabilities\ scan}, and \texttt{aift\ runtime\ scan}. They describe intended control-plane capabilities, not commands implemented in \texttt{cmd/aift/main.go}. The \texttt{federation}, \texttt{repo}, and \texttt{workflow} command groups are registered as \textbf{planned} and should not be treated as operational. For supported commands and their current status, inspect \texttt{./aift\ registry}.
 
@@ -117,7 +123,7 @@ go run ./tools/architecture --ci
 
 \texttt{./aift\ apps\ list} discovers app manifests from \texttt{registry/apps/*.json}, \texttt{.aift/apps/*.json}, and sibling repositories\textquotesingle{} \texttt{.aift/apps/*.json} directories relative to the current checkout. \texttt{./aift\ apps\ inspect\ \textless{}id\textgreater{}} reports a matching manifest; duplicate IDs are flagged rather than silently resolved. These commands inspect declarations, not running processes or verified integrations.
 
-\texttt{./aift\ apps\ launch\ \textless{}id\textgreater{}\ -\/-plan} is \textbf{plan-only}: for a uniquely identified app it returns \texttt{status:\ "planned"}, \texttt{active:\ false}, and \texttt{verification:\ "planned"}. It does not execute the manifest\textquotesingle s \texttt{command} or start an application. In particular, the \texttt{status:\ "ready"} field in \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/registry/apps/mobox-uxi.json}{\texttt{registry/apps/mobox-uxi.json}} is manifest metadata, not proof that the Federation Console is listening or that model inference works. Start \texttt{bin/aiftd} separately and check \texttt{/health} as described below. The distinction is enforced by \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/cmd/aift/main.go}{\texttt{cmd/aift/main.go}} and covered by \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/cmd/aift/main_test.go}{\texttt{cmd/aift/main\_test.go}}.\index{Federation}
+\texttt{./aift\ apps\ launch\ \textless{}id\textgreater{}\ -\/-plan} is \textbf{plan-only}: for a uniquely identified app it returns \texttt{status:\ "planned"}, \texttt{active:\ false}, and \texttt{verification:\ "planned"}. It does not execute the manifest\textquotesingle s \texttt{command} or start an application. In particular, the \texttt{status:\ "ready"} field in \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/registry/apps/mobox-uxi.json}{\texttt{registry/apps/mobox-uxi.json}} is manifest metadata, not proof that the Federation\index{Federation} Console is listening or that model inference works. Start \texttt{bin/aiftd} separately and check \texttt{/health} as described below. The distinction is enforced by \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/cmd/aift/main.go}{\texttt{cmd/aift/main.go}} and covered by \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/cmd/aift/main_test.go}{\texttt{cmd/aift/main\_test.go}}.
 
 Installation follows the Go implementation:
 
@@ -158,7 +164,7 @@ The build creates a local \texttt{./aift} executable; it does \textbf{not} autom
 
 \subsubsection{Living Federation world snapshot (read-only)}\label{living-federation-world-snapshot-read-only}
 
-The separately started Federation Console (\texttt{bin/aiftd}) serves \texttt{GET\ /v1/federation/world-snapshot}, an \texttt{aift.world.v1} projection of \textbf{locally discovered Git worktrees} beneath \texttt{AIFT\_ROOT}. It includes repository and declared-capability entities, containment relationships, signed 64-bit logical coordinates encoded as decimal strings, semantic visualization hints, evidence references, and a SHA-256 content hash for the root chunk. It does not poll GitHub, verify a live deployment, or establish that a declared capability can execute. See the \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/internal/uxihttp/server.go}{HTTP handler}, \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/internal/uxi/world_protocol.go}{snapshot builder}, and \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/internal/uxi/repository.go}{local repository discovery}.\index{Federation}
+The separately started Federation\index{Federation} Console (\texttt{bin/aiftd}) serves \texttt{GET\ /v1/federation/world-snapshot}, an \texttt{aift.world.v1} projection of \textbf{locally discovered Git worktrees} beneath \texttt{AIFT\_ROOT}. It includes repository and declared-capability entities, containment relationships, signed 64-bit logical coordinates encoded as decimal strings, semantic visualization hints, evidence references, and a SHA-256 content hash for the root chunk. It does not poll GitHub, verify a live deployment, or establish that a declared capability can execute. See the \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/internal/uxihttp/server.go}{HTTP handler}, \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/internal/uxi/world_protocol.go}{snapshot builder}, and \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/internal/uxi/repository.go}{local repository discovery}.
 
 \textbf{World-snapshot readiness aggregation boundary:} Repository-level \texttt{status} is calculated from the \textbf{declared} statuses in each local \texttt{.aift/capabilities.json}, not from executed verification. A \texttt{blocked}, \texttt{broken}, \texttt{fail}, or \texttt{failed} capability makes its repository \texttt{blocked}; otherwise any \texttt{ready}, \texttt{active}, or \texttt{v1} capability makes it \texttt{ready} even if other capabilities remain \texttt{planned} or \texttt{detected}. Without such a ready declaration, the repository remains \texttt{detected}. The world snapshot reuses this aggregate status and its visual palette; a \texttt{ready} repository is not proof that every capability is tested, integrated, operational, or authorized. See \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/internal/uxi/repository.go}{\texttt{aggregateCapabilityStatus}} and \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/internal/uxi/world_protocol.go}{\texttt{repositoryPalette}}.
 
@@ -221,7 +227,7 @@ bash tests/test-push-all-aift-repos.sh
 
 \subsubsection{Commit-bound Federation evidence assessment (offline)}\label{commit-bound-federation-evidence-assessment-offline}
 
-The \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/scripts/check_federation_evidence.py}{Federation evidence consumer} accepts supplied \texttt{aift.verification.v1} JSON records using repeatable \texttt{-\/-expect\ AIFreedomTrustFederation/REPO=COMMIT\_SHA} and \texttt{-\/-input\ RECORD.json} arguments. It checks repository identity and exact expected commit, record structure, unique checks and repositories, consistent check exit codes, and explicit security, dependency, and deployment gate statuses. It emits an \texttt{aift.federation-assessment.v1} JSON report; missing, stale, contradictory, or failed evidence produces a nonzero exit. An assessment of \texttt{partial} means reported checks passed but one or more gates remain unverified or not applicable. The consumer\textquotesingle s \texttt{reported\_pass} status reflects consistency of \textbf{supplied} records, not independently authenticated execution.\index{Federation}
+The \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/scripts/check_federation_evidence.py}{Federation evidence consumer}\index{Federation} accepts supplied \texttt{aift.verification.v1} JSON records using repeatable \texttt{-\/-expect\ AIFreedomTrustFederation/REPO=COMMIT\_SHA} and \texttt{-\/-input\ RECORD.json} arguments. It checks repository identity and exact expected commit, record structure, unique checks and repositories, consistent check exit codes, and explicit security, dependency, and deployment gate statuses. It emits an \texttt{aift.federation-assessment.v1} JSON report; missing, stale, contradictory, or failed evidence produces a nonzero exit. An assessment of \texttt{partial} means reported checks passed but one or more gates remain unverified or not applicable. The consumer\textquotesingle s \texttt{reported\_pass} status reflects consistency of \textbf{supplied} records, not independently authenticated execution.
 
 This is a \textbf{read-only, offline structural validator}. It does not fetch GitHub artifacts, authenticate their origin or run conclusion, verify signatures, establish that supplied SHAs are current default-branch heads, test live integrations, or authorize deployment. Supply expected commits and records from a separately trusted source. The \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/tests/test_federation_evidence.py}{consumer regressions} run within \texttt{make\ verify-fast} and \texttt{make\ verify}; reproduce that focused test with:
 
@@ -245,13 +251,13 @@ The truthfulness contract remains strict: no invented commands, fabricated repos
 
 \subsection{Book IV --- A Federation That Can See Itself}\label{book-iv--a-federation-that-can-see-itself}
 
-AIFT-OS becomes useful when the Federation grows beyond what any person can reliably hold in working memory. The operating system maps repositories without making them dependent on hard-coded names. It gives the human operator a graph of what exists, a readiness model of what can act, and an evidence trail for why an action was proposed or performed.\index{AIFT-OS}\index{Federation}
+AIFT-OS\index{AIFT-OS} becomes useful when the Federation\index{Federation} grows beyond what any person can reliably hold in working memory. The operating system maps repositories without making them dependent on hard-coded names. It gives the human operator a graph of what exists, a readiness model of what can act, and an evidence trail for why an action was proposed or performed.
 
-That makes the OS a constitutional mechanism as much as a technical one. Sovereignty without discovery becomes isolation. Coordination without sovereignty becomes centralization. AIFT-OS is designed for the middle condition: repositories remain themselves, while the Federation becomes capable of knowing how they relate.\index{AIFT-OS}\index{Federation}
+That makes the OS a constitutional mechanism as much as a technical one. Sovereignty without discovery becomes isolation. Coordination without sovereignty becomes centralization. AIFT-OS\index{AIFT-OS} is designed for the middle condition: repositories remain themselves, while the Federation\index{Federation} becomes capable of knowing how they relate.
 
 \subsubsection{The Return of the Word}\label{the-return-of-the-word}
 
-In AIFT-OS, the Word returns as verified state. A request becomes inspection, inspection becomes a named model, the model becomes an approved plan, the plan becomes action, and action returns as evidence rather than assertion. The operating system speaks truthfully because it has learned to return what it can prove.\index{AIFT-OS}
+In AIFT-OS,\index{AIFT-OS} the Word returns as verified state. A request becomes inspection, inspection becomes a named model, the model becomes an approved plan, the plan becomes action, and action returns as evidence rather than assertion. The operating system speaks truthfully because it has learned to return what it can prove.
 
 \subsection{Engineering upgrade preparation}\label{engineering-upgrade-preparation}
 
@@ -269,7 +275,7 @@ limitations.
 
 \subsection{Universal OS and Embodied Frontier Architecture (proposed)}\label{universal-os-and-embodied-frontier-architecture-proposed}
 
-AIFT-OS is \textbf{already a federation control-plane codebase}, but the longer-term project also targets a native Linux-based operating system, a secure hosted OS session, a Living Universe desktop, a reversible pre-boot manager for explicitly supported hardware, and future local-first phone/robot integrations. \textbf{These additions are architectural and engineering milestones, not deployed capabilities.} The current Go federation kernel is not a hardware OS kernel; a Windows-compatible PC UEFI boot manager is not a replacement BIOS; Apple Silicon requires its own supported boot chain; a robotics simulator is not a safety-certified physical device.\index{AIFT-OS}
+AIFT-OS\index{AIFT-OS} is \textbf{already a federation control-plane codebase}, but the longer-term project also targets a native Linux-based operating system, a secure hosted OS session, a Living Universe desktop, a reversible pre-boot manager for explicitly supported hardware, and future local-first phone/robot integrations. \textbf{These additions are architectural and engineering milestones, not deployed capabilities.} The current Go federation kernel is not a hardware OS kernel; a Windows-compatible PC UEFI boot manager is not a replacement BIOS; Apple Silicon requires its own supported boot chain; a robotics simulator is not a safety-certified physical device.
 
 Explore the proposed architecture and source-editable diagrams:
 
@@ -293,6 +299,6 @@ These guides leave repository and constitutional authority unchanged, distinguis
 
 \subsection{Federation-wide continuity and development policy}\label{federation-wide-continuity-and-development-policy}
 
-The \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/FEDERATION-PRIME-DIRECTIVE.md}{Federation Prime Directive} prioritizes perpetual continuity, integrity, sovereignty, and recoverability. Current architecture, workflows, capabilities, and deployment descriptions are provisional development-stage decisions, not permanent limitations. Do not claim unverified capabilities are operational.\index{Federation}
+The \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/FEDERATION-PRIME-DIRECTIVE.md}{Federation Prime Directive}\index{Federation} prioritizes perpetual continuity, integrity, sovereignty, and recoverability. Current architecture, workflows, capabilities, and deployment descriptions are provisional development-stage decisions, not permanent limitations. Do not claim unverified capabilities are operational.
 
-Prefer direct commits to the configured default branch for reversible, low-risk work when protections permit. Where PRs are required, merge only after exact-head checks, required reviews, mergeability, and recovery gates pass. Eligible low-risk PRs may auto-merge. A default-branch commit is not authorization for production deployment or destructive changes. Use the existing AIFT Federation Automation GitHub App as the preferred shared automation identity.\index{Federation}
+Prefer direct commits to the configured default branch for reversible, low-risk work when protections permit. Where PRs are required, merge only after exact-head checks, required reviews, mergeability, and recovery gates pass. Eligible low-risk PRs may auto-merge. A default-branch commit is not authorization for production deployment or destructive changes. Use the existing AIFT Federation\index{Federation} Automation GitHub App as the preferred shared automation identity.

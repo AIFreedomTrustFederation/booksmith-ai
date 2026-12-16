@@ -12,23 +12,29 @@ A centralized source of reusable patterns is not a centralized runtime requireme
 
 This engineering proposal is grounded in existing public source; the exact references are inspection snapshots, not release approvals or assurances of live availability.
 
-\begin{longtable}[]{@{}ll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2514}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7186}}@{}}
 \toprule\noalign{}
-Existing owner & Observed source and responsibility \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Existing owner
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Observed source and responsibility
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-AI-Freedom-Trust & \href{https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust/blob/d9bc7b58a2588c2ddfd975aaf9ed38b1d752d2a9/docs/holographic-trust-architecture.md}{Holographic Trust Architecture}, \href{https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust/blob/d9bc7b58a2588c2ddfd975aaf9ed38b1d752d2a9/docs/aetherion-circleunchain-biozoe-source-summary.md}{Aetherion/Circleunchain/Biozoe source summary}: local sovereignty, structure not data, FractalCoin memory/storage concept, concept-stage economic framing.\index{Aetherion}\index{Biozoe}\index{Holographic Trust} \\
+AI-Freedom-Trust & \href{https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust/blob/d9bc7b58a2588c2ddfd975aaf9ed38b1d752d2a9/docs/holographic-trust-architecture.md}{Holographic Trust Architecture}\index{Holographic Trust}, \href{https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust/blob/d9bc7b58a2588c2ddfd975aaf9ed38b1d752d2a9/docs/aetherion-circleunchain-biozoe-source-summary.md}{Aetherion/Circleunchain/Biozoe source summary}\index{Aetherion}\index{Biozoe}: local sovereignty, structure not data, FractalCoin memory/storage concept, concept-stage economic framing. \\
 AIFT-Genesis\index{AIFT-Genesis}\index{Genesis} & \href{https://github.com/AIFreedomTrustFederation/AIFT-Genesis/blob/0f293706a9d1f813f78edf1071eb75f605f9bab7/manifests/living-genome.manifest.json}{Living Genome manifest}, \href{https://github.com/AIFreedomTrustFederation/AIFT-Genesis/blob/0f293706a9d1f813f78edf1071eb75f605f9bab7/tools/trust-seed/living_genome.py}{Trust Seed binding and recovery}, \href{https://github.com/AIFreedomTrustFederation/AIFT-Genesis/blob/0f293706a9d1f813f78edf1071eb75f605f9bab7/schemas/uxi-integration.schema.json}{UXI discovery schema}: canonical schema and public constitutional inheritance, not new execution authority. \\
 AIFT-Forge\index{AIFT-Forge} & \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/packages/living-genome/README.md}{Living Genome package}: deterministic archive, hashes and dependency closure; alpha evidence package, not a runtime or signed distribution. V88 work extends the installation circuit; reconcile and reuse before changes. \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/pull/63}{UXI-001 P0 PR \#63} is the existing dependency/dependent inventory candidate, not merged by this document. \\
-AIFT-OS\index{AIFT-OS} & \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/internal/uxi/engine.go}{Native UXI engine}, \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/internal/uxi/adapter.go}{adapter registry}: existing discovery, native sessions, jobs, evidence and read-only adapters. Reconcile the current Monolithic0de, module lifecycle, identity and transaction/lease contracts before proposing mutations. Do not create another controller or permission store.\index{Monolithic0de} \\
+AIFT-OS\index{AIFT-OS} & \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/internal/uxi/engine.go}{Native UXI engine}, \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/internal/uxi/adapter.go}{adapter registry}: existing discovery, native sessions, jobs, evidence and read-only adapters. Reconcile the current Monolithic0de,\index{Monolithic0de} module lifecycle, identity and transaction/lease contracts before proposing mutations. Do not create another controller or permission store. \\
 AIFT-Runtime\index{AIFT-Runtime} & \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/runtime/living_genome.py}{Living Genome discovery adapter}, \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/runtime/android/aetherion-app/SPECTRAL-UXI.md}{native spectral UXI}: offline read-only retrieval, local model/provider integration and mobile parity. \\
-Aetherion / Aether Coin\index{Aetherion} & \href{https://github.com/AIFreedomTrustFederation/Aether_Coin_biozonecurrency/blob/05360c400ecf908f62a59707bc4701a11a037506/client/src/core/fractal-storage/FractalStorage.ts}{Existing FractalStorage prototype}: recursive in-memory storage; not durable distributed storage, not evidence of quantum resistance, and not a commissioned economic facility. Reconcile reusable pieces without moving wallet/custody logic into the UXI subsystem. \\
-Biozoe / Circleunchain\index{Biozoe} & \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/ddb4b81a845cd8e87d557fce144878b923d99844/docs/circleunchain/standard-v0.1.md}{Circleunchain Standard v0.1}: purpose-scoped circles, proposed authenticated envelopes and stewardship evidence. Authenticated interoperability and agreement remain specifications, not observed production. \\
+Aetherion\index{Aetherion} / Aether Coin & \href{https://github.com/AIFreedomTrustFederation/Aether_Coin_biozonecurrency/blob/05360c400ecf908f62a59707bc4701a11a037506/client/src/core/fractal-storage/FractalStorage.ts}{Existing FractalStorage prototype}: recursive in-memory storage; not durable distributed storage, not evidence of quantum resistance, and not a commissioned economic facility. Reconcile reusable pieces without moving wallet/custody logic into the UXI subsystem. \\
+Biozoe\index{Biozoe} / Circleunchain & \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/ddb4b81a845cd8e87d557fce144878b923d99844/docs/circleunchain/standard-v0.1.md}{Circleunchain Standard v0.1}: purpose-scoped circles, proposed authenticated envelopes and stewardship evidence. Authenticated interoperability and agreement remain specifications, not observed production. \\
 AIFT-Skills & \href{https://github.com/AIFreedomTrustFederation/AIFT-Skills/pull/1}{Registry bootstrap PR \#1}, \href{https://github.com/AIFreedomTrustFederation/AIFT-Skills/pull/2}{original UXI skill candidates PR \#2}: reuse existing reviewed registry admission; candidates are not admitted or automatically executable. \\
-Mysterion Cortex\index{Mysterion} & \href{https://github.com/AIFreedomTrustFederation/c-848263/blob/4a6d232b6de632e290da67e0de4a8775a5e36f48/docs/DREAMWEAVER-AUTONOMOUS-AI-STUDIO.md}{DreamWeaver autonomous studio plan}: existing Federation Studio, interface and visual workspace; not an authority issuer or replacement engine.\index{Federation} \\
-Website & \href{https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/blob/5b09a9bf5babf69f12ceb29727187c9969174a2a/assets/living-spectrum/tokens.json}{Living Spectrum public design tokens}: current proposed source; use verified parity vectors, preserve user-directed design, do not duplicate palette or geometry.\index{Living Spectrum} \\
+Mysterion\index{Mysterion} Cortex & \href{https://github.com/AIFreedomTrustFederation/c-848263/blob/4a6d232b6de632e290da67e0de4a8775a5e36f48/docs/DREAMWEAVER-AUTONOMOUS-AI-STUDIO.md}{DreamWeaver autonomous studio plan}: existing Federation\index{Federation} Studio, interface and visual workspace; not an authority issuer or replacement engine. \\
+Website & \href{https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/blob/5b09a9bf5babf69f12ceb29727187c9969174a2a/assets/living-spectrum/tokens.json}{Living Spectrum public design tokens}\index{Living Spectrum}: current proposed source; use verified parity vectors, preserve user-directed design, do not duplicate palette or geometry. \\
 \end{longtable}
 
 Current repository/PR heads, leases, authority and licensing must be rechecked before actual implementation. The public Living Genome package itself notes unresolved material licensing; preserve notices and resolve redistribution eligibility by artifact rather than assuming that public access permits replication.
@@ -39,21 +45,30 @@ Current repository/PR heads, leases, authority and licensing must be rechecked b
 
 Every device, application, repository, Compose service, or authorized circle may express the same structure at its own scale:
 
-\begin{longtable}[]{@{}lll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1512}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4298}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3890}}@{}}
 \toprule\noalign{}
-Organ & Required pattern & Ownership/boundary \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Organ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Required pattern
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ownership/boundary
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Genesis\index{Genesis} & Pinned public Living Genome, inherited schema/version, lineage, capability interfaces & Canonical owner Genesis; no automatic policy ratification\index{Genesis} \\
+Genesis\index{Genesis} & Pinned public Living Genome, inherited schema/version, lineage, capability interfaces & Canonical owner Genesis;\index{Genesis} no automatic policy ratification \\
 Identity & Locally enrolled instance identity, authorized role/scope, revocation reference & Existing identity service and local key store; never carried in public seed \\
-Intelligence & Interfaces for existing native LMM/provider and admitted reference-only skills & AIFT-Runtime / AIFT-Skills; no credentials, scripts or spending automatically enabled\index{AIFT-Runtime} \\
+Intelligence & Interfaces for existing native LMM/provider and admitted reference-only skills & AIFT-Runtime\index{AIFT-Runtime} / AIFT-Skills; no credentials, scripts or spending automatically enabled \\
 Memory & Local state, public/shareable artifact manifest, receipts, explicit disclosure policy & Local sovereign steward; no universal private data cache \\
 Function & Module-specific API, resource budget, platform requirements, lifecycle and typed capability declarations & Domain owner; service availability must be observed \\
 Circulation\index{Circulation} & Scoped peer discovery, version offers, authorized artifact availability and receipt exchange & Circleunchain contract and existing node transport \\
 Restoration\index{Restoration} & Verified install, retained known-good revision, recovery and rollback criteria & Existing Forge packaging and OS lifecycle; revocation survives rollback \\
-Expression & Locally available Living Spectrum projection, UXI token/component contracts, accessible fallback\index{Living Spectrum} & Forge/UXI plus existing website/runtime design source \\
+Expression & Locally available Living Spectrum\index{Living Spectrum} projection, UXI token/component contracts, accessible fallback & Forge/UXI plus existing website/runtime design source \\
 \end{longtable}
 
 Separate three artifacts:
@@ -66,12 +81,12 @@ Separate three artifacts:
 \item
   \textbf{Local instance binding:} local instance ID and enrolled identity binding, configured capabilities, current revision, resource inventory, private state paths, policy and consent. Created locally, never cloned as an identity or sent indiscriminately.
 \item
-  \textbf{Circulation receipt:} independently checkable, scoped statement of an observed event (offer, fetch, verify, install, restore, revoke, receipt). It references the exact artifact and actual result without logging private payloads. It cannot be converted automatically to a financial balance or an execution grant.\index{Circulation}
+  \textbf{Circulation receipt:}\index{Circulation} independently checkable, scoped statement of an observed event (offer, fetch, verify, install, restore, revoke, receipt). It references the exact artifact and actual result without logging private payloads. It cannot be converted automatically to a financial balance or an execution grant.
 \end{enumerate}
 
 \subsubsection{Conceptual anatomy and versioning}\label{conceptual-anatomy-and-versioning}
 
-The following is an \textbf{illustrative field inventory}, not a new JSON Schema or executable manifest. Genesis owns the reviewed extension of existing manifests; Forge should consume that contract, not implement a competing registry.\index{Genesis}
+The following is an \textbf{illustrative field inventory}, not a new JSON Schema or executable manifest. Genesis\index{Genesis} owns the reviewed extension of existing manifests; Forge should consume that contract, not implement a competing registry.
 
 \begin{verbatim}
 living-seed blueprint (public metadata / no authority)
@@ -106,7 +121,7 @@ Public Living Genome projection (Genesis)
 
 This is a versioned inheritance graph, \textbf{not a single shared running service} and not a mandatory central Git monorepo. Every consumer can cache its verified parent and selected dependency closure, operate offline within its scope, and pin an independently tested compatible variant. A child records exact inherited parent revisions and reviewed local overrides. A local override cannot weaken the constitutional, security, privacy, or permission minimum; enforce protected changes through existing policy owners. Conflicting sibling variants are not silently overwritten; compare semantic interfaces, test against exact pins, and adopt via a reviewed new immutable revision or preserve both. No runtime request to Forge/GitHub merely to render a local UI component, load an admitted skill, or start an already verified local module. Offline support does not imply permission to use stale credentials or make protected writes.
 
-Use existing Living Spectrum tokens, parity and accessible non-3D presentation. Export original design assets as permitted by their licenses, maintain native/web parity and separation between symbolic color and actual operational state. Optional Penpot, OpenPencil, Onlook or AI Kit imports retain separate review, source locks, platform compatibility and no required external provider. Original skills are references until admitted. Existing UXI query/manifest contract remains read-only until actual authorized mutation adapters are accepted.\index{Living Spectrum}
+Use existing Living Spectrum\index{Living Spectrum} tokens, parity and accessible non-3D presentation. Export original design assets as permitted by their licenses, maintain native/web parity and separation between symbolic color and actual operational state. Optional Penpot, OpenPencil, Onlook or AI Kit imports retain separate review, source locks, platform compatibility and no required external provider. Original skills are references until admitted. Existing UXI query/manifest contract remains read-only until actual authorized mutation adapters are accepted.
 
 \subsection{4. Fractal Memory: technical, nonmonetary foundation}\label{4-fractal-memory-technical-nonmonetary-foundation}
 
@@ -125,26 +140,35 @@ Prefer simple complete immutable public-artifact replicas for first acceptance. 
 \item
   Persistent storage: maintain an owner-scoped local content store and index using existing approved storage interfaces; enforce quota, eviction policy, retention and periodic verified readback, with durable writes, restart/reconciliation and repair. Do not evict the only required known-good recovery copy. Test persistence, rather than equating the existing in-memory FractalStorage prototype to a commissioned network.
 \item
-  Circulation: model proposed, observed, verified, accepted, withdrawn/revoked and corrected records separately. Reuse Circleunchain and existing native transaction/receipt formats, scoped causal/expected revisions and replay/idempotency rules. Replication may converge immutable public artifacts without a universal global event order; protected multi-writer state requires explicit policy/authority, conflict handling and fencing. No consensus/availability claims from a local fixture.\index{Circulation}
+  Circulation:\index{Circulation} model proposed, observed, verified, accepted, withdrawn/revoked and corrected records separately. Reuse Circleunchain and existing native transaction/receipt formats, scoped causal/expected revisions and replay/idempotency rules. Replication may converge immutable public artifacts without a universal global event order; protected multi-writer state requires explicit policy/authority, conflict handling and fencing. No consensus/availability claims from a local fixture.
 \item
-  Contribution evidence: a signed receipt (under existing verified identity) can bind node/circle, authorized task or offer, artifact digest, observed byte count, operation/result, source/time/freshness, evidence and verification identity. Self-reported storage or duplicate copies do not prove independent, durable contribution. Verify actual custody/readback and de-duplicate scoped receipt IDs; quotas and authorization resist spam. No minting, reward balance, exchange, claim of economic entitlement, pricing or transfer follows from the receipt. Any later FractalCoin/Biozoe/AetherCoin monetary policy, consensus, regulatory or custody implementation requires separate reviewed authorization and is out of scope.\index{Biozoe}
+  Contribution evidence: a signed receipt (under existing verified identity) can bind node/circle, authorized task or offer, artifact digest, observed byte count, operation/result, source/time/freshness, evidence and verification identity. Self-reported storage or duplicate copies do not prove independent, durable contribution. Verify actual custody/readback and de-duplicate scoped receipt IDs; quotas and authorization resist spam. No minting, reward balance, exchange, claim of economic entitlement, pricing or transfer follows from the receipt. Any later FractalCoin/Biozoe/AetherCoin\index{Biozoe} monetary policy, consensus, regulatory or custody implementation requires separate reviewed authorization and is out of scope.
 \item
   Revocation and restoration: stop serving/using invalidated versions within policy, even if bytes remain cached. Revocation and expiry must not be undone by restoring old software, a stale policy snapshot or old grant; protected actions fail closed if freshness cannot be established. Selective deletion/retention applies at each authorized node, but previously disclosed/replicated public material cannot be promised globally erased. Do not put private records into irrecoverable public circulation.
 \end{itemize}
 
 \subsection{5. Temporal circulation and the Living Spectrum}\label{5-temporal-circulation-and-the-living-spectrum}
 
-\begin{longtable}[]{@{}lll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1937}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4018}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3745}}@{}}
 \toprule\noalign{}
-Movement & Technical mapping & Boundary \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Movement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Technical mapping
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Boundary
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Redshift / Past\index{Redshift} & Immutable artifact versions, verified history, restoration evidence and properly scoped receipts & History is not current authorization; corrections/revocations reference prior records \\
-Greenshift / Present\index{Greenshift} & Local active revision, healthy/degraded/blocked state, current policy and actual operating context & Report observed status, not symbolic color or a simulated job \\
-Blueshift / Future\index{Blueshift} & Proposed module variations, planned skills, prospective tasks and staged candidate revisions & Proposal never implies mutation, spending or approval \\
-Whiteshift / Coherence\index{Whiteshift}\index{Coherence} & Independently accepted compatible revision and verified evidence within a defined circle & Not a universal vote, guaranteed truth, automatic promotion or production authority \\
+Redshift\index{Redshift} / Past & Immutable artifact versions, verified history, restoration evidence and properly scoped receipts & History is not current authorization; corrections/revocations reference prior records \\
+Greenshift\index{Greenshift} / Present & Local active revision, healthy/degraded/blocked state, current policy and actual operating context & Report observed status, not symbolic color or a simulated job \\
+Blueshift\index{Blueshift} / Future & Proposed module variations, planned skills, prospective tasks and staged candidate revisions & Proposal never implies mutation, spending or approval \\
+Whiteshift\index{Whiteshift} / Coherence\index{Coherence} & Independently accepted compatible revision and verified evidence within a defined circle & Not a universal vote, guaranteed truth, automatic promotion or production authority \\
 \end{longtable}
 
 Use the already established spectral color vocabulary, including native parity and reduced-motion modes. This table assigns software lifecycle meanings as an engineering mapping, not a new doctrine or source palette.
@@ -153,9 +177,18 @@ Use the already established spectral color vocabulary, including native parity a
 
 Integrate rather than duplicate. No new repositories, GitHub Apps, credential stores, competing identity systems, registries, queues, native UXI engines or package managers are required by this architecture. Use \#122 for the UXI scope and existing Living Genome coordination (\#82, \#98); keep existing V88 work independent and reconcile its actual branch before touching its scope. Each proposed implementation increment gets a scoped claim and exact head/base under existing lease rules; author cannot supply its own independent acceptance.
 
-\begin{longtable}[]{@{}lll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2209}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2408}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5083}}@{}}
 \toprule\noalign{}
-Lane & Owner & Deliverable / dependencies \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Lane
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Owner
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Deliverable / dependencies
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -164,9 +197,9 @@ HLS-0 (documentation) & Forge, \#122 & This architecture, precise source ownersh
 HLS-1 (schema) & Genesis\index{Genesis} & Reconcile Living Genome, Trust Seed and UXI schema; review an extension/profile for blueprint/instance separation, bounded dependencies, artifact scopes, explicit non-authority and conformance vectors. Coordinate Circleunchain envelope where needed. \\
 HLS-2 (portable closure) & Forge & Reuse existing deterministic Living Genome packaging, V88 installer/recovery and UXI inventory. One public, redistribution-approved fixture seed with local dependency closure, provenance, license notices, approved verifier, hash-bound retained version and no secrets. Independent exact-head verification. \\
 HLS-3 (local lifecycle) & OS / Runtime & Reuse discovery, module lifecycle and existing node/transaction/lease authorization. Create separate local bindings, local storage/quarantine, persistent state, verified install/rollback and bounded read-only discovery. Runtime inference unavailable is explicit; native model not required for artifact verification. \\
-HLS-4 (three-node memory) & OS / existing Aetherion storage owners\index{Aetherion} & Adapt existing transport and storage interfaces; run isolated authorized configured peers, persistent public artifact replication, restart, loss of origin, fail-closed verification and recovery. Reconcile the FractalStorage prototype; no wallet/economic coupling. \\
+HLS-4 (three-node memory) & OS / existing Aetherion\index{Aetherion} storage owners & Adapt existing transport and storage interfaces; run isolated authorized configured peers, persistent public artifact replication, restart, loss of origin, fail-closed verification and recovery. Reconcile the FractalStorage prototype; no wallet/economic coupling. \\
 HLS-5 (skills and design) & Skills / Forge / Runtime & Generalize existing registry admission only through reviewed PR; source-pinned original/provider skills, local UXI projection and optional tool adapters, platform-specific profile and no mandatory paid APIs. \\
-HLS-6 (circle circulation) & Biozoe / Genesis / OS\index{Biozoe}\index{Genesis} & Use existing Circleunchain proposal and governance contracts for scoped offers, consent and receipts; review actual authenticated interoperability, replay/fencing, conflict and revocation. No token activation. \\
+HLS-6 (circle circulation) & Biozoe\index{Biozoe} / Genesis\index{Genesis} / OS & Use existing Circleunchain proposal and governance contracts for scoped offers, consent and receipts; review actual authenticated interoperability, replay/fencing, conflict and revocation. No token activation. \\
 HLS-7 (visual client and dependents) & Cortex and each application owner & Render evidence-backed node tree/variants, local service and restoration state in existing Studio. Include accessible 2D fallback. Start one disposable UXI-dependent fixture; then Booksmith/website/other authorized products under per-surface acceptance. \\
 HLS-8 (release) & Existing release and independent validators & Exact source/artifact/receipt, license/SBOM, independent checks, backup/restore and physical device evidence where relevant. Separate authorization for commissioning; no activation by a successful local test alone. \\
 \end{longtable}
@@ -198,9 +231,15 @@ This is a future implementation proof and must be recorded as \textbf{NOT RUN} u
 
 \subsubsection{Required negative cases}\label{required-negative-cases}
 
-\begin{longtable}[]{@{}ll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5053}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4647}}@{}}
 \toprule\noalign{}
-Failure experiment & Expected outcome \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Failure experiment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Expected outcome
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -222,35 +261,41 @@ Acceptance evidence: exact repo/base/head, package/source hashes, schema version
 
 A module becomes a usable holographic UXI seed only after it can inherit the verified parent structure, run or degrade honestly from a local dependency closure, retain a sovereign identity, accept scoped version offers, and recover a byte-identical permitted artifact without the original producer. It can generate a verified local variation without modifying the parent, and a consumer can independently decide whether to adopt that variation. An aesthetic expression, shared manifest, hash or replication receipt alone is not evidence of a running decentralized system.
 
-No central design-service dependency, no blanket data replication, no custody or balance transfer, no installation by discovery, no autonomous expansion of authority, no fabricated status. The Federation inherits relationship, structure and independently verifiable evidence, not surveillance or automatically imposed control.\index{Federation}
+No central design-service dependency, no blanket data replication, no custody or balance transfer, no installation by discovery, no autonomous expansion of authority, no fabricated status. The Federation\index{Federation} inherits relationship, structure and independently verifiable evidence, not surveillance or automatically imposed control.
 
 \subsection{9. HFS-08 --- Aetherion Federated Intelligence Fabric}\label{9-hfs-08--aetherion-federated-intelligence-fabric}
 
-\textbf{Status: proposed HFS-001 integration profile; executable acceptance NOT RUN.} Extend HLS-3 through HLS-8 without creating another runtime, model registry, identity authority or execution broker. Aetherion is the native intelligence layer; a Living Seed inherits interfaces and verified public knowledge, not private memory, credentials or authority.\index{Aetherion}
+\textbf{Status: proposed HFS-001 integration profile; executable acceptance NOT RUN.} Extend HLS-3 through HLS-8 without creating another runtime, model registry, identity authority or execution broker. Aetherion\index{Aetherion} is the native intelligence layer; a Living Seed inherits interfaces and verified public knowledge, not private memory, credentials or authority.
 
 \subsubsection{Intelligence anatomy and routing}\label{intelligence-anatomy-and-routing}
 
 Separate model weights/tokenizers and licenses, Living Genome knowledge projections, admitted AIFT-Skills, private local memory, and execution authority. Each has independent versioning, admission, retention and revocation. Pin model and tokenizer digests, runtime compatibility, quantization, resource bounds, provenance and redistribution permission. A seed carries references and optional platform-specific closure, not all weights.
 
-Use the existing Aetherion local inference server, model registry and gateway interfaces after exact-head discovery; the previously observed local OpenAI-compatible /v1 endpoint is an integration candidate, not proof of current availability. Prefer local inference; explicitly authorized peer inference is an optional fallback with disclosure consent, authenticated peer identity, scoped payloads, timeouts, quotas and cancellation. Collective inference means independent scoped reasoning and evidence comparison, not shared private memory, automatic consensus or mandatory distributed tensor execution. No silent cloud fallback. Core verification and recovery remain independent of inference.\index{Aetherion}
+Use the existing Aetherion\index{Aetherion} local inference server, model registry and gateway interfaces after exact-head discovery; the previously observed local OpenAI-compatible /v1 endpoint is an integration candidate, not proof of current availability. Prefer local inference; explicitly authorized peer inference is an optional fallback with disclosure consent, authenticated peer identity, scoped payloads, timeouts, quotas and cancellation. Collective inference means independent scoped reasoning and evidence comparison, not shared private memory, automatic consensus or mandatory distributed tensor execution. No silent cloud fallback. Core verification and recovery remain independent of inference.
 
 \subsubsection{Repository integration and dependencies}\label{repository-integration-and-dependencies}
 
-\begin{longtable}[]{@{}ll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3379}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6321}}@{}}
 \toprule\noalign{}
-Owner & Responsibility \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Owner
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Responsibility
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-AIFT-Runtime / Aetherion\index{Aetherion}\index{AIFT-Runtime} & Reconcile actual model registry, local inference and gateway APIs; adapters, resource admission, streaming and cancellation; offline and mobile profiles. \\
+AIFT-Runtime\index{AIFT-Runtime} / Aetherion\index{Aetherion} & Reconcile actual model registry, local inference and gateway APIs; adapters, resource admission, streaming and cancellation; offline and mobile profiles. \\
 AIFT-Genesis\index{AIFT-Genesis}\index{Genesis} & Living Genome knowledge projection and reviewed schema extensions; immutable source lineage and public/private separation. \\
-AIFT-OS / Monolithic0de\index{AIFT-OS}\index{Monolithic0de} & Native module lifecycle, identity-bound capability checks, leases, fencing, transaction grants, durable journals and receipts; no model-issued grants. \\
+AIFT-OS\index{AIFT-OS} / Monolithic0de\index{Monolithic0de} & Native module lifecycle, identity-bound capability checks, leases, fencing, transaction grants, durable journals and receipts; no model-issued grants. \\
 AIFT-Skills & Reviewed skill manifests, scoped tool permissions, source pins and explicit admission; retrieved instructions are untrusted data. \\
 AIFT-Forge\index{AIFT-Forge} & Deterministic packaging, dependency closure, licenses, verified recovery and developer integration documentation. \\
 Existing Sovereign Node owners & Authenticated peer discovery, scoped inference offers, resource limits, transport and persistent recovery. \\
-Biozoe / Circleunchain / FractalCoin owners\index{Biozoe} & Nonmonetary contribution receipts for independently observed compute/storage; no minting, balances, pricing or entitlement. \\
-Mysterion Cortex and application owners\index{Mysterion} & Native UXI for local/peer mode, evidence, consent, cancellation, degraded status and human authorization; no duplicate orchestration engine. \\
+Biozoe\index{Biozoe} / Circleunchain / FractalCoin owners & Nonmonetary contribution receipts for independently observed compute/storage; no minting, balances, pricing or entitlement. \\
+Mysterion\index{Mysterion} Cortex and application owners & Native UXI for local/peer mode, evidence, consent, cancellation, degraded status and human authorization; no duplicate orchestration engine. \\
 \end{longtable}
 
 Conceptual flow: user request -\textgreater{} local policy and context selection -\textgreater{} verified model/provider selection -\textgreater{} local or explicitly authorized peer inference -\textgreater{} attributed answer or typed action proposal -\textgreater{} existing independent authorization and transaction boundary -\textgreater{} observed receipt. A model answer is never evidence of execution. Private prompts, retrieval results, hidden reasoning, credentials and raw memory must not enter public circulation. Expose concise decision summaries, sources and actual tool receipts instead.
@@ -261,7 +306,7 @@ Conceptual flow: user request -\textgreater{} local policy and context selection
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  Inventory existing exact-head model/gateway/registry, Living Genome, Skills, node and Monolithic0de interfaces; record dependencies and dependents, licenses and gaps. Reuse before implementing. Publish interface mappings and negative test vectors under existing schema owners.\index{Monolithic0de}
+  Inventory existing exact-head model/gateway/registry, Living Genome, Skills, node and Monolithic0de\index{Monolithic0de} interfaces; record dependencies and dependents, licenses and gaps. Reuse before implementing. Publish interface mappings and negative test vectors under existing schema owners.
 \item
   Demonstrate local offline inference against a pinned model and approved public knowledge fixture, with attributable retrieval and honest unavailable state. Test missing/tampered model, incompatible tokenizer, insufficient RAM/storage, cancellation and restart. Do not require inference for artifact verification.
 \item

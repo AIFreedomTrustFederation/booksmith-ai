@@ -25,6 +25,7 @@ DIAG = os.path.join(MS, 'diagrams')
 HERE = os.path.dirname(os.path.abspath(__file__))
 LUA = os.path.join(HERE, 'resolve-links.lua')
 INDEX_LUA = os.path.join(HERE, 'index-terms.lua')
+TABLE_LUA = os.path.join(HERE, 'table-widths.lua')
 PARTS = os.path.join(BOOK, 'parts.json')
 os.environ.setdefault('AETHERION_FIGURE_DIR', os.path.join(BOOK, 'assets', 'figures'))
 
@@ -56,6 +57,10 @@ def verify(spec):
         p = os.path.join(ROOT, f['asset'])
         if not os.path.isfile(p) or sha(p) != f['assetSha256']:
             errors.append('figure asset mismatch ' + k)
+        for d in f.get('details', []):
+            p = os.path.join(ROOT, d['asset'])
+            if not os.path.isfile(p) or sha(p) != d['assetSha256']:
+                errors.append('figure detail asset mismatch ' + d['asset'])
     for k in spec.get('diagrams', {}):
         if not os.path.isfile(os.path.join(DIAG, k + '.tex')):
             errors.append('missing diagram ' + k)
@@ -86,6 +91,7 @@ def link_args(s):
 def pandoc_tex(path, prefix, s, shift=1, fmt='gfm+tex_math_dollars-raw_html', division='chapter'):
     args = ['pandoc', path, '--from=' + fmt, '--to=latex', '--wrap=preserve', '--shift-heading-level-by=%d' % shift,
             '--top-level-division=' + division, '--id-prefix=' + prefix + '-', '--no-highlight']
+    args.append('--lua-filter=' + TABLE_LUA)
     if os.environ.get('AETHERION_INDEX_TERMS'):
         args.append('--lua-filter=' + INDEX_LUA)
     env = dict(os.environ, AETHERION_FIGURE_REF='../assets/figures')
@@ -97,7 +103,28 @@ def figure_tex(spec, key):
     prov = tex_escape('Recovered original from %s/%s at commit %s (sha256 %s). Conceptual illustration, not evidence of deployed infrastructure. Rights: %s.' % (f['repo'], f['path'], f['commit'][:12], f['sha256'][:16], f['rights']))
     asset = os.path.relpath(os.path.join(ROOT, f['asset']), MS).replace(os.sep, '/')
     return ('\\begin{figure}[p]\\centering\n\\includegraphics[width=\\linewidth,height=0.78\\textheight,keepaspectratio]{%s}\n'
-            '\\caption[%s]{%s. {\\footnotesize %s}}\\label{fig:%s}\n\\end{figure}\n') % (asset, cap, cap, prov, key)
+            '\\caption[%s]{%s. {\\footnotesize %s}}\\label{fig:%s}\n\\end{figure}\n') % (asset, cap, cap, prov, key) + figure_details_tex(spec, key)
+
+def figure_details_tex(spec, key):
+    f = spec['figures'][key]
+    if not f.get('details'):
+        return ''
+    out = ['\\clearpage\n\\section*{Enlarged details: %s}\\addcontentsline{toc}{section}{Enlarged details: %s}\n' % (tex_escape(f['caption']), tex_escape(f['caption'])),
+           '\\noindent{\\small %s}\\\\[6pt]\n' % tex_escape(f.get('detailsNote', ''))]
+    for i, d in enumerate(f['details'], 1):
+        asset = os.path.relpath(os.path.join(ROOT, d['asset']), MS).replace(os.sep, '/')
+        out.append('\\noindent\\begin{minipage}{\\linewidth}\\centering\n{\\footnotesize\\textbf{Detail %d: %s}}\\\\[2pt]\n'
+                   '\\includegraphics[width=\\linewidth,height=0.8\\textheight]{%s}\n\\end{minipage}\\par\\medskip\n' % (i, tex_escape(d['label']), asset))
+    return ''.join(out)
+
+def figure_details_md(spec, key):
+    f = spec['figures'][key]
+    if not f.get('details'):
+        return []
+    out = ['**Enlarged details: %s.** %s\n' % (f['caption'], f.get('detailsNote', ''))]
+    for i, d in enumerate(f['details'], 1):
+        out.append('![Detail %d: %s. Cropped from %s.](%s)\n' % (i, d['label'], f['caption'], os.path.join(ROOT, d['asset'])))
+    return out
 
 def diagram_tex(spec, key):
     d = spec['diagrams'][key]
@@ -111,6 +138,16 @@ def diagrams_at(spec, **where):
 
 STATUS = {'canonical-main': 'canonical, default branch', 'candidate-branch-unmerged': 'candidate, unmerged branch',
           'historical-edition': 'historical edition, preserved verbatim', 'new-editorial': 'new editorial chapter for this edition'}
+
+def norm_title(t):
+    return re.sub(r'[^0-9a-z]+', '', re.sub(r'\\[a-zA-Z]+|[{}$]', '', t).lower())
+
+def drop_duplicate_heading(tex, title):
+    """A new editorial chapter's own top-level heading repeats the editorial chapter title; drop it."""
+    m = re.match(r'\s*\\section\{((?:[^{}]|\{[^{}]*\})*)\}\\label\{[^}]*\}\s*', tex)
+    if m and norm_title(m.group(1)) and norm_title(title).startswith(norm_title(m.group(1))):
+        return tex[m.end():]
+    return tex
 
 def provenance_tex(s):
     if s['status'] == 'new-editorial':
@@ -305,8 +342,14 @@ document.addEventListener('DOMContentLoaded', function () {
 """
 
 def source_md(s, shift):
-    return subprocess.check_output(['pandoc', os.path.join(ROOT, s['file']), '--from=gfm+tex_math_dollars-raw_html', '--to=markdown-raw_html-raw_attribute',
+    md = subprocess.check_output(['pandoc', os.path.join(ROOT, s['file']), '--from=gfm+tex_math_dollars-raw_html', '--to=markdown-raw_html-raw_attribute',
                                     '--shift-heading-level-by=%d' % shift, '--wrap=preserve'] + link_args(s)).decode('utf-8')
+    if s['status'] == 'new-editorial':
+        lines = md.split('\n')
+        k = next((i for i, l in enumerate(lines) if l.strip()), None)
+        if k is not None and lines[k].startswith('#') and norm_title(lines[k].lstrip('#')) and norm_title(s['editorialTitle']).startswith(norm_title(lines[k].lstrip('#'))):
+            md = '\n'.join(lines[k + 1:]).lstrip('\n')
+    return md
 
 def assemble_md(spec, svgs):
     def diag(key):
@@ -321,6 +364,7 @@ def assemble_md(spec, svgs):
         for key in part.get('figures', []):
             f = spec['figures'][key]
             chunks.append('![%s. Recovered original from %s/%s at commit %s; conceptual illustration; rights pending verification.](%s)\n' % (f['caption'], f['repo'], f['path'], f['commit'][:12], os.path.join(ROOT, f['asset'])))
+            chunks += figure_details_md(spec, key)
         for s in part['sources']:
             chunks.append('## %s\n\n%s\n%s\n' % (s['editorialTitle'], provenance_md(s), source_md(s, 2)))
             chunks += [diag(k) for k in diagrams_at(spec, source=s['path'])]
@@ -437,14 +481,21 @@ def main():
                 '\\begin{provenance}\\textbf{Recovered founding manuscript (box-local proof only).} Transcribed page by page from the original PDF, SHA-256 1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae, with an OCR cross-check. Pending founder confirmation of text and rights.\\end{provenance}\n' + tex)
             body.append('\\input{local/founding-transcript.tex}\n')
         elif part.get('gap') and not part['sources']:
+            gap = tex_escape(part['gap'])
+            gap = re.sub(r'(^|[\s(])"', r"\1XXOPENXX", gap)
+            gap = gap.replace('"', "''").replace('XXOPENXX', "``")
+            gap = re.sub(r'(?<![0-9a-f])([0-9a-f]{64})(?![0-9a-f])', r'\\texttt{\\seqsplit{\1}}', gap)
             body.append('\\chapter*{%s}\\addcontentsline{toc}{chapter}{%s}\n\\begin{gapnotice}%s\\end{gapnotice}\n' % (
-                tex_escape(part['title']), 'Recovery record' if part.get('recovery') else 'Coverage gap', tex_escape(part['gap'])))
+                tex_escape(part['title']), 'Recovery record' if part.get('recovery') else 'Coverage gap', gap))
         for key in part.get('figures', []):
             body.append(figure_tex(spec, key))
         for i, s in enumerate(part['sources'], 1):
             prefix = 'p%s-%d' % (n.lower(), i)
             fn = '%s.tex' % prefix
-            open(os.path.join(GEN, fn), 'w', encoding='utf-8').write(pandoc_tex(os.path.join(ROOT, s['file']), prefix, s))
+            tex = pandoc_tex(os.path.join(ROOT, s['file']), prefix, s)
+            if s['status'] == 'new-editorial':
+                tex = drop_duplicate_heading(tex, s['editorialTitle'])
+            open(os.path.join(GEN, fn), 'w', encoding='utf-8').write(tex)
             body.append('\\chapter{%s}\n%s\\input{generated/%s}\n' % (tex_escape(s['editorialTitle']), provenance_tex(s), fn))
             body += [diagram_tex(spec, k) for k in diagrams_at(spec, source=s['path'])]
             manifest['sources'].append(dict(s, part=n, generated='books/aetherion-collected-edition/manuscript/generated/' + fn))

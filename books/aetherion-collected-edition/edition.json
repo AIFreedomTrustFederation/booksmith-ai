@@ -63,5 +63,14 @@
   "release": {
     "authorizedReleaseReceipt": null,
     "independentProofReview": null
+  },
+  "backMatter": {
+    "index": {
+      "headwords": 117,
+      "counting": "top-level \\item entries in the generated main.ind",
+      "placement": "each \\index command is inserted directly after the matched term, including inside table cells, so references point to the page where the term is printed",
+      "note": "An earlier report gave 119 headwords; the correct count is 117."
+    },
+    "enlargedDetails": "19 enlarged detail crops of the recovered Tree of Emergence figure follow it, so node labels are readable at print size"
   }
 }

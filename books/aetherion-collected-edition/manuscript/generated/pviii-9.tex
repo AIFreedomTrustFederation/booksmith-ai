@@ -1,6 +1,6 @@
 \section{Sovereign Cortex hosting --- first slice (staging only)}\label{sovereign-cortex-hosting--first-slice-staging-only}
 
-Founder objective: replace mandatory R2/Pages storage and application hosting with the Federation-operated VPS network, keeping GitHub as canonical source, review, release identity and evidence. No paid service or new billing activation. This branch does not commission a host or change DNS.\index{Federation}
+Founder objective: replace mandatory R2/Pages storage and application hosting with the Federation-operated\index{Federation} VPS network, keeping GitHub as canonical source, review, release identity and evidence. No paid service or new billing activation. This branch does not commission a host or change DNS.
 
 \subsection{Reuse and boundaries}\label{reuse-and-boundaries}
 
@@ -9,7 +9,7 @@ Founder objective: replace mandatory R2/Pages storage and application hosting wi
 \item
   Source: private AIFreedomTrustFederation/c-848263; existing artifact gateway PR \#29 handles private engineering quarantine, not public deployments.
 \item
-  Keep the existing accepted public build path and AIFT-Forge public-artifact preflight; never deploy the private intake archives or repository source to a public web root.\index{AIFT-Forge}
+  Keep the existing accepted public build path and AIFT-Forge\index{AIFT-Forge} public-artifact preflight; never deploy the private intake archives or repository source to a public web root.
 \item
   Reuse VPS ops/network Kubo/libp2p and enrollment, the existing native site registry and rollback/evidence interfaces. The current lab has no public gateway, cross-host replication or tenant encryption acceptance. Do not expose its RPC or turn its private swarm into a public network.
 \item

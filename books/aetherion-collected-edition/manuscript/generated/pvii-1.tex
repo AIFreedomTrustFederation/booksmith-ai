@@ -4,15 +4,24 @@ Status: \textbf{draft implementation} --- tested in headless Chromium and Node; 
 
 Reference page: \href{https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/blob/fedc268de7b8d87a0dbf3b833f56bb090dd21a0b/living-spectrum.html}{\texttt{/living-spectrum}} · Source: \href{https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/blob/fedc268de7b8d87a0dbf3b833f56bb090dd21a0b/assets/living-spectrum}{\texttt{assets/living-spectrum/}}
 
-The Living Spectrum is the shared visual language for Federation websites, the Universal Desktop (\texttt{/os/}) and the Aetherion Android app. Its central figure is the \textbf{Tree of Emergence}, generated procedurally so that the toroidal circulation \emph{is} the tree rather than a ring drawn behind it.\index{Aetherion}\index{Living Spectrum}\index{Tree of Emergence}\index{Emergence}\index{Federation}
+The Living Spectrum\index{Living Spectrum} is the shared visual language for Federation\index{Federation} websites, the Universal Desktop (\texttt{/os/}) and the Aetherion\index{Aetherion} Android app. Its central figure is the \textbf{Tree of Emergence}\index{Tree of Emergence}\index{Emergence}, generated procedurally so that the toroidal circulation \emph{is} the tree rather than a ring drawn behind it.
 
 The toroidal cosmology, chakra correspondences and colour meanings are an artistic and philosophical framework. They are not scientific claims about consciousness or space-time, and no colour or stage ever grants permission, signals health, or changes runtime admission.
 
 \subsection{Package}\label{package}
 
-\begin{longtable}[]{@{}lll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2326}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2792}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4582}}@{}}
 \toprule\noalign{}
-File & Contract & Purpose \\
+\begin{minipage}[b]{\linewidth}\raggedright
+File
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contract
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Purpose
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -42,7 +51,7 @@ Every structure comes from one axisymmetric Stokes stream function in the meridi
 \item
   \textbf{Field lines}: level sets of ψ at golden-ratio-spaced levels, traced with RK4, resampled by arc length and closed exactly. Field line \emph{k} starts at azimuth \texttt{k\ ·\ 137.508°}. The lines nearest the separatrix bundle into the trunk and the returning envelope.
 \item
-  \textbf{Trunk}: helical fibres around the axis that flare into the root crown at the Greenshift equilibrium.\index{Greenshift}
+  \textbf{Trunk}: helical fibres around the axis that flare into the root crown at the Greenshift\index{Greenshift} equilibrium.
 \item
   \textbf{Branches}: grown from Fibonacci-spaced trunk heights. Each step blends the current heading with the local flow, so branches rise, arc outward and fold back down as returning field lines. Children start at 1 − φ⁻ᵏ along the parent, their length is scaled by 1/φ, and their width is φ⁻ᵈᵉᵖᵗʰ.
 \item
@@ -50,42 +59,63 @@ Every structure comes from one axisymmetric Stokes stream function in the meridi
 \item
   \textbf{Leaves}: Fibonacci phyllotaxis (golden-angle rotation) along the outer canopy branches.
 \item
-  \textbf{Seeds}: Vogel spiral \texttt{r\ =\ c√n,\ θ\ =\ n\ ·\ 137.508°} on the Greenshift equilibrium plane.\index{Greenshift}
+  \textbf{Seeds}: Vogel spiral \texttt{r\ =\ c√n,\ θ\ =\ n\ ·\ 137.508°} on the Greenshift\index{Greenshift} equilibrium plane.
 \item
   \textbf{Fruits}: self-similar miniature tori at branch tips.
 \end{itemize}
 
-\textbf{Circulation phase} \texttt{u\ ∈\ {[}0,\ 1)} is a piecewise-linear normalised angle about the circulation eye:\index{Circulation}
+\textbf{Circulation phase}\index{Circulation} \texttt{u\ ∈\ {[}0,\ 1)} is a piecewise-linear normalised angle about the circulation eye:
 
-\begin{longtable}[]{@{}lll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2103}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3194}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4403}}@{}}
 \toprule\noalign{}
-u & where & colour \\
+\begin{minipage}[b]{\linewidth}\raggedright
+u
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+where
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+colour
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
 0 & trunk axis at the equilibrium & Greenshift\index{Greenshift} \\
 0 → 0.25 & rising up the trunk & cyan → blue → indigo → violet \\
-0.25 → 0.5 & crown arcing over the canopy & violet → Whiteshift seam\index{Whiteshift} \\
+0.25 → 0.5 & crown arcing over the canopy & violet → Whiteshift\index{Whiteshift} seam \\
 0.5 → 0.75 & outer root lobe descending & white → amber → vermilion → crimson → Blackshift\index{Blackshift} \\
 0.75 → 1 & root axis rising & crimson → vermilion → amber → Greenshift\index{Greenshift} \\
 \end{longtable}
 
-So the trunk carries the familiar bottom-to-top chakra progression, while each loop shows both pathways from the directive. Expansion runs Green → Yellow → Orange → Red → Black, and convergence runs Green → Cyan → Blue → Indigo → Violet → White. Each returns to Greenshift. Colours are interpolated in OKLab, and tests bound the largest step between adjacent samples, so there are no stripes.\index{Greenshift}\index{Cyan}\index{Indigo}
+So the trunk carries the familiar bottom-to-top chakra progression, while each loop shows both pathways from the directive. Expansion runs Green → Yellow → Orange → Red → Black, and convergence runs Green → Cyan\index{Cyan} → Blue → Indigo\index{Indigo} → Violet → White. Each returns to Greenshift.\index{Greenshift} Colours are interpolated in OKLab, and tests bound the largest step between adjacent samples, so there are no stripes.
 
 \textbf{Determinism.} The \texttt{mulberry32} PRNG is seeded with the FNV-1a hash of \texttt{seed\textbar{}tier}. \texttt{geometryDigest()} is a regression guard for JavaScript. Native ports should match the sampled coordinates in \texttt{parity-v1.json} within 1e-6, because transcendental functions are not bit-identical across runtimes.
 
 \subsection{Phases and tokens}\label{phases-and-tokens}
 
-Phase ids and \textbf{pigment} colours match \texttt{SpectralPhase.java} from AIFT-Runtime PR \#31/\#37, so web and native surfaces share one vocabulary. \textbf{Luminous} colours are a separate set used for emitted light on obsidian, starting from the master directive palette. Cyan is transitional and is not a Movement. Purpleshift always sits between Blueshift and Whiteshift. The movement names used in PR \#31 are not repeated here as doctrine. They still need to be reconciled with canonical sources before any Federation-wide use.\index{AIFT-Runtime}\index{Blueshift}\index{Purpleshift}\index{Whiteshift}\index{Cyan}\index{Federation}
+Phase ids and \textbf{pigment} colours match \texttt{SpectralPhase.java} from AIFT-Runtime\index{AIFT-Runtime} PR \#31/\#37, so web and native surfaces share one vocabulary. \textbf{Luminous} colours are a separate set used for emitted light on obsidian, starting from the master directive palette. Cyan\index{Cyan} is transitional and is not a Movement. Purpleshift\index{Purpleshift} always sits between Blueshift\index{Blueshift} and Whiteshift.\index{Whiteshift} The movement names used in PR \#31 are not repeated here as doctrine. They still need to be reconciled with canonical sources before any Federation-wide\index{Federation} use.
 
 \subsection{Awakening contract}\label{awakening-contract}
 
 The controller exposes \texttt{apply(\{\ check,\ status,\ detail?,\ progress?\ \})}, \texttt{retry(check)}, \texttt{cancel()}, \texttt{snapshot()} and \texttt{subscribe(fn)}.
 
-\begin{longtable}[]{@{}llll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1720}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1592}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2003}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4385}}@{}}
 \toprule\noalign{}
-Stage & Phase & Check & Gate \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Stage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phase
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Check
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gate
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -117,7 +147,7 @@ Rules:
   Lifecycle modes are \texttt{first-awakening}, \texttt{returning}, \texttt{resume}, \texttt{recovery} and \texttt{update}.
 \end{itemize}
 
-The renderer\textquotesingle s \texttt{setIllumination(snapshot.illumination)} lights the tree along \texttt{awakeningRank}, from roots up through Greenshift to the crown. The outer return path closes last.\index{Greenshift}
+The renderer\textquotesingle s \texttt{setIllumination(snapshot.illumination)} lights the tree along \texttt{awakeningRank}, from roots up through Greenshift\index{Greenshift} to the crown. The outer return path closes last.
 
 \texttt{ANDROID\_RUNTIME\_STATE\_HINTS} is a \emph{proposed} mapping from the Android \texttt{RuntimeState} to check events. \texttt{READY} maps only to \texttt{runtime.started}, never to verified inference.
 
@@ -151,9 +181,18 @@ The renderer\textquotesingle s \texttt{setIllumination(snapshot.illumination)} l
 
 Headless Chromium measurements in a container with no GPU (software rasterisation), standard tier:
 
-\begin{longtable}[]{@{}lll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2764}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2367}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4569}}@{}}
 \toprule\noalign{}
-Viewport & Measured & Notes \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Viewport
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Measured
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Notes
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -218,9 +257,9 @@ The browser test runs at 360, 390, 768 and 1280 CSS px. It checks:
 \begin{itemize}
 \tightlist
 \item
-  \texttt{/os/} desktop wallpaper and Aetherion window (PR \#69/\#72/\#75 owners): import \texttt{tree-renderer.mjs} and map gateway state to Awakening checks.\index{Aetherion}
+  \texttt{/os/} desktop wallpaper and Aetherion\index{Aetherion} window (PR \#69/\#72/\#75 owners): import \texttt{tree-renderer.mjs} and map gateway state to Awakening checks.
 \item
-  AIFT-Runtime Android (PR \#25/\#31 owners): a Java port of \texttt{tree-engine} using the parity vectors, plus a native Awakening screen driven by the service\textquotesingle s real states.\index{AIFT-Runtime}
+  AIFT-Runtime\index{AIFT-Runtime} Android (PR \#25/\#31 owners): a Java port of \texttt{tree-engine} using the parity vectors, plus a native Awakening screen driven by the service\textquotesingle s real states.
 \item
-  Other Federation sites: import tokens and the renderer from this origin instead of copying them.\index{Federation}
+  Other Federation\index{Federation} sites: import tokens and the renderer from this origin instead of copying them.
 \end{itemize}

@@ -6,20 +6,29 @@ physical or production acceptance.
 
 \subsection{1. Reuse inventory (evidence-backed)}\label{1-reuse-inventory-evidence-backed}
 
-\begin{longtable}[]{@{}lll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3199}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3717}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2784}}@{}}
 \toprule\noalign{}
-Existing capability & Location & Reuse \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Existing capability
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Location
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reuse
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
 Verified release staging (exact commit, SHA-256 inventory, unauthorized rejection, isolated candidate) & VPS \texttt{ops/cortex/stage.py} (PR \#70, merged) & Consumed as the only path that turns an accepted bundle into a staged release \\
 Private artifact quarantine (draft releases, manifest, replay reservation, secret scan, no execution) & c-848263 \texttt{scripts/federation\_artifact\_intake.py} (PR \#29 merged at \texttt{e4beda1b}; hosted fixture/gitleaks/verify failing; see integration ledger) & Intake/quarantine boundary; not a build or deploy path \\
-Public-artifact preflight & AIFT-Forge \texttt{scripts/public-artifact-preflight.mjs}\index{AIFT-Forge} & Run on the real Cortex build before staging \\
+Public-artifact preflight & AIFT-Forge\index{AIFT-Forge} \texttt{scripts/public-artifact-preflight.mjs} & Run on the real Cortex build before staging \\
 Kubo/libp2p lab and node enrollment & VPS \texttt{ops/network} & Reused as the content-addressed/peer layer; not started here (see blockers) \\
 Blue/green patterns for the dashboard & VPS \texttt{scripts/aift-bluegreen-sync.sh}, \texttt{aift-bluegreen-validate.sh} & Reused as the model for atomic promotion, health gate and drain \\
 Static site template and native registry & VPS \texttt{templates/static-site}, \texttt{scripts/aift-service-registry.sh} & Static bundle serving generalizes the single-HTML template \\
-Hermes/Forge/OS orchestration & AIFT-OS, AIFT-Forge, AIFT-Runtime\index{AIFT-OS}\index{AIFT-Runtime}\index{AIFT-Forge} & Not re-implemented; ingestion and execution remain their interfaces \\
+Hermes/Forge/OS orchestration & AIFT-OS,\index{AIFT-OS} AIFT-Forge,\index{AIFT-Forge} AIFT-Runtime\index{AIFT-Runtime} & Not re-implemented; ingestion and execution remain their interfaces \\
 \end{longtable}
 
 Duplicates avoided: no second scheduler, identity database, storage daemon or gateway
@@ -70,9 +79,18 @@ Key properties:
 
 \texttt{python3\ ops/acceptance/run.py} with the staged Cortex bundle exported:
 
-\begin{longtable}[]{@{}lll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6261}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1146}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2293}}@{}}
 \toprule\noalign{}
-Suite & Tests & Result \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Suite
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tests
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -93,8 +111,8 @@ Real artifacts used:
   Cortex build: commit \texttt{72f3f92ad3aa05afae06e1c7c4a1cb4b5134d1ae}, 52 files,
   root digest \texttt{36aa14fc5521146504223ee96f161d82f8d35bd81a4d3a42e67763117e8a7d0a}.
 \item
-  AIFT-Forge preflight: passed (52 files, 8,433,491 bytes, inventory
-  \texttt{e2ad06854be25f60f6e6c302696fae03c061d2ec7e54385d02bd988935a20eed}).\index{AIFT-Forge}
+  AIFT-Forge\index{AIFT-Forge} preflight: passed (52 files, 8,433,491 bytes, inventory
+  \texttt{e2ad06854be25f60f6e6c302696fae03c061d2ec7e54385d02bd988935a20eed}).
 \item
   Staged with PR \#70 \texttt{stage.py} into a private store; the staged target is the served root.
 \end{itemize}
@@ -301,7 +319,7 @@ its execution assumptions, but is \textbf{not} live infrastructure.
   reservations automatically or interpret an absent receipt as proof that no
   external effect occurred.
 \item
-  The live main lookup reuses the existing AIFT-OS Federation App client
+  The live main lookup reuses the existing AIFT-OS\index{AIFT-OS} Federation\index{Federation} App client
   (App 5861093) at reviewed source checkpoint
   \texttt{4091519872a7f7a63def8ebe98d1ff50b5f1b48e}. The broker requires an
   operator-managed, clean, pinned AIFT-OS checkout via \texttt{-\/-aift-os-root} and
@@ -310,7 +328,7 @@ its execution assumptions, but is \textbf{not} live infrastructure.
   and token scope, and the broker re-reads exact main before publish. It does
   not grant the worker the PEM or a write token. Do not place the checkout,
   PEM, authorization key, broker state or bundle store under build-controlled
-  paths.\index{AIFT-OS}\index{Federation}
+  paths.
 \item
   \texttt{-\/-fixture-mode\ -\/-repo-url\ /absolute/local/test/repo} is for regression
   tests only. Live mode rejects remote overrides; fixture mode rejects App and
@@ -325,7 +343,7 @@ its execution assumptions, but is \textbf{not} live infrastructure.
   exact-head QA and independent review.
 \end{itemize}
 
-The existing AIFT-OS evidence framework supports enrolled producer keys,
+The existing AIFT-OS\index{AIFT-OS} evidence framework supports enrolled producer keys,
 distinct verifier signatures and append-only receipts. The current broker
 authorization HMAC binds an asserted verification receipt digest; it does
 \textbf{not} establish that the actual bundle was independently built, verified
@@ -335,21 +353,21 @@ request alone, a local fixture receipt or a green source check does not
 authorize production. Do not register the privileged Cortex runner, enable
 publication, activate billing, or provision production secrets to this candidate
 until the security, physical host, exact bundle provenance, protected main,
-independent acceptance and operator authorization gates are met.\index{AIFT-OS}
+independent acceptance and operator authorization gates are met.
 
 \subsubsection{8.2 Independent sovereign bundle provenance (PR \#76 candidate)}\label{82-independent-sovereign-bundle-provenance-pr-76-candidate}
 
 Live broker invocation now additionally requires \texttt{-\/-provenance},
 \texttt{-\/-producer-keys}, and \texttt{-\/-verifier-keys}. The operator must provision two
 separate trusted public-key directories, one enrolled Ed25519 PEM per host
-(named \texttt{\textless{}host-id\textgreater{}.pem}), using the existing pinned AIFT-OS
+(named \texttt{\textless{}host-id\textgreater{}.pem}), using the existing pinned AIFT-OS\index{AIFT-OS}
 \texttt{evidence.TrustedKeys} registry. Neither key identities nor enrolled host
 identities may overlap. Private signing keys stay on their respective hosts.
-A local fixture cannot supply live provenance or credentials.\index{AIFT-OS}
+A local fixture cannot supply live provenance or credentials.
 
 The provenance JSON contains exactly \texttt{producer} and \texttt{verifier} envelopes,
 each with \texttt{statement} and base64 Ed25519 \texttt{signature}. Use the existing
-AIFT-OS \texttt{evidence.Signer.sign(evidence.canonical(statement))}. Both
+AIFT-OS\index{AIFT-OS} \texttt{evidence.Signer.sign(evidence.canonical(statement))}. Both
 statements include the exact request subject (\texttt{repository}, \texttt{ref},
 \texttt{sha}, \texttt{bundle\_id}, \texttt{bundle\_sha256}), \texttt{host}, \texttt{key\_id},
 integer UTC epoch seconds \texttt{completed\_at}, and \texttt{outcome:\ "PASS"}.
@@ -363,15 +381,15 @@ do not issue a PASS on assertions or a fixture. The broker rejects stale
 envelopes (over one hour), incorrect subject, missing checks, overlapping
 roles and invalid signatures. The HMAC release authorization must bind
 \texttt{verification\_receipt\_sha256} to the canonical signed verifier envelope,
-not an arbitrary digest. Both signature checks run again before publication.\index{AIFT-OS}
+not an arbitrary digest. Both signature checks run again before publication.
 
 This is a broker-specific authorization boundary, not a new general
 completion-credit rule or proof of live host independence. The existing
-AIFT-OS receipt/CI-credit rules are unchanged. No production verifier issuer,
+AIFT-OS\index{AIFT-OS} receipt/CI-credit rules are unchanged. No production verifier issuer,
 enrollment, live App token or broker host has been commissioned by this
 change. The regression suite uses freshly generated real Ed25519 signatures
 and synthetic registry/API fixtures; it does not establish actual trust
-registry deployment or independent execution. Production stays disabled.\index{AIFT-OS}
+registry deployment or independent execution. Production stays disabled.
 
 \subsubsection{8.3 Executable independent check runner (unsigned)}\label{83-executable-independent-check-runner-unsigned}
 
@@ -441,9 +459,9 @@ systemd command wiring; they do not establish live cgroup or host acceptance.
 \subsubsection{8.5 Private artifact transport into quarantine (candidate)}\label{85-private-artifact-transport-into-quarantine-candidate}
 
 The operator-only \texttt{ops/artifacts/cortex\_transfer.py} adapter reuses the
-existing authenticated encrypted Sovereign Cloud object service at
+existing authenticated encrypted Sovereign Cloud\index{Sovereign Cloud} object service at
 \texttt{/v1/objects}. No new storage daemon, external artifact service, runner
-credential, or public gateway is introduced.\index{Sovereign Cloud}
+credential, or public gateway is introduced.
 
 On a commissioned trusted transfer host, freeze an owner-private bundle
 snapshot with no concurrent writers. Supply the separately authenticated

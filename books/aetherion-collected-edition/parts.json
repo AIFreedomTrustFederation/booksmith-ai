@@ -548,7 +548,314 @@
       "status": "recovered-original-conceptual-illustration",
       "rights": "pending verification",
       "rendering": "Chrome headless screenshot of the SVG at native 2770x4640",
-      "captionSource": "file title"
+      "captionSource": "file title",
+      "details": [
+        {
+          "key": "legend-domains-a",
+          "label": "Legend: domains (first two columns)",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-legend-domains-a.png",
+          "cropBox": [
+            10,
+            10,
+            420,
+            340
+          ],
+          "assetSha256": "da3986178a4556c2fc908aa870cb58c259bec4e453ef61c0e8d043f4d405b771",
+          "pixels": [
+            410,
+            330
+          ]
+        },
+        {
+          "key": "legend-domains-b",
+          "label": "Legend: domains (last two columns)",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-legend-domains-b.png",
+          "cropBox": [
+            420,
+            10,
+            960,
+            340
+          ],
+          "assetSha256": "20a92cb60bd09c01fc8868731b02f17bf5343695f9fac471cb3d172bd64837d6",
+          "pixels": [
+            540,
+            330
+          ]
+        },
+        {
+          "key": "legend-badges",
+          "label": "Legend: epistemic status badges",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-legend-badges.png",
+          "cropBox": [
+            1080,
+            10,
+            1420,
+            340
+          ],
+          "assetSha256": "84abee981325bc17cecb92987a54af623bb6fd1094aeb27ed5f3ab1007753e5e",
+          "pixels": [
+            340,
+            330
+          ]
+        },
+        {
+          "key": "trunk",
+          "label": "Trunk: Energence to Elements",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-trunk.png",
+          "cropBox": [
+            1126,
+            316,
+            1381,
+            1236
+          ],
+          "assetSha256": "e5e944db4aec3246684782874ab64330c9d81ed180f73cf8b20b464875e5abfa",
+          "pixels": [
+            255,
+            920
+          ]
+        },
+        {
+          "key": "planets",
+          "label": "Planets",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-planets.png",
+          "cropBox": [
+            0,
+            1225,
+            237,
+            1375
+          ],
+          "assetSha256": "e3199a82e027ad1312d0549a06ca33ac382c228949f7f8c15a940d0c5aac240b",
+          "pixels": [
+            237,
+            150
+          ]
+        },
+        {
+          "key": "molecules-life",
+          "label": "Molecules to Life",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-molecules-life.png",
+          "cropBox": [
+            2260,
+            1216,
+            2515,
+            1986
+          ],
+          "assetSha256": "2ec34873f87bc3055773feb4f9cf96c27973e931ad730f8efddc9467f46ba49d",
+          "pixels": [
+            255,
+            770
+          ]
+        },
+        {
+          "key": "evolution-left",
+          "label": "Life, Evolution and Multicellular life",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-evolution-left.png",
+          "cropBox": [
+            1713,
+            1826,
+            2505,
+            2300
+          ],
+          "assetSha256": "53ad30e091146ae2f490ed3f8642f8db86907e5d94a2a2476145e4c8b5217da5",
+          "pixels": [
+            792,
+            474
+          ]
+        },
+        {
+          "key": "evolution-right",
+          "label": "Life, Microbes and Ecosystems",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-evolution-right.png",
+          "cropBox": [
+            2270,
+            1826,
+            2768,
+            2300
+          ],
+          "assetSha256": "2835bae056ab2bad7854638af5c0bf12356d38854753e7b788855b6352c15242",
+          "pixels": [
+            498,
+            474
+          ]
+        },
+        {
+          "key": "animals-left",
+          "label": "Animals and Humans",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-animals-left.png",
+          "cropBox": [
+            836,
+            2216,
+            1603,
+            2576
+          ],
+          "assetSha256": "b017f1e4cb7d458b5497ac7310da3267c61a7bcbaa8df97e26ef385680f03608",
+          "pixels": [
+            767,
+            360
+          ]
+        },
+        {
+          "key": "animals-right",
+          "label": "Multicellular life, Fungi, Plants and Nerves",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-animals-right.png",
+          "cropBox": [
+            1613,
+            2086,
+            2308,
+            2575
+          ],
+          "assetSha256": "663b54e0693464b3d584d5f7891ba382dc42c4d76b40c83dd9fffa476c43bfb3",
+          "pixels": [
+            695,
+            489
+          ]
+        },
+        {
+          "key": "human",
+          "label": "Human intelligence, Human + AI, agents, local sovereignty, cooperative intelligence and trusts",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-human.png",
+          "cropBox": [
+            348,
+            2576,
+            927,
+            3176
+          ],
+          "assetSha256": "ac5122025139343ddc735b05b39f384ac7dde6e44e19247ce91b8d48b91c6198",
+          "pixels": [
+            579,
+            600
+          ]
+        },
+        {
+          "key": "language",
+          "label": "Language, memory, culture, cooperation and institutions",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-language.png",
+          "cropBox": [
+            1143,
+            2566,
+            1397,
+            3336
+          ],
+          "assetSha256": "41e45d664955f143982d1755afb44ebd1a66dd07a8add1d722d6e11c5443d6f7",
+          "pixels": [
+            254,
+            770
+          ]
+        },
+        {
+          "key": "learning",
+          "label": "Nerves, learning, sentience, consciousness and symbols",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-learning.png",
+          "cropBox": [
+            1603,
+            2415,
+            1857,
+            3185
+          ],
+          "assetSha256": "6578c02ba400705259f665301bfb2d6bb9707e1e3a1166ba7b46be57013a8425",
+          "pixels": [
+            254,
+            770
+          ]
+        },
+        {
+          "key": "aetherion",
+          "label": "Federated intelligence, Aetherion and governance",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-aetherion.png",
+          "cropBox": [
+            348,
+            3176,
+            927,
+            3476
+          ],
+          "assetSha256": "6e29c98f439d2a11bf42ec932b5c37377198c9246997fffe4ac328e6e7a73a0f",
+          "pixels": [
+            579,
+            300
+          ]
+        },
+        {
+          "key": "civilization",
+          "label": "Civilization",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-civilization.png",
+          "cropBox": [
+            1153,
+            3326,
+            1387,
+            3476
+          ],
+          "assetSha256": "062cbf5ebb0ac94a7bea06333139c505e7341069e83179b64ee2a787e635e473",
+          "pixels": [
+            234,
+            150
+          ]
+        },
+        {
+          "key": "seeds",
+          "label": "Living Genome, Seeds and Philosophy",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-seeds.png",
+          "cropBox": [
+            233,
+            3475,
+            697,
+            3621
+          ],
+          "assetSha256": "3a0216f55093c62360f8444254c79ba9fa120ec5dad50f06572a3665431c6353",
+          "pixels": [
+            464,
+            146
+          ]
+        },
+        {
+          "key": "philosophy",
+          "label": "Philosophy",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-philosophy.png",
+          "cropBox": [
+            923,
+            3476,
+            1157,
+            3621
+          ],
+          "assetSha256": "e437a37819fd05fc71d2fd090abc30fb845dc27a8d85fd2526f1ec6f8091d0de",
+          "pixels": [
+            234,
+            145
+          ]
+        },
+        {
+          "key": "science",
+          "label": "Science and Writing + Math",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-science.png",
+          "cropBox": [
+            1153,
+            3476,
+            1617,
+            3616
+          ],
+          "assetSha256": "5675b9ee986e2a0969e92e63af715da8e4aa4bb7e2ab66acf51becb0a8d89833",
+          "pixels": [
+            464,
+            140
+          ]
+        },
+        {
+          "key": "technology",
+          "label": "Tools, computation, machines, software, networks, AI, knowledge and repositories",
+          "asset": "books/aetherion-collected-edition/assets/figures/tree-details/tree-technology.png",
+          "cropBox": [
+            1153,
+            3626,
+            1617,
+            4526
+          ],
+          "assetSha256": "1e51bfbff709a013334b58475fc9462ca4e927221551f20600840917f571aa60",
+          "pixels": [
+            464,
+            900
+          ]
+        }
+      ],
+      "detailsNote": "Enlarged detail views cropped from the recovered figure above so that node labels are readable at print size. Crops only; no content added or altered."
     }
   },
   "identity": [
@@ -634,7 +941,7 @@
       "placement": {
         "source": "docs/aetherion-flight-paper-post-quantum-sovereign-network.md"
       },
-      "basis": "AI-Freedom-Trust docs/aetherion-flight-paper-post-quantum-sovereign-network.md @39070879, Native table; names verbatim"
+      "basis": "AI-Freedom-Trust docs/aetherion-flight-paper-post-quantum-sovereign-network.md @39070879, Native table; names and table order verbatim. The circular arrangement is decorative layout only: the source is a table and states no adjacency, cycle or relationship between Natives"
     },
     "consensus-flow": {
       "caption": "Conceptual operation path: proposal to commitment",
