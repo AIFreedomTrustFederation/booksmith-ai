@@ -35,7 +35,7 @@ function Table(tbl)
   end
   local specs = {}
   for i = 1, ncol do
-    specs[i] = { tbl.colspecs[i][1], 0.97 * weights[i] / total }
+    specs[i] = { tbl.colspecs[i][1], 0.92 * weights[i] / total }
   end
   tbl.colspecs = specs
   return tbl

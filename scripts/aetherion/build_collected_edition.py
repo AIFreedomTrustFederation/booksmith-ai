@@ -26,6 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LUA = os.path.join(HERE, 'resolve-links.lua')
 INDEX_LUA = os.path.join(HERE, 'index-terms.lua')
 TABLE_LUA = os.path.join(HERE, 'table-widths.lua')
+BREAK_TOKENS_LUA = os.path.join(HERE, 'break-long-tokens.lua')
 FOUNDING_JSON = os.path.join(BOOK, 'founding.json')
 PARTS = os.path.join(BOOK, 'parts.json')
 os.environ.setdefault('AETHERION_FIGURE_DIR', os.path.join(BOOK, 'assets', 'figures'))
@@ -119,6 +120,7 @@ def _pandoc_tex(path, prefix, s, shift=1, fmt='gfm+tex_math_dollars-raw_html', d
     args = ['pandoc', path, '--from=' + fmt, '--to=latex', '--wrap=preserve', '--shift-heading-level-by=%d' % shift,
             '--top-level-division=' + division, '--id-prefix=' + prefix + '-', '--no-highlight']
     args.append('--lua-filter=' + TABLE_LUA)
+    args.append('--lua-filter=' + BREAK_TOKENS_LUA)
     if os.environ.get('AETHERION_INDEX_TERMS'):
         args.append('--lua-filter=' + INDEX_LUA)
     env = dict(os.environ, AETHERION_FIGURE_REF='../assets/figures')
