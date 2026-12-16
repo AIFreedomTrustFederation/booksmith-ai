@@ -24,7 +24,8 @@ const outMd = path.resolve(ROOT, arg('--out-md', path.join(book, 'acceptance/pub
 const requirePageDiagnostics = flag('--require-page-diagnostics');
 
 const readJson = (file, fallback = null) => (fs.existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : fallback);
-const readFileSyncSafe = (file) => (fs.existsSync(file) ? readFileSync(file, 'utf8') : null);
+const readFileSyncSafe = (file) => (fs.existsSync(file) ? readFileSync(file) : null);
+const readBinary = (file) => (fs.existsSync(file) ? readFileSync(file) : null);
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 
 const parts = JSON.parse(readFileSync(path.join(book, 'parts.json'), 'utf8')).parts;
@@ -49,7 +50,7 @@ if (checksums && fs.existsSync(artifactsDir)) {
   actualFiles = {};
   for (const c of checksums.files || []) {
     const p = path.join(artifactsDir, c.file);
-    if (fs.existsSync(p)) actualFiles[c.file] = sha256(readFileSyncSafe(p) || Buffer.alloc(0));
+    if (fs.existsSync(p)) actualFiles[c.file] = sha256(readBinary(p) || Buffer.alloc(0));
   }
 }
 

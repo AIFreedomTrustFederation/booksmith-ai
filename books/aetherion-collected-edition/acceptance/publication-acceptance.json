@@ -1,6 +1,6 @@
 {
   "schema": "aift.booksmith.publication-acceptance.v1",
-  "status": "FAIL_PDF_PAGE_DIAGNOSTICS",
+  "status": "FAIL_PDF_PAGE_BOUNDARIES",
   "exitCode": 1,
   "checks": [
     {
@@ -28,43 +28,43 @@
       "id": "ARTIFACT_MANIFEST",
       "severity": "critical",
       "pass": true,
-      "actual": "0 artifacts digest-bound",
+      "actual": "10 artifacts digest-bound",
       "detail": "Every artifact needs SHA-256 and byte size."
     },
     {
       "id": "CHECKSUMS",
       "severity": "critical",
       "pass": true,
-      "actual": "0 checksums verified",
+      "actual": "10 checksums verified",
       "detail": "SHA-256SUMS must match the staged/publication files."
     },
     {
-      "id": "PDF_PAGE_DIAGNOSTICS",
+      "id": "PDF_PAGE_BOUNDARIES",
       "severity": "critical",
       "pass": false,
-      "actual": "unavailable",
-      "detail": "Poppler/PyMuPDF tooling unavailable; refusing to claim page inspection."
+      "actual": "pages=495 outsideMargin=22 missingGlyphs=0 tableOverflow=0 clippedText=38",
+      "detail": "Every page must be rendered/inspected; text outside the page margin, missing glyphs, table overflow and clipped text are failures."
     },
     {
       "id": "TABLE_LAYOUT",
       "severity": "critical",
       "pass": true,
-      "actual": "0 unrestricted / 0 tables",
+      "actual": "0 unrestricted / 40 tables",
       "detail": "All longtable columns must be width-constrained wrapping columns."
     },
     {
       "id": "PROOF_COUNTS",
-      "severity": "pending",
-      "pass": false,
-      "actual": "{}",
+      "severity": "critical",
+      "pass": true,
+      "actual": "errors/missing/duplicates zero",
       "detail": "LaTeX proof must report zero errors, missing files, missing bibliography and duplicate labels."
     },
     {
       "id": "EPUB_VALIDATION",
-      "severity": "pending",
-      "pass": false,
-      "actual": "unavailable",
-      "detail": "EPUBCheck result not supplied."
+      "severity": "critical",
+      "pass": true,
+      "actual": "errors=0 warnings=0",
+      "detail": "EPUBCheck must report zero errors and warnings."
     },
     {
       "id": "ACCESSIBILITY",
@@ -103,12 +103,10 @@
     }
   ],
   "criticalFailures": [
-    "PDF_PAGE_DIAGNOSTICS"
+    "PDF_PAGE_BOUNDARIES"
   ],
   "pending": [
     "PART_VIII_GAP",
-    "PROOF_COUNTS",
-    "EPUB_VALIDATION",
     "ACCESSIBILITY",
     "PRINT_PREFLIGHT",
     "RIGHTS",
@@ -140,8 +138,8 @@
   },
   "summary": {
     "checks": 14,
-    "passed": 5,
+    "passed": 7,
     "criticalFailures": 1,
-    "pending": 8
+    "pending": 6
   }
 }
