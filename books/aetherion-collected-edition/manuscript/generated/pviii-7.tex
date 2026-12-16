@@ -4,8 +4,8 @@
 \textbf{The forge layer of the AI Freedom Trust Federation: technical coordination, repository and package patterns, build discipline, agent orchestration, and reusable foundations for systems that must remain human-governed.}\index{Federation}\index{AI Freedom Trust Federation}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3144}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6556}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2982}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6218}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Federation\index{Federation} metadata
@@ -17,7 +17,7 @@ Value
 \bottomrule\noalign{}
 \endlastfoot
 Layer & \texttt{forge} \\
-Role & technical coordination core, repo/build/package/agent orchestration \\
+Role & technical coordination core, \seqsplit{repo/build/package/agent} orchestration \\
 Workspace & \texttt{AIFT/AIFT-Forge}\index{AIFT-Forge} \\
 Control plane & AIFT workspace / AIFT-OS\index{AIFT-OS} \\
 Verification & \texttt{npm\ ci\ -\/-ignore-scripts\ \&\&\ npm\ run\ qa:local} \\
@@ -135,7 +135,7 @@ npm run build
 
 The root \texttt{typecheck} command runs the lockfile-pinned TypeScript compiler on the product-web package store and its imported types, using the app\textquotesingle s strict compiler settings. The root \texttt{build} command prints the Android/Termux profile status. It produces no build artifacts. The test command runs Vitest with \texttt{-\/-passWithNoTests} and invokes the mandatory provider-registry and commit-binding checks separately.
 
-\textbf{Federation manifest versus hosted QA:}\index{Federation} \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/aift.repo.json}{\texttt{aift.repo.json}} delegates verification to mandatory \texttt{npm\ run\ qa:local}, the same lint/typecheck/test/build chain declared in \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/package.json}{\texttt{package.json}}. A missing stage now fails rather than silently skipping. Provision dependencies first with \texttt{npm\ ci\ -\/-ignore-scripts}. This command does not install dependencies, certify a clean checkout, exercise native installers, or replace the \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/.github/workflows/qa.yml}{hosted Local QA workflow}. See the \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/COMMAND-CONTRACT.md}{command contract}.
+\textbf{Federation manifest versus hosted QA:}\index{Federation} \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/aift.repo.json}{\texttt{aift.repo.json}} delegates verification to mandatory \texttt{npm\ run\ qa:local}, the same \seqsplit{lint/typecheck/test/build} chain declared in \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/package.json}{\texttt{package.json}}. A missing stage now fails rather than silently skipping. Provision dependencies first with \texttt{npm\ ci\ -\/-ignore-scripts}. This command does not install dependencies, certify a clean checkout, exercise native installers, or replace the \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/.github/workflows/qa.yml}{hosted Local QA workflow}. See the \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/COMMAND-CONTRACT.md}{command contract}.
 
 \hypertarget{self-improvement-patch-validation-boundary}{%
 \subsubsection{Self-improvement patch validation boundary}\label{self-improvement-patch-validation-boundary}}
@@ -200,7 +200,7 @@ npm run qa:local
 npm run deps:doctor
 \end{verbatim}
 
-\texttt{deps:doctor} reports platform information and scans manifests for selected desktop-native dependency references; its current implementation also exits successfully when such references are found. It is diagnostic, \textbf{not} a dependency-vulnerability scan. Consult \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/validation.md}{\texttt{docs/validation.md}} for the active profile, and independently verify dependency advisories and lockfile resolutions before making security claims.
+\texttt{deps:doctor} reports platform information and scans manifests for selected desktop-native dependency references; its current implementation also exits successfully when such references are found. It is diagnostic, \textbf{not} a \seqsplit{dependency-vulnerability} scan. Consult \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/validation.md}{\texttt{docs/validation.md}} for the active profile, and independently verify dependency advisories and lockfile resolutions before making security claims.
 
 Desktop, web, native Android, live Git, audit, SBOM, license, and release
 commands are preserved but inactive in this profile. See

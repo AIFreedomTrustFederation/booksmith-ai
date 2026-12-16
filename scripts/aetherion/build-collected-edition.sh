@@ -19,8 +19,7 @@ export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct 2>/dev/null || echo 17658432
 export FORCE_SOURCE_DATE=1
 N=Aetherion_Second_Genesis_Collected_Edition
 EXTRA=()
-if [ -n "${FOUNDING_TRANSCRIPT:-}" ]; then EXTRA=(--founding-transcript "$FOUNDING_TRANSCRIPT"); N="LOCAL-ONLY_${N}_with_Part_I"
-elif [ "${AETHERION_BOX_LOCAL:-0}" != "1" ] && [ -f "$BOOK/manuscript/founding/transcript.md" ]; then EXTRA=(--founding-transcript "$BOOK/manuscript/founding/transcript.md"); fi
+if [ -n "${FOUNDING_TRANSCRIPT:-}" ]; then EXTRA=(--founding-transcript "$FOUNDING_TRANSCRIPT"); N="LOCAL-ONLY_${N}_with_Part_I"; fi
 rm -rf "$OUT/illustrations"
 python3 scripts/aetherion/build_collected_edition.py ${EXTRA[@]+"${EXTRA[@]}"} --epub "$OUT/$N.epub" --html "$OUT/$N.html" --library "$OUT/illustrations"
 node scripts/aetherion/check-glyphs.mjs "$BOOK/manuscript/generated"

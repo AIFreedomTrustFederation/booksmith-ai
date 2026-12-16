@@ -62,7 +62,7 @@ launches the origin as a dedicated non-root account with no supplemental groups,
 no App credentials, and no receipt/signing keys in its environment.
 
 Before commissioning, create distinct root-owned stage, origin, runtime and
-promotion-reservation directories with no overlap. Stage/runtime/reservations
+promotion-reservation directories with no overlap. \seqsplit{Stage/runtime/reservations}
 are mode 0700. The origin store is traversable by the dedicated origin account
 but not writable by it; the controller installs verified releases as root
 (directories 0555, files 0444). Keep credential files 0600 outside all public
@@ -100,7 +100,7 @@ purpose, signer identity and a maximum five-minute lifetime. Use the existing
 independently enrolled signing service; the controller has public signing
 keys only. A failed/uncertain attempt requires operator reconciliation; never
 delete the reservation to manufacture a retry. Before changing active.json,
-the controller also persists an application-level pending-transition.json.
+the controller also persists an application-level \seqsplit{pending-transition.json.}
 After the pointer and an immutable transition receipt are synced, and the
 previous origin\textquotesingle s pidfd confirms termination, it removes the pending hold.
 An uncertain switch, incomplete receipt or unconfirmed drain blocks all later
@@ -139,7 +139,7 @@ routing based solely on these tests.
 \item
   Public hosting: extend existing native registry to serve complete static app bundles, not just an HTML file. Reuse existing site gateway or audited open-source HTTPS reverse proxy (e.g. Caddy); use an isolated origin for the Cortex SPA, verify client routes, asset MIME types, CSP and APIs, preserve auth/session boundaries. Do not enable arbitrary CID proxying. Public release route must not be able to access quarantine or private storage.
 \item
-  Deploy accepted exact-commit candidate with blue/green activation and rollback, record signed/versioned deployment receipts, exercise independent browser and API acceptance. Test through a separately authorized staging hostname before replacing existing mysterion.aifreedomtrust.com Pages deployment.
+  Deploy accepted exact-commit candidate with blue/green activation and rollback, record signed/versioned deployment receipts, exercise independent browser and API acceptance. Test through a separately authorized staging hostname before replacing existing \seqsplit{mysterion.aifreedomtrust.com} Pages deployment.
 \item
   After healthy VPS operation, obtain scoped authorization for production routing, verify DNS/TLS and exact marker, preserve the Pages deployment as rollback until recovery acceptance. Website portal should continue linking to the stable Cortex hostname. Existing app source, page link and Pages deployment are unchanged by this slice.
 \end{enumerate}

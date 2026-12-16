@@ -15,8 +15,8 @@ A centralized source of reusable patterns is not a centralized runtime requireme
 This engineering proposal is grounded in existing public source; the exact references are inspection snapshots, not release approvals or assurances of live availability.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2514}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7186}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2385}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6815}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Existing owner
@@ -27,7 +27,7 @@ Observed source and responsibility
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-AI-Freedom-Trust & \href{https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust/blob/d9bc7b58a2588c2ddfd975aaf9ed38b1d752d2a9/docs/holographic-trust-architecture.md}{Holographic Trust Architecture}\index{Holographic Trust}, \href{https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust/blob/d9bc7b58a2588c2ddfd975aaf9ed38b1d752d2a9/docs/aetherion-circleunchain-biozoe-source-summary.md}{Aetherion/Circleunchain/Biozoe source summary}\index{Aetherion}\index{Biozoe}: local sovereignty, structure not data, FractalCoin memory/storage concept, concept-stage economic framing. \\
+AI-Freedom-Trust & \href{https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust/blob/d9bc7b58a2588c2ddfd975aaf9ed38b1d752d2a9/docs/holographic-trust-architecture.md}{Holographic Trust Architecture}\index{Holographic Trust}, \href{https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust/blob/d9bc7b58a2588c2ddfd975aaf9ed38b1d752d2a9/docs/aetherion-circleunchain-biozoe-source-summary.md}{\seqsplit{Aetherion/Circleunchain/Biozoe} source summary}: local sovereignty, structure not data, FractalCoin memory/storage concept, concept-stage economic framing. \\
 AIFT-Genesis\index{AIFT-Genesis}\index{Genesis} & \href{https://github.com/AIFreedomTrustFederation/AIFT-Genesis/blob/0f293706a9d1f813f78edf1071eb75f605f9bab7/manifests/living-genome.manifest.json}{Living Genome manifest}, \href{https://github.com/AIFreedomTrustFederation/AIFT-Genesis/blob/0f293706a9d1f813f78edf1071eb75f605f9bab7/tools/trust-seed/living_genome.py}{Trust Seed binding and recovery}, \href{https://github.com/AIFreedomTrustFederation/AIFT-Genesis/blob/0f293706a9d1f813f78edf1071eb75f605f9bab7/schemas/uxi-integration.schema.json}{UXI discovery schema}: canonical schema and public constitutional inheritance, not new execution authority. \\
 AIFT-Forge\index{AIFT-Forge} & \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/packages/living-genome/README.md}{Living Genome package}: deterministic archive, hashes and dependency closure; alpha evidence package, not a runtime or signed distribution. V88 work extends the installation circuit; reconcile and reuse before changes. \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/pull/63}{UXI-001 P0 PR \#63} is the existing dependency/dependent inventory candidate, not merged by this document. \\
 AIFT-OS\index{AIFT-OS} & \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/internal/uxi/engine.go}{Native UXI engine}, \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/blob/4091519872a7f7a63def8ebe98d1ff50b5f1b48e/internal/uxi/adapter.go}{adapter registry}: existing discovery, native sessions, jobs, evidence and read-only adapters. Reconcile the current Monolithic0de,\index{Monolithic0de} module lifecycle, identity and transaction/lease contracts before proposing mutations. Do not create another controller or permission store. \\
@@ -49,9 +49,9 @@ Current repository/PR heads, leases, authority and licensing must be rechecked b
 Every device, application, repository, Compose service, or authorized circle may express the same structure at its own scale:
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1512}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4298}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3890}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1434}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4076}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3689}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Organ
@@ -140,7 +140,7 @@ Prefer simple complete immutable public-artifact replicas for first acceptance. 
 \item
   Separate public/shareable artifact bytes from private local state. Default to public allowlisted data; no raw credentials, keys, account information, unpublished source or records, monetary balances or administrative grants. Never infer publication permission from hash equality or public repository visibility. For later confidential transfer, require explicit owner/recipient authorization, approved authenticated encryption and key lifecycle; avoid publicly exposing private-content digests, metadata or correlations. A hash is not anonymization.
 \item
-  Discovery: use existing node transport, explicit authorized peer enrollment and scoped circle membership; initially a configured peer set. Discovery is not proof of identity or a grant. Gossip only approved public/scoped inventory and receipt records, not private indexes or a universal user/identity graph. Peer offers are untrusted until verified. No one service must be required to obtain already cached data; initial enrollment/authorization and fresh revocation may legitimately require authority.
+  Discovery: use existing node transport, explicit authorized peer enrollment and scoped circle membership; initially a configured peer set. Discovery is not proof of identity or a grant. Gossip only approved public/scoped inventory and receipt records, not private indexes or a universal user/identity graph. Peer offers are untrusted until verified. No one service must be required to obtain already cached data; initial \seqsplit{enrollment/authorization} and fresh revocation may legitimately require authority.
 \item
   Acquisition: request exact expected digest plus media/size bounds, stream into a disposable quarantine with path/symlink/special-file, decompression, nesting and resource controls. Verify digest, manifest closure, source/receipt policy and freshness before atomically admitting a local object; failed verification leaves prior known-good content unchanged. No automatic execution, package lifecycle scripts, privilege, protocol mutation or downstream trust from artifact acquisition.
 \item
@@ -148,7 +148,7 @@ Prefer simple complete immutable public-artifact replicas for first acceptance. 
 \item
   Circulation:\index{Circulation} model proposed, observed, verified, accepted, withdrawn/revoked and corrected records separately. Reuse Circleunchain and existing native transaction/receipt formats, scoped causal/expected revisions and replay/idempotency rules. Replication may converge immutable public artifacts without a universal global event order; protected multi-writer state requires explicit policy/authority, conflict handling and fencing. No consensus/availability claims from a local fixture.
 \item
-  Contribution evidence: a signed receipt (under existing verified identity) can bind node/circle, authorized task or offer, artifact digest, observed byte count, operation/result, source/time/freshness, evidence and verification identity. Self-reported storage or duplicate copies do not prove independent, durable contribution. Verify actual custody/readback and de-duplicate scoped receipt IDs; quotas and authorization resist spam. No minting, reward balance, exchange, claim of economic entitlement, pricing or transfer follows from the receipt. Any later FractalCoin/Biozoe/AetherCoin\index{Biozoe} monetary policy, consensus, regulatory or custody implementation requires separate reviewed authorization and is out of scope.
+  Contribution evidence: a signed receipt (under existing verified identity) can bind node/circle, authorized task or offer, artifact digest, observed byte count, operation/result, source/time/freshness, evidence and verification identity. Self-reported storage or duplicate copies do not prove independent, durable contribution. Verify actual custody/readback and de-duplicate scoped receipt IDs; quotas and authorization resist spam. No minting, reward balance, exchange, claim of economic entitlement, pricing or transfer follows from the receipt. Any later \seqsplit{FractalCoin/Biozoe/AetherCoin} monetary policy, consensus, regulatory or custody implementation requires separate reviewed authorization and is out of scope.
 \item
   Revocation and restoration: stop serving/using invalidated versions within policy, even if bytes remain cached. Revocation and expiry must not be undone by restoring old software, a stale policy snapshot or old grant; protected actions fail closed if freshness cannot be established. Selective deletion/retention applies at each authorized node, but previously disclosed/replicated public material cannot be promised globally erased. Do not put private records into irrecoverable public circulation.
 \end{itemize}
@@ -157,9 +157,9 @@ Prefer simple complete immutable public-artifact replicas for first acceptance. 
 \subsection{5. Temporal circulation and the Living Spectrum}\label{5-temporal-circulation-and-the-living-spectrum}}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1937}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4018}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3745}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1837}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3811}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3552}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Movement
@@ -173,7 +173,7 @@ Boundary
 \bottomrule\noalign{}
 \endlastfoot
 Redshift\index{Redshift} / Past & Immutable artifact versions, verified history, restoration evidence and properly scoped receipts & History is not current authorization; corrections/revocations reference prior records \\
-Greenshift\index{Greenshift} / Present & Local active revision, healthy/degraded/blocked state, current policy and actual operating context & Report observed status, not symbolic color or a simulated job \\
+Greenshift\index{Greenshift} / Present & Local active revision, \seqsplit{healthy/degraded/blocked} state, current policy and actual operating context & Report observed status, not symbolic color or a simulated job \\
 Blueshift\index{Blueshift} / Future & Proposed module variations, planned skills, prospective tasks and staged candidate revisions & Proposal never implies mutation, spending or approval \\
 Whiteshift\index{Whiteshift} / Coherence\index{Coherence} & Independently accepted compatible revision and verified evidence within a defined circle & Not a universal vote, guaranteed truth, automatic promotion or production authority \\
 \end{longtable}
@@ -186,9 +186,9 @@ Use the already established spectral color vocabulary, including native parity a
 Integrate rather than duplicate. No new repositories, GitHub Apps, credential stores, competing identity systems, registries, queues, native UXI engines or package managers are required by this architecture. Use \#122 for the UXI scope and existing Living Genome coordination (\#82, \#98); keep existing V88 work independent and reconcile its actual branch before touching its scope. Each proposed implementation increment gets a scoped claim and exact head/base under existing lease rules; author cannot supply its own independent acceptance.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2209}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2408}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5083}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2095}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2284}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4821}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Lane
@@ -236,15 +236,15 @@ This is a future implementation proof and must be recorded as \textbf{NOT RUN} u
 \item
   B discovers/requests the expected digest from remaining authorized C, quarantines, verifies, atomically restores and re-reads the bytes; compare exact SHA-256 with original and dependency closure. Assert no fallback to A or a cloud endpoint and no regeneration of a merely equivalent artifact. Verify no copied identity or permissions, no monetary state and no private/local-only sentinel in A\textquotesingle s exported artifact or either peer\textquotesingle s shared record.
 \item
-  Repeat with B and C exchanging roles (repopulate and verify known-good data first). If later erasure coding is used, add valid-threshold recovery and refusal below threshold; do not claim coding from full replicas. Separate local three-process evidence from subsequent multi-host/physical-device tests.
+  Repeat with B and C exchanging roles (repopulate and verify known-good data first). If later erasure coding is used, add valid-threshold recovery and refusal below threshold; do not claim coding from full replicas. Separate local three-process evidence from subsequent \seqsplit{multi-host/physical-device} tests.
 \end{enumerate}
 
 \hypertarget{required-negative-cases}{%
 \subsubsection{Required negative cases}\label{required-negative-cases}}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5053}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4647}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4793}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4407}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Failure experiment
@@ -256,14 +256,14 @@ Expected outcome
 \bottomrule\noalign{}
 \endlastfoot
 Tampered archive/chunk/manifest; wrong or unknown digest & Reject before admission, no false success receipt, preserve prior known-good revision \\
-Missing dependency, oversized/symlink/traversal archive, unknown critical field & Reject safely, bounded failure and no writes outside quarantine \\
+Missing dependency, \seqsplit{oversized/symlink/traversal} archive, unknown critical field & Reject safely, bounded failure and no writes outside quarantine \\
 Unenrolled peer, wrong circle, revoked or expired authorization; unavailable fresh policy for protected write & Deny protected action and record reason; no implicit grant from source/receipt \\
 Duplicate or replayed offer/receipt; conflicting version or stale expected revision & Idempotent deduplication or explicit conflict, no double contribution/overwrite \\
 Both valid replicas unavailable; later threshold insufficient & Honest BLOCKED/UNAVAILABLE, no fake reconstruction or unauthorized cloud fallback \\
 Crash between verify and commit, restart & Recover safely, no half-admitted object; previous verified revision preserved \\
-Private sentinel, credentials/permission/monetary fields in export & Reject or exclude per explicit policy; do not leak through manifest, logs or receipt \\
+Private sentinel, \seqsplit{credentials/permission/monetary} fields in export & Reject or exclude per explicit policy; do not leak through manifest, logs or receipt \\
 Revoked version restored from older backup & Preserve revocation; no execution or protected use even if bytes exist \\
-Optional AI provider or editor unavailable & Explicit degraded/optional-disabled path; core verification and permitted local reading work \\
+Optional AI provider or editor unavailable & Explicit \seqsplit{degraded/optional-disabled} path; core verification and permitted local reading work \\
 \end{longtable}
 
 Acceptance evidence: exact repo/base/head, package/source hashes, schema version, actual transport/peer identities (public-safe opaque IDs), circle scope and policy/lease evidence, process/host failure domain, storage bytes verified/recovery sequence, egress observations, exit status and negative cases, receipts and readback URL, no secrets; independent verifier distinct from producer. Evidence is staged under \#122 and \#98. Report only tested capabilities; physical independent nodes, real production service, arbitrary peer topology, privacy audit, cryptographic resilience and monetary authority are separate claims. Actual results, license reconciliation, hosted/physical commissioning and independent acceptance are still pending.
@@ -291,8 +291,8 @@ Use the existing Aetherion\index{Aetherion} local inference server, model regist
 \subsubsection{Repository integration and dependencies}\label{repository-integration-and-dependencies}}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3379}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6321}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3205}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5995}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Owner

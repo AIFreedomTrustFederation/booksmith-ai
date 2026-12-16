@@ -3,15 +3,15 @@ set -euo pipefail
 
 echo "[tool] AIFT-Forge\index{AIFT-Forge} Phase 10: Tool Execution and Permission System"
 
-mkdir -p packages/forge-core/src/tools
-mkdir -p packages/forge-core/src/commands
+mkdir -p \seqsplit{packages/forge-core/src/tools}
+mkdir -p \seqsplit{packages/forge-core/src/commands}
 mkdir -p docs
 mkdir -p scripts
 mkdir -p .forge/tools/runs
 mkdir -p .forge/tools/approvals
 mkdir -p .forge/tools/policies
 
-cat \textgreater{} packages/forge-core/src/tools/store.mjs \textless\textless\textquotesingle JS\textquotesingle{}
+cat \textgreater{} \seqsplit{packages/forge-core/src/tools/store.mjs} \textless\textless\textquotesingle JS\textquotesingle{}
 import \{ existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync \} from "node:fs";
 import \{ join \} from "node:path";
 
@@ -74,8 +74,8 @@ mode: "local-first",
 network: "local-only",
 defaultDecision: "deny",
 allowReadOnlyTools: true,
-requireApprovalForWrite: true,
-requireApprovalForShell: true,
+\seqsplit{requireApprovalForWrite:} true,
+\seqsplit{requireApprovalForShell:} true,
 allowedTools: {[}
 "repo.status",
 "repo.files",
@@ -245,7 +245,7 @@ return readdirSync(approvalsDir(paths))
 \}
 JS
 
-cat \textgreater{} packages/forge-core/src/tools/registry.mjs \textless\textless\textquotesingle JS\textquotesingle{}
+cat \textgreater{} \seqsplit{packages/forge-core/src/tools/registry.mjs} \textless\textless\textquotesingle JS\textquotesingle{}
 import \{ existsSync, readdirSync, readFileSync \} from "node:fs";
 import \{ join, relative \} from "node:path";
 import \{ spawnSync \} from "node:child\_process";
@@ -540,7 +540,7 @@ const stat = statSync(full);
 p.write\_text(s)
 PY
 
-cat \textgreater{} packages/forge-core/src/tools/policy.mjs \textless\textless\textquotesingle JS\textquotesingle{}
+cat \textgreater{} \seqsplit{packages/forge-core/src/tools/policy.mjs} \textless\textless\textquotesingle JS\textquotesingle{}
 import \{
 createApproval,
 ensureDefaultToolPolicy,
@@ -644,7 +644,7 @@ reason: "No matching allow rule."
 \}
 JS
 
-cat \textgreater{} packages/forge-core/src/tools/runtime.mjs \textless\textless\textquotesingle JS\textquotesingle{}
+cat \textgreater{} \seqsplit{packages/forge-core/src/tools/runtime.mjs} \textless\textless\textquotesingle JS\textquotesingle{}
 import \{ createToolRun, finishToolRun \} from "./store.mjs";
 import \{ executeTool \} from "./registry.mjs";
 import \{ evaluateToolPermission \} from "./policy.mjs";
@@ -704,7 +704,7 @@ return {
 \}
 JS
 
-cat \textgreater{} packages/forge-core/src/commands/tool.mjs \textless\textless\textquotesingle JS\textquotesingle{}
+cat \textgreater{} \seqsplit{packages/forge-core/src/commands/tool.mjs} \textless\textless\textquotesingle JS\textquotesingle{}
 import \{ getForgePaths \} from "../lib/paths.mjs";
 import \{
 decideApproval,
@@ -980,7 +980,7 @@ console.log(" aift-forge tool runs");
 \}
 JS
 
-cat \textgreater{} scripts/aift-tool-smoke.mjs \textless\textless\textquotesingle JS\textquotesingle{}
+cat \textgreater{} \seqsplit{scripts/aift-tool-smoke.mjs} \textless\textless\textquotesingle JS\textquotesingle{}
 import \{ strict as assert \} from "node:assert";
 import \{ rmSync \} from "node:fs";
 import \{ ensureDefaultToolPolicy, listApprovals, listToolRuns \} from "../packages/forge-core/src/tools/store.mjs";
@@ -1019,7 +1019,7 @@ assert.ok(runs.some((run) =\textgreater{} run.toolId === "repo.status"));
 console.log("[ok] Tool execution and permission smoke test passed.");
 JS
 
-cat \textgreater{} docs/TOOL\_EXECUTION\_PHASE\_10.md \textless\textless\textquotesingle MD\textquotesingle{}
+cat \textgreater{} \seqsplit{docs/TOOL\_EXECUTION\_PHASE\_10.md} \textless\textless\textquotesingle MD\textquotesingle{}
 
 \hypertarget{aift-forge-phase-10-tool-execution-and-permission-system}{%
 \section{AIFT-Forge Phase 10: Tool Execution and Permission System}\label{aift-forge-phase-10-tool-execution-and-permission-system}}
@@ -1174,13 +1174,13 @@ Tool execution is:
   MD
 \end{itemize}
 
-node -\/-check packages/forge-core/src/tools/store.mjs
-node -\/-check packages/forge-core/src/tools/registry.mjs
-node -\/-check packages/forge-core/src/tools/policy.mjs
-node -\/-check packages/forge-core/src/tools/runtime.mjs
-node -\/-check packages/forge-core/src/commands/tool.mjs
-node -\/-check scripts/aift-tool-smoke.mjs
-node scripts/aift-tool-smoke.mjs
+node -\/-check \seqsplit{packages/forge-core/src/tools/store.mjs}
+node -\/-check \seqsplit{packages/forge-core/src/tools/registry.mjs}
+node -\/-check \seqsplit{packages/forge-core/src/tools/policy.mjs}
+node -\/-check \seqsplit{packages/forge-core/src/tools/runtime.mjs}
+node -\/-check \seqsplit{packages/forge-core/src/commands/tool.mjs}
+node -\/-check \seqsplit{scripts/aift-tool-smoke.mjs}
+node \seqsplit{scripts/aift-tool-smoke.mjs}
 
 echo ""
 echo "[ok] Phase 10 Tool Execution and Permission System complete."

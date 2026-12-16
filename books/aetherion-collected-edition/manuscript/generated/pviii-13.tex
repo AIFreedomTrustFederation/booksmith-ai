@@ -7,7 +7,7 @@ STAMP="\((date -u +%Y%m%dT%H%M%SZ)"
 BIN="bin/aiftd"
 REPORT="reports/event-bus-\)STAMP.md"
 
-mkdir -p internal/eventbus docs tests schemas reports registry var/events AI-Code-Training/scripts/phase-scripts bin
+mkdir -p internal/eventbus docs tests schemas reports registry var/events \seqsplit{AI-Code-Training/scripts/phase-scripts} bin
 
 echo "== AIFT Event Bus =="
 
@@ -302,7 +302,7 @@ GO
 
 echo "== Validate generated Go before installing =="
 gofmt -w "\(TMP_GO"
-cp "\)TMP\_GO" internal/eventbus/eventbus.go
+cp "\)TMP\_GO" \seqsplit{internal/eventbus/eventbus.go}
 rm -f "\$TMP\_GO"
 
 echo "== Patch CLI =="
@@ -379,7 +379,7 @@ p.write\_text(s)
 PY
 
 echo "== Write docs, schema, smoke test =="
-cat \textgreater{} tests/event-bus-smoke.sh \textless\textless\textquotesingle SH\textquotesingle{}
+cat \textgreater{} \seqsplit{tests/event-bus-smoke.sh} \textless\textless\textquotesingle SH\textquotesingle{}
 \#!/usr/bin/env sh
 set -eu
 
@@ -391,12 +391,12 @@ bin/aiftd event-bus list \textgreater/dev/null
 bin/aiftd event-bus replay system.test \textgreater/dev/null
 bin/aiftd event-bus report \textgreater/dev/null
 
-test -f var/events/event-bus.jsonl
+test -f \seqsplit{var/events/event-bus.jsonl}
 test -f reports/event-bus.md
 
 echo "OK: event bus smoke passed"
 SH
-chmod +x tests/event-bus-smoke.sh
+chmod +x \seqsplit{tests/event-bus-smoke.sh}
 
 cat \textgreater{} docs/EVENT-BUS.md \textless\textless\textquotesingle DOC\textquotesingle{}
 
@@ -453,7 +453,7 @@ It records meaningful operating-system activity as append-only runtime evidence.
 These are intentionally ignored generated runtime artifacts.
 DOC
 
-cat \textgreater{} schemas/event-bus.schema.json \textless\textless\textquotesingle JSON\textquotesingle{}
+cat \textgreater{} \seqsplit{schemas/event-bus.schema.json} \textless\textless\textquotesingle JSON\textquotesingle{}
 \{
 "\$schema": "\url{https://json-schema.org/draft/2020-12/schema\%22},
 "title": "AIFT Event Bus Event",
@@ -478,11 +478,11 @@ cat \textgreater{} schemas/event-bus.schema.json \textless\textless\textquotesin
 JSON
 
 echo "== Verify =="
-gofmt -w internal/eventbus/eventbus.go cmd/aift/main.go
+gofmt -w \seqsplit{internal/eventbus/eventbus.go} cmd/aift/main.go
 go test ./...
 go build -o "\(BIN" ./cmd/aift
 chmod +x "\)BIN"
-sh tests/event-bus-smoke.sh
+sh \seqsplit{tests/event-bus-smoke.sh}
 
 cat \textgreater{} "\$REPORT" \textless\textless EOF
 
@@ -502,7 +502,7 @@ Passed:
 \item
   go build ./cmd/aift
 \item
-  tests/event-bus-smoke.sh
+  \seqsplit{tests/event-bus-smoke.sh}
 \end{itemize}
 
 Generated runtime artifacts are intentionally ignored:
@@ -510,22 +510,22 @@ Generated runtime artifacts are intentionally ignored:
 \begin{itemize}
 \tightlist
 \item
-  var/events/event-bus.jsonl
+  \seqsplit{var/events/event-bus.jsonl}
 \item
   reports/event-bus.md
   EOF
 \end{itemize}
 
-cp "\$0" AI-Code-Training/scripts/phase-scripts/phase20-event-bus.sh 2\textgreater/dev/null \textbar\textbar{} true
+cp "\$0" \seqsplit{AI-Code-Training/scripts/phase-scripts/phase20-event-bus.sh} 2\textgreater/dev/null \textbar\textbar{} true
 
 echo "== Stage source files only =="
 git add\\
-internal/eventbus/eventbus.go\\
+\seqsplit{internal/eventbus/eventbus.go}\\
 cmd/aift/main.go\\
-tests/event-bus-smoke.sh\\
+\seqsplit{tests/event-bus-smoke.sh}\\
 docs/EVENT-BUS.md\\
-schemas/event-bus.schema.json\\
-AI-Code-Training/scripts/phase-scripts/phase20-event-bus.sh
+\seqsplit{schemas/event-bus.schema.json}\\
+\seqsplit{AI-Code-Training/scripts/phase-scripts/phase20-event-bus.sh}
 
 echo "== Commit and push =="
 if git diff -\/-cached -\/-quiet; then

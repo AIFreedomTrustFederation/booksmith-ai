@@ -1,8 +1,8 @@
 \{
 "schema": "aift.monolithic0de.capability-inventory.v1",
 "generatedAt": "2026-12-14T00:00:00Z",
-"scope": "Monolithic0de\index{Monolithic0de} integration-first reconciliation: canonical reusable capabilities, exact revisions, interfaces, tests, status, dependencies and outstanding work. No new queues/schedulers/identity/tool registries/inference gateways/storage engines/release brokers.",
-"method": "AIFT-OS\index{AIFT-OS} inspected locally at branch feat/monolithic0de-ulpl001 (commit 4ddb102): docs/federation-automation-worker.md, docs/remote-worker.md, federation\_automation/ and the authorization gate. Remote repository trees/key docs were read via the GitHub API at generation time. Items marked verified were read in this pass; items marked described come from owner-provided records/docs and must be re-verified before commissioning. No live deployments were exercised.",
+"scope": "Monolithic0de\index{Monolithic0de} integration-first reconciliation: canonical reusable capabilities, exact revisions, interfaces, tests, status, dependencies and outstanding work. No new \seqsplit{queues/schedulers/identity/tool} registries/inference gateways/storage engines/release brokers.",
+"method": "AIFT-OS\index{AIFT-OS} inspected locally at branch \seqsplit{feat/monolithic0de-ulpl001} (commit 4ddb102): docs/federation-automation-worker.md, docs/remote-worker.md, federation\_automation/ and the authorization gate. Remote repository trees/key docs were read via the GitHub API at generation time. Items marked verified were read in this pass; items marked described come from owner-provided records/docs and must be re-verified before commissioning. No live deployments were exercised.",
 "monolithic0de": \{
 "repo": "AIFT-OS",
 "branch": "feat/monolithic0de-ulpl001",
@@ -20,7 +20,7 @@
 "ULP-001 leases: exactly 600s standard, exclusive scopes, monotonic fencing, revision binding, bounded renewal/lifetime, expiry/recovery, idempotent acquisition, replay conflict rejection, stale-holder rejection, hash-chained audit, fail-closed mutation boundary, atomic durable state with cross-process lock",
 "Worker attempt leases as child leases of a ULP engineering lease: 240s attempt cap, parent remaining cap, parent fencing/revision/holder gating, child scope under parent, missing-parent rejection"
 {]},
-"tests": "18/18 go test ./internal/monolithic0de/ (12 lease gates + 6 worker reconciliation); CLI smoke pass (parent/child derive scope, 240s cap, valid parent allowed, parent replacement denies stale parent)",
+"tests": "18/18 go test \seqsplit{./internal/monolithic0de/} (12 lease gates + 6 worker reconciliation); CLI smoke pass (parent/child derive scope, 240s cap, valid parent allowed, parent replacement denies stale parent)",
 "status": "integrated locally / verified / not production authorized"
 \},
 "repositories": {[}
@@ -29,7 +29,7 @@
 "owner": "AIFreedomTrustFederation",
 "role": "Operating substrate and coordination authority",
 "revision": "4ddb102",
-"ref": "branch feat/monolithic0de-ulpl001 (includes origin/hermes/v43-article6-authorization d4f0f43)",
+"ref": "branch \seqsplit{feat/monolithic0de-ulpl001} (includes \seqsplit{origin/hermes/v43-article6-authorization} d4f0f43)",
 "local": true,
 "implementationPaths": {[}
 "federation\_automation/ (queue, supervisor, remote controller/worker protocol, receipts, checkpoint, console)",
@@ -144,7 +144,7 @@
 "operationalStatus": "substantial foundation; lease-gated tool execution and native agent connection remain",
 "dependencies": {[}"AIFT-OS leases/identity", "Aetherion/Runtime inference", "VPS execution"{]},
 "outstandingIntegration": {[}
-"Connect tool execution to ULP-001/CheckWorkerMutation at the mutation boundary",
+"Connect tool execution to \seqsplit{ULP-001/CheckWorkerMutation} at the mutation boundary",
 "Connect persistent agents/scheduler to the unified scheduling authority",
 "Progress the Aetherion documentation worker into a general-purpose engineering agent (P2)"
 {]},
@@ -245,7 +245,7 @@
 "No external AI provider",
 "No paid runner",
 "No Hermes execution dependency",
-"No duplicate queue/scheduler/identity/tool registry/inference gateway/storage engine/release broker"
+"No duplicate \seqsplit{queue/scheduler/identity/tool} registry/inference gateway/storage engine/release broker"
 {]},
 "notYetImplemented": {[}
 "Wiring the Aetherion worker to Forge governed tools and the full cycle adapters",
@@ -255,21 +255,21 @@
 {]}
 \},
 "notClaimed": {[}
-"Distributed replicated authority/consensus/membership/quorum/partition tolerance",
+"Distributed replicated \seqsplit{authority/consensus/membership/quorum/partition} tolerance",
 "Native work queue creation (existing queue is reused/extending)",
 "Federation Identity/FIAM/FUIP production integration",
 "Unified engineering UXI/Mysterion/Living Tree integration",
-"Compose install/config/upgrade/rollback/backup/restoration/removal lifecycle completion",
+"Compose \seqsplit{install/config/upgrade/rollback/backup/restoration/removal} lifecycle completion",
 "Lease-aware gateway integration with the VPS broker/worker and enforcement over external systems with unrestricted bypass paths",
-"Offline acceptance, backup/rollback/restoration drills, distributed recovery tests",
+"Offline acceptance, \seqsplit{backup/rollback/restoration} drills, distributed recovery tests",
 "Aetherion general-purpose engineering agent and the full acceptance cycle"
 {]},
 "nextIncrements": {[}
 "P0: wire the parent/child worker-lease policy into the existing controller/worker and add the lease-aware mutation gateway with in-flight/expiry atomicity",
 "P1: reuse the existing queue/supervisor/remote protocol for a single-machine execution cycle; connect Forge tool execution to CheckWorkerMutation",
-"P2: connect the Aetherion documentation worker to Forge tools and expand to source editing/patch/debug/test/context management",
+"P2: connect the Aetherion documentation worker to Forge tools and expand to source \seqsplit{editing/patch/debug/test/context} management",
 "P3: integrate FIAM/FUIP identities and scoped credentials with leases",
 "P4: distributed coordination authority, peer network and recovery drills",
-"P5: Mysterion/DreamWeaver/Living Tree unified engineering UXI"
+"P5: \seqsplit{Mysterion/DreamWeaver/Living} Tree unified engineering UXI"
 {]}
 \}

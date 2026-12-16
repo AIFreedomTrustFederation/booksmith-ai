@@ -9,9 +9,9 @@ physical or production acceptance.
 \subsection{1. Reuse inventory (evidence-backed)}\label{1-reuse-inventory-evidence-backed}}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3199}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3717}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2784}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3034}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3525}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2641}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Existing capability
@@ -58,7 +58,7 @@ Key properties:
 \begin{itemize}
 \tightlist
 \item
-  \textbf{No public Kubo RPC.} The storage service is the authorization/encryption envelope;
+  \textbf{No public Kubo RPC.} The storage service is the \seqsplit{authorization/encryption} envelope;
   content identifiers are SHA-256 of plaintext (integrity references, not credentials).
 \item
   \textbf{Private data never enters public storage.} Ingestion takes a storage token scoped to
@@ -84,9 +84,9 @@ Key properties:
 \texttt{python3\ ops/acceptance/run.py} with the staged Cortex bundle exported:
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6261}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1146}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2293}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5938}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1087}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2174}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Suite
@@ -169,7 +169,7 @@ Real artifacts used:
   \textbf{Physical redundancy.} Two physically distinct authorized machines are required before the
   word "redundant" is used. Same-host processes are not geographic redundancy.
 \item
-  \textbf{Android/Termux bootstrap and inference/mail/validator/archive modules} are declared in
+  \textbf{Android/Termux bootstrap and \seqsplit{inference/mail/validator/archive} modules} are declared in
   profiles but not implemented here; they must be integrated from their existing repositories.
 \item
   \textbf{Studio AI\textquotesingle s eight modified files} are not reconstructed and are not claimed recovered.
@@ -274,7 +274,7 @@ cannot use safely on a persistent release runner:
   \texttt{ops/sovereign-runner/main-release-broker.py} --- trusted main-only executor.
   It requires \texttt{refs/heads/main}, compares the commit with the remote main tip,
   validates the bundle id and SHA-256 with the pinned
-  \texttt{cortex-bundle-digest.sh}, rejects symlinked/tampered/over-size bundles,
+  \texttt{cortex-bundle-digest.sh}, rejects \seqsplit{symlinked/tampered/over-size} bundles,
   stages a fresh private copy, re-digests it, runs the trusted publish command
   with a scrubbed environment, and writes a receipt. A failed publish, feature
   branch, stale commit, digest mismatch or tampered bundle leaves no receipt.
@@ -293,7 +293,7 @@ cannot use safely on a persistent release runner:
 Local evidence: \texttt{python3\ -m\ unittest\ ops.sovereign-runner.test\_sovereign\_runner} ---
 13/13 pass, covering valid main publish, feature branch, stale commit, digest
 mismatch, tampered bundle, failed publish, webhook valid/invalid signature, and
-worker success/failure/timeout/invalid job/symlink artifact. The c-848263 PR \#33
+worker \seqsplit{success/failure/timeout/invalid} job/symlink artifact. The c-848263 PR \#33
 local suite remains 9/9; its installer still skips \texttt{aift-cortex-release} because
 release isolation remains an open blocker until the broker is proven on the VPS.
 
@@ -425,7 +425,7 @@ loopback preview of the rebuilt bytes. It rechecks the candidate and
 preflight inventory after browser execution. Non-reproducible bytes or any
 failed check reject the candidate; no automatic downgrade is allowed.
 
-The CLI requires \texttt{-\/-subject} (exact repository/ref/sha/bundle\_id/
+The CLI requires \texttt{-\/-subject} (exact \seqsplit{repository/ref/sha/bundle\_id/}
 bundle\_sha256 JSON), \texttt{-\/-source-mirror}, \texttt{-\/-forge-mirror}, \texttt{-\/-bundle},
 \texttt{-\/-npm-cache}, \texttt{-\/-browser-cache}, \texttt{-\/-gitleaks}, and explicit
 \texttt{-\/-isolated-verifier}. Its successful output is
@@ -540,7 +540,7 @@ QA checkpoint e22d4963: 46 worker/broker tests and 5 transfer tests passed in
 run 49059711710, but the final checkout-integrity gate failed. The log does not
 identify the exact dirty file or mismatch. A local minimal reproduction
 demonstrated that Python -B is not inherited by child interpreters; the job
-now exports PYTHONDONTWRITEBYTECODE=1 and reports the reason for SHA or
+now exports \seqsplit{PYTHONDONTWRITEBYTECODE=1} and reports the reason for SHA or
 dirty-tree rejection without weakening either gate. New-head QA is required.
 
 \hypertarget{87-serialized-local-promotion-and-origin-identity-candidate}{%
