@@ -14,6 +14,7 @@ const COLUMN = /[lcrXpb]/g;
 const PICTOGRAPHS = [
   ['🛠', '[tool]'], ['✅', '[ok]'], ['❌', '[fail]'], ['⬜', '[todo]'],
   ['📜', '[document]'], ['🧾', '[receipt]'], ['🟡', '[pending]'],
+  ['⚠', '[warning]'],
 ];
 
 export function sanitizePictographs(text) {
