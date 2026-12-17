@@ -65,6 +65,19 @@ jobs:
           cp books/towards-a-unified-reality/manuscript/main.pdf books/towards-a-unified-reality/exports/pdf/main.pdf
           cp books/towards-a-unified-reality/manuscript/main.log books/towards-a-unified-reality/exports/pdf/main.log
 
+      - name: Install independent PDF inspection tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: Inspect PDF quality and preserve draft diagnostics
+        run: |
+          set +e
+          node scripts/pdf-quality.mjs towards-a-unified-reality
+          status=$?
+          set -e
+          test -s books/towards-a-unified-reality/exports/pdf/booksmith-pdf-quality.json
+          echo "PDF quality exit status: $status" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -ne 0 ]; then echo 'Draft proof only: inspect quality report.' >> "$GITHUB_STEP_SUMMARY"; fi
+
       - name: Generate proof report
         run: node scripts/proof-report.mjs towards-a-unified-reality
 

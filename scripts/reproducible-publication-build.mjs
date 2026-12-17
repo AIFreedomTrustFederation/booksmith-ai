@@ -18,6 +18,8 @@ try {
   if(!/^\d+$/.test(epoch)) throw Error("Invalid SOURCE_DATE_EPOCH");
   const env={...process.env,SOURCE_DATE_EPOCH:epoch,FORCE_SOURCE_DATE:"1",TZ:"UTC"};
   out.sourceDateEpoch=epoch;
+  for(const name of ["first","second"]) for(const ext of ["pdf","log","bbl","blg","fls","console.log"]) fs.rmSync(path.join(pdf,"repro-"+name+"."+ext),{force:true});
+  for(const ext of ["pdf","log"]) fs.rmSync(path.join(pdf,"main."+ext),{force:true});
   out.sourceDigest=sourceDigest(latex);
   const version=spawnSync("latexmk",["-v"],{encoding:"utf8",env});
   if(version.status!==0) throw Error("latexmk unavailable");
@@ -27,9 +29,20 @@ try {
   out.engine=engineVersion.stdout.trim();
   for(const name of ["first","second"]) {
     const dir=path.join(temp,name);
-    fs.mkdirSync(dir);
-    const r=spawnSync("latexmk",["-xelatex","-interaction=nonstopmode","-halt-on-error","-file-line-error","-no-shell-escape","-outdir="+dir,"main.tex"],{cwd:latex,env,stdio:"inherit"});
-    if(r.status!==0) throw Error("Clean build failed: "+name);
+    fs.cpSync(latex,dir,{recursive:true});
+    if(sourceDigest(dir)!==out.sourceDigest) throw Error("Independent input copy differs: "+name);
+    const fd=fs.openSync(path.join(pdf,"repro-"+name+".console.log"),"w");
+    let r;
+    try {
+      r=spawnSync("latexmk",["-xelatex","-interaction=nonstopmode","-halt-on-error","-file-line-error","-latexoption=-no-shell-escape","main.tex"],{cwd:dir,env,stdio:["ignore",fd,fd],timeout:900000});
+    } finally {fs.closeSync(fd);}
+    for(const ext of ["pdf","log","bbl","blg","fls"]){
+      const artifact=path.join(dir,"main."+ext);
+      if(fs.existsSync(artifact)) fs.copyFileSync(artifact,path.join(pdf,"repro-"+name+"."+ext));
+    }
+    if(r.error||r.status!==0) throw Error("Clean build failed: "+name+"; inspect repro-"+name+".console.log");
+    const consoleLog=fs.readFileSync(path.join(pdf,"repro-"+name+".console.log"),"utf8");
+    out[name+"ConverterWarnings"]=consoleLog.split("\n").filter(line=>/xdvipdfmx:warning/i.test(line));
     out[name+"Sha256"]=hash(fs.readFileSync(path.join(dir,"main.pdf")));
   }
   if(out.sourceDigest!==sourceDigest(latex)) throw Error("LaTeX inputs changed during build");
