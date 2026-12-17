@@ -1,0 +1,81 @@
+{
+  "schema": "aift.infinitarian-press.edition-record.v0",
+  "status": "candidate-not-released",
+  "work": {
+    "title": "Aetherion: The Internet of Living Relationships",
+    "subtitle": "Second Genesis Collected Research Edition",
+    "language": "en",
+    "originatingInstitution": "AI Freedom Trust Federation",
+    "author": "Zechariah Daniel Edwards",
+    "authorStatus": "founding author as directed by the founder; subject to founder confirmation of legal rights"
+  },
+  "edition": {
+    "name": "Second Genesis Collected Research Edition",
+    "stage": "candidate (proof)",
+    "date": "2026-12",
+    "structure": "provisional, pending founder's original nine-part list"
+  },
+  "publisher": {
+    "imprint": "Infinitarian Press™",
+    "mark": "claimed mark (™); no registration asserted; subject to founder confirmation of legal rights",
+    "production": "BookForge™ and BookSmith AI (claimed marks)",
+    "originatingInstitution": "AI Freedom Trust Federation"
+  },
+  "rights": {
+    "copyrightHolder": null,
+    "copyrightHolderStatus": "pending founder confirmation",
+    "notice": null,
+    "manifest": "books/aetherion-collected-edition/rights-manifest.json",
+    "metadataNotice": "Candidate edition, subject to founder confirmation of legal rights. No copyright notice asserted. No ISBN assigned."
+  },
+  "identifiers": {
+    "isbn": null,
+    "isbnStatus": "none assigned; no ISBN purchased or registered",
+    "isbnative": "IP-AETHERION-2026-0001-E01",
+    "isbnativeStatus": "provisional candidate in books/aetherion-collected-edition/isbnative/registry.journal.json; no owner key, no receipt; subject to founder confirmation of legal rights"
+  },
+  "manifestations": [
+    {
+      "format": "PDF",
+      "isbnative": "IP-AETHERION-2026-0001-E01-PDF"
+    },
+    {
+      "format": "PRINTPDF",
+      "isbnative": "IP-AETHERION-2026-0001-E01-PRINTPDF"
+    },
+    {
+      "format": "EPUB",
+      "isbnative": "IP-AETHERION-2026-0001-E01-EPUB"
+    },
+    {
+      "format": "HTML",
+      "isbnative": "IP-AETHERION-2026-0001-E01-HTML"
+    },
+    {
+      "format": "LATEX",
+      "isbnative": "IP-AETHERION-2026-0001-E01-LATEX"
+    },
+    {
+      "format": "COVER",
+      "isbnative": "IP-AETHERION-2026-0001-E01-COVER"
+    }
+  ],
+  "release": {
+    "authorizedReleaseReceipt": null,
+    "independentProofReview": null
+  },
+  "backMatter": {
+    "index": {
+      "headwords": 117,
+      "counting": "top-level \\item entries in the generated main.ind",
+      "placement": "each \\index command is inserted directly after the matched term, including inside table cells, so references point to the page where the term is printed",
+      "note": "An earlier report gave 119 headwords; the correct count is 117."
+    },
+    "enlargedDetails": "19 enlarged detail crops of the recovered Tree of Emergence figure follow it, so node labels are readable at print size"
+  },
+  "build": {
+    "pandocCI": "pandoc 3.1.3 (Ubuntu package on the GitHub Actions runner, TeX Live 2023)",
+    "pandocLocalReview": "pandoc 3.1.11.1",
+    "note": "Generated LaTeX differs between these pandoc versions (3.1.3 wraps headings in \\hypertarget). Editorial duplicate-heading removal is done on the Markdown source before pandoc, so it does not depend on the pandoc version."
+  }
+}

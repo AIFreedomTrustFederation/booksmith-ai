@@ -1,0 +1,13 @@
+% Source: www.aifreedomtrust.com assets/living-spectrum/tokens.json @a2ef48c (blob 74106834), "circulation.stops" (u in [0,1)). Stop positions and token names verbatim; colours from the same file's pigments (ls-* in infinitarian-press.sty). #B565F0 is an unnamed stop in the source.
+\begin{tikzpicture}
+\def\R{30mm}
+\definecolor{ls-stop33}{HTML}{B565F0}
+\foreach \u/\c/\name in {0.000/greenshift/greenshift,0.050/cyan/cyan,0.110/blueshift/blueshift,0.170/indigo/indigo,0.235/violet/violet,0.330/stop33/\#B565F0,0.500/whiteshift/whiteshift,0.570/solar/solar,0.635/sacral/sacral,0.700/redshift/redshift,0.750/blackshift/blackshift,0.790/redshift/redshift,0.860/sacral/sacral,0.930/solar/solar} {
+  \pgfmathsetmacro\a{90-360*\u}
+  \fill[ls-\c,draw=ls-ink,line width=0.3pt] (\a:\R) circle (2.6mm);
+  \node[font=\tiny,align=center] at (\a:\R+8mm) {\name};
+  \node[font=\tiny,text=ls-ink!70] at (\a:\R-6mm) {\u};
+}
+\draw[ls-ink!40,line width=0.4pt,-{Stealth[length=2mm]}] (80:\R-1mm) arc (80:-262:\R-1mm);
+\node[align=center,font=\scriptsize,text width=40mm] at (0,0) {Circulation along one toroidal field loop\\(u = 0 at the Greenshift equilibrium; interpolation in OKLab)};
+\end{tikzpicture}

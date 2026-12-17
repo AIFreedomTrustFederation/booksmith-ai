@@ -1,0 +1,88 @@
+% Aetherion: The Internet of Living Relationships -- Second Genesis Edition
+% Collected research proof. Booksmith production engine, BookForge profile, Infinitarian Press identity.
+% Build: scripts/aetherion/build-collected-edition.sh (XeLaTeX via latexmk). No shell escape.
+\documentclass[11pt,twoside,openright]{book}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\usepackage{microtype}
+\usepackage[paperwidth=6in,paperheight=9in,inner=0.85in,outer=0.7in,top=0.8in,bottom=0.85in]{geometry}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+% Code sources are reproduced verbatim; wrap long code lines instead of clipping them at the margin.
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true}
+\usepackage[normalem]{ulem}
+\usepackage{seqsplit}
+\usepackage{etoolbox}
+\usepackage{setspace}
+\usepackage{csquotes}
+\usepackage{infinitarian-press}
+\setkeys{Gin}{keepaspectratio}
+\usepackage{imakeidx}
+\makeindex[columns=2,intoc,title=Index,options=-q]
+\ifdefined\printedition\usepackage[cam,center,width=6.5in,height=9.5in,info]{crop}\fi
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{bookmark}
+\setmainfont{DejaVu Serif}[Scale=0.95]
+\setsansfont{DejaVu Sans}[Scale=0.95]
+\setmonofont{DejaVu Sans Mono}[Scale=0.8]
+\setmathfont{TeX Gyre DejaVu Math}
+\newfontfamily\displayfont{TeX Gyre Pagella}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{0}
+\sloppy
+\hypersetup{pdftitle={Aetherion: The Internet of Living Relationships -- Second Genesis Edition (Second Genesis Collected Research Edition, candidate)},pdfauthor={Zechariah Daniel Edwards; AI Freedom Trust Federation},pdfsubject={Collected research edition},pdfcreator={Booksmith AI (BookForge profile)},pdfproducer={XeLaTeX}}
+\begin{document}
+\frontmatter
+\pagestyle{empty}
+\begin{titlepage}
+\centering
+\vspace*{0.4in}
+\includegraphics[width=1.5in]{../assets/infinitarian-emblem.pdf}\par
+\vspace{0.35in}
+{\displayfont\fontsize{34}{38}\selectfont Aetherion\par}
+\vspace{0.12in}
+{\displayfont\Large The Internet of Living Relationships\par}
+\vspace{0.2in}
+\spectrumrule[0.7\linewidth]\par
+\vspace{0.2in}
+{\large Second Genesis Collected Research Edition\par}
+\vspace{0.12in}
+{\large Zechariah Daniel Edwards\par}
+\vspace{0.12in}
+{\small\color{ls-redshift}\textsc{Candidate edition --- not released}\par}
+\vfill
+{\large AI Freedom Trust Federation\par}
+\vspace{0.1in}
+{\displayfont\large Infinitarian Press\texttrademark\par}
+{\small Production: BookForge\texttrademark\ and BookSmith AI\par}
+\end{titlepage}
+\input{copyright.tex}
+\cleardoublepage
+\pagestyle{fancy}
+\tableofcontents
+\input{editorial-note.tex}
+\mainmatter
+\input{generated/parts.tex}
+\appendix
+\colorlet{partaccent}{ls-greenshift}
+\chapter{Illustrated Encyclopedia}
+\input{generated/encyclopedia.tex}
+\chapter{Federation Library Glossary}
+\input{generated/glossary.tex}
+\chapter{Publication Identity and Rights}
+\input{generated/identity.tex}
+\chapter{Source Bibliography}
+\input{generated/bibliography.tex}
+\chapter{Register of Figures}
+Recovered original illustrations are credited to their source repositories. Diagrams marked \emph{new vector diagram} were drawn for this edition and state the source of their labels.
+\renewcommand{\listfigurename}{}
+{\let\chapter\section\let\section\subsection\listoffigures}
+\chapter{Source and Provenance Register}
+Every admitted source is recorded with its repository, commit, Git blob and SHA-256 digest in \texttt{books/aetherion-collected-edition/source-manifest.json}, and summarised at the head of its chapter. The build fails if a source digest changes without the manifest being regenerated. The candidate publication identity is in \texttt{isbnative/registry.journal.json}, and the rights manifest is in \texttt{rights-manifest.json}.
+\printindex
+\end{document}

@@ -1,0 +1,11 @@
+% Source: Aether_Coin_biozonecurrency protocol/README.md @05360c4, "Issuance rule". Class names verbatim. Prototype specification only; no monetary activation.
+\begin{tikzpicture}[every node/.style={font=\scriptsize,align=center}, box/.style={draw=ls-ink,rounded corners=2pt,minimum height=8mm,text width=24mm}, ar/.style={-{Stealth[length=2mm]},draw=ls-ink!60}]
+\node[box,fill=ls-whiteshift,text width=60mm] (top) {Cumulative issuance (no generic mint endpoint)\\every increase names one constitutional class};
+\node[box,below=12mm of top,xshift=-46mm,fill=ls-greenshift!15] (u) {\textbf{universal}\\accrued entitlement across eligible epochs};
+\node[box,right=3mm of u,fill=ls-solar!15] (c) {\textbf{contribution}\\governed budget + unique evidence receipt};
+\node[box,right=3mm of c,fill=ls-solar!15] (r) {\textbf{regenerative}\\governed budget + unique evidence receipt};
+\node[box,right=3mm of r,fill=ls-solar!15] (s) {\textbf{stewardship}\\governed budget + unique evidence receipt};
+\node[box,below=8mm of c,xshift=14mm,fill=ls-cyan!15,text width=52mm] (k) {\textbf{circulation}\\one maximum pool per epoch; distributed by qualified-transfer score with per-identity caps; unused authority remains unissued};
+\foreach \x in {u,c,r,s} \draw[ar] (top.south) -- (\x.north);
+\draw[ar] (top.east) -- ++(52mm,0) |- (k.east);
+\end{tikzpicture}

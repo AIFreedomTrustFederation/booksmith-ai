@@ -1,0 +1,38 @@
+name: ISBNative Registry
+
+on:
+  push:
+    paths:
+      - 'scripts/isbnative/**'
+      - 'tests/isbnative-registry.test.mjs'
+      - 'books/aetherion-collected-edition/isbnative/**'
+      - 'books/aetherion-collected-edition/milestones.json'
+      - '.github/workflows/isbnative-registry.yml'
+  pull_request:
+    paths:
+      - 'scripts/isbnative/**'
+      - 'tests/isbnative-registry.test.mjs'
+      - 'books/aetherion-collected-edition/isbnative/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    name: ISBNative registry tests and candidate journal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Registry tests
+        run: node --test tests/isbnative-registry.test.mjs
+      - name: Verify committed candidate journal replays and is up to date
+        run: node scripts/isbnative/candidate-aetherion.mjs --check

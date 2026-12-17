@@ -1,0 +1,476 @@
+{
+  "schema": "aift.booksmith.founding-extraction.v1",
+  "sourceSha256": "1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae",
+  "pages": 66,
+  "tools": {
+    "pypdf": "7.4.0",
+    "pdfminer": "20260107",
+    "pymupdf": "1.28.6"
+  },
+  "pagesDetail": [
+    {
+      "page": 1,
+      "pypdf_words": 389,
+      "fitz_words": 389,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 2,
+      "pypdf_words": 429,
+      "fitz_words": 429,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 3,
+      "pypdf_words": 491,
+      "fitz_words": 491,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 4,
+      "pypdf_words": 407,
+      "fitz_words": 407,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 5,
+      "pypdf_words": 391,
+      "fitz_words": 391,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 6,
+      "pypdf_words": 426,
+      "fitz_words": 426,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 7,
+      "pypdf_words": 353,
+      "fitz_words": 353,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 8,
+      "pypdf_words": 374,
+      "fitz_words": 374,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 9,
+      "pypdf_words": 464,
+      "fitz_words": 464,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 10,
+      "pypdf_words": 277,
+      "fitz_words": 277,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 11,
+      "pypdf_words": 350,
+      "fitz_words": 350,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 12,
+      "pypdf_words": 305,
+      "fitz_words": 305,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 13,
+      "pypdf_words": 308,
+      "fitz_words": 308,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 14,
+      "pypdf_words": 319,
+      "fitz_words": 319,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 15,
+      "pypdf_words": 312,
+      "fitz_words": 312,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 16,
+      "pypdf_words": 307,
+      "fitz_words": 307,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 17,
+      "pypdf_words": 299,
+      "fitz_words": 299,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 18,
+      "pypdf_words": 303,
+      "fitz_words": 303,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 19,
+      "pypdf_words": 289,
+      "fitz_words": 289,
+      "sequence_ratio": 0.99654,
+      "status": "agree"
+    },
+    {
+      "page": 20,
+      "pypdf_words": 268,
+      "fitz_words": 268,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 21,
+      "pypdf_words": 402,
+      "fitz_words": 402,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 22,
+      "pypdf_words": 270,
+      "fitz_words": 270,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 23,
+      "pypdf_words": 274,
+      "fitz_words": 274,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 24,
+      "pypdf_words": 266,
+      "fitz_words": 266,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 25,
+      "pypdf_words": 313,
+      "fitz_words": 313,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 26,
+      "pypdf_words": 273,
+      "fitz_words": 273,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 27,
+      "pypdf_words": 246,
+      "fitz_words": 246,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 28,
+      "pypdf_words": 362,
+      "fitz_words": 362,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 29,
+      "pypdf_words": 328,
+      "fitz_words": 328,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 30,
+      "pypdf_words": 315,
+      "fitz_words": 315,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 31,
+      "pypdf_words": 265,
+      "fitz_words": 265,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 32,
+      "pypdf_words": 315,
+      "fitz_words": 315,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 33,
+      "pypdf_words": 265,
+      "fitz_words": 265,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 34,
+      "pypdf_words": 242,
+      "fitz_words": 242,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 35,
+      "pypdf_words": 396,
+      "fitz_words": 396,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 36,
+      "pypdf_words": 368,
+      "fitz_words": 368,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 37,
+      "pypdf_words": 363,
+      "fitz_words": 363,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 38,
+      "pypdf_words": 369,
+      "fitz_words": 369,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 39,
+      "pypdf_words": 337,
+      "fitz_words": 337,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 40,
+      "pypdf_words": 358,
+      "fitz_words": 358,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 41,
+      "pypdf_words": 349,
+      "fitz_words": 349,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 42,
+      "pypdf_words": 320,
+      "fitz_words": 320,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 43,
+      "pypdf_words": 326,
+      "fitz_words": 326,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 44,
+      "pypdf_words": 277,
+      "fitz_words": 277,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 45,
+      "pypdf_words": 280,
+      "fitz_words": 280,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 46,
+      "pypdf_words": 288,
+      "fitz_words": 288,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 47,
+      "pypdf_words": 271,
+      "fitz_words": 271,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 48,
+      "pypdf_words": 292,
+      "fitz_words": 292,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 49,
+      "pypdf_words": 279,
+      "fitz_words": 279,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 50,
+      "pypdf_words": 317,
+      "fitz_words": 317,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 51,
+      "pypdf_words": 446,
+      "fitz_words": 446,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 52,
+      "pypdf_words": 310,
+      "fitz_words": 310,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 53,
+      "pypdf_words": 282,
+      "fitz_words": 282,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 54,
+      "pypdf_words": 281,
+      "fitz_words": 281,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 55,
+      "pypdf_words": 397,
+      "fitz_words": 397,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 56,
+      "pypdf_words": 367,
+      "fitz_words": 367,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 57,
+      "pypdf_words": 312,
+      "fitz_words": 312,
+      "sequence_ratio": 0.996795,
+      "status": "agree"
+    },
+    {
+      "page": 58,
+      "pypdf_words": 309,
+      "fitz_words": 309,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 59,
+      "pypdf_words": 310,
+      "fitz_words": 310,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 60,
+      "pypdf_words": 412,
+      "fitz_words": 412,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 61,
+      "pypdf_words": 316,
+      "fitz_words": 316,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 62,
+      "pypdf_words": 289,
+      "fitz_words": 289,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 63,
+      "pypdf_words": 289,
+      "fitz_words": 289,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 64,
+      "pypdf_words": 297,
+      "fitz_words": 297,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 65,
+      "pypdf_words": 292,
+      "fitz_words": 292,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    },
+    {
+      "page": 66,
+      "pypdf_words": 51,
+      "fitz_words": 51,
+      "sequence_ratio": 1.0,
+      "status": "agree"
+    }
+  ],
+  "reviewRequired": [],
+  "crossCheck": "pypdf vs PyMuPDF; differences normalized for markdown delimiter whitespace and hyphen line joins"
+}

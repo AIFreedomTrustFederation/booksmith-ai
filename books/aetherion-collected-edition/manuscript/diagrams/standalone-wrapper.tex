@@ -1,0 +1,14 @@
+% Renders one diagram standalone (PDF -> SVG/PNG for EPUB, HTML and the illustration library).
+% Usage: xelatex "\def\diagram{name}\input{standalone-wrapper.tex}"
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmainfont{DejaVu Sans}
+\setmathfont{TeX Gyre DejaVu Math}
+\newfontfamily\displayfont{TeX Gyre Pagella}
+\usepackage{infinitarian-press}
+\renewcommand{\headrulewidth}{0pt}\pagestyle{empty}
+\begin{document}
+\input{\diagram.tex}
+\end{document}

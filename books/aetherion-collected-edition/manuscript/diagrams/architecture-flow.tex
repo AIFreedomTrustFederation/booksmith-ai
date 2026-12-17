@@ -1,0 +1,15 @@
+% Source: AI-Freedom-Trust docs/aetherion-flight-paper-post-quantum-sovereign-network.md @39070879, mermaid flowchart (lines 84-97). Labels verbatim.
+\begin{tikzpicture}[node distance=7mm and 6mm, every node/.style={font=\scriptsize,align=center}, box/.style={draw=ls-ink,rounded corners=2pt,fill=ls-whiteshift,minimum height=7mm,text width=28mm}, ar/.style={-{Stealth[length=2mm]},draw=ls-blueshift,thick}]
+\node[box,fill=ls-greenshift!12] (H) {Human agency and voluntary circles};
+\node[box,below=of H] (I) {Identity and scoped consent};
+\node[box,below left=of I] (O) {AIFT-OS / native Compose};
+\node[box,below right=of I,fill=ls-cyan!12] (C) {CircleUnchain / Biozoegraphic Natives};
+\node[box,below=of O] (R) {Runtime / Forge / governed execution};
+\node[box,below=of C] (E) {Separate economic authority / Biozoe};
+\node[box,below left=of R,xshift=10mm] (M) {Aetherion / Monolithic0de};
+\node[box,below right=of R,xshift=-10mm] (N) {Independent nodes / storage / compute};
+\node[box,below=22mm of R,fill=ls-indigo!10] (W) {Evidence / Observatory};
+\draw[ar] (H)--(I); \draw[ar] (I)--(O); \draw[ar] (O)--(R); \draw[ar] (R)--(M); \draw[ar] (R)--(N);
+\draw[ar] (I)--(C); \draw[ar] (C)--(E); \draw[ar] (M)--(W); \draw[ar] (N)--(W); \draw[ar] (C.east)-- ++(5mm,0) |- (W.east);
+\draw[ar] (W.west)-- ++(-18mm,0) |- (H.west);
+\end{tikzpicture}

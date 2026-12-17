@@ -1,0 +1,162 @@
+\hypertarget{monolithic0de--ulp-001-universal-lease-protocol-increment-1}{%
+\section{Monolithic0de --- ULP-001 Universal Lease Protocol (increment 1)}\label{monolithic0de--ulp-001-universal-lease-protocol-increment-1}}
+
+Status: \seqsplit{integrated} / locally \seqsplit{verified} / \seqsplit{production} not \seqsplit{authorized}
+\seqsplit{Version:} 0.1.0
+Module: AIFT-OS\index{AIFT-OS} \texttt{internal/monolithic0de} + \texttt{aift\ monolithic0de} CLI
+\seqsplit{Manifest:} \texttt{manifests/monolithic0de.module.json}
+
+\hypertarget{what-is-implemented}{%
+\subsection{What is implemented}\label{what-is-implemented}}
+
+ULP-001 is the first \seqsplit{operational} \seqsplit{capability} of \seqsplit{Monolithic0de.}\index{Monolithic0de} Every \seqsplit{protected}
+\seqsplit{engineering} \seqsplit{operation} must present an authenticated, scope-bound, fenced lease
+at the \seqsplit{mutation} \seqsplit{boundary.} The lease is \seqsplit{enforced} by code, not by an \seqsplit{automation}
+prompt.
+
+\begin{itemize}
+\tightlist
+\item
+  Atomic, \seqsplit{exclusive} lease \seqsplit{acquisition} per \seqsplit{resource} scope; \seqsplit{concurrent} \seqsplit{acquirers}
+  produce exactly one winner (verified with 32 goroutines).
+\item
+  \seqsplit{Standard} lease \seqsplit{duration} exactly 600 seconds; \seqsplit{explicit} shorter TTLs are allowed,
+  longer TTLs are \seqsplit{rejected.}
+\item
+  \seqsplit{Monotonically} \seqsplit{increasing} fencing tokens per scope; tokens are never reused,
+  \seqsplit{including} after expiry, release or \seqsplit{recovery.}
+\item
+  \seqsplit{Source-revision} \seqsplit{binding:} a lease records the \seqsplit{revision} and the \seqsplit{mutation} \seqsplit{boundary}
+  rejects a \seqsplit{mismatch.}
+\item
+  \seqsplit{Explicit} bounded renewal (default 3 renewals) and maximum \seqsplit{absolute} \seqsplit{lifetime}
+  (default 3600s); \seqsplit{renewals} beyond either bound are \seqsplit{rejected.}
+\item
+  \seqsplit{Automatic} expiry and \seqsplit{recovery:} elapsed leases are terminal, their scopes are
+  free, and new leases receive a fresh fencing token. \seqsplit{Recovery} is \seqsplit{idempotent} and
+  durable across process \seqsplit{restart.}
+\item
+  \seqsplit{Idempotent} \seqsplit{acquisition} by request id (identical \seqsplit{parameters} return the \seqsplit{original}
+  lease); replay with \seqsplit{different} \seqsplit{parameters} under the same request id is \seqsplit{rejected.}
+  \seqsplit{Renew/release} are \seqsplit{likewise} \seqsplit{idempotent} by request id.
+\item
+  \seqsplit{Stale-holder} \seqsplit{rejection:} wrong holder, stale fencing, \seqsplit{released/expired} leases,
+  \seqsplit{superseded} scopes and \seqsplit{expired-at-boundary} \seqsplit{mutations} are all denied.
+\item
+  \seqsplit{Fail-closed} corrupt store: a corrupt or \seqsplit{truncated} state fails closed on open.
+\item
+  Append-only, \seqsplit{hash-chained} audit of every \seqsplit{ownership} \seqsplit{transition} (acquire,
+  renew, release, expire, recover); \seqsplit{tampering} is \seqsplit{detected} by \seqsplit{verification.}
+\item
+  \seqsplit{Read-only} \seqsplit{status/inspect/audit} do not require a lease.
+\item
+  Durable state with atomic writes (temp + fsync + rename + \seqsplit{directory} fsync) and
+  a \seqsplit{cross-process} lock with stale \seqsplit{takeover} for \seqsplit{hard-killed} \seqsplit{workers.}
+\end{itemize}
+
+\hypertarget{mutation-boundary}{%
+\subsection{Mutation boundary}\label{mutation-boundary}}
+
+\texttt{Store.CheckMutation} is the \seqsplit{enforcement} point: it \seqsplit{re-evaluates} expiry and \seqsplit{requires}
+an active, unexpired, \seqsplit{correctly} held, \seqsplit{correctly} scoped lease whose fencing token
+equals the current scope fencing and whose \seqsplit{revision} \seqsplit{matches.} A \seqsplit{non-allowed} \seqsplit{decision}
+must stop the \seqsplit{mutation.} The native \seqsplit{boundary} \seqsplit{enforces} this; \seqsplit{enforcement} over
+\seqsplit{external} systems is not claimed until their direct bypass paths are \seqsplit{demonstrably}
+\seqsplit{restricted.}
+
+\hypertarget{verification-evidence}{%
+\subsection{Verification evidence}\label{verification-evidence}}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{go\ test\ ./internal/monolithic0de/} --- 12/12 pass, \seqsplit{covering:} exactly 600s,
+  \seqsplit{concurrent} exclusivity, expiry during \seqsplit{execution/stale} fencing, bounded renewal
+  and lifetime, wrong \seqsplit{holder/scope/revision/stale} fencing, \seqsplit{duplicate} request
+  idempotency, replay conflicts, release idempotency, durable \seqsplit{recovery} across
+  restart, \seqsplit{corrupt-store} fail-closed, audit \seqsplit{chain/tamper} detection, \seqsplit{idempotent}
+  expiry recovery, and \seqsplit{read-only} \seqsplit{operations} without a lease.
+\item
+  CLI smoke (\texttt{/opt/data/aift/monolithic0de-cli}): \seqsplit{acquire/check} valid, stale
+  fencing denial, renew, \seqsplit{conflicting} \seqsplit{acquisition} denial, early release, \seqsplit{reacquire}
+  fencing 2, status counts, audit \seqsplit{verification} with \seqsplit{renew/release} entries, short
+  TTL expiry denial, recover, and \seqsplit{corrupt-store} \seqsplit{fail-closed} --- all pass.
+\item
+  \texttt{go\ build\ ./...} and \texttt{go\ vet} clean.
+\end{itemize}
+
+\hypertarget{cli}{%
+\subsection{CLI}\label{cli}}
+
+\begin{verbatim}
+aift monolithic0de status
+aift monolithic0de node list
+aift monolithic0de lease acquire --holder validator:alice --scope repo:astra --revision rev1
+aift monolithic0de lease inspect --id ID
+aift monolithic0de lease renew --id ID --holder validator:alice --fencing N
+aift monolithic0de lease release --id ID --holder validator:alice --fencing N
+aift monolithic0de lease check --id ID --holder H --fencing N --scope S --revision R
+aift monolithic0de recover
+aift monolithic0de audit --limit 50
+\end{verbatim}
+
+State \seqsplit{directory:} \texttt{-\/-dir\ DIR} or \texttt{AIFT\_MONOLITHIC0DE\_DIR} (default
+\texttt{monolithic0de-state}). The \seqsplit{directory} is \seqsplit{tightened} to 0700; state is 0600.
+
+\hypertarget{deliberately-not-claimed-in-this-increment}{%
+\subsection{Deliberately not claimed in this increment}\label{deliberately-not-claimed-in-this-increment}}
+
+\begin{itemize}
+\tightlist
+\item
+  \seqsplit{Distributed} \seqsplit{replicated} authority, \seqsplit{consensus} membership, \seqsplit{partition} \seqsplit{tolerance} and
+  quorum \seqsplit{behavior} (single-node durable \seqsplit{authority} only).
+\item
+  The native work queue, \seqsplit{identity} integration, UXI, and Compose
+  \seqsplit{install/config/upgrade/rollback/backup/restoration/removal} \seqsplit{lifecycle.}
+\item
+  \seqsplit{Lease-aware} \seqsplit{integration} with the VPS \seqsplit{sovereign} \seqsplit{broker/worker} (the next
+  gateway increment) and \seqsplit{enforcement} over \seqsplit{external} systems whose bypass paths
+  are not yet \seqsplit{restricted.}
+\item
+  \seqsplit{Backup/rollback/restoration} drills and offline \seqsplit{acceptance} suites (next increments).
+\end{itemize}
+
+These are \seqsplit{recorded} in the ledger; they are not implied as \seqsplit{working.}
+
+\hypertarget{1b-worker-lease-reconciliation-increment-1b}{%
+\subsection{1b. Worker lease reconciliation (increment 1b)}\label{1b-worker-lease-reconciliation-increment-1b}}
+
+The \seqsplit{existing} AIFT-OS\index{AIFT-OS} \seqsplit{automation/remote-worker} lease (240s attempt, 30s renewal,
+300s hard timeout, SQLite WAL queue, \seqsplit{controller-authoritative} protocol) is
+\seqsplit{reconciled} under ULP-001 rather than left as a \seqsplit{competing} \seqsplit{authority.} A worker
+attempt is now a \textbf{child lease} of a 600s ULP \seqsplit{engineering} lease:
+
+\begin{itemize}
+\tightlist
+\item
+  The attempt scope must be a child scope (\texttt{parent.Scope\ +\ "/..."}), the holder
+  and \seqsplit{revision} must match the parent, and the parent must be active, \seqsplit{unexpired}
+  and at the \seqsplit{recorded} fencing token.
+\item
+  Attempt TTL is capped by \texttt{min(requested,\ 240s,\ parent\ remaining)}; \seqsplit{renewals} are
+  capped the same way, so an attempt can never outlive its \seqsplit{engineering} lease.
+\item
+  Renew, release and \seqsplit{mutation} checks on a child \seqsplit{revalidate} the parent; a released,
+  expired, \seqsplit{superseded} or \seqsplit{fencing-moved} parent denies with
+  \texttt{parent\_not\_active}/\texttt{parent\_stale}/\texttt{parent\_expired}/etc. A plain lease without a
+  parent is not a valid worker attempt (\texttt{CheckWorkerMutation} → \texttt{missing\_parent}).
+\item
+  The parent remains the single \seqsplit{authorization} authority; the attempt is \seqsplit{execution}
+  \seqsplit{ownership} only. The \seqsplit{controller/worker} wiring is the next increment; the policy,
+  CLI (\texttt{lease\ acquire\ -\/-parent\ ...}, which derives \texttt{\textless{}parent\ scope\textgreater{}/worker}) and
+  \seqsplit{enforcement} are \seqsplit{implemented} and tested.
+\end{itemize}
+
+\seqsplit{Evidence:} 18/18 \texttt{go\ test\ ./internal/monolithic0de/} (12 ULP gates + 6 worker
+\seqsplit{reconciliation} gates: 240s cap, \seqsplit{parent-remaining} cap, parent \seqsplit{fencing/revision}
+gating, \seqsplit{stale/expired} parent denial, \seqsplit{child-scope} enforcement, \seqsplit{missing-parent}
+rejection, renewal cap); CLI \seqsplit{parent/child} smoke passes. \seqsplit{Canonical} \seqsplit{inventory:}
+\texttt{docs/monolithic0de-capability-inventory.json} (repository ownership, exact
+revisions, paths, interfaces, tests, status, dependencies, gaps, reuse mapping,
+and the \seqsplit{acceptance-cycle} plan).
