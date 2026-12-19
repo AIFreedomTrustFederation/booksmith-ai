@@ -2,7 +2,7 @@
 \begin{tikzpicture}[every node/.style={font=\scriptsize}]
 \foreach \n [count=\i] in {Genesis,Generation,Witness,Remembrance,Consent,Harmony,Circulation,Regeneration,Restoration,Reflection,Emergence,Continuity} {
   \pgfmathsetmacro\a{90-(\i-1)*30}
-  \node[draw=ls-indigo,circle,fill=ls-whiteshift,minimum size=19mm,text width=18mm,font=\scriptsize,align=center,inner sep=0pt] (n\i) at (\a:40mm) {\n};
+  \node[draw=ls-indigo,circle,fill=ls-whiteshift,minimum size=19mm,text width=18mm,font=\fontsize{7}{8}\selectfont,align=center,inner sep=0pt] (n\i) at (\a:40mm) {\n};
 }
 % ring removed: decorative connectors are not drawn (review note)
 \node[align=center,text width=30mm] at (0,0) {\textbf{Twelve Natives}\\[2pt]versioned application / protocol operations, not novel security algorithms};

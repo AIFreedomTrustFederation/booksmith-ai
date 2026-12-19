@@ -4,9 +4,10 @@
 # XeLaTeX (no shell escape). It builds the reading PDF, the print PDF (6x9 trim with
 # crop marks), the full-wrap cover (front, spine, back), the EPUB (epubcheck), the
 # interactive HTML, the illustration library and the LaTeX source archive, and writes
-# SHA-256 digests and page counts.
+# SHA-256 digests and page counts, then inspects every page (scripts/publishing/page-diagnostics.py)
+# and writes the evidence files read by the publication acceptance gate.
+# Part I (the founding manuscript) is typeset from manuscript/founding/part-i.md.
 # Usage: scripts/aetherion/build-collected-edition.sh [OUTDIR]
-# Box-local full proof (never committed): FOUNDING_TRANSCRIPT=/path/to/transcription.md
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 BOOK="$ROOT/books/aetherion-collected-edition"
@@ -18,11 +19,10 @@ cd "$ROOT"
 export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct 2>/dev/null || echo 1765843200)"
 export FORCE_SOURCE_DATE=1
 N=Aetherion_Second_Genesis_Collected_Edition
-EXTRA=()
-if [ -n "${FOUNDING_TRANSCRIPT:-}" ]; then EXTRA=(--founding-transcript "$FOUNDING_TRANSCRIPT"); N="LOCAL-ONLY_${N}_with_Part_I"; fi
 rm -rf "$OUT/illustrations"
-bash scripts/aetherion/check-part1-withheld.sh
-python3 scripts/aetherion/build_collected_edition.py ${EXTRA[@]+"${EXTRA[@]}"} --epub "$OUT/$N.epub" --html "$OUT/$N.html" --library "$OUT/illustrations"
+# Part I must be the current conversion of the founding PDF (needs PyMuPDF; skipped if absent).
+if python3 -c 'import pymupdf' 2>/dev/null; then python3 scripts/aetherion/founding_to_markdown.py --check; else echo 'PyMuPDF not installed: Part I freshness check skipped' >&2; fi
+python3 scripts/aetherion/build_collected_edition.py --epub "$OUT/$N.epub" --html "$OUT/$N.html" --library "$OUT/illustrations"
 node scripts/aetherion/check-glyphs.mjs "$BOOK/manuscript/generated"
 cd "$BOOK/manuscript"
 rm -f main.aux main.toc main.lof main.out main.xdv main.fdb_latexmk main.fls main.idx main.ind main.ilg print.aux print.toc print.lof print.out print.xdv print.fdb_latexmk print.fls print.idx print.ind print.ilg
@@ -81,6 +81,12 @@ for d in rec:
     print(d['file'], d['bytes'], d.get('pages', ''), d['sha256'])
 PY
 grep Pages pdfinfo.txt
-# Part I withholding guard retired: founder authorized publication of the founding manuscript (6:03 PM PST, Dec 15, 2026).
+# Inspect every page of the reading and print PDFs and write the acceptance evidence files
+# (page-diagnostics, print-preflight, accessibility, proof-report, epubcheck, layout-audit,
+# checksums). Needs PyMuPDF. AETHERION_STRICT=1 fails the build on any page defect.
 cd "$ROOT"
-bash scripts/aetherion/check-part1-withheld.sh "$OUT"
+if python3 -c 'import pymupdf' 2>/dev/null; then
+  python3 scripts/publishing/page-diagnostics.py "$OUT" "$N" "$BOOK" ${AETHERION_STRICT:+--strict}
+else
+  echo 'PyMuPDF not installed: page diagnostics skipped' >&2
+fi

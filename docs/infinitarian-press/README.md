@@ -21,11 +21,11 @@ Preserve historical and proposed claims as such; no monetary activation or quant
 
 ## Collected edition build (Booksmith project `books/aetherion-collected-edition`)
 
-The nine-part collected research proof is a registered Booksmith project. `parts.json` maps every admitted source (repository, path, commit, Git blob, SHA-256, status) to one of nine parts; `scripts/aetherion/build_collected_edition.py` verifies each digest, converts the verbatim Markdown to LaTeX with pandoc, and `scripts/aetherion/build-collected-edition.sh` compiles the PDF with XeLaTeX (no shell escape), builds an EPUB, checks glyph coverage and font embedding, and writes `SHA256SUMS.txt`. CI: `.github/workflows/aetherion-collected-edition-proof.yml` (read-only token, artifact upload only, no release or deployment).
+The nine-part collected research proof is a registered Booksmith project. `parts.json` maps every admitted source (repository, path, commit, Git blob, SHA-256, status) to one of nine parts; `scripts/aetherion/build_collected_edition.py` verifies each digest, converts the verbatim Markdown to LaTeX with pandoc, and `scripts/aetherion/build-collected-edition.sh` compiles the PDF with XeLaTeX (no shell escape), builds an EPUB, checks glyph coverage and font embedding, writes `SHA256SUMS.txt`, and runs `scripts/publishing/page-diagnostics.py` over every page (see `docs/publishing-bsm-v1.md`). CI: `.github/workflows/aetherion-collected-edition-proof.yml` (read-only token, artifact upload only, no release or deployment).
 
 | Part | Title | Coverage |
 |---|---|---|
-| I | The Founding Vision | Gap: founding 2024 manuscript exists only as a Drive PDF; not admitted |
+| I | The Founding Vision | Editorial introduction; founding 2024 manuscript typeset from the original PDF (`manuscript/founding/part-i.md`, 66/66 pages word-matched); founder approval of the typeset text pending |
 | II | Genesis | Genesis White Paper (Alpha) |
 | III | The Flight Paper: Second Genesis | Post-Quantum Sovereign Network Flight Paper |
 | IV | The Tree of Emergence and the Living Atlas | AIFT-Genesis Tree of Emergence, Tree of Life, Living Atlas, Emergence |
@@ -34,5 +34,7 @@ The nine-part collected research proof is a registered Booksmith project. `parts
 | VII | Living Spectrum and the Holographic UXI | Living Spectrum design system; UXI-HLS-001 (candidate, unmerged) |
 | VIII | Sovereign Systems, Security and Living Knowledge | Partial: OS alignment, security and privacy, Mysterion; no OS/Runtime/VPS long-form source yet |
 | IX | The Historical Record | Original Flight Paper (historical edition) |
+
+Part titles are the current provisional mapping; the original nine titles were not recovered (`part-title-recovery.json`).
 
 Encyclopedia: seed appendix only (recovered Federation Library Glossary plus six recovered illustrations); no encyclopedia manuscript exists in the repositories. Copyright holder pending verification; no ISBN; ISBNative identifier pending allocation. Proof only, not released.

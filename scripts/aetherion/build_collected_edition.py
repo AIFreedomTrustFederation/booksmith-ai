@@ -11,10 +11,20 @@ is never altered. New editorial chapters carry status "new-editorial" and are la
 as such wherever they appear. Encyclopedia entries are generated verbatim from the
 cited machine-readable sources; only their arrangement is editorial.
 
+Part I is the founding manuscript (Edwards, 2024), typeset from
+manuscript/founding/part-i.md, which scripts/aetherion/founding_to_markdown.py
+regenerates from the original PDF with a page-by-page fidelity check against the
+committed transcript. The founder authorized publication of the founding manuscript on
+Dec 15, 2026 (6:03 PM PST). Its inclusion in this candidate follows the BookForge Native
+Production Commissioning V2 instruction (2026-12-19); founder approval of the typeset
+text is recorded separately in founding.json and is still pending.
+
+Reader-facing source notes are compact (repository, path, commit, status). The full
+machine-readable provenance (Git blob, SHA-256, rights) is in source-manifest.json and in
+the generated Appendix F register.
+
 Usage: build_collected_edition.py [--verify-only] [--update-editorial-digests]
-         [--founding-transcript PATH] [--epub OUT] [--html OUT] [--library DIR]
---founding-transcript is for box-local proofs only; it writes manuscript/local/,
-which is git-ignored and never committed. The founder authorized publication of the founding manuscript on Dec 15, 2026 (6:03 PM PST) and directed that it stay in the repository. Whether the Part I text is typeset in the printed edition has not been decided; the default build prints the Part I recovery record.
+         [--epub OUT] [--html OUT] [--library DIR]
 """
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -27,6 +37,9 @@ LUA = os.path.join(HERE, 'resolve-links.lua')
 INDEX_LUA = os.path.join(HERE, 'index-terms.lua')
 TABLE_LUA = os.path.join(HERE, 'table-widths.lua')
 BREAK_TOKENS_LUA = os.path.join(HERE, 'break-long-tokens.lua')
+PREFIX_LUA = os.path.join(HERE, 'prefix-ids.lua')
+FOUNDING_LUA = os.path.join(HERE, 'founding-manuscript.lua')
+DIGESTED = ('new-editorial', 'founding-manuscript')
 FOUNDING_JSON = os.path.join(BOOK, 'founding.json')
 PARTS = os.path.join(BOOK, 'parts.json')
 os.environ.setdefault('AETHERION_FIGURE_DIR', os.path.join(BOOK, 'assets', 'figures'))
@@ -77,14 +90,14 @@ def verify(spec):
 
 def update_editorial_digests(spec):
     for s in all_sources(spec):
-        if s['status'] == 'new-editorial':
+        if s['status'] in DIGESTED:
             p = os.path.join(ROOT, s['file'])
             s['sha256'], s['blob'], s['bytes'] = sha(p), git_blob(p), os.path.getsize(p)
     with open(PARTS, 'w', encoding='utf-8') as f:
         json.dump(spec, f, indent=2, ensure_ascii=False); f.write('\n')
 
 def link_args(s):
-    if s['status'] == 'new-editorial':
+    if s['status'] in DIGESTED:
         return []
     d = os.path.dirname(s['path'])
     base = '%s/blob/%s%s' % (s['repo'], s['commit'], ('/' + d) if d else '')
@@ -126,7 +139,25 @@ def fenced_code_copy(path):
         f.write(fence + lang + chr(10) + text + ('' if text.endswith(chr(10)) else chr(10)) + fence + chr(10))
     return tmp
 
+def running_head(title, limit=60):
+    """A \\chaptermark for titles too long for one running-head line: drop a closing
+    parenthetical, then keep the part before a colon, then cut at a word boundary."""
+    if len(title) <= limit:
+        return ''
+    short = re.sub(r'\s*\([^)]*\)$', '', title).strip()
+    if len(short) > limit and ':' in short:
+        short = short.split(':')[0].strip()
+    if len(short) > limit:
+        short = short[:limit - 1].rsplit(' ', 1)[0].rstrip(',;:') + '\u2026'
+    return '' if short == title else '\\chaptermark{%s}' % tex_escape(short)
+
+def is_founding(s):
+    return bool(s) and s.get('status') == 'founding-manuscript'
+
 def pandoc_tex(path, prefix, s, shift=1, fmt='gfm+tex_math_dollars-raw_html', division='chapter'):
+    if is_founding(s):
+        # pandoc Markdown with original-page spans; its level-1 headings are chapters
+        return _pandoc_tex(path, prefix, s, 0, 'markdown-implicit_figures', division)
     if is_code_source(s):
         code_tmp = fenced_code_copy(path)
         try:
@@ -142,22 +173,35 @@ def pandoc_tex(path, prefix, s, shift=1, fmt='gfm+tex_math_dollars-raw_html', di
 
 def _pandoc_tex(path, prefix, s, shift=1, fmt='gfm+tex_math_dollars-raw_html', division='chapter'):
     args = ['pandoc', path, '--from=' + fmt, '--to=latex', '--wrap=preserve', '--shift-heading-level-by=%d' % shift,
-            '--top-level-division=' + division, '--id-prefix=' + prefix + '-', '--no-highlight']
+            '--top-level-division=' + division, '--id-prefix=' + prefix + '-', '--no-highlight',
+            '-M', 'aetherion-id-prefix=' + prefix, '--lua-filter=' + PREFIX_LUA]
+    if is_founding(s):
+        args.append('--lua-filter=' + FOUNDING_LUA)
     args.append('--lua-filter=' + TABLE_LUA)
     # Index first: the index filter reads paragraph text, and break-long-tokens turns long words into raw \seqsplit{}.
     if os.environ.get('AETHERION_INDEX_TERMS'):
         args.append('--lua-filter=' + INDEX_LUA)
     args.append('--lua-filter=' + BREAK_TOKENS_LUA)
     env = dict(os.environ, AETHERION_FIGURE_REF='../assets/figures')
-    return subprocess.check_output(args + (link_args(s) if s else []), env=env).decode('utf-8')
+    tex = subprocess.check_output(args + (link_args(s) if s else []), env=env).decode('utf-8')
+    # Table header cells are minipages; TeX never hyphenates the first word of a paragraph,
+    # so a zero-width glue lets a long first header word break instead of overflowing.
+    return tex.replace('\\begin{minipage}[b]{\\linewidth}\\raggedright\n', '\\begin{minipage}[b]{\\linewidth}\\raggedright\\hspace{0pt}%\n')
 
 def figure_tex(spec, key):
     f = spec['figures'][key]
     cap = tex_escape(f['caption'])
-    prov = tex_escape('Recovered original from %s/%s at commit %s (sha256 %s). Conceptual illustration, not evidence of deployed infrastructure. Rights: %s.' % (f['repo'], f['path'], f['commit'][:12], f['sha256'][:16], f['rights']))
+    prov = tex_escape(figure_credit(f))
     asset = os.path.relpath(os.path.join(ROOT, f['asset']), MS).replace(os.sep, '/')
     return ('\\begin{figure}[p]\\centering\n\\includegraphics[width=\\linewidth,height=0.78\\textheight,keepaspectratio]{%s}\n'
             '\\caption[%s]{%s. {\\footnotesize %s}}\\label{fig:%s}\n\\end{figure}\n') % (asset, cap, cap, prov, key) + figure_details_tex(spec, key)
+
+def figure_credit(f):
+    """Reader-facing credit; the path, commit, digest and rights status are in Appendix F."""
+    return 'Illustration from the %s repository. Conceptual; it does not depict deployed systems.' % f['repo']
+
+def diagram_credit(d):
+    return 'Diagram drawn for this edition. Labels from %s.' % d['basis']
 
 def figure_details_tex(spec, key):
     f = spec['figures'][key]
@@ -184,14 +228,15 @@ def diagram_tex(spec, key):
     d = spec['diagrams'][key]
     cap = tex_escape(d['caption'])
     return ('\\begin{figure}[htbp]\\centering\n\\fitdiagram{diagrams/%s.tex}\n'
-            '\\caption[%s]{%s. {\\footnotesize New vector diagram drawn for this edition. Basis: %s.}}\\label{fig:%s}\n\\end{figure}\n') % (key, cap, cap, tex_escape(d['basis']), key)
+            '\\caption[%s]{%s. {\\footnotesize %s}}\\label{fig:%s}\n\\end{figure}\n') % (key, cap, cap, tex_escape(diagram_credit(d)), key)
 
 def diagrams_at(spec, **where):
     k, v = next(iter(where.items()))
     return [key for key, d in spec.get('diagrams', {}).items() if d['placement'].get(k) == v]
 
 STATUS = {'canonical-main': 'canonical, default branch', 'candidate-branch-unmerged': 'candidate, unmerged branch',
-          'historical-edition': 'historical edition, preserved verbatim', 'new-editorial': 'new editorial chapter for this edition'}
+          'historical-edition': 'historical edition', 'new-editorial': 'new editorial chapter for this edition',
+          'founding-manuscript': 'founding manuscript (2024), typeset from the original PDF'}
 
 def norm_title(t):
     return re.sub(r'[^0-9a-z]+', '', re.sub(r'\\[a-zA-Z]+|[{}$]', '', t).lower())
@@ -203,20 +248,55 @@ def drop_duplicate_heading(tex, title):
         return tex[m.end():]
     return tex
 
-def provenance_tex(s):
+def source_line(s):
+    """One reader-facing line naming where a chapter comes from. Digests are in Appendix F."""
     if s['status'] == 'new-editorial':
-        return ('\\begin{provenance}\\textbf{New editorial chapter.} Written for this collected edition; it is not a historical manuscript and is not verbatim source text. '
-                'Every statement cites a repository path at a recorded commit.\\\\\nFile \\texttt{%s}, SHA-256 \\texttt{\\seqsplit{%s}}\\end{provenance}\n') % (tex_escape(s['path']), s['sha256'])
-    return ('\\begin{provenance}\\textbf{Source.} AIFreedomTrustFederation/%s, \\texttt{%s}\\\\\n'
-            'Branch %s, commit \\texttt{%s}, Git blob \\texttt{%s}\\\\\n'
-            'SHA-256 \\texttt{\\seqsplit{%s}}\\\\\nStatus: %s. Text reproduced verbatim; headings shifted one level beneath the editorial chapter title.\\end{provenance}\n') % (
-        tex_escape(s['repo']), tex_escape(s['path']), tex_escape(s.get('branch', 'main')), s['commit'][:12], s['blob'][:12], s['sha256'], tex_escape(STATUS.get(s['status'], s['status'])))
+        return 'Editorial chapter written for this edition. Statements cite repository paths and commits.'
+    status = {'canonical-main': '', 'candidate-branch-unmerged': ' Candidate text from an unmerged branch.',
+              'historical-edition': ' Historical edition.'}.get(s['status'], '')
+    branch = '' if s.get('branch', 'main') in ('main', 'master') else ', branch %s' % s['branch']
+    return 'Source: %s, %s (commit %s%s).%s' % (s['repo'], s['path'], s['commit'][:12], branch, status)
+
+def provenance_tex(s):
+    if is_founding(s):
+        return ''
+    return '\\sourcenote{%s}\n' % tex_escape(source_line(s))
 
 def provenance_md(s):
-    if s['status'] == 'new-editorial':
-        return '> **New editorial chapter.** Written for this collected edition; not a historical manuscript and not verbatim source text. File %s, SHA-256 %s.\n' % (s['path'], s['sha256'])
-    return '> **Source.** AIFreedomTrustFederation/%s, %s, branch %s, commit %s, SHA-256 %s. Status: %s. Text reproduced verbatim.\n' % (
-        s['repo'], s['path'], s.get('branch', 'main'), s['commit'][:12], s['sha256'], STATUS.get(s['status'], s['status']))
+    if is_founding(s):
+        return ''
+    return '*%s*\n' % source_line(s)
+
+def register_md(spec, manifest):
+    """Appendix F: every admitted source, figure and identity asset with its full digests."""
+    out = ['*Every admitted source is listed with its repository, path, commit, Git blob and SHA-256 digest. The same records are in source-manifest.json; the build fails if a source changes without the manifest being regenerated.*\n']
+    fj = json.load(open(FOUNDING_JSON, encoding='utf-8')) if os.path.isfile(FOUNDING_JSON) else None
+    for part in spec['parts']:
+        out.append('## Part %s: %s\n' % (part['n'], part['title']))
+        for s in part['sources']:
+            if is_founding(s):
+                src = fj['source'] if fj else {}
+                out.append('- **%s.** %s, generated by %s. Typeset text SHA-256 `%s`, Git blob `%s`. Original PDF SHA-256 `%s`, %s pages; transcript SHA-256 `%s`.\n' % (
+                    s['editorialTitle'], s['path'], s.get('generator', 'scripts/aetherion/founding_to_markdown.py'), s['sha256'], s['blob'],
+                    src.get('sha256', s.get('derivedFrom', {}).get('sha256', '')), src.get('pages', ''), (fj or {}).get('transcription', {}).get('sha256', '')))
+            elif s['status'] == 'new-editorial':
+                out.append('- **%s.** %s. SHA-256 `%s`, Git blob `%s`.\n' % (s['editorialTitle'], s['path'], s['sha256'], s['blob']))
+            else:
+                out.append('- **%s.** AIFreedomTrustFederation/%s, %s, branch %s, commit `%s`. Git blob `%s`, SHA-256 `%s`. Status: %s.\n' % (
+                    s['editorialTitle'], s['repo'], s['path'], s.get('branch', 'main'), s['commit'], s['blob'], s['sha256'], STATUS.get(s['status'], s['status'])))
+    out.append('## Data sources\n')
+    for k, s in spec.get('dataSources', {}).items():
+        out.append('- **%s.** AIFreedomTrustFederation/%s, %s, commit `%s`. SHA-256 `%s`.\n' % (s['editorialTitle'], s['repo'], s['path'], s['commit'], s['sha256']))
+    e = spec['encyclopedia']
+    out.append('- **Federation Library Glossary.** AIFreedomTrustFederation/%s, %s, commit `%s`. SHA-256 `%s`.\n' % (e['repo'], e['path'], e['commit'], e['sha256']))
+    out.append('## Recovered illustrations\n')
+    for k, f in spec['figures'].items():
+        out.append('- **%s.** AIFreedomTrustFederation/%s, %s, commit `%s`. SHA-256 `%s`. Rights: %s.\n' % (f['caption'], f['repo'], f['path'], f['commit'], f['sha256'], f['rights']))
+    out.append('## Identity assets\n')
+    for a in spec.get('identity', []):
+        out.append('- AIFreedomTrustFederation/%s, %s, commit `%s`. SHA-256 `%s`.\n' % (a['repo'], a['path'], a['commit'], a['sha256']))
+    out.append('\nThe candidate publication identity is in isbnative/registry.journal.json and the rights manifest is in rights-manifest.json.\n')
+    return '\n'.join(out)
 
 # ---------------------------------------------------------------- encyclopedia
 def load_data(spec, key):
@@ -311,8 +391,10 @@ def bibliography_md(spec):
         if part.get('recovery'):
             rec = json.load(open(os.path.join(ROOT, part['recovery']), encoding='utf-8'))
             src = rec['source']
-            out.append('- Edwards, Zechariah Daniel (2024). *%s.* Unpublished manuscript, PDF, %d pages, %d bytes, SHA-256 %s. Recovered from the original file; Publication authorized by the founder on Dec 15, 2026 (6:03 PM PST); preserved in the repository.\n' % (rec['title'], src['pages'], src['bytes'], src['sha256']))
+            out.append('- Edwards, Zechariah Daniel (2024). *%s.* Manuscript, PDF, %d pages. Typeset as Part I of this edition from the original file.\n' % (rec['title'], src['pages']))
         for s in part['sources']:
+            if is_founding(s):
+                continue
             if s['status'] == 'new-editorial':
                 out.append('- *%s.* New editorial chapter, this edition (%s).\n' % (s['editorialTitle'], s['path']))
             else:
@@ -409,11 +491,21 @@ def source_md(s, shift):
             md = '\n'.join(lines[k + 1:]).lstrip('\n')
     return md
 
+def shift_md(md, by):
+    """Shift ATX headings of pandoc Markdown by `by` levels (one paragraph per line)."""
+    return re.sub(r'^(#{1,6}) ', lambda m: '#' * min(6, len(m.group(1)) + by) + ' ', md, flags=re.M)
+
+def founding_md(s):
+    """Part I for EPUB and HTML: the founding manuscript's own chapters become level 2."""
+    md = open(os.path.join(ROOT, s['file']), encoding='utf-8').read()
+    md = re.sub(r'^<!--.*?-->\s*', '', md, flags=re.S)
+    return shift_md(md, 1)
+
 def assemble_md(spec, svgs):
     def diag(key):
         d = spec['diagrams'][key]
-        return '![%s. New vector diagram drawn for this edition. Basis: %s.](%s)\n' % (d['caption'], d['basis'], svgs[key])
-    chunks = ['# About this edition\n', open(os.path.join(BOOK, 'editorial', 'edition-note.md'), encoding='utf-8').read()]
+        return '![%s. %s](%s)\n' % (d['caption'], diagram_credit(d), svgs[key])
+    chunks = ['# About This Edition\n', shift_md(open(os.path.join(BOOK, 'editorial', 'edition-note.md'), encoding='utf-8').read(), 1)]
     chunks += [diag(k) for k in diagrams_at(spec, front=True)]
     for part in spec['parts']:
         chunks.append('# Part %s: %s\n' % (part['n'], part['title']))
@@ -421,9 +513,12 @@ def assemble_md(spec, svgs):
             chunks.append('**%s** %s\n' % ('Coverage gap.' if not part['sources'] else 'Coverage note.', part['gap']))
         for key in part.get('figures', []):
             f = spec['figures'][key]
-            chunks.append('![%s. Recovered original from %s/%s at commit %s; conceptual illustration; rights pending verification.](%s)\n' % (f['caption'], f['repo'], f['path'], f['commit'][:12], os.path.join(ROOT, f['asset'])))
+            chunks.append('![%s. %s](%s)\n' % (f['caption'], figure_credit(f), os.path.join(ROOT, f['asset'])))
             chunks += figure_details_md(spec, key)
         for s in part['sources']:
+            if is_founding(s):
+                chunks.append(founding_md(s))
+                continue
             chunks.append('## %s\n\n%s\n%s\n' % (s['editorialTitle'], provenance_md(s), source_md(s, 2)))
             chunks += [diag(k) for k in diagrams_at(spec, source=s['path'])]
     chunks.append('# Appendix A: Illustrated Encyclopedia\n')
@@ -432,6 +527,7 @@ def assemble_md(spec, svgs):
     chunks.append('# Appendix C: Publication Identity and Rights\n\n%s\n' % identity_md(spec))
     chunks += [diag(k) for k in diagrams_at(spec, appendix='identity')]
     chunks.append('# Appendix D: Source Bibliography\n\n%s\n' % bibliography_md(spec))
+    chunks.append('# Appendix F: Source and Provenance Register\n\n%s\n' % register_md(spec, None))
     return '\n\n'.join(chunks)
 
 def metadata_yaml(tmp):
@@ -448,7 +544,41 @@ def build_epub(spec, out_path, svgs):
     src = os.path.join(tmp, 'aetherion.md'); open(src, 'w', encoding='utf-8').write(assemble_md(spec, svgs))
     css = os.path.join(tmp, 'press.css'); open(css, 'w').write(EPUB_CSS)
     subprocess.check_call(['pandoc', metadata_yaml(tmp), src, '--from=markdown', '--to=epub3', '--toc', '--toc-depth=2', '--split-level=2', '--css=' + css,
+        '--lua-filter=' + FOUNDING_LUA,
         '--epub-cover-image=' + os.path.join(BOOK, 'assets', 'infinitarian-emblem.png'), '--resource-path=' + ROOT, '-o', out_path])
+    add_epub_accessibility_metadata(out_path)
+
+# Schema.org accessibility metadata (EPUB Accessibility 1.1 discovery properties). Each
+# statement is limited to what the build guarantees: headings and a navigable table of
+# contents, a text alternative on every image (checked by page-diagnostics.py), no
+# flashing, motion or sound. Diagrams are captioned but not fully described in text, so
+# textual access alone is not claimed to be sufficient, and no conformance is claimed.
+EPUB_A11Y = [
+    ('schema:accessMode', 'textual'), ('schema:accessMode', 'visual'),
+    ('schema:accessModeSufficient', 'textual,visual'),
+    ('schema:accessibilityFeature', 'structuralNavigation'), ('schema:accessibilityFeature', 'tableOfContents'),
+    ('schema:accessibilityFeature', 'alternativeText'), ('schema:accessibilityFeature', 'readingOrder'),
+    ('schema:accessibilityHazard', 'none'),
+    ('schema:accessibilitySummary', 'Structured headings and a navigable table of contents. Every image has a short text alternative taken from its caption; diagrams are captioned but not fully described in text. No flashing, motion or sound. Not certified against EPUB Accessibility or WCAG.'),
+]
+
+def add_epub_accessibility_metadata(path):
+    import zipfile
+    from xml.sax.saxutils import escape
+    tmp = path + '.tmp'
+    with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, 'w') as zout:
+        for info in zin.infolist():
+            data = zin.read(info.filename)
+            if info.filename.endswith('.opf'):
+                opf = data.decode('utf-8')
+                meta = ''.join('    <meta property="%s">%s</meta>\n' % (k, escape(v)) for k, v in EPUB_A11Y)
+                assert '</metadata>' in opf
+                data = opf.replace('</metadata>', meta + '  </metadata>', 1).encode('utf-8')
+            zi = zipfile.ZipInfo(info.filename, date_time=info.date_time)
+            zi.compress_type = zipfile.ZIP_STORED if info.filename == 'mimetype' else zipfile.ZIP_DEFLATED
+            zi.external_attr = info.external_attr
+            zout.writestr(zi, data)
+    os.replace(tmp, path)
 
 def build_html(spec, out_path, svgs):
     tmp = tempfile.mkdtemp(prefix='aetherion-html-')
@@ -456,6 +586,7 @@ def build_html(spec, out_path, svgs):
     css = os.path.join(tmp, 'press.css'); open(css, 'w').write(EPUB_CSS)
     extra = os.path.join(tmp, 'extra.html'); open(extra, 'w').write(HTML_EXTRA)
     subprocess.check_call(['pandoc', metadata_yaml(tmp), src, '--from=markdown', '--to=html5', '--standalone', '--embed-resources', '--toc', '--toc-depth=2',
+        '--lua-filter=' + FOUNDING_LUA,
         '--section-divs', '--css=' + css, '--include-in-header=' + extra, '--mathml', '--resource-path=' + ROOT, '-o', out_path])
 
 def build_library(spec, outdir, svgs):
@@ -477,15 +608,16 @@ def toc_md(spec):
            'This file is generated from BTparts.jsonBT by BTscripts/aetherion/build_collected_edition.pyBT. Do not edit it by hand.',
            'To re-map the edition, edit BTparts[].titleBT, the order of BTparts[]BT and BTparts[].sourcesBT, then rebuild.', '',
            '## Front matter', '', '- Title page, copyright and identity page (publishing identity subject to founder confirmation of legal rights)',
-           '- Contents', '- Editorial Note, with the diagram %s' % ', '.join('"%s"' % spec['diagrams'][k]['caption'] for k in diagrams_at(spec, front=True)), '']
+           '- Contents', '- About This Edition, with the diagram %s' % ', '.join('"%s"' % spec['diagrams'][k]['caption'] for k in diagrams_at(spec, front=True)), '']
     tv = te = 0
     for part in spec['parts']:
         out.append('## Part %s: %s' % (part['n'], part['title']))
         out.append('')
-        if part.get('recovery'):
-            out.append('- **Founding manuscript:** recovered, verified, and pending founder confirmation (BT%sBT). On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository.' % part['recovery'])
         for i, s in enumerate(part['sources'], 1):
             k = kind.get(s['status'], s['status'])
+            if is_founding(s):
+                out.append('%d. **%s**: founding manuscript (2024), typeset from the original PDF (BT%sBT, generated from BT%sBT). Publication authorized by the founder on Dec 15, 2026; included in this candidate per the Dec 19, 2026 commissioning instruction; founder approval of the typeset text pending.' % (i, s['editorialTitle'], s['path'], s.get('derivedFrom', {}).get('file', '')))
+                continue
             if s['status'] == 'new-editorial':
                 te += 1
                 out.append('%d. **%s**: %s, BT%sBT' % (i, s['editorialTitle'], k, s['path']))
@@ -501,8 +633,8 @@ def toc_md(spec):
         out.append('')
     out += ['## Appendices', '', '- A. Illustrated Encyclopedia (entries reproduced verbatim from the Flight Paper Native table, the Living Spectrum tokens, the Tree of Emergence manifest and the library concept registry; the arrangement is editorial)',
             '- B. Federation Library Glossary (verbatim)', '- C. Publication Identity and Rights (ISBNative candidate journal and rights manifest), with the diagram "%s"' % spec['diagrams']['isbnative-hierarchy']['caption'],
-            '- D. Source Bibliography', '- E. Register of Figures', '- F. Source and Provenance Register', '- Index', '',
-            '**Coverage:** %d verbatim source chapters and %d new editorial chapter(s), plus the Part I founding manuscript, which may be published and stays in the repository.' % (tv, te), '']
+            '- D. Source Bibliography', '- E. Register of Figures', '- F. Source and Provenance Register (generated: full commit, Git blob and SHA-256 of every source)', '- Index', '',
+            '**Coverage:** %d verbatim source chapters, %d new editorial chapter(s) and the Part I founding manuscript.' % (tv, te), '']
     return '\n'.join(out).replace('BT', '`')
 
 def constrain_tables():
@@ -512,23 +644,11 @@ def constrain_tables():
         print('node is required to constrain longtable columns', file=sys.stderr)
         sys.exit(1)
 
-def founding_provenance(box_local=False):
-    p = FOUNDING_JSON
-    if not os.path.isfile(p):
-        return ('\\begin{provenance}\\textbf{Recovered founding manuscript.} Page-aligned transcription recovered from the original PDF; '
-                'publication authorized by the founder on Dec 15, 2026 (6:03 PM PST).\\end{provenance}\n')
-    d = json.load(open(p, encoding='utf-8'))
-    label = 'Recovered founding manuscript (box-local proof only).'
-    return ('\\begin{provenance}\\textbf{%s} Transcribed page by page from the original PDF, SHA-256 %s, %d pages; '
-            'transcription SHA-256 %s. Publication authorized by the founder on Dec 15, 2026 (6:03 PM PST).\\end{provenance}\n') % (
-        label, d['source']['sha256'], d['source']['pages'], d['transcription']['sha256'])
-
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--verify-only', action='store_true')
     ap.add_argument('--update-editorial-digests', action='store_true')
-    ap.add_argument('--founding-transcript')
     ap.add_argument('--epub'); ap.add_argument('--html'); ap.add_argument('--library')
     a = ap.parse_args()
     spec = json.load(open(PARTS, encoding='utf-8'))
@@ -550,14 +670,7 @@ def main():
     for part in spec['parts']:
         n = part['n']
         body.append('\\colorlet{partaccent}{ls-%s}\n\\part{%s}\n' % (part['color'], tex_escape(part['title'])))
-        if n == 'I' and a.founding_transcript:
-            loc = os.path.join(MS, 'local'); os.makedirs(loc, exist_ok=True)
-            tex = pandoc_tex(a.founding_transcript, 'founding', None, shift=-1, fmt='markdown-implicit_figures')
-            box_local = os.environ.get('AETHERION_BOX_LOCAL') == '1'
-            open(os.path.join(loc, 'founding-transcript.tex'), 'w', encoding='utf-8').write(
-                founding_provenance(box_local) + tex)
-            body.append('\\input{local/founding-transcript.tex}\n')
-        elif part.get('gap') and not part['sources']:
+        if part.get('gap') and not part['sources']:
             gap = tex_escape(part['gap'])
             gap = re.sub(r'(^|[\s(])"', r"\1XXOPENXX", gap)
             gap = gap.replace('"', "''").replace('XXOPENXX', "``")
@@ -573,7 +686,11 @@ def main():
             if s['status'] == 'new-editorial':
                 tex = drop_duplicate_heading(tex, s['editorialTitle'])
             open(os.path.join(GEN, fn), 'w', encoding='utf-8').write(tex)
-            body.append('\\chapter{%s}\n%s\\input{generated/%s}\n' % (tex_escape(s['editorialTitle']), provenance_tex(s), fn))
+            if is_founding(s):
+                # the founding manuscript carries its own chapter headings
+                body.append('\\input{generated/%s}\n' % fn)
+            else:
+                body.append('\\chapter{%s}%s\n%s\\input{generated/%s}\n' % (tex_escape(s['editorialTitle']), running_head(s['editorialTitle']), provenance_tex(s), fn))
             body += [diagram_tex(spec, k) for k in diagrams_at(spec, source=s['path'])]
             manifest['sources'].append(dict(s, part=n, generated='books/aetherion-collected-edition/manuscript/generated/' + fn))
         if part.get('gap') and part['sources']:
@@ -587,6 +704,9 @@ def main():
     open(os.path.join(GEN, 'glossary.tex'), 'w', encoding='utf-8').write(provenance_tex(e) + pandoc_tex(os.path.join(ROOT, e['file']), 'gl', e))
     open(os.path.join(GEN, 'identity.tex'), 'w', encoding='utf-8').write(md_to_tex(identity_md(spec), 'id', shift=0) + ''.join(diagram_tex(spec, k) for k in diagrams_at(spec, appendix='identity')))
     open(os.path.join(GEN, 'bibliography.tex'), 'w', encoding='utf-8').write(md_to_tex(bibliography_md(spec), 'bib', shift=-1))
+    open(os.path.join(GEN, 'register.tex'), 'w', encoding='utf-8').write(md_to_tex(register_md(spec, manifest), 'reg', shift=-1))
+    open(os.path.join(GEN, 'editorial-note.tex'), 'w', encoding='utf-8').write(
+        md_to_tex(open(os.path.join(BOOK, 'editorial', 'edition-note.md'), encoding='utf-8').read(), 'en', shift=0))
     constrain_tables()
     manifest['encyclopedia'] = e
     manifest['generator'] = {'pandoc': subprocess.check_output(['pandoc', '--version']).decode().splitlines()[0]}

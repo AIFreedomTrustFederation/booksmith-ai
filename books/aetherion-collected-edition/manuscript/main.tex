@@ -26,16 +26,35 @@
 \usepackage{bookmark}
 \setmainfont{DejaVu Serif}[Scale=0.95]
 \setsansfont{DejaVu Sans}[Scale=0.95]
-\setmonofont{DejaVu Sans Mono}[Scale=0.8]
+\setmonofont{DejaVu Sans Mono}[Scale=0.8,NFSSFamily=ipmono]
+% No margin protrusion for code: a monospaced full stop hung 3.7 pt into the margin.
+\SetProtrusion{encoding=*,family=ipmono}{}
 \setmathfont{TeX Gyre DejaVu Math}
 \newfontfamily\displayfont{TeX Gyre Pagella}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \providecommand{\pandocbounded}[1]{#1}
+% Justification: words are hyphenated normally; only hashes, paths and identifiers get
+% seqsplit break points (scripts/aetherion/break-long-tokens.lua). \sloppy is not used:
+% it let lines stretch without limit, which spread short lines across the measure.
 \setlength{\emergencystretch}{3em}
+\tolerance=1500
 \setcounter{secnumdepth}{-1}
 \setcounter{tocdepth}{0}
-\sloppy
-\hypersetup{pdftitle={Aetherion: The Internet of Living Relationships -- Second Genesis Edition (Second Genesis Collected Research Edition, candidate)},pdfauthor={Zechariah Daniel Edwards; AI Freedom Trust Federation},pdfsubject={Collected research edition},pdfcreator={Booksmith AI (BookForge profile)},pdfproducer={XeLaTeX}}
+% Blank pages added to start a part or chapter on a recto carry no running head or folio.
+\makeatletter
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else\hbox{}\thispagestyle{empty}\newpage\if@twocolumn\hbox{}\newpage\fi\fi\fi}
+\makeatother
+% Table cells: TeX never hyphenates the first word of a paragraph, so a long first word
+% overflowed narrow p{} columns. A zero-width glue at the start of each cell allows it.
+\renewcommand{\arraybackslash}{\let\\\tabularnewline\hspace{0pt}}
+% Hyphenation points for coined Federation terms that the English patterns miss.
+\hyphenation{White-shift Blue-shift Green-shift Red-shift Black-shift Purple-shift Orange-shift Yellow-shift
+  Dream-Weaver Circle-un-chain Bio-zoe-graph-ics Bio-zoe-cur-ren-cy Book-Smith Book-Forge Infi-ni-tar-ian}
+% Tables are set one size smaller than the text, as is usual on a 6 x 9 page.
+\AtBeginEnvironment{longtable}{\small}
+% Founding manuscript (Part I): invisible anchor for the start of each original PDF page.
+\newcommand{\origpage}[1]{\ifvmode\leavevmode\fi\hypertarget{founding-p#1}{}}
+\hypersetup{pdflang=en-US,pdfdisplaydoctitle=true,pdftitle={Aetherion: The Internet of Living Relationships -- Second Genesis Edition (Second Genesis Collected Research Edition, candidate)},pdfauthor={Zechariah Daniel Edwards; AI Freedom Trust Federation},pdfsubject={Collected research edition},pdfcreator={Booksmith AI (BookForge profile)},pdfproducer={XeLaTeX}}
 \begin{document}
 \frontmatter
 \pagestyle{empty}
@@ -65,7 +84,9 @@
 \cleardoublepage
 \pagestyle{fancy}
 \tableofcontents
-\input{editorial-note.tex}
+\chapter*{About This Edition}\addcontentsline{toc}{chapter}{About This Edition}\markboth{About This Edition}{About This Edition}
+\input{generated/editorial-note.tex}
+\input{generated/structure.tex}
 \mainmatter
 \input{generated/parts.tex}
 \appendix
@@ -79,10 +100,10 @@
 \chapter{Source Bibliography}
 \input{generated/bibliography.tex}
 \chapter{Register of Figures}
-Recovered original illustrations are credited to their source repositories. Diagrams marked \emph{new vector diagram} were drawn for this edition and state the source of their labels.
+Recovered illustrations are credited to their source repositories; their paths, commits, digests and rights status are listed in Appendix F. Diagrams drawn for this edition name the source of their labels in their captions.
 \renewcommand{\listfigurename}{}
 {\let\chapter\section\let\section\subsection\listoffigures}
 \chapter{Source and Provenance Register}
-Every admitted source is recorded with its repository, commit, Git blob and SHA-256 digest in \texttt{books/aetherion-collected-edition/source-manifest.json}, and summarised at the head of its chapter. The build fails if a source digest changes without the manifest being regenerated. The candidate publication identity is in \texttt{isbnative/registry.journal.json}, and the rights manifest is in \texttt{rights-manifest.json}.
+\input{generated/register.tex}
 \printindex
 \end{document}

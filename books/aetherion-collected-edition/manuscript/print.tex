@@ -1,4 +1,10 @@
 % Print edition: 6 x 9 in trim centred on 6.5 x 9.5 in sheets, with camera crop marks.
 % The interior has no bleed-dependent art; full-bleed artwork is on the cover only (cover.tex).
+% Every sheet carries a TrimBox (the 6 x 9 in page, centred on the 6.5 x 9.5 in sheet) and a
+% BleedBox (trim plus 0.125 in on every side) for print preflight. Units are PDF points.
+% Links have no use on paper; hyperref's draft mode writes no annotations, so none can fall
+% in the crop-mark area (a link broken across a page otherwise does).
+\PassOptionsToPackage{draft}{hyperref}
 \def\printedition{}
+\AddToHook{shipout/background}{\put(0,0){\special{pdf:put @thispage << /TrimBox [18 18 450 666] /BleedBox [9 9 459 675] >>}}}
 \input{main.tex}

@@ -42,5 +42,7 @@
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newenvironment{provenance}{\par\small\noindent\begin{minipage}{\linewidth}\color{ls-ink}\setlength{\parskip}{2pt}\noindent{\color{partaccent}\rule{\linewidth}{0.6pt}}\par}{\par\noindent{\color{partaccent}\rule{\linewidth}{0.6pt}}\end{minipage}\par\medskip}
+% One-line source note under a chapter title (repository, file, commit, status).
+\newcommand{\sourcenote}[1]{\par{\small\itshape\color{ls-ink!70}\noindent\raggedright #1\par}\medskip}
 \newenvironment{gapnotice}{\par\begin{center}\begin{minipage}{0.9\linewidth}\color{ls-redshift}\noindent\textbf{Coverage gap.}\ }{\end{minipage}\end{center}\par}
 \endinput

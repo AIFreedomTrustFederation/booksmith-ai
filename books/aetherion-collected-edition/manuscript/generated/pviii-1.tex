@@ -1,76 +1,76 @@
-\emph{New \seqsplit{editorial} chapter, written for this \seqsplit{collected} edition (December 2026). This is not a \seqsplit{historical} \seqsplit{manuscript.} Every \seqsplit{statement} points to a \seqsplit{repository} path at a \seqsplit{recorded} commit. Where no \seqsplit{implementation} exists, the chapter says so. \seqsplit{Verbatim} source \seqsplit{documents} follow in the next \seqsplit{chapters} of this part.}
+\emph{New editorial chapter, written for this collected edition (December 2026). This is not a historical manuscript. Every statement points to a repository path at a recorded commit. Where no implementation exists, the chapter says so. Verbatim source documents follow in the next chapters of this part.}
 
-\hypertarget{sources-consulted}{%
-\subsection{Sources consulted}\label{sources-consulted}}
+\hypertarget{pviii-1-sources-consulted}{%
+\subsection{Sources consulted}\label{pviii-1-sources-consulted}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1847}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3063}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4290}}@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-\seqsplit{Repository}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
+Repository
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
 Commit (captured)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
 Paths relied on
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-AIFT-OS\index{AIFT-OS} & \texttt{4091519872a7} (2026-12-11) & \texttt{README.md}, \texttt{cmd/aift}, \texttt{cmd/aiftd}, \texttt{internal/eventbus}, \texttt{internal/eventmesh} \\
-\seqsplit{AIFT-Runtime}\index{AIFT-Runtime} & \texttt{8b319ea68edc} (2026-12-15) & \texttt{README.md}, \texttt{runtime/living\_genome.py} \\
-\seqsplit{AIFT-Forge}\index{AIFT-Forge} & \texttt{cb44464f93be} (2026-12-15) & \texttt{README.md}, \texttt{scripts/public-artifact-preflight.mjs} \\
-VPS & \texttt{e6771a663306} (2026-12-13) & \texttt{ops/federation-cloud.md}, \texttt{ops/cortex/}, \texttt{ops/gateway/gateway.py}, \texttt{ops/storage/objects.py}, \texttt{ops/artifacts/ingest.py}, \texttt{docs/federation-network-architecture.md} \\
-\seqsplit{AI-Freedom-Trust} & \texttt{39070879a32e} & \texttt{docs/aetherion-flight-paper-post-quantum-sovereign-network.md}, \seqsplit{sections} 7--10 and the \seqsplit{evidence} table \\
-\seqsplit{Aether\_Coin\_biozonecurrency} & \texttt{e060fdd4d365} (branch \texttt{feat/circleunchain-native-foundation}, PR \#56, unmerged) & \texttt{packages/circle-core/} \\
+AIFT-OS\index{AIFT-OS} & \texttt{4091519872a7} (2026-12-11) & \texttt{README.md}, \texttt{cmd/aift}, \texttt{cmd/aiftd}, \texttt{internal/\allowbreak{}eventbus}, \texttt{internal/\allowbreak{}eventmesh} \\
+AIFT-Runtime\index{AIFT-Runtime} & \texttt{8b319ea68edc} (2026-12-15) & \texttt{README.md}, \texttt{runtime/\allowbreak{}living\_\allowbreak{}genome.\allowbreak{}py} \\
+AIFT-Forge\index{AIFT-Forge} & \texttt{cb44464f93be} (2026-12-15) & \texttt{README.md}, \texttt{scripts/\allowbreak{}public-\allowbreak{}artifact-\allowbreak{}preflight.\allowbreak{}mjs} \\
+VPS & \texttt{e6771a663306} (2026-12-13) & \texttt{ops/\allowbreak{}federation-\allowbreak{}cloud.\allowbreak{}md}, \texttt{ops/\allowbreak{}cortex/}, \texttt{ops/\allowbreak{}gateway/\allowbreak{}gateway.\allowbreak{}py}, \texttt{ops/\allowbreak{}storage/\allowbreak{}objects.\allowbreak{}py}, \texttt{ops/\allowbreak{}artifacts/\allowbreak{}ingest.\allowbreak{}py}, \texttt{docs/\allowbreak{}federation-\allowbreak{}network-\allowbreak{}architecture.\allowbreak{}md} \\
+AI-Freedom-Trust & \texttt{39070879a32e} & \texttt{docs/\allowbreak{}aetherion-\allowbreak{}flight-\allowbreak{}paper-\allowbreak{}post-\allowbreak{}quantum-\allowbreak{}sovereign-\allowbreak{}network.\allowbreak{}md}, sections 7--10 and the evidence table \\
+\seqsplit{Aether\_Coin\_biozonecurrency} & \texttt{e060fdd4d365} (branch \texttt{feat/\allowbreak{}circleunchain-\allowbreak{}native-\allowbreak{}foundation}, PR \#56, unmerged) & \texttt{packages/\allowbreak{}circle-\allowbreak{}core/} \\
 \end{longtable}
 
-\hypertarget{the-layered-architecture-as-the-flight-paper-states-it}{%
-\subsection{The layered architecture as the Flight Paper states it}\label{the-layered-architecture-as-the-flight-paper-states-it}}
+\hypertarget{pviii-1-the-layered-architecture-as-the-flight-paper-states-it}{%
+\subsection{The layered architecture as the Flight Paper states it}\label{pviii-1-the-layered-architecture-as-the-flight-paper-states-it}}
 
-The Flight Paper (section 7) assigns \seqsplit{responsibilities} as \seqsplit{follows.} \seqsplit{AIFT-Genesis}\index{AIFT-Genesis}\index{Genesis} \seqsplit{supplies} \seqsplit{constitutional} \seqsplit{identity} and \seqsplit{inheritance.} AIFT-OS\index{AIFT-OS} \seqsplit{discovers} \seqsplit{services} and governs \seqsplit{orchestration.} \seqsplit{AIFT-Runtime}\index{AIFT-Runtime} \seqsplit{supplies} local \seqsplit{execution.} Forge \seqsplit{supplies} \seqsplit{packages} and \seqsplit{provenance.} \seqsplit{Monolithic0de}\index{Monolithic0de} \seqsplit{coordinates} bounded \seqsplit{engineering} work. \seqsplit{Sovereign} Cloud\index{Sovereign Cloud} and VPS supply hosting, storage, compute and relay. \seqsplit{CircleUnchain}\index{CircleUnchain} and Biozoe\index{Biozoe} keep their own \seqsplit{protocol} and \seqsplit{monetary} \seqsplit{authority.} The diagram of this flow (Figure: \emph{\seqsplit{Federation} \seqsplit{architecture} flow}\index{Federation}) redraws the Flight Paper\textquotesingle s own flowchart, with its labels \seqsplit{unchanged.}
+The Flight Paper (section 7) assigns responsibilities as follows. AIFT-Genesis\index{AIFT-Genesis}\index{Genesis} supplies constitutional identity and inheritance. AIFT-OS\index{AIFT-OS} discovers services and governs orchestration. AIFT-Runtime\index{AIFT-Runtime} supplies local execution. Forge supplies packages and provenance. Monolithic0de\index{Monolithic0de} coordinates bounded engineering work. Sovereign Cloud\index{Sovereign Cloud} and VPS supply hosting, storage, compute and relay. CircleUnchain\index{CircleUnchain} and Biozoe\index{Biozoe} keep their own protocol and monetary authority. The diagram of this flow (Figure: \emph{Federation architecture flow}\index{Federation}) redraws the Flight Paper\textquotesingle s own flowchart, with its labels unchanged.
 
-\hypertarget{component-status}{%
-\subsection{Component status}\label{component-status}}
+\hypertarget{pviii-1-component-status}{%
+\subsection{Component status}\label{pviii-1-component-status}}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1671}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1533}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3794}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2202}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2769}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1606}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3053}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1772}}@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-\seqsplit{Component}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\seqsplit{Repository} located?
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-What exists at the \seqsplit{recorded} commit
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
+Component
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
+Repository located?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
+What exists at the recorded commit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
 Status
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-AIFT-OS\index{AIFT-OS} & Yes, AIFT-OS\index{AIFT-OS} & The README \seqsplit{describes} a "truthful \seqsplit{federation} control plane" written mainly in Go. The \seqsplit{commands} are \texttt{cmd/aift} and \texttt{cmd/aiftd}. The \seqsplit{packages} include \texttt{internal/eventbus} and \texttt{internal/eventmesh}, each with tests. & \seqsplit{Implemented} source. This edition did not verify it in \seqsplit{production.} \\
-\seqsplit{AIFT-Runtime}\index{AIFT-Runtime} & Yes, \seqsplit{AIFT-Runtime}\index{AIFT-Runtime} & The README \seqsplit{describes} local runtime intelligence, \seqsplit{repository} awareness, health and \seqsplit{governed} \seqsplit{synchronization.} It \seqsplit{includes} the \seqsplit{read-only} Living Genome adapter \texttt{runtime/living\_genome.py}. & \seqsplit{Implemented} source \\
-\seqsplit{AIFT-Forge}\index{AIFT-Forge} & Yes, \seqsplit{AIFT-Forge}\index{AIFT-Forge} & The README \seqsplit{describes} the forge layer: repository, package and agent \seqsplit{orchestration.} The \seqsplit{public-artifact} \seqsplit{preflight} is \texttt{scripts/public-artifact-preflight.mjs}. & \seqsplit{Implemented} source \\
-VPS / \seqsplit{Sovereign} Cloud\index{Sovereign Cloud} & Yes, VPS & \texttt{ops/federation-cloud.md} records the first native slice, dated \seqsplit{2026-12-11.} It covers a \seqsplit{verified} static origin (\texttt{ops/cortex/serve.py}), \seqsplit{blue/green} \seqsplit{promotion} with \seqsplit{receipts} (\texttt{ops/cortex/promote.py}), a \seqsplit{host-routing} gateway (\texttt{ops/gateway/gateway.py}), \seqsplit{encrypted} object storage (\texttt{ops/storage/objects.py}) and \seqsplit{verified} \seqsplit{artifact} ingest (\texttt{ops/artifacts/ingest.py}). The \seqsplit{document} states that it "does not claim hosted, independent, \seqsplit{physical} or \seqsplit{production} acceptance". & Locally tested \seqsplit{implementation} slice \\
-\seqsplit{Mysterion}\index{Mysterion} Cortex & No \seqsplit{standalone} public \seqsplit{repository} & Cortex source is in the private \seqsplit{repository} c-848263, which is not \seqsplit{admitted} to this \seqsplit{edition.} VPS \texttt{ops/cortex/README.md} \seqsplit{documents} a \seqsplit{staging-only} hosting slice: 8 Python files, three of which are test files with 64 test \seqsplit{functions} in total ( \texttt{test\_stage.py}, \texttt{test\_promote.py} and \texttt{test\_serve.py}). & Hosting slice only. The \seqsplit{application} source is \seqsplit{private.} \\
-\seqsplit{Monolithic0de}\index{Monolithic0de} & No \seqsplit{repository} found & The Flight Paper (section 8) defines it as the \emph{\seqsplit{proposed}} native \seqsplit{software-engineering} \seqsplit{capability.} The Flight Paper \seqsplit{evidence} table points to ledger issue \#118. & \seqsplit{Proposed} \\
-\seqsplit{Federation}\index{Federation} Nervous System\index{Federation Nervous System} & No \seqsplit{repository} found & The Flight Paper (section 10) defines it as the \emph{\seqsplit{proposed}} \seqsplit{authenticated} event fabric. The Flight Paper \seqsplit{evidence} table cites a V63 receipt \seqsplit{reporting} durable outbox work, with \seqsplit{lifecycle} wiring still \seqsplit{outstanding.} AIFT-OS\index{AIFT-OS} \seqsplit{contains} \texttt{internal/eventbus} and \texttt{internal/eventmesh}. This edition does not \seqsplit{establish} that they are the Nervous System. & Proposed, with partial \seqsplit{evidence} \\
-\seqsplit{Universal} \seqsplit{Federation}\index{Federation} \seqsplit{Artifact} Gateway\index{Universal Federation Artifact Gateway} & No \seqsplit{repository} found & The Flight Paper (section 9) defines it as the \emph{\seqsplit{proposed}} common \seqsplit{delivery} \seqsplit{contract.} VPS \texttt{ops/cortex/README.md} notes that an \seqsplit{existing} private \seqsplit{artifact} gateway (c-848263 PR \#29) handles private \seqsplit{engineering} quarantine, not public \seqsplit{deployments.} & \seqsplit{Proposed.} A private \seqsplit{precursor} exists. \\
-\seqsplit{CircleUnchain}\index{CircleUnchain} \seqsplit{reference} kernel & Yes, on an \seqsplit{unmerged} branch & \texttt{packages/circle-core} 0.4.0 has \seqsplit{owner-signed} evidence, a local store, a \seqsplit{grant/revocation} journal and a limited Consent,\index{Consent} \seqsplit{Reflection}\index{Reflection} and Witness\index{Witness} \seqsplit{dispatcher.} & \seqsplit{Candidate} (PR \#56) \\
+AIFT-OS\index{AIFT-OS} & Yes, AIFT-OS\index{AIFT-OS} & The README describes a "truthful federation control plane" written mainly in Go. The commands are \texttt{cmd/aift} and \texttt{cmd/aiftd}. The packages include \texttt{internal/\allowbreak{}eventbus} and \texttt{internal/\allowbreak{}eventmesh}, each with tests. & Implemented source. This edition did not verify it in production. \\
+AIFT-Runtime\index{AIFT-Runtime} & Yes, AIFT-Runtime\index{AIFT-Runtime} & The README describes local runtime intelligence, repository awareness, health and governed synchronization. It includes the read-only Living Genome adapter \texttt{runtime/\allowbreak{}living\_\allowbreak{}genome.\allowbreak{}py}. & Implemented source \\
+AIFT-Forge\index{AIFT-Forge} & Yes, AIFT-Forge\index{AIFT-Forge} & The README describes the forge layer: repository, package and agent orchestration. The public-artifact preflight is \texttt{scripts/\allowbreak{}public-\allowbreak{}artifact-\allowbreak{}preflight.\allowbreak{}mjs}. & Implemented source \\
+VPS / Sovereign Cloud\index{Sovereign Cloud} & Yes, VPS & \texttt{ops/\allowbreak{}federation-\allowbreak{}cloud.\allowbreak{}md} records the first native slice, dated 2026-12-11. It covers a verified static origin (\texttt{ops/\allowbreak{}cortex/\allowbreak{}serve.\allowbreak{}py}), blue/green promotion with receipts (\texttt{ops/\allowbreak{}cortex/\allowbreak{}promote.\allowbreak{}py}), a host-routing gateway (\texttt{ops/\allowbreak{}gateway/\allowbreak{}gateway.\allowbreak{}py}), encrypted object storage (\texttt{ops/\allowbreak{}storage/\allowbreak{}objects.\allowbreak{}py}) and verified artifact ingest (\texttt{ops/\allowbreak{}artifacts/\allowbreak{}ingest.\allowbreak{}py}). The document states that it "does not claim hosted, independent, physical or production acceptance". & Locally tested implementation slice \\
+Mysterion\index{Mysterion} Cortex & No standalone public repository & Cortex source is in the private repository c-848263, which is not admitted to this edition. VPS \texttt{ops/\allowbreak{}cortex/\allowbreak{}README.\allowbreak{}md} documents a staging-only hosting slice: 8 Python files, three of which are test files with 64 test functions in total ( \texttt{test\_\allowbreak{}stage.\allowbreak{}py}, \texttt{test\_\allowbreak{}promote.\allowbreak{}py} and \texttt{test\_\allowbreak{}serve.\allowbreak{}py}). & Hosting slice only. The application source is private. \\
+Monolithic0de\index{Monolithic0de} & No repository found & The Flight Paper (section 8) defines it as the \emph{proposed} native software-engineering capability. The Flight Paper evidence table points to ledger issue \#118. & Proposed \\
+Federation\index{Federation} Nervous System\index{Federation Nervous System} & No repository found & The Flight Paper (section 10) defines it as the \emph{proposed} authenticated event fabric. The Flight Paper evidence table cites a V63 receipt reporting durable outbox work, with lifecycle wiring still outstanding. AIFT-OS\index{AIFT-OS} contains \texttt{internal/\allowbreak{}eventbus} and \texttt{internal/\allowbreak{}eventmesh}. This edition does not establish that they are the Nervous System. & Proposed, with partial evidence \\
+Universal Federation\index{Federation} Artifact Gateway\index{Universal Federation Artifact Gateway} & No repository found & The Flight Paper (section 9) defines it as the \emph{proposed} common delivery contract. VPS \texttt{ops/\allowbreak{}cortex/\allowbreak{}README.\allowbreak{}md} notes that an existing private artifact gateway (c-848263 PR \#29) handles private engineering quarantine, not public deployments. & Proposed. A private precursor exists. \\
+CircleUnchain\index{CircleUnchain} reference kernel & Yes, on an unmerged branch & \texttt{packages/\allowbreak{}circle-\allowbreak{}core} 0.4.0 has owner-signed evidence, a local store, a \seqsplit{grant/revocation} journal and a limited Consent,\index{Consent} Reflection\index{Reflection} and Witness\index{Witness} dispatcher. & Candidate (PR \#56) \\
 \end{longtable}
 
-\hypertarget{the-sovereign-cloud-release-path}{%
-\subsection{The Sovereign Cloud release path}\label{the-sovereign-cloud-release-path}}
+\hypertarget{pviii-1-the-sovereign-cloud-release-path}{%
+\subsection{The Sovereign Cloud release path}\label{pviii-1-the-sovereign-cloud-release-path}}
 
-\texttt{ops/federation-cloud.md} (section 2) \seqsplit{describes} a \seqsplit{fail-closed} path. A \seqsplit{verified} release is \seqsplit{ingested} into \seqsplit{encrypted} storage, and a receipt is issued. A staged \seqsplit{candidate} is served only when its marker commit and root digest match. \seqsplit{Promotion} swaps \texttt{active.json} atomically, and only after the \seqsplit{candidate} passes \texttt{/healthz} with the exact commit and digest. \seqsplit{Rollback} \seqsplit{restarts} the \seqsplit{previous} \seqsplit{verified} bundle. The gateway \seqsplit{resolves} \texttt{active.json} per \seqsplit{request.} The figure \emph{\seqsplit{Sovereign} Cloud \seqsplit{verified} release path}\index{Sovereign Cloud} draws this \seqsplit{sequence} using the module names given in that \seqsplit{document.}
+\texttt{ops/\allowbreak{}federation-\allowbreak{}cloud.\allowbreak{}md} (section 2) describes a fail-closed path. A verified release is ingested into encrypted storage, and a receipt is issued. A staged candidate is served only when its marker commit and root digest match. Promotion swaps \texttt{active.\allowbreak{}json} atomically, and only after the candidate passes \texttt{/healthz} with the exact commit and digest. Rollback restarts the previous verified bundle. The gateway resolves \texttt{active.\allowbreak{}json} per request. The figure \emph{Sovereign Cloud verified release path}\index{Sovereign Cloud} draws this sequence using the module names given in that document.
 
-\hypertarget{what-this-edition-does-not-claim}{%
-\subsection{What this edition does not claim}\label{what-this-edition-does-not-claim}}
+\hypertarget{pviii-1-what-this-edition-does-not-claim}{%
+\subsection{What this edition does not claim}\label{pviii-1-what-this-edition-does-not-claim}}
 
-This chapter does not certify \seqsplit{production} operation, hosting independence, \seqsplit{distributed} consensus, \seqsplit{post-quantum} \seqsplit{security} or \seqsplit{monetary} \seqsplit{capability} for any \seqsplit{component.} \seqsplit{Repository} \seqsplit{presence} and README \seqsplit{descriptions} are not runtime \seqsplit{acceptance.} Where the Flight Paper calls a \seqsplit{component} \emph{\seqsplit{proposed}}, it is \seqsplit{reported} as \seqsplit{proposed.}
+This chapter does not certify production operation, hosting independence, distributed consensus, post-quantum security or monetary capability for any component. Repository presence and README descriptions are not runtime acceptance. Where the Flight Paper calls a component \emph{proposed}, it is reported as proposed.

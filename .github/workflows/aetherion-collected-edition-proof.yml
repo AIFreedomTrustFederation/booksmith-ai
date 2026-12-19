@@ -43,8 +43,24 @@ jobs:
           xelatex --version | head -1
           pandoc --version | head -1
 
-      - name: Build PDF, print PDF, cover, EPUB, HTML, illustrations and LaTeX archive
+      - name: Install PyMuPDF for page inspection
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pymupdf==2.3
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+      - name: Build PDF, print PDF, cover, EPUB, HTML, illustrations and LaTeX archive; inspect every page
+        env:
+          AETHERION_STRICT: '1'
         run: bash scripts/aetherion/build-collected-edition.sh "$RUNNER_TEMP/aetherion"
+
+      - name: Evaluate the publication acceptance gate (report only)
+        run: |
+          set +e
+          node scripts/publishing-gate-v1.mjs --artifacts-dir "$RUNNER_TEMP/aetherion" --revision "$GITHUB_SHA" --require-page-diagnostics \
+            --out "$RUNNER_TEMP/aetherion/publication-acceptance.json" --out-md "$RUNNER_TEMP/aetherion/publication-acceptance.md"
+          echo "gate exit code $? (1 = critical check failed, 2 = pending checks only); the gate never treats a build as acceptance"
+          cat "$RUNNER_TEMP/aetherion/publication-acceptance.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Verify artifacts
         run: |
@@ -67,7 +83,7 @@ jobs:
           print('artifacts', len(man['artifacts']))
           PY
           pages=$(awk '/^Pages:/{print $2}' pdfinfo.txt)
-          test "$pages" -ge 350
+          test "$pages" -ge 600
           grep -q '0 errors' epubcheck.txt
           {
             echo '## Aetherion collected edition (candidate)'
