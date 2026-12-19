@@ -6,7 +6,7 @@
 \usepackage{amsmath}
 \usepackage{unicode-math}
 \usepackage{microtype}
-\usepackage[paperwidth=6in,paperheight=9in,inner=0.85in,outer=0.7in,top=0.8in,bottom=0.85in]{geometry}
+\usepackage[paperwidth=6in,paperheight=9in,inner=0.85in,outer=0.7in,top=0.8in,bottom=0.85in,marginparwidth=0.5in,marginparsep=0.08in]{geometry}
 \usepackage{longtable,booktabs,array,calc,multirow}
 \usepackage{fancyvrb}
 \usepackage{fvextra}
@@ -56,8 +56,14 @@
   Dream-Weaver Circle-un-chain Bio-zoe-graph-ics Bio-zoe-cur-ren-cy Book-Smith Book-Forge Infi-ni-tar-ian}
 % Tables are set one size smaller than the text, as is usual on a 6 x 9 page.
 \AtBeginEnvironment{longtable}{\small}
-% Founding manuscript (Part I): invisible anchor for the start of each original PDF page.
-\newcommand{\origpage}[1]{\ifvmode\leavevmode\fi\hypertarget{founding-p#1}{}}
+% Founding manuscript (Part I): the start of each original PDF page. It is an anchor
+% (founding-p<N>, a PDF named destination) and a small note in the outer margin, "orig. p. N",
+% so every passage can be traced to its page in the original PDF. Inside a box or a
+% footnote, where a margin note cannot go, it is a small superscript instead.
+\usepackage{marginnote}
+\newcommand{\origpage}[1]{\ifvmode\leavevmode\fi\hypertarget{founding-p#1}{}%
+  \ifinner\textsuperscript{\tiny\sffamily\color{gray}[orig.\,p.\,#1]}%
+  \else\marginnote{\raggedright\tiny\sffamily\color{gray}orig.\\p.\,#1}\fi\ignorespaces}
 \hypersetup{pdflang=en-US,pdfdisplaydoctitle=true,pdftitle={Aetherion: The Internet of Living Relationships -- Second Genesis Edition (Second Genesis Collected Research Edition, candidate)},pdfauthor={Zechariah Daniel Edwards; AI Freedom Trust Federation},pdfsubject={Collected research edition},pdfcreator={Booksmith AI (BookForge profile)},pdfproducer={XeLaTeX}}
 \begin{document}
 \frontmatter

@@ -10,7 +10,8 @@ local function marker(n)
   if FORMAT:match('latex') then
     return pandoc.RawInline('latex', '\\origpage{' .. n .. '}')
   end
-  return pandoc.Span({}, pandoc.Attr('founding-p' .. n, { 'origpage' }))
+  return pandoc.Span({ pandoc.Str('[orig. p. ' .. n .. ']') },
+    pandoc.Attr('founding-p' .. n, { 'origpage' }, { title = 'Start of page ' .. n .. ' of the original PDF' }))
 end
 
 local function Span(el)
@@ -58,9 +59,13 @@ local function short_head(text)
   return text:sub(1, 45):gsub('%s+%S*$', '') .. '…'
 end
 
+-- The labels founding-text-start (after the manuscript's opening title) and founding-text-end
+-- (after its last line) let scripts/aetherion/compare_part1.py find the typeset pages and compare
+-- them with the original PDF.
 local function chapter_marks(blocks)
   if not FORMAT:match('latex') then return blocks end
   local out = pandoc.Blocks({})
+  local started = false
   for _, b in ipairs(blocks) do
     out:insert(b)
     if b.t == 'Header' and b.level == 1 then
@@ -69,8 +74,13 @@ local function chapter_marks(blocks)
       if short then
         out:insert(pandoc.RawBlock('latex', '\\chaptermark{' .. short:gsub('[\\{}#$%%&_~^]', '') .. '}'))
       end
+      if not started then
+        out:insert(pandoc.RawBlock('latex', '\\label{founding-text-start}'))
+        started = true
+      end
     end
   end
+  out:insert(pandoc.RawBlock('latex', '\\label{founding-text-end}'))
   return out
 end
 

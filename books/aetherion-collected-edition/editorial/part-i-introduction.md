@@ -37,6 +37,16 @@ Many of the manuscript's commitments return in later parts, rebuilt with explici
 
 The theological language of Christ-consciousness remains the Federation's own spiritual vocabulary. It is doctrine, and the later documents keep it apart from engineering claims.
 
+Nothing in Part I is evidence of implemented infrastructure. Where later Federation systems exist, the editorial chapter that opens Part VIII says what is implemented today, with repository evidence. The governance designs of the manuscript, such as the Federation of Tribes, recognition tokens, bounties and forgiveness committees, are the author's proposals of 2024.
+
 ## About this text
 
 The manuscript is printed as the author wrote it. The original was exported from a notes application. Its chapter headings were set at different sizes and a few section titles were set in body type, so heading levels have been made consistent. Wording, spelling and punctuation are unchanged, including a few slips that await the author's review, such as a doubled word.
+
+- **Source.** The original PDF has 66 A4 pages (573,585 bytes, SHA-256 1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae) and was created on 23 September 2024. It is kept unchanged in the repository as `manuscript/founding/founding-manuscript.pdf`.
+- **Transcription.** A page-aligned transcription (SHA-256 7278bdbfa58528d0a5de01a995a7bcf24f300dc1bb8d3c405e69887a0388fbd0) was compared with the original's text layer word by word, with no page differing, and with an independent OCR reading of sampled pages. The typeset text is generated from the original PDF and checked page by page against that transcription.
+- **Emphasis.** The original prints Markdown emphasis markers as literal asterisks, such as `**Dedication**`. Here they are set as the bold and italic they mark. The asterisks remain visible in the preserved PDF.
+- **Original pages.** The start of each original page is noted in the outer margin of the PDF and print editions ("orig. p. 12") and by a small bracketed marker in the EPUB and HTML editions, so every passage can be traced to its page in the original.
+- **Fidelity check.** Each build compares the printed pages of Part I with the original PDF itself, character by character, independently of the transcription, and fails if any character of the original is missing or changed.
+- **References.** The manuscript's reference list is reproduced as the author gave it. It has not been checked against the cited works for this candidate.
+- **Authorization.** On 15 December 2026 the founder authorized publication of the founding manuscript. On 16 December 2026 the founder directed that it be integrated as Part I of a new, unreleased publication candidate, and on 19 December 2026 chose this typesetting as the canonical candidate. This edition is that candidate. It is not a released or definitive edition.
