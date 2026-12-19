@@ -144,6 +144,32 @@
     "other": 0
    },
    "note": "First candidate with the founding manuscript typeset in full as Part I. Values read from the hosted run's log. Not released and not definitive: editorial acceptance, rights verification, publication identity, signing authority and independent final acceptance are open; part titles are provisional."
+  },
+  {
+   "label": "second-genesis-canonical-b7272aa",
+   "commit": "b7272aa3cf82379724facf3c61b0c6acddbc424d",
+   "branch": "aetherion/second-genesis-canonical",
+   "status": "unreleased-publication-candidate (canonical, founder-chosen Dec 19, 2026)",
+   "ciRun": {
+    "workflow": "Aetherion Collected Edition Proof",
+    "runId": 50518694368,
+    "artifactId": 17321598653,
+    "artifactZipDigest": "sha256:a5540c4ab9ea78d083cbb5638f27444632990a2687b84217304ffc546002389b",
+    "pdf": {
+     "sha256": "d029f6e29828fb4da5332141a636296942ee78eecd6065cf722c4ffe91c6657e",
+     "bytes": 3316994,
+     "pages": 631
+    },
+    "epub": {
+     "sha256": "69a897e1ef58dee89b7487ce1c14e513fd988c0eae519b9409bfe8d7410502e9",
+     "bytes": 2553147
+    }
+   },
+   "record": "acceptance/candidate-b7272aa.json",
+   "supersedes": [
+    "second-genesis-part-i-db7f76c (Dec 16; retained, not deleted)",
+    "candidate 46b99f7 / 78cac8a (Dec 19; its base)"
+   ]
   }
  ]
 }
