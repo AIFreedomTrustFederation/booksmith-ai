@@ -50,8 +50,8 @@ Part VIII now carries exact-revision implementation evidence for Monolithic0de/U
 
 Layout filters used by the LaTeX build:
 
-- `scripts/aetherion/break-long-tokens.lua`: allows line breaks inside inline code after `. / _ : - =`, and applies `\seqsplit` only to long non-word tokens (hashes, URLs, long CamelCase identifiers). Ordinary words are left to TeX hyphenation.
-- `scripts/aetherion/table-widths.lua`: sets column widths from each column's longest unbreakable word and its text volume, so narrow columns do not overflow and long text columns are not starved.
+- `scripts/aetherion/break-long-tokens.lua`: long non-word tokens (paths, URLs, repository names, hashes, long CamelCase identifiers) and inline code break after `/ _ . - =` (code also after `:`); only separator-free runs of 16 or more characters (20 in code) get `\seqsplit`. Ordinary words are left to TeX hyphenation. `main.tex` redefines seqsplit's break point as a plain penalty, so a split token is never letter-spaced on a loose line. The bibliography and Appendix F are set ragged right.
+- `scripts/aetherion/table-widths.lua`: sets column widths from each column's longest unbreakable word (counted with the same token rules as `break-long-tokens.lua`) and its text volume, so narrow columns do not overflow and long text columns are not starved.
 - `scripts/aetherion/prefix-ids.lua`: prefixes every identifier per chapter, so labels and hyperlinks cannot collide across sources.
 
 Reader-facing provenance is a one-line source note under each chapter title (repository, path, short commit). Full commits, Git blobs and SHA-256 digests for every source, the founding PDF and transcript, figures and identity assets are in the generated Appendix F (`manuscript/generated/register.tex`) and in the machine-readable `source-manifest.json`.

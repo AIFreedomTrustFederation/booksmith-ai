@@ -11,7 +11,7 @@
 -- are left to TeX hyphenation. Only tokens that hyphenation cannot break are split:
 -- tokens of 16 or more characters that contain a digit, path or URL punctuation, an
 -- underscore or an equals sign, and long CamelCase identifiers such as
--- AIFreedomTrustFederation.
+-- AIFreedomTrustFederation. They break after their separators first (prose_token).
 local MIN_PROSE = 16
 local MIN_CODE = 20
 
@@ -48,9 +48,30 @@ local function tex_escape(s)
   return (s:gsub('[\\{}#$%%&_~^]', ESC))
 end
 
+-- A prose token that needs splitting breaks after its separators (/ _ . - =), so paths and
+-- repository names wrap at a logical point (AIFT-Genesis/ | civilization/ | TREE_OF_LIFE.md);
+-- only separator-free runs of MIN_PROSE or more characters (hashes, AIFreedomTrustFederation)
+-- get seqsplit. table-widths.lua counts the remaining runs as unbreakable.
+local function prose_token(w)
+  local out = {}
+  for seg, sep in w:gmatch('([^/_%.%-=]*)([/_%.%-=]?)') do
+    if seg == '' and sep == '' then break end
+    if #seg >= MIN_PROSE then
+      out[#out + 1] = '\\seqsplit{' .. tex_escape(seg) .. '}'
+    else
+      out[#out + 1] = tex_escape(seg)
+    end
+    if sep ~= '' then out[#out + 1] = tex_escape(sep) .. '\\allowbreak{}' end
+  end
+  -- no break at the end, or between consecutive separators (https://, __)
+  local res = table.concat(out):gsub('\\allowbreak{}$', '')
+  res = res:gsub('\\allowbreak{}([/%.%-=])', '%1'):gsub('\\allowbreak{}(\\_)', '%1')
+  return res
+end
+
 local function Str(el)
   if needs_split(el.text, MIN_PROSE) then
-    return pandoc.RawInline('tex', '\\seqsplit{' .. tex_escape(el.text) .. '}')
+    return pandoc.RawInline('tex', prose_token(el.text))
   end
   return nil
 end

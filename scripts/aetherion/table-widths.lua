@@ -9,11 +9,38 @@ end
 -- Longest unbreakable piece of a cell, in characters. TeX hyphenates ordinary words, so
 -- they count as at most 7 characters; CamelCase names (DreamWeaver) and words with digits
 -- (Monolithic0de) cannot be hyphenated and count in full. Hyphenated compounds count by
--- segment; prose paths and hashes get seqsplit break points and do not count.
+-- segment. Tokens that break-long-tokens.lua splits (16+ ASCII characters, not a plain word,
+-- or a long CamelCase identifier) break only after / _ . - =: their runs under 16
+-- characters count in full, longer runs get seqsplit and do not count.
+local MIN_PROSE = 16
+
+local function core_of(s)
+  return (s:gsub('^[%(%[%{"\'`]+', ''):gsub('[%.,;:!%?%)%]%}"\'`]+$', ''))
+end
+
+local function split_token(s)
+  if #s < MIN_PROSE or s:match('%s') or s:match('[\128-\255]') then return false end
+  local core = core_of(s)
+  if #core < MIN_PROSE then return false end
+  if core:match("^[%a][%a'%-]*$") then
+    if core:find('%-') then return false end
+    local _, caps = core:sub(2):gsub('%u', '')
+    return caps >= 2
+  end
+  return true
+end
+
 local function longest_word(blocks)
   local best = 0
   pandoc.walk_block(pandoc.Div(blocks), {
     Str = function(el)
+      if split_token(el.text) then
+        for seg in core_of(el.text):gmatch('[^/_%.%-=]+') do
+          local n = #seg < MIN_PROSE and #seg or 0
+          if n > best then best = n end
+        end
+        return
+      end
       for seg in el.text:gsub('[%p]+$', ''):gsub('^[%p]+', ''):gmatch('[^%-/]+') do
         local n = 0
         if seg:match('^%a+$') then

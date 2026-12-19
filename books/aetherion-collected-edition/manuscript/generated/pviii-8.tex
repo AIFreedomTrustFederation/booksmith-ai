@@ -25,16 +25,16 @@ Reuse
 \bottomrule\noalign{}
 \endlastfoot
 Verified release staging (exact commit, SHA-256 inventory, unauthorized rejection, isolated candidate) & VPS \texttt{ops/\allowbreak{}cortex/\allowbreak{}stage.\allowbreak{}py} (PR \#70, merged) & Consumed as the only path that turns an accepted bundle into a staged release \\
-Private artifact quarantine (draft releases, manifest, replay reservation, secret scan, no execution) & c-848263 \texttt{scripts/\allowbreak{}federation\_\allowbreak{}artifact\_\allowbreak{}intake.\allowbreak{}py} (PR \#29 merged at \texttt{e4beda1b}; hosted \seqsplit{fixture/gitleaks/verify} failing; see integration ledger) & \seqsplit{Intake/quarantine} boundary; not a build or deploy path \\
+Private artifact quarantine (draft releases, manifest, replay reservation, secret scan, no execution) & c-848263 \texttt{scripts/\allowbreak{}federation\_\allowbreak{}artifact\_\allowbreak{}intake.\allowbreak{}py} (PR \#29 merged at \texttt{e4beda1b}; hosted fixture/\allowbreak{}gitleaks/\allowbreak{}verify failing; see integration ledger) & Intake/\allowbreak{}quarantine boundary; not a build or deploy path \\
 Public-artifact preflight & AIFT-Forge\index{AIFT-Forge} \texttt{scripts/\allowbreak{}public-\allowbreak{}artifact-\allowbreak{}preflight.\allowbreak{}mjs} & Run on the real Cortex build before staging \\
-Kubo/libp2p lab and node enrollment & VPS \texttt{ops/\allowbreak{}network} & Reused as the \seqsplit{content-addressed/peer} layer; not started here (see blockers) \\
+Kubo/libp2p lab and node enrollment & VPS \texttt{ops/\allowbreak{}network} & Reused as the content-\allowbreak{}addressed/\allowbreak{}peer layer; not started here (see blockers) \\
 Blue/green patterns for the dashboard & VPS \texttt{scripts/\allowbreak{}aift-\allowbreak{}bluegreen-\allowbreak{}sync.\allowbreak{}sh}, \texttt{aift-\allowbreak{}bluegreen-\allowbreak{}validate.\allowbreak{}sh} & Reused as the model for atomic promotion, health gate and drain \\
 Static site template and native registry & VPS \texttt{templates/\allowbreak{}static-\allowbreak{}site}, \texttt{scripts/\allowbreak{}aift-\allowbreak{}service-\allowbreak{}registry.\allowbreak{}sh} & Static bundle serving generalizes the single-HTML template \\
 Hermes/Forge/OS orchestration & AIFT-OS,\index{AIFT-OS} AIFT-Forge,\index{AIFT-Forge} AIFT-Runtime\index{AIFT-Runtime} & Not re-implemented; ingestion and execution remain their interfaces \\
 \end{longtable}
 
 Duplicates avoided: no second scheduler, identity database, storage daemon or gateway
-framework was created. The new modules are \seqsplit{adapters/supervisors} over existing concepts.
+framework was created. The new modules are adapters/\allowbreak{}supervisors over existing concepts.
 
 \hypertarget{pviii-8-2-implemented-modules-all-native-no-docker}{%
 \subsection{2. Implemented modules (all native; no Docker)}\label{pviii-8-2-implemented-modules-all-native-no-docker}}
@@ -58,7 +58,7 @@ Key properties:
 \begin{itemize}
 \tightlist
 \item
-  \textbf{No public Kubo RPC.} The storage service is the \seqsplit{authorization/encryption} envelope;
+  \textbf{No public Kubo RPC.} The storage service is the authorization/\allowbreak{}encryption envelope;
   content identifiers are SHA-256 of plaintext (integrity references, not credentials).
 \item
   \textbf{Private data never enters public storage.} Ingestion takes a storage token scoped to
@@ -129,8 +129,8 @@ Real artifacts used:
 \item
   \textbf{Implemented:} serve, promote, gateway, object storage, ingest, profiles, acceptance runner.
 \item
-  \textbf{Locally tested:} 49 tests above, including two node processes for \seqsplit{replication/repair} and
-  real builds for the \seqsplit{origin/promotion} path.
+  \textbf{Locally tested:} 49 tests above, including two node processes for replication/\allowbreak{}repair and
+  real builds for the origin/\allowbreak{}promotion path.
 \item
   \textbf{Hosted tested:} not achieved. No public origin was cut over; the stable hostname still
   serves the Cloudflare Pages build.
@@ -150,7 +150,7 @@ Real artifacts used:
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{No VPS host \seqsplit{access/credentials.}} To commission: provide authorized SSH/agent access and a
+  \textbf{No VPS host access/\allowbreak{}credentials.} To commission: provide authorized SSH/agent access and a
   dedicated data disk; then run \texttt{ops/\allowbreak{}cortex/\allowbreak{}promote.\allowbreak{}py} against a staged release and the gateway.
 \item
   \textbf{DNS/TLS authorization.} Coordinate with Grok for \texttt{mysterion.\allowbreak{}aifreedomtrust.\allowbreak{}com} (or an
@@ -169,7 +169,7 @@ Real artifacts used:
   \textbf{Physical redundancy.} Two physically distinct authorized machines are required before the
   word "redundant" is used. Same-host processes are not geographic redundancy.
 \item
-  \textbf{Android/Termux bootstrap and \seqsplit{inference/mail/validator/archive} modules} are declared in
+  \textbf{Android/Termux bootstrap and inference/\allowbreak{}mail/\allowbreak{}validator/\allowbreak{}archive modules} are declared in
   profiles but not implemented here; they must be integrated from their existing repositories.
 \item
   \textbf{Studio AI\textquotesingle s eight modified files} are not reconstructed and are not claimed recovered.
@@ -225,7 +225,7 @@ The previously tested 52-file bundle\textquotesingle s root digest is
 \item
   \textbf{Storage.} 13/13 tests pass, including per-node X25519 sealed DEKs (no shared master),
   proof that a wrap to a third node cannot be opened by either replica, and native Kubo
-  0.43.2 \seqsplit{add/read-through} (a local chunk is deleted and re-fetched by CID). The Compose module
+  0.43.2 add/\allowbreak{}read-\allowbreak{}through (a local chunk is deleted and re-fetched by CID). The Compose module
   generator produces a valid config with health checks, dependency ordering, memory/CPU limits,
   \texttt{unless-\allowbreak{}stopped} restart and 20s graceful shutdown; \texttt{profiles.\allowbreak{}py\ supervise} restarts unhealthy
   units (max 3) and stops gracefully on SIGTERM.
@@ -268,13 +268,13 @@ cannot use safely on a persistent release runner:
   \texttt{PrivateTmp}, \texttt{ReadWritePaths}) and \texttt{unshare\ -n}; it drops broker secrets,
   writes a 0600 log, copies only regular-file artifacts, and writes a receipt
   with hashes/sizes but never the command line, environment or log contents.
-  \texttt{isolation=\allowbreak{}on} fails closed without \seqsplit{systemd-run/unshare;} \texttt{auto} uses them when
+  \texttt{isolation=\allowbreak{}on} fails closed without systemd-\allowbreak{}run/\allowbreak{}unshare; \texttt{auto} uses them when
   available; \texttt{off} is explicit local-fixture mode only.
 \item
   \texttt{ops/\allowbreak{}sovereign-\allowbreak{}runner/\allowbreak{}main-\allowbreak{}release-\allowbreak{}broker.\allowbreak{}py} --- trusted main-only executor.
   It requires \texttt{refs/\allowbreak{}heads/\allowbreak{}main}, compares the commit with the remote main tip,
   validates the bundle id and SHA-256 with the pinned
-  \texttt{cortex-\allowbreak{}bundle-\allowbreak{}digest.\allowbreak{}sh}, rejects \seqsplit{symlinked/tampered/over-size} bundles,
+  \texttt{cortex-\allowbreak{}bundle-\allowbreak{}digest.\allowbreak{}sh}, rejects symlinked/\allowbreak{}tampered/\allowbreak{}over-\allowbreak{}size bundles,
   stages a fresh private copy, re-digests it, runs the trusted publish command
   with a scrubbed environment, and writes a receipt. A failed publish, feature
   branch, stale commit, digest mismatch or tampered bundle leaves no receipt.
@@ -293,7 +293,7 @@ cannot use safely on a persistent release runner:
 Local evidence: \texttt{python3\ -m\ unittest\ ops.\allowbreak{}sovereign-\allowbreak{}runner.\allowbreak{}test\_\allowbreak{}sovereign\_\allowbreak{}runner} ---
 13/13 pass, covering valid main publish, feature branch, stale commit, digest
 mismatch, tampered bundle, failed publish, webhook valid/invalid signature, and
-worker \seqsplit{success/failure/timeout/invalid} job/symlink artifact. The c-848263 PR \#33
+worker success/\allowbreak{}failure/\allowbreak{}timeout/\allowbreak{}invalid job/symlink artifact. The c-848263 PR \#33
 local suite remains 9/9; its installer still skips \texttt{aift-\allowbreak{}cortex-\allowbreak{}release} because
 release isolation remains an open blocker until the broker is proven on the VPS.
 
@@ -321,8 +321,8 @@ its execution assumptions, but is \textbf{not} live infrastructure.
 \item
   \texttt{main-\allowbreak{}release-\allowbreak{}broker.\allowbreak{}py}: publication is explicitly disabled unless the
   operator supplies \texttt{-\allowbreak{}-\allowbreak{}enable-\allowbreak{}publish}. A separate verifier authorization
-  key must authenticate the exact \seqsplit{repository/ref/source} SHA/bundle ID/bundle
-  \seqsplit{SHA-256/verification} receipt digest/expiry. The key is read from an
+  key must authenticate the exact repository/\allowbreak{}ref/\allowbreak{}source SHA/bundle ID/bundle
+  SHA-\allowbreak{}256/\allowbreak{}verification receipt digest/expiry. The key is read from an
   owner-private file, not argv. The broker holds an exclusive local release lock
   and fsyncs a per-commit reservation before attempting publication. A failed
   or interrupted attempt must be reconciled by an operator; do not delete
@@ -396,7 +396,7 @@ not an arbitrary digest. Both signature checks run again before publication.
 
 This is a broker-specific authorization boundary, not a new general
 completion-credit rule or proof of live host independence. The existing
-AIFT-OS\index{AIFT-OS} \seqsplit{receipt/CI-credit} rules are unchanged. No production verifier issuer,
+AIFT-OS\index{AIFT-OS} receipt/\allowbreak{}CI-\allowbreak{}credit rules are unchanged. No production verifier issuer,
 enrollment, live App token or broker host has been commissioned by this
 change. The regression suite uses freshly generated real Ed25519 signatures
 and synthetic registry/API fixtures; it does not establish actual trust
@@ -418,14 +418,14 @@ be operator controlled. The candidate directory is read-only to the runner.
 The runner clones and integrity-checks full Git mirrors, checks out exact
 Cortex SHA and existing Forge pin, scans all mirror refs, installs locked
 dependencies offline without lifecycle scripts, executes all existing Node
-regressions plus \seqsplit{lint/typecheck/build,} runs the pinned Forge preflight,
+regressions plus lint/\allowbreak{}typecheck/\allowbreak{}build, runs the pinned Forge preflight,
 recreates the full release bundle and compares its exact digest to the
 producer\textquotesingle s bundle, then executes the existing real browser checks against
 loopback preview of the rebuilt bytes. It rechecks the candidate and
 preflight inventory after browser execution. Non-reproducible bytes or any
 failed check reject the candidate; no automatic downgrade is allowed.
 
-The CLI requires \texttt{-\/-subject} (exact \seqsplit{repository/ref/sha/bundle\_id/}
+The CLI requires \texttt{-\/-subject} (exact repository/\allowbreak{}ref/\allowbreak{}sha/\allowbreak{}bundle\_\allowbreak{}id/
 bundle\_sha256 JSON), \texttt{-\allowbreak{}-\allowbreak{}source-\allowbreak{}mirror}, \texttt{-\allowbreak{}-\allowbreak{}forge-\allowbreak{}mirror}, \texttt{-\/-bundle},
 \texttt{-\allowbreak{}-\allowbreak{}npm-\allowbreak{}cache}, \texttt{-\allowbreak{}-\allowbreak{}browser-\allowbreak{}cache}, \texttt{-\allowbreak{}-\allowbreak{}gitleaks}, and explicit
 \texttt{-\allowbreak{}-\allowbreak{}isolated-\allowbreak{}verifier}. Its successful output is
@@ -479,7 +479,7 @@ credential, or public gateway is introduced.
 
 On a commissioned trusted transfer host, freeze an owner-private bundle
 snapshot with no concurrent writers. Supply the separately authenticated
-exact subject JSON \seqsplit{(repository/ref/sha/bundle\_id/bundle\_sha256)} and an
+exact subject JSON (repository/\allowbreak{}ref/\allowbreak{}sha/\allowbreak{}bundle\_\allowbreak{}id/\allowbreak{}bundle\_\allowbreak{}sha256) and an
 owner-private tenant token file. The adapter accepts only loopback HTTP
 origins, rejects redirects and disables proxy inheritance; use the existing
 approved secure transport to connect remote storage to loopback. Do not expose
@@ -508,10 +508,10 @@ write-once retention or cross-host availability.
 
 Five additional tests exercise the existing real loopback encrypted storage
 process using synthetic tenant credentials: round trip, duplicate refusal,
-tampering, symlinks, \seqsplit{tenant/read-only} permissions, path traversal, subject
-binding and \seqsplit{credential-file/origin} restrictions. These tests are not live
+tampering, symlinks, tenant/\allowbreak{}read-\allowbreak{}only permissions, path traversal, subject
+binding and credential-\allowbreak{}file/\allowbreak{}origin restrictions. These tests are not live
 multi-host storage acceptance. Separate trusted check orchestration,
-signed \seqsplit{producer/verifier} evidence, authenticated control-channel binding,
+signed producer/\allowbreak{}verifier evidence, authenticated control-channel binding,
 private intake migration, protected broker publication, and physical
 commissioning remain outstanding. No automatic signing or publication.
 
@@ -540,7 +540,7 @@ QA checkpoint e22d4963: 46 worker/broker tests and 5 transfer tests passed in
 run 49059711710, but the final checkout-integrity gate failed. The log does not
 identify the exact dirty file or mismatch. A local minimal reproduction
 demonstrated that Python -B is not inherited by child interpreters; the job
-now exports \seqsplit{PYTHONDONTWRITEBYTECODE=1} and reports the reason for SHA or
+now exports \seqsplit{PYTHONDONTWRITEBYTECODE}=\allowbreak{}1 and reports the reason for SHA or
 dirty-tree rejection without weakening either gate. New-head QA is required.
 
 \hypertarget{pviii-8-87-serialized-local-promotion-and-origin-identity-candidate}{%
@@ -610,7 +610,7 @@ scoped interface. Legacy object URLs, data and AES-GCM associated data are
 unchanged; legacy cross-tenant duplicate uploads now fail with 409 instead
 of returning another tenant\textquotesingle s metadata. Quota admission is serialized with
 creation; idempotent duplicate uploads need no additional quota. Replication
-validates identity and rejects existing \seqsplit{ownership/content} conflicts before
+validates identity and rejects existing ownership/\allowbreak{}content conflicts before
 metadata replacement.
 
 This is an additive API, not an in-place migration or deletion of legacy

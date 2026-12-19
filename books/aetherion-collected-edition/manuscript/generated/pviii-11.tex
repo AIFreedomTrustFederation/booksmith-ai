@@ -40,7 +40,7 @@ prompt.
   lease); replay with different parameters under the same request id is rejected.
   Renew/release are likewise idempotent by request id.
 \item
-  Stale-holder rejection: wrong holder, stale fencing, \seqsplit{released/expired} leases,
+  Stale-holder rejection: wrong holder, stale fencing, released/\allowbreak{}expired leases,
   superseded scopes and expired-at-boundary mutations are all denied.
 \item
   Fail-closed corrupt store: a corrupt or truncated state fails closed on open.
@@ -48,7 +48,7 @@ prompt.
   Append-only, hash-chained audit of every ownership transition (acquire,
   renew, release, expire, recover); tampering is detected by verification.
 \item
-  Read-only \seqsplit{status/inspect/audit} do not require a lease.
+  Read-only status/\allowbreak{}inspect/\allowbreak{}audit do not require a lease.
 \item
   Durable state with atomic writes (temp + fsync + rename + directory fsync) and
   a cross-process lock with stale takeover for hard-killed workers.
@@ -72,7 +72,7 @@ restricted.
 \item
   \texttt{go\ test\ .\allowbreak{}/\allowbreak{}internal/\allowbreak{}monolithic0de/} --- 12/12 pass, covering: exactly 600s,
   concurrent exclusivity, expiry during execution/stale fencing, bounded renewal
-  and lifetime, wrong \seqsplit{holder/scope/revision/stale} fencing, duplicate request
+  and lifetime, wrong holder/\allowbreak{}scope/\allowbreak{}revision/\allowbreak{}stale fencing, duplicate request
   idempotency, replay conflicts, release idempotency, durable recovery across
   restart, corrupt-store fail-closed, audit chain/tamper detection, idempotent
   expiry recovery, and read-only operations without a lease.
@@ -113,13 +113,13 @@ State directory: \texttt{-\/-dir\ DIR} or \texttt{AIFT\_\allowbreak{}MONOLITHIC0
   quorum behavior (single-node durable authority only).
 \item
   The native work queue, identity integration, UXI, and Compose
-  \seqsplit{install/config/upgrade/rollback/backup/restoration/removal} lifecycle.
+  install/\allowbreak{}config/\allowbreak{}upgrade/\allowbreak{}rollback/\allowbreak{}backup/\allowbreak{}restoration/\allowbreak{}removal lifecycle.
 \item
   Lease-aware integration with the VPS sovereign broker/worker (the next
   gateway increment) and enforcement over external systems whose bypass paths
   are not yet restricted.
 \item
-  \seqsplit{Backup/rollback/restoration} drills and offline acceptance suites (next increments).
+  Backup/\allowbreak{}rollback/\allowbreak{}restoration drills and offline acceptance suites (next increments).
 \end{itemize}
 
 These are recorded in the ledger; they are not implied as working.
@@ -127,7 +127,7 @@ These are recorded in the ledger; they are not implied as working.
 \hypertarget{pviii-11-1b-worker-lease-reconciliation-increment-1b}{%
 \subsection{1b. Worker lease reconciliation (increment 1b)}\label{pviii-11-1b-worker-lease-reconciliation-increment-1b}}
 
-The existing AIFT-OS\index{AIFT-OS} \seqsplit{automation/remote-worker} lease (240s attempt, 30s renewal,
+The existing AIFT-OS\index{AIFT-OS} automation/\allowbreak{}remote-\allowbreak{}worker lease (240s attempt, 30s renewal,
 300s hard timeout, SQLite WAL queue, controller-authoritative protocol) is
 reconciled under ULP-001 rather than left as a competing authority. A worker
 attempt is now a \textbf{child lease} of a 600s ULP engineering lease:
@@ -148,13 +148,13 @@ attempt is now a \textbf{child lease} of a 600s ULP engineering lease:
   parent is not a valid worker attempt (\texttt{CheckWorkerMutation} → \texttt{missing\_\allowbreak{}parent}).
 \item
   The parent remains the single authorization authority; the attempt is execution
-  ownership only. The \seqsplit{controller/worker} wiring is the next increment; the policy,
+  ownership only. The controller/\allowbreak{}worker wiring is the next increment; the policy,
   CLI (\texttt{lease\ acquire\ -\/-parent\ ...}, which derives \texttt{<parent\ scope>/\allowbreak{}worker}) and
   enforcement are implemented and tested.
 \end{itemize}
 
 Evidence: 18/18 \texttt{go\ test\ .\allowbreak{}/\allowbreak{}internal/\allowbreak{}monolithic0de/} (12 ULP gates + 6 worker
-reconciliation gates: 240s cap, parent-remaining cap, parent \seqsplit{fencing/revision}
+reconciliation gates: 240s cap, parent-remaining cap, parent fencing/\allowbreak{}revision
 gating, stale/expired parent denial, child-scope enforcement, missing-parent
 rejection, renewal cap); CLI parent/child smoke passes. Canonical inventory:
 \texttt{docs/\allowbreak{}monolithic0de-\allowbreak{}capability-\allowbreak{}inventory.\allowbreak{}json} (repository ownership, exact

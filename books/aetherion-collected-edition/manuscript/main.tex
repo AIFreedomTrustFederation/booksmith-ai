@@ -14,6 +14,10 @@
 \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true}
 \usepackage[normalem]{ulem}
 \usepackage{seqsplit}
+% seqsplit's own break point is \hspace{0pt plus 0.02em}: on a loose line that glue
+% letter-spaces the token ("Feder a t i o n"). A plain penalty breaks without stretching;
+% 50 makes a break after a path separator (\allowbreak, penalty 0) the better choice.
+\renewcommand{\seqinsert}{\ifmmode\allowbreak\else\penalty50\relax\fi}
 \usepackage{etoolbox}
 \usepackage{setspace}
 \usepackage{csquotes}
@@ -98,12 +102,13 @@
 \chapter{Publication Identity and Rights}
 \input{generated/identity.tex}
 \chapter{Source Bibliography}
-\input{generated/bibliography.tex}
+% Ragged right: entries are mostly paths, commits and digests, which justify badly.
+\begingroup\raggedright\input{generated/bibliography.tex}\par\endgroup
 \chapter{Register of Figures}
 Recovered illustrations are credited to their source repositories; their paths, commits, digests and rights status are listed in Appendix F. Diagrams drawn for this edition name the source of their labels in their captions.
 \renewcommand{\listfigurename}{}
 {\let\chapter\section\let\section\subsection\listoffigures}
 \chapter{Source and Provenance Register}
-\input{generated/register.tex}
+\begingroup\raggedright\input{generated/register.tex}\par\endgroup
 \printindex
 \end{document}

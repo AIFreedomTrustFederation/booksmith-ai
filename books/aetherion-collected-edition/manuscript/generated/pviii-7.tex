@@ -17,7 +17,7 @@ Value
 \bottomrule\noalign{}
 \endlastfoot
 Layer & \texttt{forge} \\
-Role & technical coordination core, \seqsplit{repo/build/package/agent} orchestration \\
+Role & technical coordination core, repo/\allowbreak{}build/\allowbreak{}package/\allowbreak{}agent orchestration \\
 Workspace & \texttt{AIFT/\allowbreak{}AIFT-\allowbreak{}Forge}\index{AIFT-Forge} \\
 Control plane & AIFT workspace / AIFT-OS\index{AIFT-OS} \\
 Verification & \texttt{npm\ ci\ -\allowbreak{}-\allowbreak{}ignore-\allowbreak{}scripts\ \&\&\ npm\ run\ qa:local} \\
@@ -93,7 +93,7 @@ The \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93
 \hypertarget{pviii-7-living-genome-package-v80-p1}{%
 \subsubsection{Living Genome package (V80 P1)}\label{pviii-7-living-genome-package-v80-p1}}
 
-\texttt{packages/\allowbreak{}living-\allowbreak{}genome} is a deterministic, revision-bound evidence package built with AIFT-Forge,\index{AIFT-Forge} not a new package manager. It bundles the canonical Flight Paper \seqsplit{manifest/schema/projection,} the Genesis\index{Genesis} Living \seqsplit{Genome/Tree/Living} Atlas\index{Living Atlas} manifests, the Genesis license, the ontology, dependency metadata, and P0/P1 evidence. Build, verify, and check the committed package with:
+\texttt{packages/\allowbreak{}living-\allowbreak{}genome} is a deterministic, revision-bound evidence package built with AIFT-Forge,\index{AIFT-Forge} not a new package manager. It bundles the canonical Flight Paper manifest/\allowbreak{}schema/\allowbreak{}projection, the Genesis\index{Genesis} Living Genome/\allowbreak{}Tree/\allowbreak{}Living Atlas\index{Living Atlas} manifests, the Genesis license, the ontology, dependency metadata, and P0/P1 evidence. Build, verify, and check the committed package with:
 
 \begin{verbatim}
 npm run living-genome:build
@@ -101,7 +101,7 @@ npm run living-genome:verify
 npm run living-genome:check
 \end{verbatim}
 
-The build is byte-identical on a clean rebuild; verification extracts the archive, checks \seqsplit{archive/manifest} digests, validates the dependency closure, rejects forbidden private-record keys, and re-checks pinned source digests offline. The package is a draft evidence bundle, not a runtime executor or production deployment; no private records, credentials, administrative permissions, or monetary balances are included.
+The build is byte-identical on a clean rebuild; verification extracts the archive, checks archive/\allowbreak{}manifest digests, validates the dependency closure, rejects forbidden private-record keys, and re-checks pinned source digests offline. The package is a draft evidence bundle, not a runtime executor or production deployment; no private records, credentials, administrative permissions, or monetary balances are included.
 
 \hypertarget{pviii-7-book-iii--sop-aloha-001-in-the-forge}{%
 \subsection{Book III --- SOP-ALOHA-001 in the Forge}\label{pviii-7-book-iii--sop-aloha-001-in-the-forge}}
@@ -121,7 +121,7 @@ npm ci --ignore-scripts
 npm run qa:local
 \end{verbatim}
 
-The active \seqsplit{Android/Termux-safe} QA gate expands to:
+The active Android/\allowbreak{}Termux-\allowbreak{}safe QA gate expands to:
 
 \begin{verbatim}
 npm run lint
@@ -135,7 +135,7 @@ npm run build
 
 The root \texttt{typecheck} command runs the lockfile-pinned TypeScript compiler on the product-web package store and its imported types, using the app\textquotesingle s strict compiler settings. The root \texttt{build} command prints the Android/Termux profile status. It produces no build artifacts. The test command runs Vitest with \texttt{-\allowbreak{}-\allowbreak{}passWithNoTests} and invokes the mandatory provider-registry and commit-binding checks separately.
 
-\textbf{Federation manifest versus hosted QA:}\index{Federation} \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/aift.repo.json}{\texttt{aift.\allowbreak{}repo.\allowbreak{}json}} delegates verification to mandatory \texttt{npm\ run\ qa:local}, the same \seqsplit{lint/typecheck/test/build} chain declared in \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/package.json}{\texttt{package.\allowbreak{}json}}. A missing stage now fails rather than silently skipping. Provision dependencies first with \texttt{npm\ ci\ -\allowbreak{}-\allowbreak{}ignore-\allowbreak{}scripts}. This command does not install dependencies, certify a clean checkout, exercise native installers, or replace the \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/.github/workflows/qa.yml}{hosted Local QA workflow}. See the \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/COMMAND-CONTRACT.md}{command contract}.
+\textbf{Federation manifest versus hosted QA:}\index{Federation} \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/aift.repo.json}{\texttt{aift.\allowbreak{}repo.\allowbreak{}json}} delegates verification to mandatory \texttt{npm\ run\ qa:local}, the same lint/\allowbreak{}typecheck/\allowbreak{}test/\allowbreak{}build chain declared in \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/package.json}{\texttt{package.\allowbreak{}json}}. A missing stage now fails rather than silently skipping. Provision dependencies first with \texttt{npm\ ci\ -\allowbreak{}-\allowbreak{}ignore-\allowbreak{}scripts}. This command does not install dependencies, certify a clean checkout, exercise native installers, or replace the \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/.github/workflows/qa.yml}{hosted Local QA workflow}. See the \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/COMMAND-CONTRACT.md}{command contract}.
 
 \hypertarget{pviii-7-self-improvement-patch-validation-boundary}{%
 \subsubsection{Self-improvement patch validation boundary}\label{pviii-7-self-improvement-patch-validation-boundary}}
@@ -178,7 +178,7 @@ These tests exercise empty and valid JSON, the exact 1 MiB ceiling, oversized si
 \hypertarget{pviii-7-local-api-authentication-boundary}{%
 \subsubsection{Local API authentication boundary}\label{pviii-7-local-api-authentication-boundary}}
 
-The Forge API entry point is \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/apps/forge-api/server.mjs}{\texttt{apps/\allowbreak{}forge-\allowbreak{}api/\allowbreak{}server.\allowbreak{}mjs}}. It listens on \texttt{127.\allowbreak{}0.\allowbreak{}0.\allowbreak{}1:\allowbreak{}4177} by default (overridable with \texttt{AIFT\_\allowbreak{}FORGE\_\allowbreak{}API\_\allowbreak{}HOST} and \texttt{AIFT\_\allowbreak{}FORGE\_\allowbreak{}API\_\allowbreak{}PORT}); \texttt{/\allowbreak{}api/\allowbreak{}health} checks only HTTP responsiveness. Unlike the token-checked Git smart HTTP handler, the JSON route dispatcher does \textbf{not} authenticate requests. Its unauthenticated endpoints include state reads, state reset, permission grants, and token \seqsplit{creation/seeding;} the seed helper uses a built-in development-token fallback if \texttt{AIFT\_\allowbreak{}FORGE\_\allowbreak{}BOOTSTRAP\_\allowbreak{}TOKEN} is unset. JSON responses also allow cross-origin access; CORS is not an authorization control. Keep this server bound to loopback in a trusted development environment. Do not expose it through a public bind or reverse proxy until JSON route authorization and bootstrap-token handling are hardened.
+The Forge API entry point is \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/apps/forge-api/server.mjs}{\texttt{apps/\allowbreak{}forge-\allowbreak{}api/\allowbreak{}server.\allowbreak{}mjs}}. It listens on \texttt{127.\allowbreak{}0.\allowbreak{}0.\allowbreak{}1:\allowbreak{}4177} by default (overridable with \texttt{AIFT\_\allowbreak{}FORGE\_\allowbreak{}API\_\allowbreak{}HOST} and \texttt{AIFT\_\allowbreak{}FORGE\_\allowbreak{}API\_\allowbreak{}PORT}); \texttt{/\allowbreak{}api/\allowbreak{}health} checks only HTTP responsiveness. Unlike the token-checked Git smart HTTP handler, the JSON route dispatcher does \textbf{not} authenticate requests. Its unauthenticated endpoints include state reads, state reset, permission grants, and token creation/\allowbreak{}seeding; the seed helper uses a built-in development-token fallback if \texttt{AIFT\_\allowbreak{}FORGE\_\allowbreak{}BOOTSTRAP\_\allowbreak{}TOKEN} is unset. JSON responses also allow cross-origin access; CORS is not an authorization control. Keep this server bound to loopback in a trusted development environment. Do not expose it through a public bind or reverse proxy until JSON route authorization and bootstrap-token handling are hardened.
 
 \hypertarget{pviii-7-local-tool-file-read-containment-boundary}{%
 \subsubsection{Local tool file-read containment boundary}\label{pviii-7-local-tool-file-read-containment-boundary}}
@@ -238,7 +238,7 @@ The \href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93
 \hypertarget{pviii-7-universal-aift-os-sdk-alignment-proposed}{%
 \subsection{Universal AIFT OS SDK Alignment (proposed)}\label{pviii-7-universal-aift-os-sdk-alignment-proposed}}
 
-\href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/aift-universal-os-alignment.md}{Cross-platform application manifests, \seqsplit{agent/capability} contracts and test gates} describe Forge\textquotesingle s proposed role in the native, hosted and embodied AIFT platform. The architecture is under review in \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/pull/92}{AIFT-OS PR \#92}\index{AIFT-OS}; these are not claims of shipping hardware or certified robot support.
+\href{https://github.com/AIFreedomTrustFederation/AIFT-Forge/blob/cb44464f93beafbd0eaa76493d5ebea8b626a11e/docs/aift-universal-os-alignment.md}{Cross-platform application manifests, agent/\allowbreak{}capability contracts and test gates} describe Forge\textquotesingle s proposed role in the native, hosted and embodied AIFT platform. The architecture is under review in \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/pull/92}{AIFT-OS PR \#92}\index{AIFT-OS}; these are not claims of shipping hardware or certified robot support.
 
 \hypertarget{pviii-7-federation-wide-continuity-and-development-policy}{%
 \subsection{Federation-wide continuity and development policy}\label{pviii-7-federation-wide-continuity-and-development-policy}}
