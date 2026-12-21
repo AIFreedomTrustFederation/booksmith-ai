@@ -73,10 +73,57 @@ export function receiptBytes(r) {
 }
 // Receipt v2 statement: binds the registry trust anchor, the signing key, the
 // artifact identifier, its exact SHA-256 and byte length, the delivery location,
-// the issue time and a single-use nonce.
+// the issue time, a single-use nonce and, when a lease authority is pinned, the
+// digest of the Monolithic0de authorization receipt that permitted this signature.
 export function receiptBytesV2(r, anchor) {
   return Buffer.from(JSON.stringify(['aift.isbnative.receipt.v2', r.namespace, anchor, r.keyId, r.artifactId, r.sha256, r.bytes,
-    r.location, r.issuedAt, r.nonce]), 'utf8');
+    r.location, r.issuedAt, r.nonce, r.authorization ? authorizationDigest(r.authorization) : null]), 'utf8');
+}
+
+// ---------------------------------------------------------------------------
+// Monolithic0de (AIFT-OS internal/monolithic0de, ULP-002) authorization receipts.
+// Scoped signing: the Federation signer signs a receipt only inside a 600-second
+// lease, and records the issuer-signed authorization decision in the receipt.
+// The encoding below reproduces Go's encoding/json output for the Receipt struct
+// (field order, omitempty, HTML escaping) so the issuer signature can be checked
+// here without a Go toolchain.
+const ULP_FIELDS = [['protocol', 0], ['type', 0], ['subject', 0], ['principal', 1], ['scope', 1], ['revision', 1], ['fencing', 1],
+  ['operations', 1], ['operation', 1], ['delegationId', 1], ['state', 1], ['digest', 1], ['issuedAt', 0], ['expiresAt', 1],
+  ['auditSeq', 0], ['auditHash', 0], ['issuer', 0], ['signature', 1], ['resourceId', 1], ['resourceRevision', 1], ['epoch', 1]];
+const goEsc = v => JSON.stringify(v).replace(/[<>&\u2028\u2029]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+const goEmpty = v => v === undefined || v === null || v === '' || v === 0 || (Array.isArray(v) && v.length === 0);
+export function ulpReceiptJson(r, { withSignature = true } = {}) {
+  const parts = [];
+  for (const [k, omit] of ULP_FIELDS) {
+    if (k === 'signature' && !withSignature) continue;
+    const v = r[k];
+    if (omit && goEmpty(v)) continue;
+    parts.push(JSON.stringify(k) + ':' + (Array.isArray(v) ? '[' + v.map(goEsc).join(',') + ']' : goEsc(v ?? (typeof v === 'number' ? 0 : ''))));
+  }
+  return '{' + parts.join(',') + '}';
+}
+export const authorizationDigest = r => sha256(Buffer.from(ulpReceiptJson(r), 'utf8'));
+const ED25519_SPKI_PREFIX = Buffer.from('302a300506032b6570032100', 'hex');
+export function ulpIssuerKey(base64Pub) {
+  const raw = Buffer.from(base64Pub, 'base64'); rule(raw.length === 32, 'LEASE_ISSUER_KEY');
+  return { key: createPublicKey({ key: Buffer.concat([ED25519_SPKI_PREFIX, raw]), format: 'der', type: 'spki' }),
+    id: 'ed25519:' + sha256(raw).slice(0, 16) };
+}
+// Checks one authorization receipt against the pinned lease authority, the exact
+// artifact digest and the receipt time. Returns an error code or null.
+export function checkLeaseAuthorization(auth, leaseAuthority, { artifactSha256, issuedAt }) {
+  if (!auth || typeof auth !== 'object') return 'LEASE_AUTHORIZATION_REQUIRED';
+  const issuer = (leaseAuthority.issuerPublicKeys || []).map(ulpIssuerKey).find(k => k.id === auth.issuer);
+  if (!issuer) return 'LEASE_ISSUER_UNKNOWN';
+  const sig = Buffer.from(typeof auth.signature === 'string' ? auth.signature : '', 'base64');
+  const msg = Buffer.concat([Buffer.from('AIFT-ULP-002-RECEIPT\n'), Buffer.from(ulpReceiptJson(auth, { withSignature: false }), 'utf8')]);
+  if (sig.length !== 64 || !verify(null, msg, issuer.key, sig)) return 'LEASE_SIGNATURE';
+  if (auth.protocol !== 'ULP-002/1' || auth.type !== 'authorization' || auth.state !== 'active') return 'LEASE_DECISION';
+  if (auth.operation !== leaseAuthority.operation || auth.scope !== leaseAuthority.scope) return 'LEASE_SCOPE';
+  if (auth.revision !== 'sha256:' + artifactSha256) return 'LEASE_REVISION';
+  const from = Date.parse(auth.issuedAt), to = Date.parse(auth.expiresAt);
+  if (!Number.isFinite(from) || !Number.isFinite(to) || issuedAt * 1000 < from - RECEIPT_MAX_SKEW_SECONDS * 1000 || issuedAt * 1000 > to) return 'LEASE_WINDOW';
+  return null;
 }
 export function signReceipt(fields, privateKey, anchor) {
   const bytes = fields.version === 2 ? receiptBytesV2(fields, anchor) : receiptBytes(fields);
@@ -121,7 +168,9 @@ export function digestMatches(record, data) {
   return buf.length === record.bytes && sha256(buf) === record.sha256;
 }
 
-export function createRegistry(namespace, ownerPublicKeyPem, { entries = [], checkpoint, trustAnchor = null } = {}) {
+export function createRegistry(namespace, ownerPublicKeyPem, { entries = [], checkpoint, trustAnchor = null, leaseAuthority = null } = {}) {
+  if (leaseAuthority) rule(Array.isArray(leaseAuthority.issuerPublicKeys) && leaseAuthority.issuerPublicKeys.length > 0
+    && typeof leaseAuthority.scope === 'string' && typeof leaseAuthority.operation === 'string', 'LEASE_AUTHORITY');
   rule(typeof namespace === 'string' && NS.test(namespace), 'NAMESPACE');
   // A registry without an owner key or trust anchor can allocate provisional
   // identifiers but cannot accept receipts or key-lifecycle entries.
@@ -140,9 +189,13 @@ export function createRegistry(namespace, ownerPublicKeyPem, { entries = [], che
   const seq = new Map();          // workKey/year -> last sequence
   const idem = new Map();         // idempotency key -> entry id
   const receiptNonces = new Set();
+  const usedAuthorizations = new Set();
   let revision = 0, previous = ZERO;
 
   const activeRecoveryCount = () => [...keys.values()].filter(k => k.role === 'recovery' && k.status === 'active').length;
+  // Recovery class: the founder-held root key (the trust anchor, when bootstrapped as root) and recovery keys.
+  const recoveryClass = k => k.role === 'recovery' || k.role === 'root';
+  const activeRoot = () => [...keys.values()].find(k => k.role === 'root' && k.status === 'active');
   function newKey(r, entry) {
     rule(typeof r.publicKey === 'string', 'PUBLIC_KEY');
     let key; try { key = createPublicKey(r.publicKey); } catch { throw new Error('PUBLIC_KEY'); }
@@ -223,6 +276,11 @@ export function createRegistry(namespace, ownerPublicKeyPem, { entries = [], che
           rule(r.bytes === a.record.bytes, 'RECEIPT_FINGERPRINT');
           signer = keys.get(r.keyId);
           rule(signer && r.keyId === currentOwner && signer.status === 'active', 'RECEIPT_KEY_NOT_AUTHORIZED');
+          if (leaseAuthority) {
+            const code = checkLeaseAuthorization(r.authorization, leaseAuthority, { artifactSha256: a.record.sha256, issuedAt: r.issuedAt });
+            rule(code === null, code);
+            rule(!usedAuthorizations.has(authorizationDigest(r.authorization)), 'LEASE_AUTHORIZATION_REPLAY');
+          }
           bytes = receiptBytesV2(r, ownerFingerprint);
         } else {
           // v1 receipts carry no key id: accepted only from a static legacy owner key that is still active.
@@ -236,20 +294,25 @@ export function createRegistry(namespace, ownerPublicKeyPem, { entries = [], che
           rule(r.issuedAt <= opts.now + RECEIPT_MAX_SKEW_SECONDS, 'RECEIPT_FROM_FUTURE');
           rule(r.issuedAt >= opts.now - (opts.maxAgeSeconds ?? RECEIPT_MAX_AGE_SECONDS), 'RECEIPT_STALE');
         }
-        return () => { receiptNonces.add(r.nonce); a.receipts.push(r.nonce);
+        return () => { receiptNonces.add(r.nonce); a.receipts.push(r.nonce); if (r.authorization) usedAuthorizations.add(authorizationDigest(r.authorization));
           receiptLog.push({ nonce: r.nonce, keyId: signer.keyId, artifactId: r.artifactId, revision: entry.revision, version: r.version === 2 ? 2 : 1, location: r.location, issuedAt: r.issuedAt }); };
       }
       case 'key-register': {
         rule(ownerFingerprint, 'NO_TRUST_ANCHOR');
-        rule(r.role === 'owner' || r.role === 'recovery', 'KEY_ROLE');
+        rule(r.role === 'owner' || r.role === 'recovery' || r.role === 'root', 'KEY_ROLE');
         const key = newKey(r, entry);
-        if (!currentOwner) {
-          // Bootstrap: the first key must be the pinned trust anchor, self-proved, owner role.
-          rule(r.role === 'owner' && r.keyId === ownerFingerprint && r.authorization === null, 'ANCHOR_MISMATCH');
+        if (keys.size === 0) {
+          // Bootstrap: the first key must be the pinned trust anchor, self-proved. It is either the
+          // founder-held root (recommended: it then appoints the operational signer) or, as before, the owner.
+          rule((r.role === 'owner' || r.role === 'root') && r.keyId === ownerFingerprint && r.authorization === null, 'ANCHOR_MISMATCH');
+        } else if (r.role === 'owner') {
+          // The first operational signer is appointed by the root or a recovery key; later changes use key-rotate.
+          rule(!currentOwner, 'OWNER_CHANGE_REQUIRES_ROTATION');
+          authorizer(r, entry, k => k.status === 'active' && recoveryClass(k));
         } else {
-          // Further owner keys come only through key-rotate; recovery keys need the active owner's authorization.
-          rule(r.role === 'recovery', 'OWNER_CHANGE_REQUIRES_ROTATION');
-          authorizer(r, entry, k => k.keyId === currentOwner && k.status === 'active');
+          rule(r.role === 'recovery', 'SINGLE_ROOT');
+          // Recovery keys are registered by the root while one is active, otherwise by the active owner.
+          authorizer(r, entry, k => k.status === 'active' && (activeRoot() ? k.role === 'root' : k.keyId === currentOwner));
           rule(activeRecoveryCount() < MAX_RECOVERY_KEYS, 'TOO_MANY_RECOVERY_KEYS');
         }
         return () => { keys.set(r.keyId, { keyId: r.keyId, role: r.role, key, status: 'active', registeredAt: entry.revision }); if (r.role === 'owner') currentOwner = r.keyId; };
@@ -260,7 +323,7 @@ export function createRegistry(namespace, ownerPublicKeyPem, { entries = [], che
         const from = keys.get(r.fromKeyId);
         rule(from.status === 'active' || from.status === 'revoked', 'ROTATE_FROM');
         // Normal rotation is signed by the outgoing owner key; a lost or revoked owner key is replaced by a recovery key.
-        authorizer(r, entry, k => k.status === 'active' && ((k.keyId === from.keyId && from.status === 'active') || k.role === 'recovery'));
+        authorizer(r, entry, k => k.status === 'active' && ((k.keyId === from.keyId && from.status === 'active') || recoveryClass(k)));
         const key = newKey(r, entry);
         return () => { if (from.status === 'active') { from.status = 'retired'; from.retiredAt = entry.revision; }
           keys.set(r.keyId, { keyId: r.keyId, role: 'owner', key, status: 'active', registeredAt: entry.revision }); currentOwner = r.keyId; };
@@ -271,7 +334,7 @@ export function createRegistry(namespace, ownerPublicKeyPem, { entries = [], che
         rule(Number.isSafeInteger(r.effectiveRevision) && r.effectiveRevision >= 1 && r.effectiveRevision <= entry.revision, 'REVOKE_EFFECTIVE');
         rule(r.compromised || r.effectiveRevision === entry.revision, 'REVOKE_EFFECTIVE');
         // A key may revoke itself; the active owner or any active recovery key may revoke others.
-        authorizer(r, entry, k => (k.keyId === t.keyId && k.status !== 'revoked') || (k.status === 'active' && (k.keyId === currentOwner || k.role === 'recovery')));
+        authorizer(r, entry, k => (k.keyId === t.keyId && k.status !== 'revoked') || (k.status === 'active' && (recoveryClass(k) || (k.keyId === currentOwner && !recoveryClass(t)))));
         return () => { t.status = 'revoked'; t.revokedAt = entry.revision; if (r.compromised) t.compromisedFrom = r.effectiveRevision; };
       }
     }
@@ -347,7 +410,7 @@ export function createRegistry(namespace, ownerPublicKeyPem, { entries = [], che
 export function loadJournal(file, ownerPem, opts = {}) {
   const data = JSON.parse(readFileSync(file, 'utf8'));
   rule(data.profile === PROFILE, 'PROFILE');
-  const reg = createRegistry(data.namespace, ownerPem, { entries: data.entries, checkpoint: opts.checkpoint, trustAnchor: opts.trustAnchor ?? null });
+  const reg = createRegistry(data.namespace, ownerPem, { entries: data.entries, checkpoint: opts.checkpoint, trustAnchor: opts.trustAnchor ?? null, leaseAuthority: opts.leaseAuthority ?? null });
   const adopting = opts.adoptAnchor === true && data.ownerFingerprint === null && opts.trustAnchor
     && !data.entries.some(e => e.kind.startsWith('key-') || e.kind === 'receipt');
   rule(adopting || reg.ownerFingerprint === data.ownerFingerprint, 'OWNER_FINGERPRINT');

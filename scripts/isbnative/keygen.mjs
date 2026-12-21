@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ISBNative signing key generation for offline owner custody.
 //
-//   node scripts/isbnative/keygen.mjs --out DIR --role owner|recovery [--passphrase-file FILE]
+//   node scripts/isbnative/keygen.mjs --out DIR --role root|owner|recovery [--passphrase-file FILE]
 //   node scripts/isbnative/keygen.mjs --out DIR --role owner --disposable     # tests only
 //
 // Real (non-disposable) keys: refused on CI runners and inside any git work tree;
@@ -20,7 +20,7 @@ import { keyFingerprint } from './registry.mjs';
 import { insideGitWorkTree, onCiRunner, readPassphrase, DISPOSABLE_MARK } from './custody.mjs';
 
 export function generate({ out, role, disposable = false, passphraseFile, env = process.env }) {
-  if (role !== 'owner' && role !== 'recovery') throw new Error('ROLE: owner or recovery');
+  if (!['root', 'owner', 'recovery'].includes(role)) throw new Error('ROLE: root, owner or recovery');
   if (!out) throw new Error('OUT_REQUIRED');
   const dir = resolve(out);
   if (insideGitWorkTree(dir)) throw new Error('KEY_IN_GIT_TREE: choose a directory outside any repository');

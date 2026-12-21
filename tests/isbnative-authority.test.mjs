@@ -240,3 +240,58 @@ test('secret guard: no private key material is tracked in the repository', () =>
   }
   assert.deepEqual(hits, []);
 });
+
+// ---------------------------------------------------------------------------
+// Founder decision (Dec 19): the signing authority belongs to the Federation
+// through FIAM and Monolithic0de under founder stewardship; no AI agent holds the
+// private signing key; scoped signing, rotation, revocation and signed audit
+// receipts; only the public trust root is committed.
+const FIX = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/monolithic0de-authorization.json'), 'utf8'));
+const LEASE = { issuerPublicKeys: [FIX.issuerPublicKey], scope: FIX.scope, operation: 'isbnative:sign-receipt' };
+const IN_LEASE = Date.parse('2026-12-21T09:05:00Z') / 1000;
+
+test('founder root as trust anchor: appoints, rotates and revokes the Federation signer; the signer cannot act above its role', () => {
+  const root = kp(), signer = kp(), next = kp(), rec = kp(), extra = kp();
+  const reg = createRegistry('IPTEST', null, { trustAnchor: root.id }); const { aid, d, data } = seed(reg);
+  register(reg, root, 'root');
+  assert.equal(reg.authority().currentOwner, null);
+  assert.throws(() => addReceipt(reg, receipt(reg, root, aid, d, data.length)), /NO_RECEIPT_AUTHORITY/, 'the root never signs receipts');
+  assert.throws(() => register(reg, signer, 'owner', signer), /UNAUTHORIZED_KEY/);
+  register(reg, signer, 'owner', root);
+  assert.throws(() => register(reg, extra, 'root', root), /SINGLE_ROOT/);
+  assert.throws(() => register(reg, rec, 'recovery', signer), /UNAUTHORIZED_KEY/, 'with a root active, only the root adds recovery keys');
+  register(reg, rec, 'recovery', root);
+  assert.throws(() => reg.apply(lifecycle(reg, 'key-revoke', { keyId: root.id, reason: 'x', compromised: false, effectiveRevision: reg.head().revision + 1, authorization: { keyId: signer.id } }, [[signer, 'authorization']])), /UNAUTHORIZED_KEY/);
+  addReceipt(reg, receipt(reg, signer, aid, d, data.length));
+  reg.apply(lifecycle(reg, 'key-revoke', { keyId: signer.id, reason: 'signer host compromised', compromised: true, effectiveRevision: reg.head().revision, authorization: { keyId: root.id } }, [[root, 'authorization']]));
+  reg.apply(lifecycle(reg, 'key-rotate', { fromKeyId: signer.id, keyId: next.id, publicKey: next.pem, reason: 'new signer', authorization: { keyId: root.id } }, [[next, 'proof'], [root, 'authorization']]));
+  addReceipt(reg, receipt(reg, next, aid, d, data.length));
+  assert.deepEqual(reg.receipts().map(r => r.valid), [false, true]);
+  const v = independent(reg, root.id);
+  assert.equal(v.ok, true); assert.deepEqual(v.receipts.map(r => r.valid), [false, true]); assert.equal(v.currentOwner, next.id);
+});
+
+test('scoped signing: each receipt needs a real Monolithic0de lease authorization for that exact artifact digest', () => {
+  const root = kp(), signer = kp();
+  const reg = createRegistry('IPTEST', null, { trustAnchor: root.id, leaseAuthority: LEASE });
+  const { aid, d, data } = seed(reg, Buffer.from(FIX.artifactData, 'utf8'));
+  assert.equal(d, FIX.artifactSha256);
+  register(reg, root, 'root'); register(reg, signer, 'owner', root);
+  const at = { issuedAt: IN_LEASE };
+  assert.throws(() => addReceipt(reg, receipt(reg, signer, aid, d, data.length, at)), /LEASE_AUTHORIZATION_REQUIRED/);
+  assert.throws(() => addReceipt(reg, receipt(reg, signer, aid, d, data.length, { ...at, authorization: FIX.receipts.wrongOperation })), /LEASE_SCOPE/);
+  assert.throws(() => addReceipt(reg, receipt(reg, signer, aid, d, data.length, { ...at, authorization: { ...FIX.receipts.good, fencing: 2 } })), /LEASE_SIGNATURE/);
+  assert.throws(() => addReceipt(reg, receipt(reg, signer, aid, d, data.length, { issuedAt: IN_LEASE + 900, authorization: FIX.receipts.good })), /LEASE_WINDOW/);
+  const good = receipt(reg, signer, aid, d, data.length, { ...at, authorization: FIX.receipts.good });
+  addReceipt(reg, good);
+  assert.throws(() => addReceipt(reg, receipt(reg, signer, aid, d, data.length, { ...at, authorization: FIX.receipts.good })), /LEASE_AUTHORIZATION_REPLAY/);
+  // Another artifact cannot borrow this lease: the lease revision is the first artifact's exact digest.
+  const other = seed(reg);
+  assert.throws(() => addReceipt(reg, receipt(reg, signer, other.aid, other.d, other.data.length, { ...at, authorization: FIX.receipts.good })), /LEASE_REVISION/);
+  // Swapping the attached authorization after signing breaks the receipt signature.
+  const v = verifyJournal(reg.exportJson(), { anchor: root.id, leaseAuthority: LEASE });
+  assert.equal(v.ok, true); assert.equal(v.receipts.length, 1);
+  const t = structuredClone(reg.exportJson()); t.entries.at(-1).record.authorization = FIX.receipts.wrongOperation;
+  assert.equal(verifyJournal(t, { anchor: root.id, leaseAuthority: LEASE }).ok, false);
+  assert.equal(reg.admission(aid, data).admit, true);
+});

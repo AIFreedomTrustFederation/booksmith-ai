@@ -24,12 +24,16 @@ export function readAuthorityPin(journalFile) {
 }
 
 export function inspectIsbnativeJournal(file, ownerPem = null, { trustAnchor } = {}) {
-  const anchor = trustAnchor !== undefined ? trustAnchor : (readAuthorityPin(file)?.trustAnchor ?? null);
-  const reg = loadJournal(file, ownerPem, { trustAnchor: anchor });
+  const pin = readAuthorityPin(file);
+  const anchor = trustAnchor !== undefined ? trustAnchor : (pin?.trustAnchor ?? null);
+  // Scoped signing: once the Monolithic0de issuer keys are pinned, every receipt must carry a lease authorization.
+  const la = pin?.leaseAuthority;
+  const leaseAuthority = la && Array.isArray(la.issuerPublicKeys) && la.issuerPublicKeys.length ? { issuerPublicKeys: la.issuerPublicKeys, scope: la.scope, operation: la.operation } : null;
+  const reg = loadJournal(file, ownerPem, { trustAnchor: anchor, leaseAuthority });
   const entries = reg.entries();
   const receipts = reg.receipts();
   const authority = reg.authority();
-  const independent = verifyJournal(JSON.parse(readFileSync(file, 'utf8')), anchor ? { anchor, ownerKeyPem: ownerPem } : { provisional: true });
+  const independent = verifyJournal(JSON.parse(readFileSync(file, 'utf8')), anchor ? { anchor, ownerKeyPem: ownerPem, leaseAuthority } : { provisional: true });
   const validReceipts = receipts.filter((r) => r.valid).length;
   const agree = independent.ok && independent.receipts.filter((r) => r.valid).length === validReceipts && independent.currentOwner === authority.currentOwner;
   return {
@@ -39,6 +43,7 @@ export function inspectIsbnativeJournal(file, ownerPem = null, { trustAnchor } =
     trustAnchor: authority.trustAnchor,
     currentOwner: authority.currentOwner,
     keys: authority.keys.map(({ keyId, role, status }) => ({ keyId, role, status })),
+    scopedSigning: leaseAuthority ? 'monolithic0de-lease-required' : 'not-pinned',
     head: reg.head(),
     entryCount: entries.length,
     receiptEntryCount: entries.filter((e) => e.kind === 'receipt').length,

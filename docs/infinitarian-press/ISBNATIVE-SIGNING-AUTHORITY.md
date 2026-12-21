@@ -1,16 +1,34 @@
 # ISBNative publication signing authority
 
-Status, December 16, 2026: implemented and tested with disposable keys only. The Federation's definitive publication owner key has **not** been generated or appointed. That step waits on the founder's explicit custody authorization. Until then the Aetherion journal stays provisional and can hold no receipts.
+Status, December 21, 2026: implemented and tested with disposable keys and real Monolithic0de authorization receipts (fixture). No real key exists. The founder decided the custody model on December 19, 2026 (below); the founder's root key and the signer's host are still to come. Until then the Aetherion journal stays provisional and can hold no receipts.
 
 ISBNative identifiers are Infinitarian Press's own native identifiers. They are not ISBNs, are never encoded as ISBN or EAN barcodes, and a receipt is not proof of copyright, legal registration or publication quality.
 
+## Founder decision (December 19, 2026)
+
+> The signing authority shall belong to the Federation through FIAM and Monolithic0de, under founder stewardship. No individual AI agent shall permanently possess the private signing key. Implement protected key storage, scoped signing, rotation, revocation and signed audit receipts. Commit only the public trust root.
+
+How this design meets it:
+
+| Requirement | Where it is met |
+|---|---|
+| Federation authority under founder stewardship | The trust anchor is the founder's **root** key, kept offline by the founder. Only the root appoints, rotates and revokes the signer. |
+| Through FIAM and Monolithic0de | The signer signs only inside a Monolithic0de ULP-002 lease held by a FIAM/FUIP principal with a founder-granted standing delegation (`isbnative:INFINITARIAN/receipts`, operation `isbnative:sign-receipt`). |
+| No AI agent holds the private key | The signer key lives in protected storage on a Federation host. Agents ask for a signature; they receive only the signed receipt. |
+| Scoped signing | Each receipt must embed the issuer-signed Monolithic0de authorization whose lease revision is `sha256:` plus that artifact's exact digest. One authorization signs one receipt. |
+| Rotation and revocation | `key-rotate` and `key-revoke` journal entries, authorized by the root (or recovery keys), effective at an exact journal revision. |
+| Signed audit receipts | Every journal entry is hash-chained; lifecycle entries carry signatures; each receipt carries the Monolithic0de authorization, itself signed and tied to Monolithic0de's hash-chained audit. |
+| Commit only the public trust root | `authority.json` holds the anchor fingerprint and public Monolithic0de issuer keys; tests refuse tracked private keys. |
+
 ## In plain language
 
-A publication receipt is a signed statement that says: "the Federation's publishing key vouches that this exact file, with this exact fingerprint and size, is this ISBNative artifact, delivered at this address." Anyone can check the statement with public information alone.
+A publication receipt is a signed statement that says: "the Federation's publishing signer vouches that this exact file, with this exact fingerprint and size, is this ISBNative artifact, delivered at this address, and Monolithic0de authorized that one signature." Anyone can check it with public information alone.
 
-The signing key itself is kept offline by the person the founder authorizes. It never goes into a repository, a CI runner, a chat or a log. Only its public part and a short fingerprint are published.
+The founder keeps a root key offline. It never signs books. It decides which signer the Federation trusts, replaces it, and switches it off if something goes wrong.
 
-Keys can be replaced. A routine rotation is signed by the old key. If the key is lost or stolen, a separately held recovery key revokes it and appoints a new one. Receipts signed with a stolen key after the moment of compromise stop counting; earlier receipts keep counting.
+The signer key stays on a protected Federation machine. An agent that needs a book signed asks Monolithic0de for a ten-minute lease for that exact file, and the signer signs only with that lease. No agent ever holds the key.
+
+Receipts signed by a stolen signer after the moment of compromise stop counting; earlier receipts keep counting.
 
 The book pipeline, the Living Genome and the artifact gateway all read the same journal. Nothing here creates a second registry.
 
@@ -26,13 +44,13 @@ The book pipeline, the Living Genome and the artifact gateway all read the same 
 | Booksmith gate | `scripts/publishing/isbnative-facade.mjs` | Counts only valid receipts and requires the independent verifier to agree with the writer. |
 | Living Genome projection | `scripts/isbnative/genome-projection.mjs`, `books/aetherion-collected-edition/isbnative/genome-projection.json` | Read-only evidence document for the genome's owner. |
 | Authority pin | `books/aetherion-collected-edition/isbnative/authority.json` | Machine-readable custody state; `trustAnchor` is `null` until the founder authorizes custody. |
-| Tests | `tests/isbnative-authority.test.mjs` | 12 tests with disposable keys, run in `.github/workflows/isbnative-registry.yml`. |
+| Tests | `tests/isbnative-authority.test.mjs` | 14 tests with disposable keys and real Monolithic0de receipts, run in `.github/workflows/isbnative-registry.yml`. |
 
 ## Technical design
 
 ### Trust anchor
 
-The trust anchor is the SHA-256 fingerprint of the first owner key's DER SubjectPublicKeyInfo. It is fixed for the journal's life and pinned out of band: published on the Federation's own channels and recorded in `authority.json`. The journal file alone never establishes trust, because anyone who can write the file could add a key. Verifiers take the anchor as an input.
+The trust anchor is the SHA-256 fingerprint of the first registered key's DER SubjectPublicKeyInfo. Under the founder decision that key is the founder's `root` key; journals bootstrapped with an `owner` key (the earlier model) still verify. It is fixed for the journal's life and pinned out of band: published on the Federation's own channels and recorded in `authority.json`. The journal file alone never establishes trust, because anyone who can write the file could add a key. Verifiers take the anchor as an input.
 
 An ownerless journal (such as the Aetherion candidate journal) can adopt an anchor once, before it has any key or receipt entries. Its earlier entries are not rewritten.
 
@@ -41,15 +59,28 @@ An ownerless journal (such as the Aetherion candidate journal) can adopt an anch
 Every lifecycle signature covers `["aift.isbnative.authority.v1", namespace, revision, previous, kind, canonical(record without signatures)]`. Binding the exact revision and previous entry digest means a signed entry cannot be replayed into another journal or another position.
 
 - `key-register`
-  - Bootstrap: role `owner`, `keyId` equal to the trust anchor, a proof-of-possession signature by the new key, no authorization.
-  - Later: role `recovery` only, proof by the new key plus authorization by the active owner key. At most three active recovery keys.
-- `key-rotate`: replaces the current owner. Proof by the new key. Authorized by the outgoing owner key while it is active, or by an active recovery key (lost or revoked owner). The outgoing key becomes `retired`.
-- `key-revoke`: a key may revoke itself; the active owner or an active recovery key may revoke others. With `compromised: true` and `effectiveRevision`, receipts by that key at or after that revision are reported invalid.
+  - Bootstrap: role `root` (or legacy `owner`), `keyId` equal to the trust anchor, a proof-of-possession signature by the new key, no authorization. There is only one root.
+  - Signer appointment: role `owner`, only while no signer exists, authorized by the root or a recovery key.
+  - Recovery keys: role `recovery`, authorized by the root while it is active (otherwise by the signer). At most three active recovery keys.
+- `key-rotate`: replaces the current signer. Proof by the new key. Authorized by the outgoing signer while it is active, or by the root or a recovery key (lost or revoked signer). The outgoing key becomes `retired`.
+- `key-revoke`: a key may revoke itself; the root or a recovery key may revoke any key; the signer may revoke only other signer-class keys, never the root or a recovery key. With `compromised: true` and `effectiveRevision`, receipts by that key at or after that revision are reported invalid.
 - Key identifiers are never reused, even after retirement or revocation.
 
 ### Receipt v2 (`aift.isbnative.receipt.v2`)
 
-Signed bytes: `["aift.isbnative.receipt.v2", namespace, trustAnchor, keyId, artifactId, sha256, bytes, location, issuedAt, nonce]`.
+Signed bytes: `["aift.isbnative.receipt.v2", namespace, trustAnchor, keyId, artifactId, sha256, bytes, location, issuedAt, nonce, authorizationDigest]`, where `authorizationDigest` is the SHA-256 of the embedded Monolithic0de authorization (or `null` when no lease authority is pinned).
+
+### Scoped signing through Monolithic0de
+
+When `authority.json` pins `leaseAuthority.issuerPublicKeys`, every receipt must embed a Monolithic0de ULP-002 `authorization` receipt (as returned by `AuthorizeTransaction`) that:
+
+- verifies against a pinned issuer key (`AIFT-ULP-002-RECEIPT` message, Go `encoding/json` field order reproduced in both the writer and the independent verifier);
+- has type `authorization`, state `active`, scope `isbnative:INFINITARIAN/receipts` and operation `isbnative:sign-receipt`;
+- has lease revision `sha256:<the artifact's exact SHA-256>`, so a lease for one file cannot sign another;
+- covers the receipt's `issuedAt` within the lease window;
+- has not been used by an earlier receipt.
+
+`tests/fixtures/monolithic0de-authorization.json` holds real receipts produced by AIFT-OS `internal/monolithic0de` (main `f16444f`) with a disposable issuer key, so the cross-language signature check is tested against the Go implementation, not a copy of it.
 
 - Exact digest: `sha256` and `bytes` must equal the registered artifact record. The gateway also hashes the delivered file.
 - Replay resistance: single-use 128-bit nonce across the whole journal; the trust anchor binds the receipt to this registry's authority; the key id binds it to one key; on first acceptance `issuedAt` must be no more than 5 minutes ahead and no more than 30 days old.
@@ -61,43 +92,50 @@ Signed bytes: `["aift.isbnative.receipt.v2", namespace, trustAnchor, keyId, arti
 
 ## Custody procedures
 
-### Generating the owner and recovery keys (after founder authorization)
+Under the founder decision, the steps below run as follows: the founder generates and keeps the **root** key (`keygen.mjs --role root`, then `propose --kind key-register --role root`); the **signer** key (`--role owner`) is generated on the protected Federation host itself and never leaves it; the signer host's Monolithic0de store gets a founder-granted delegation for `isbnative:INFINITARIAN/receipts` / `isbnative:sign-receipt`, and its issuer public key goes into `authority.json`. Each receipt proposal then carries `--authorization` (the Monolithic0de authorization for that artifact) and is signed on the signer host.
+
+### Generating the root, signer and recovery keys
 
 1. Use an offline machine. Do not run this on a CI runner or inside a repository; the tool refuses both for real keys.
 2. Put a passphrase of at least 16 characters in a file readable only by you (`chmod 600`).
-3. `node scripts/isbnative/keygen.mjs --out /path/outside/any/repo --role owner --passphrase-file PASSFILE`
-4. Repeat with `--role recovery`, ideally on a different day and stored in a different place under different custody.
-5. The tool prints the key id and the public key path. Publish the owner key id as the trust anchor on the Federation's own channels, and set it in `authority.json`.
-6. Back up each `.key` file (encrypted) to at least two offline locations. Record where, and who holds them, outside the repository.
+3. Founder, offline: `node scripts/isbnative/keygen.mjs --out /path/outside/any/repo --role root --passphrase-file PASSFILE`. On the signer host: the same with `--role owner`.
+4. Optional recovery keys: `--role recovery`, held by someone the founder chooses, in a different place.
+5. The tool prints the key id and the public key path. The **root** key id is the trust anchor: publish it on the Federation's own channels and set it in `authority.json`.
+6. Back up the root `.key` file (encrypted) to at least two offline locations. Record where, and who holds them, outside the repository.
 
 ### Registering the keys
 
 ```
-node scripts/isbnative/authority.mjs propose --journal J --anchor A --adopt-anchor --kind key-register --public-key OWNER.pub.pem --role owner --out p.json
-# offline:
-node scripts/isbnative/authority.mjs sign --proposal p.json --key OWNER.key --as proof --passphrase-file PASSFILE
-# online:
-node scripts/isbnative/authority.mjs apply --journal J --anchor A --adopt-anchor --proposal p.json
+# 1. Root (founder): bootstrap the anchor on the ownerless journal
+node scripts/isbnative/authority.mjs propose --journal J --anchor ROOT_ID --adopt-anchor --kind key-register --public-key ROOT.pub.pem --role root --out p.json
+node scripts/isbnative/authority.mjs sign --proposal p.json --key ROOT.key --as proof --passphrase-file PASSFILE      # offline
+node scripts/isbnative/authority.mjs apply --journal J --anchor ROOT_ID --adopt-anchor --proposal p.json
+# 2. Signer appointment: proof on the signer host, authorization by the founder's root, offline
+node scripts/isbnative/authority.mjs propose --journal J --anchor ROOT_ID --kind key-register --public-key SIGNER.pub.pem --role owner --authorized-by ROOT_ID --out s.json
+node scripts/isbnative/authority.mjs sign --proposal s.json --key SIGNER.key --as proof          # on the signer host
+node scripts/isbnative/authority.mjs sign --proposal s.json --key ROOT.key --as authorization    # founder, offline
+node scripts/isbnative/authority.mjs apply --journal J --anchor ROOT_ID --proposal s.json
 ```
 
-Register each recovery key the same way with `--role recovery`, signing once with the recovery key (`--as proof`) and once with the owner key (`--as authorization`).
+Recovery keys are registered the same way with `--role recovery`, signed once by the recovery key (`--as proof`) and once by the root (`--as authorization`).
 
 ### Issuing a receipt for an exact artifact
 
-`propose --kind receipt --artifact ID --location https://...`, sign offline with `--as receipt`, then `apply`. Then confirm with the independent verifier against the delivered file.
+On the signer host: obtain a Monolithic0de authorization for scope `isbnative:INFINITARIAN/receipts`, operation `isbnative:sign-receipt`, revision `sha256:<artifact digest>`; then `propose --kind receipt --artifact ID --location https://... --authorization AUTH.json --lease-authority LA.json`, `sign --as receipt` with the signer key, and `apply --lease-authority LA.json`. Confirm with `verify.mjs --lease-authority LA.json --artifact ID --file PATH` against the delivered file.
 
 ### Routine rotation
 
-Generate a new owner key offline, `propose --kind key-rotate --public-key NEW.pub.pem --reason "scheduled rotation"`, sign with the new key (`--as proof`) and the current owner key (`--as authorization`), apply. Publish the new current-owner key id; the trust anchor does not change.
+Generate a new signer key on the signer host, `propose --kind key-rotate --public-key NEW.pub.pem --reason "scheduled rotation"`, sign with the new key (`--as proof`) and either the current signer or the founder's root (`--authorized-by ROOT_ID`, `--as authorization`), apply. The trust anchor does not change.
 
 ### Loss or compromise
 
-1. Revoke: `propose --kind key-revoke --key-id OWNER --reason "..." --compromised --effective-revision N --authorized-by RECOVERY`, where N is the first journal revision that may have been signed by someone else. Sign with the recovery key, apply.
-2. Recover: `propose --kind key-rotate --public-key NEW.pub.pem --reason "recovery" --authorized-by RECOVERY`, sign with the new key and the recovery key, apply.
-3. Announce the revocation and the new current owner on the same channels as the anchor.
-4. If a recovery key is lost, revoke it with the owner key and register a replacement.
+1. Revoke the signer: `propose --kind key-revoke --key-id SIGNER --reason "..." --compromised --effective-revision N --authorized-by ROOT_ID` (or a recovery key), where N is the first journal revision that may have been signed by someone else. Sign with the root offline, apply. Also revoke the signer principal's Monolithic0de delegation, which immediately revokes its leases.
+2. Replace it: `propose --kind key-rotate --public-key NEW.pub.pem --reason "recovery" --authorized-by ROOT_ID`, sign with the new signer key and the root, apply.
+3. Announce the revocation and the new signer on the same channels as the anchor.
+4. If a recovery key is lost, revoke it with the root and register a replacement.
+5. If the root itself is exposed, a recovery key can revoke it; a new journal anchor is then the founder's decision.
 
-If every authority key is lost at once, the journal cannot issue new receipts. A new journal with a new anchor would be needed, and that decision is the founder's.
+If the root and every recovery key are lost at once, the signer can keep signing but nobody can rotate or revoke it. A new journal with a new anchor would be needed, and that decision is the founder's.
 
 ### What the tools refuse
 
@@ -110,6 +148,8 @@ Disposable keys carry `DISPOSABLE-TEST-ONLY` in their file names, are unencrypte
 
 ## Remaining gates
 
-- Founder's explicit custody authorization, then offline generation of the owner and recovery keys and publication of the anchor.
+- The founder's choice of the Federation host that keeps the signer key under Monolithic0de.
+- The founder generates the root key offline and publishes its fingerprint; the signer key is generated on that host; the Monolithic0de delegation is granted and its issuer key pinned.
+- The signer service on that host (take a Monolithic0de authorization, sign, return only the receipt) is not built yet; it belongs in AIFT-OS next to Monolithic0de.
 - Edition-wide rights confirmation, the nine-part title mapping and independent final acceptance (tracked on the Aetherion publication task).
 - Ingestion of `genome-projection.json` by the Living Genome's owner, and adoption of the admission contract by the artifact gateway when it exists.

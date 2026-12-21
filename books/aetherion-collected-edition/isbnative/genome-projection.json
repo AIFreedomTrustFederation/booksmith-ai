@@ -14,7 +14,7 @@
   "authority": {
     "trustAnchor": null,
     "currentOwner": null,
-    "pinStatus": "awaiting-founder-custody-authorization",
+    "pinStatus": "awaiting-founder-root-key-and-signer-host",
     "keys": []
   },
   "publicationIdentityState": "provisional-candidate-no-authority",

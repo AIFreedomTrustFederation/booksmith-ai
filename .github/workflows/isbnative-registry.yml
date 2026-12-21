@@ -6,6 +6,7 @@ on:
       - 'scripts/isbnative/**'
       - 'tests/isbnative-registry.test.mjs'
       - 'tests/isbnative-authority.test.mjs'
+      - 'tests/fixtures/monolithic0de-authorization.json'
       - 'scripts/publishing/isbnative-facade.mjs'
       - 'books/aetherion-collected-edition/isbnative/**'
       - 'books/aetherion-collected-edition/milestones.json'
@@ -15,6 +16,7 @@ on:
       - 'scripts/isbnative/**'
       - 'tests/isbnative-registry.test.mjs'
       - 'tests/isbnative-authority.test.mjs'
+      - 'tests/fixtures/monolithic0de-authorization.json'
       - 'scripts/publishing/isbnative-facade.mjs'
       - 'books/aetherion-collected-edition/isbnative/**'
   workflow_dispatch:

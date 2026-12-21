@@ -10,6 +10,7 @@
 //
 // Usage:
 //   node scripts/isbnative/verify.mjs --journal FILE (--anchor HEX64 | --provisional) [--owner-key PEM_FILE]
+//        [--lease-authority FILE]      # pinned Monolithic0de issuer keys, scope and operation (JSON)
 //        [--artifact ID --file PATH]   # gateway admission: exact digest + valid receipt
 // Exit code 0 when the journal verifies (and, with --artifact, the artifact is admitted).
 import { createHash, createPublicKey, verify } from 'node:crypto';
@@ -27,13 +28,39 @@ function canon(v) {
 }
 const fp = key => hex(key.export({ type: 'spki', format: 'der' }));
 const sigOk = (msg, key, b64) => { const raw = Buffer.from(typeof b64 === 'string' ? b64 : '', 'base64url'); return raw.length === 64 && verify(null, Buffer.from(msg, 'utf8'), key, raw); };
+// Independent re-implementation of Go encoding/json for Monolithic0de's ULP-002 Receipt.
+const ULP = ['protocol', 'type', 'subject', '?principal', '?scope', '?revision', '?fencing', '?operations', '?operation', '?delegationId',
+  '?state', '?digest', 'issuedAt', '?expiresAt', 'auditSeq', 'auditHash', 'issuer', '?signature', '?resourceId', '?resourceRevision', '?epoch'];
+const gq = v => JSON.stringify(v).replace(/[<>&\u2028\u2029]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+function ulpJson(r, withSig) {
+  const out = [];
+  for (const f of ULP) {
+    const k = f.replace('?', ''); const v = r[k];
+    if (k === 'signature' && !withSig) continue;
+    if (f.startsWith('?') && (v === undefined || v === null || v === '' || v === 0 || (Array.isArray(v) && !v.length))) continue;
+    out.push(JSON.stringify(k) + ':' + (Array.isArray(v) ? '[' + v.map(gq).join(',') + ']' : gq(v)));
+  }
+  return '{' + out.join(',') + '}';
+}
+function leaseCheck(auth, la, sha, issuedAt) {
+  if (!auth) return 'LEASE_AUTHORIZATION_REQUIRED';
+  const keys = (la.issuerPublicKeys || []).map(b => { const raw = Buffer.from(b, 'base64');
+    return { id: 'ed25519:' + hex(raw).slice(0, 16), key: createPublicKey({ key: Buffer.concat([Buffer.from('302a300506032b6570032100', 'hex'), raw]), format: 'der', type: 'spki' }) }; });
+  const k = keys.find(x => x.id === auth.issuer); if (!k) return 'LEASE_ISSUER_UNKNOWN';
+  const sig = Buffer.from(String(auth.signature || ''), 'base64');
+  if (sig.length !== 64 || !verify(null, Buffer.from('AIFT-ULP-002-RECEIPT\n' + ulpJson(auth, false), 'utf8'), k.key, sig)) return 'LEASE_SIGNATURE';
+  if (auth.type !== 'authorization' || auth.state !== 'active' || auth.operation !== la.operation || auth.scope !== la.scope || auth.revision !== 'sha256:' + sha) return 'LEASE_SCOPE';
+  if (issuedAt * 1000 < Date.parse(auth.issuedAt) - 300000 || issuedAt * 1000 > Date.parse(auth.expiresAt)) return 'LEASE_WINDOW';
+  return null;
+}
+
 function lifecycleMessage(ns, e) {
   const { proof, authorization, ...rest } = e.record;
   if (authorization) rest.authorization = { keyId: authorization.keyId };
   return JSON.stringify(['aift.isbnative.authority.v1', ns, e.revision, e.previous, e.kind, canon(rest)]);
 }
 
-export function verifyJournal(data, { anchor = null, provisional = false, ownerKeyPem = null, artifactId = null, file = null } = {}) {
+export function verifyJournal(data, { anchor = null, provisional = false, ownerKeyPem = null, artifactId = null, file = null, leaseAuthority = null } = {}) {
   const errors = [];
   const fail = (code, at) => errors.push(at === undefined ? code : code + '@' + at);
   if (data.profile !== 'aift.isbnative.registry.v1') fail('PROFILE');
@@ -46,7 +73,9 @@ export function verifyJournal(data, { anchor = null, provisional = false, ownerK
     const k = createPublicKey(ownerKeyPem);
     if (fp(k) !== anchor) fail('OWNER_KEY_NOT_ANCHOR'); else { keys.set(anchor, { key: k, role: 'owner', status: 'active', legacy: true }); owner = anchor; }
   }
-  const artifacts = new Map(); const nonces = new Set(); const receipts = [];
+  const artifacts = new Map(); const nonces = new Set(); const receipts = []; const leases = new Set();
+  const recoveryClass = k => k.role === 'recovery' || k.role === 'root';
+  const activeRoot = () => [...keys.values()].some(k => k.role === 'root' && k.status === 'active');
   let prev = '0'.repeat(64);
   (data.entries || []).forEach((e, i) => {
     const rev = i + 1;
@@ -65,21 +94,23 @@ export function verifyJournal(data, { anchor = null, provisional = false, ownerK
       case 'supersede': if (artifacts.has(r.supersededId)) artifacts.get(r.supersededId).status = 'superseded'; break;
       case 'withdraw': if (artifacts.has(r.targetId)) artifacts.get(r.targetId).status = 'withdrawn'; break;
       case 'key-register': {
-        if (!owner) { if (r.role !== 'owner' || r.keyId !== anchor || r.authorization !== null) fail('BOOTSTRAP', rev); }
-        else { if (r.role !== 'recovery') fail('KEY_ROLE', rev); authBy((kid, k) => kid === owner && k.status === 'active'); }
+        if (keys.size === 0) { if (!['owner', 'root'].includes(r.role) || r.keyId !== anchor || r.authorization !== null) fail('BOOTSTRAP', rev); }
+        else if (r.role === 'owner') { if (owner) fail('KEY_ROLE', rev); authBy((kid, k) => k.status === 'active' && recoveryClass(k)); }
+        else if (r.role === 'recovery') authBy((kid, k) => k.status === 'active' && (activeRoot() ? k.role === 'root' : kid === owner));
+        else fail('KEY_ROLE', rev);
         const k = proveNew(); if (k) { keys.set(r.keyId, { key: k, role: r.role, status: 'active' }); if (r.role === 'owner') owner = r.keyId; }
         break;
       }
       case 'key-rotate': {
         const from = keys.get(r.fromKeyId);
         if (!from || r.fromKeyId !== owner) { fail('ROTATE_FROM', rev); break; }
-        authBy((kid, k) => k.status === 'active' && ((kid === owner && from.status === 'active') || k.role === 'recovery'));
+        authBy((kid, k) => k.status === 'active' && ((kid === owner && from.status === 'active') || recoveryClass(k)));
         const k = proveNew(); if (k) { if (from.status === 'active') from.status = 'retired'; keys.set(r.keyId, { key: k, role: 'owner', status: 'active' }); owner = r.keyId; }
         break;
       }
       case 'key-revoke': {
         const t = keys.get(r.keyId); if (!t || t.status === 'revoked') { fail('REVOKE_TARGET', rev); break; }
-        authBy((kid, k) => (kid === r.keyId && k.status !== 'revoked') || (k.status === 'active' && (kid === owner || k.role === 'recovery')));
+        authBy((kid, k) => (kid === r.keyId && k.status !== 'revoked') || (k.status === 'active' && (recoveryClass(k) || (kid === owner && !recoveryClass(t)))));
         if (!Number.isSafeInteger(r.effectiveRevision) || r.effectiveRevision < 1 || r.effectiveRevision > rev) fail('REVOKE_EFFECTIVE', rev);
         t.status = 'revoked'; if (r.compromised) t.compromisedFrom = r.effectiveRevision;
         break;
@@ -92,7 +123,12 @@ export function verifyJournal(data, { anchor = null, provisional = false, ownerK
         let kid, msg;
         if (r.version === 2) {
           kid = r.keyId; if (r.bytes !== a.bytes) fail('RECEIPT_BYTES', rev);
-          msg = JSON.stringify(['aift.isbnative.receipt.v2', r.namespace, anchor, r.keyId, r.artifactId, r.sha256, r.bytes, r.location, r.issuedAt, r.nonce]);
+          const authDigest = r.authorization ? hex(Buffer.from(ulpJson(r.authorization, true), 'utf8')) : null;
+          if (leaseAuthority) {
+            const code = leaseCheck(r.authorization, leaseAuthority, a.sha256, r.issuedAt);
+            if (code) fail(code, rev); else if (leases.has(authDigest)) fail('LEASE_AUTHORIZATION_REPLAY', rev); else leases.add(authDigest);
+          }
+          msg = JSON.stringify(['aift.isbnative.receipt.v2', r.namespace, anchor, r.keyId, r.artifactId, r.sha256, r.bytes, r.location, r.issuedAt, r.nonce, authDigest]);
         } else { kid = owner; msg = JSON.stringify(['aift.isbnative.receipt.v1', r.namespace, r.artifactId, r.sha256, r.location, r.issuedAt, r.nonce]); }
         const k = keys.get(kid);
         if (!k || kid !== owner || k.status !== 'active' || (r.version !== 2 && !k.legacy) || !sigOk(msg, k.key, r.signature)) { fail('RECEIPT_SIGNATURE', rev); break; }
@@ -133,6 +169,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (!journal) { console.error('usage: verify.mjs --journal FILE (--anchor HEX64 | --provisional) [--owner-key PEM] [--artifact ID --file PATH]'); process.exit(2); }
   const report = verifyJournal(JSON.parse(readFileSync(journal, 'utf8')), {
     anchor: get('--anchor'), provisional: args.includes('--provisional'),
+    leaseAuthority: get('--lease-authority') ? JSON.parse(readFileSync(get('--lease-authority'), 'utf8')) : null,
     ownerKeyPem: get('--owner-key') ? readFileSync(get('--owner-key'), 'utf8') : null,
     artifactId: get('--artifact'), file: get('--file'),
   });
