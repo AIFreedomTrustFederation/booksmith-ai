@@ -41,6 +41,9 @@ jobs:
       - name: Validate federated library
         run: npm run validate:library
 
+      - name: Original illustration coverage gate regressions
+        run: python3 scripts/original-figure-coverage-v1.py --self-test
+
       - name: Scholarly publication regression tests
         run: node --test tests/scholarly-gate.test.mjs
 
