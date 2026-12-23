@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "errors": 0,
+    "missingFiles": 0,
+    "missingBibliography": 0,
+    "undefinedReferences": 0,
+    "duplicateLabels": 0,
+    "missingCharacters": 0,
+    "overfullHbox": 0,
+    "overfullHboxOver2pt": 0,
+    "overfullVbox": 0
+  },
+  "duplicateLabelNames": []
+}

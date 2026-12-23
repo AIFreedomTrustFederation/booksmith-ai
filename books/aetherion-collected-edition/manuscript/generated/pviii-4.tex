@@ -1,24 +1,24 @@
-\hypertarget{mysterion-living-knowledge}{%
-\section{Mysterion: Living Knowledge}\label{mysterion-living-knowledge}}
+\hypertarget{pviii-4-mysterion-living-knowledge}{%
+\section{Mysterion: Living Knowledge}\label{pviii-4-mysterion-living-knowledge}}
 
-This change adds the Biozoe\index{Biozoe} \seqsplit{research} and \seqsplit{education} library at \texttt{/mysterion}, with \seqsplit{separate} pages for Timelessness, The Eternal Now,\index{Eternal Now} The Living Spectrum,\index{Living Spectrum} Tree of Emergence,\index{Tree of Emergence}\index{Emergence} and \seqsplit{Proof-of-Resurrection.} It is a local, \seqsplit{read-only} curriculum, not an AI service, \seqsplit{scientific} instrument, or \seqsplit{economic} \seqsplit{protocol.}
+This change adds the Biozoe\index{Biozoe} research and education library at \texttt{/\allowbreak{}mysterion}, with separate pages for Timelessness, The Eternal Now,\index{Eternal Now} The Living Spectrum,\index{Living Spectrum} Tree of Emergence,\index{Tree of Emergence}\index{Emergence} and Proof-of-Resurrection. It is a local, read-only curriculum, not an AI service, scientific instrument, or economic protocol.
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{\seqsplit{Evidence} and \seqsplit{provenance:}} Each lesson \seqsplit{identifies} \seqsplit{established} findings, \seqsplit{mathematical} models, \seqsplit{original} hypotheses, and \seqsplit{philosophical} \seqsplit{interpretations.} \seqsplit{Scientific} \seqsplit{evidence} links to public \seqsplit{sources.} The \seqsplit{proposed} \seqsplit{comparisons} \seqsplit{describe} what \seqsplit{outcomes} would count against them. Keep \seqsplit{categories} \seqsplit{explicit} when editing \texttt{src/features/mysterion/content.ts}.
+  \textbf{Evidence and provenance:} Each lesson identifies established findings, mathematical models, original hypotheses, and philosophical interpretations. Scientific evidence links to public sources. The proposed comparisons describe what outcomes would count against them. Keep categories explicit when editing \texttt{src/\allowbreak{}features/\allowbreak{}mysterion/\allowbreak{}content.\allowbreak{}ts}.
 \item
-  \textbf{\seqsplit{Visualizations:}} Living \seqsplit{Spectrum}\index{Living Spectrum} \seqsplit{includes} a driven, damped \seqsplit{oscillator} \seqsplit{response.} Tree of \seqsplit{Emergence}\index{Tree of Emergence}\index{Emergence} \seqsplit{includes} a \seqsplit{parametrically} \seqsplit{generated} torus. Each uses \seqsplit{keyboard-operable} controls, labeled \seqsplit{numerical} values, and no \seqsplit{automatic} motion or audio. Diagram colors do not claim optical, biological, or \seqsplit{monetary} \seqsplit{measurements.}
+  \textbf{Visualizations:} Living Spectrum\index{Living Spectrum} includes a driven, damped oscillator response. Tree of Emergence\index{Tree of Emergence}\index{Emergence} includes a parametrically generated torus. Each uses keyboard-operable controls, labeled numerical values, and no automatic motion or audio. Diagram colors do not claim optical, biological, or monetary measurements.
 \item
-  \textbf{Routes and \seqsplit{discovery:}} The \seqsplit{existing} React Router \seqsplit{basename} is \seqsplit{retained.} The home page, desktop \seqsplit{Ecosystem} menu, mobile header, and footer add links without \seqsplit{removing} \seqsplit{existing} \seqsplit{destinations.} The Vite build hook emits a \seqsplit{directory} index for each new route, using the same \seqsplit{base-aware} app shell as the \seqsplit{existing} app. The GitHub Pages \seqsplit{workflow} and its \seqsplit{existing} route \seqsplit{handling} are \seqsplit{unchanged.}
+  \textbf{Routes and discovery:} The existing React Router basename is retained. The home page, desktop Ecosystem menu, mobile header, and footer add links without removing existing destinations. The Vite build hook emits a directory index for each new route, using the same base-aware app shell as the existing app. The GitHub Pages workflow and its existing route handling are unchanged.
 \item
-  \textbf{\seqsplit{Authority:}} No changes to \seqsplit{monetary} policy, wallets, keys, custody, token issuance, validators, consensus, API contracts, \seqsplit{workflow} permissions, \seqsplit{production} infrastructure, or \seqsplit{publishing.}
+  \textbf{Authority:} No changes to monetary policy, wallets, keys, custody, token issuance, validators, consensus, API contracts, workflow permissions, production infrastructure, or publishing.
 \item
-  \textbf{\seqsplit{Upstream} sync:} The economy repository\textquotesingle s \href{https://github.com/AIFreedomTrustFederation/Aether_Coin_biozonecurrency/blob/f7076b842a7326ae5da381bcb10967eafde355f8/.github/workflows/frontend-sync.yml}{manual \seqsplit{frontend} sync} can replace Biozoe\index{Biozoe} root build \seqsplit{configuration} and copy \seqsplit{upstream} \seqsplit{frontend} assets. It does not copy Biozoe\textquotesingle s \texttt{src/}. \seqsplit{Preserve} the \seqsplit{one-line} Vite plugin \seqsplit{registration} during a future \seqsplit{reviewed} sync; verify all six static route shells and rerun Biozoe QA against the \seqsplit{resulting} exact commit. No sync was \seqsplit{requested} or run here.
+  \textbf{Upstream sync:} The economy repository\textquotesingle s \href{https://github.com/AIFreedomTrustFederation/Aether_Coin_biozonecurrency/blob/f7076b842a7326ae5da381bcb10967eafde355f8/.github/workflows/frontend-sync.yml}{manual frontend sync} can replace Biozoe\index{Biozoe} root build configuration and copy upstream frontend assets. It does not copy Biozoe\textquotesingle s \texttt{src/}. Preserve the one-line Vite plugin registration during a future reviewed sync; verify all six static route shells and rerun Biozoe QA against the resulting exact commit. No sync was requested or run here.
 \end{itemize}
 
-\hypertarget{verify-locally}{%
-\subsection{Verify locally}\label{verify-locally}}
+\hypertarget{pviii-4-verify-locally}{%
+\subsection{Verify locally}\label{pviii-4-verify-locally}}
 
 \begin{verbatim}
 npm ci --no-audit
@@ -29,28 +29,28 @@ GITHUB_PAGES=true npm run build
 npm run preview -- --host 127.0.0.1
 \end{verbatim}
 
-With the Pages build, start at \texttt{/biozone-harmony-boost/}, then open Living \seqsplit{Knowledge.} Verify that each lesson opens using its own URL on reload, both model \seqsplit{controls} work with the keyboard, and \seqsplit{unrelated} \seqsplit{existing} links still work. For a \seqsplit{root-hosted} preview, build without \texttt{GITHUB\_PAGES=true} and open \texttt{/mysterion}. GitHub Actions Local QA \seqsplit{exercises} lint, typecheck, tests, and the Pages build on pull requests; a pull request does not run the current Pages \seqsplit{deployment} \seqsplit{workflow.}
+With the Pages build, start at \texttt{/\allowbreak{}biozone-\allowbreak{}harmony-\allowbreak{}boost/}, then open Living Knowledge. Verify that each lesson opens using its own URL on reload, both model controls work with the keyboard, and unrelated existing links still work. For a root-hosted preview, build without \texttt{GITHUB\_\allowbreak{}PAGES=\allowbreak{}true} and open \texttt{/\allowbreak{}mysterion}. GitHub Actions Local QA exercises lint, typecheck, tests, and the Pages build on pull requests; a pull request does not run the current Pages deployment workflow.
 
-\hypertarget{connected-eternal-now-lab}{%
-\subsection{Connected Eternal Now lab}\label{connected-eternal-now-lab}}
+\hypertarget{pviii-4-connected-eternal-now-lab}{%
+\subsection{Connected Eternal Now lab}\label{pviii-4-connected-eternal-now-lab}}
 
-The Eternal Now\index{Eternal Now} lesson brings the two kinds of Now, the \seqsplit{symbolic} color lattice, and the phase rule \seqsplit{together.} Its Tree of \seqsplit{Emergence}\index{Tree of Emergence}\index{Emergence} places the \seqsplit{toroidal} return around the trunk rather than in a \seqsplit{separate} \seqsplit{illustration.} \seqsplit{Controls} and presets are \seqsplit{evaluated} locally, without network calls, persistence, wallets, \seqsplit{validator} simulation, or \seqsplit{automatic} \seqsplit{movement.}
+The Eternal Now\index{Eternal Now} lesson brings the two kinds of Now, the symbolic color lattice, and the phase rule together. Its Tree of Emergence\index{Tree of Emergence}\index{Emergence} places the toroidal return around the trunk rather than in a separate illustration. Controls and presets are evaluated locally, without network calls, persistence, wallets, validator simulation, or automatic movement.
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Green Now:} \seqsplit{absolute} \seqsplit{distance} between two toy \seqsplit{projection} \seqsplit{summaries} on the same \seqsplit{normalized} scale. A zero gap only means these \seqsplit{summaries} agree.
+  \textbf{Green Now:} absolute distance between two toy projection summaries on the same normalized scale. A zero gap only means these summaries agree.
 \item
-  \textbf{White Now:} the ideal of zero \seqsplit{mismatch} across five \seqsplit{positively} \seqsplit{weighted} \seqsplit{symbolic} \seqsplit{channels.} The UI uses equal weights for the \seqsplit{weighted} root mean square and maps its \seqsplit{complement} to \seqsplit{coherence.}
+  \textbf{White Now:} the ideal of zero mismatch across five positively weighted symbolic channels. The UI uses equal weights for the weighted root mean square and maps its complement to coherence.
 \item
-  \textbf{\seqsplit{Proof-of-Resurrection:}} the \seqsplit{educational} \seqsplit{criterion} \seqsplit{requires} \seqsplit{circular} phase \seqsplit{distance} and \seqsplit{spectral} error to be at or below their \seqsplit{separate} \seqsplit{thresholds.} A zero \seqsplit{spectral} error can fail phase; a nonzero error can pass both. Neither \seqsplit{criterion} \seqsplit{demonstrates} consensus, authorization, or safety.
+  \textbf{Proof-of-Resurrection:} the educational criterion requires circular phase distance and spectral error to be at or below their separate thresholds. A zero spectral error can fail phase; a nonzero error can pass both. Neither criterion demonstrates consensus, authorization, or safety.
 \end{itemize}
 
-The \seqsplit{examples} \seqsplit{intentionally} \seqsplit{separate} local balance, zero model error, and \seqsplit{eligibility.} No \seqsplit{dynamics} or \seqsplit{convergence} proof is \seqsplit{implied.} \seqsplit{Cross-links} lead to the \seqsplit{combined} lab while the \seqsplit{existing} \seqsplit{isolated} \seqsplit{oscillator} and torus demos remain \seqsplit{available.}
+The examples intentionally separate local balance, zero model error, and eligibility. No dynamics or convergence proof is implied. Cross-links lead to the combined lab while the existing isolated oscillator and torus demos remain available.
 
-The \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/mysterion-bibliography-v1.md}{\seqsplit{versioned} \seqsplit{bibliography}} \seqsplit{distinguishes} \seqsplit{Federation}\index{Federation} \seqsplit{research} \seqsplit{provenance} from \seqsplit{external} \seqsplit{scientific} \seqsplit{sources.} The \seqsplit{original} five channel names are retained; they are not \seqsplit{operational} \seqsplit{measurements} in this lab.
+The \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/mysterion-bibliography-v1.md}{versioned bibliography} distinguishes Federation\index{Federation} research provenance from external scientific sources. The original five channel names are retained; they are not operational measurements in this lab.
 
-\hypertarget{circleunchain-integration-review}{%
-\subsection{Circleunchain integration review}\label{circleunchain-integration-review}}
+\hypertarget{pviii-4-circleunchain-integration-review}{%
+\subsection{Circleunchain integration review}\label{pviii-4-circleunchain-integration-review}}
 
-The \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/decisions/FDR-CIRCLEUNCHAIN-0001.md}{\seqsplit{Federation} \seqsplit{Decision} Record}\index{Federation} and \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/circleunchain/standard-v0.1.md}{\seqsplit{Circleunchain} \seqsplit{Standard} v0.1 review \seqsplit{candidate}} keep the \seqsplit{implemented} \seqsplit{educational} kernel \seqsplit{distinct} from a \seqsplit{proposed} \seqsplit{authenticated} \seqsplit{integration.} The \seqsplit{portable} vectors run through the same math as the lessons; no API, wallet, capability, authority, or \seqsplit{deployment} \seqsplit{settings} were added.
+The \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/decisions/FDR-CIRCLEUNCHAIN-0001.md}{Federation Decision Record}\index{Federation} and \href{https://github.com/AIFreedomTrustFederation/biozone-harmony-boost/blob/d837b5aa676f76f67aaec2b117aaec6e13df1b10/docs/circleunchain/standard-v0.1.md}{Circleunchain Standard v0.1 review candidate} keep the implemented educational kernel distinct from a proposed authenticated integration. The portable vectors run through the same math as the lessons; no API, wallet, capability, authority, or deployment settings were added.

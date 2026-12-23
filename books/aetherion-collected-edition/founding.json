@@ -25,24 +25,35 @@
     "reviewRequired": [],
     "uncertainPassages": [],
     "note": "Extraction cross-check found no material text differences after normalizing markdown delimiter whitespace and hyphen line joins.",
-    "storage": "preserved in repository; publication authorized by the founder on Dec 15, 2026 (6:03 PM PST); whether the Part I text is typeset in the printed edition has not been decided"
+    "storage": "preserved in repository; publication authorized by the founder on Dec 15, 2026 (6:03 PM PST)"
   },
   "publication": {
-    "includedInCandidate": false,
+    "includedInCandidate": true,
     "releaseReady": false,
-    "pendingFounderConfirmation": [],
-    "note": "The original PDF and page-aligned transcript are committed and stay in the repository. On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository. Whether the Part I text is typeset in the printed edition has not been decided; the build prints a recovery record. Rights, the nine part titles and the ISBNative signing key are recorded separately.",
+    "pendingFounderConfirmation": [
+      "approval of the typeset Part I text",
+      "proofreading queries in manuscript/founding/PROOFREADING.md (author slips are not corrected without the author)"
+    ],
+    "note": "The original PDF and page-aligned transcript are committed and stay in the repository. On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository. Following the BookForge Native Production Commissioning V2 instruction of Dec 19, 2026 (\"prepare Part I for full printed and digital inclusion\"), the candidate typesets the full Part I text in the PDF, print PDF, EPUB and HTML. Founder approval of the typeset text and of the proofreading queries is pending. Rights, the nine part titles and the ISBNative signing key are recorded separately.",
     "preservedInRepository": true,
     "founderAuthorization": {
       "at": "2026-12-15T18:03:00-08:00",
       "statement": "The founding manuscript may be published; Hermes can keep it in the repo.",
       "record": "books/aetherion-collected-edition/PART-I-AUTHORIZATION.md"
     },
-    "typesetInPrintedEdition": "not decided by the founder"
+    "typesetInPrintedEdition": "typeset in the candidate edition (commissioning instruction of 2026-12-19); founder approval of the typeset text pending"
   },
   "provenance": {
     "repository": "AIFreedomTrustFederation/booksmith-ai",
     "branch": "docs/federation-illustrated-library",
     "note": "Original PDF and transcript are committed in manuscript/founding/ and stay there; digests are recorded here."
+  },
+  "typesetText": {
+    "path": "books/aetherion-collected-edition/manuscript/founding/part-i.md",
+    "generator": "scripts/aetherion/founding_to_markdown.py",
+    "structureReport": "books/aetherion-collected-edition/manuscript/founding/part-i-structure.json",
+    "proofreading": "books/aetherion-collected-edition/manuscript/founding/PROOFREADING.md",
+    "fidelity": "page-by-page character-stream equality with the committed transcript (66 of 66 pages); emphasis markers, escapes and whitespace excluded from the comparison",
+    "editorialChanges": "heading levels normalized; five stand-alone title lines set in body type promoted to headings; paragraphs and list items joined across page breaks; no change to wording, spelling or punctuation"
   }
 }

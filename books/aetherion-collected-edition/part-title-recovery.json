@@ -1,0 +1,33 @@
+{
+  "schema": "aift.booksmith.part-title-recovery.v1",
+  "book": "aetherion-collected-edition",
+  "status": "not-recovered",
+  "recordedAt": "2026-12-19",
+  "question": "The founder's original nine part titles for the Aetherion collected edition.",
+  "currentMapping": {
+    "source": "books/aetherion-collected-edition/parts.json",
+    "status": "provisional, pending founder's original nine-part list",
+    "titles": [
+      "I. The Founding Vision",
+      "II. Genesis",
+      "III. The Flight Paper: Second Genesis",
+      "IV. The Tree of Emergence and the Living Atlas",
+      "V. Biozoe, Biozoegraphics and CircleUnchain",
+      "VI. The Restorative Civilization Economy and Holographic Trusts",
+      "VII. The Living Spectrum and the Holographic UXI",
+      "VIII. Sovereign Systems, Security and Living Knowledge",
+      "IX. The Historical Record"
+    ],
+    "origin": "First committed in parts.json by commit 666443a; every later revision keeps these titles. They are an editorial mapping, not the founder's list."
+  },
+  "searched": [
+    {"where": "git history of books/aetherion-collected-edition/parts.json (all revisions on docs/federation-illustrated-library)", "result": "the earliest revision already carries the current nine editorial titles"},
+    {"where": "AIFreedomTrustFederation/www.aifreedomtrust.com issue #82 (canonical Federation issue), all comments", "result": "no list of nine part titles from the founder; a review comment notes that the nine-part grouping differs from the original directive and asks to reconcile it with the founder"},
+    {"where": "AIFreedomTrustFederation/booksmith-ai pull request #45, all comments and reviews", "result": "titles requested from the founder; none supplied"},
+    {"where": "GitHub issue and pull-request search across the AIFreedomTrustFederation organization (terms: nine parts, part titles, Aetherion table of contents)", "result": "no match"},
+    {"where": "docs/FEDERATION-ILLUSTRATED-LIBRARY.md", "result": "describes eight library volumes, not the nine parts of this edition"},
+    {"where": "founder's Google Drive via the authorized connector (full-text and title searches for Aetherion outline, table of contents, nine parts)", "result": "only the 2024 papers and the founding manuscript PDF; no Aetherion outline"}
+  ],
+  "decision": "Keep the current mapping in parts.json, labelled provisional in the copyright page, the About This Edition note and TOC-FOR-FOUNDER-REVIEW.md, until the founder supplies the original list. Re-mapping needs only edits to parts[].title (and, if required, the order of parts[] and parts[].sources) followed by a rebuild.",
+  "nextAction": "Founder supplies the original nine part titles (and any source mapping) in issue #82 or pull request #45."
+}

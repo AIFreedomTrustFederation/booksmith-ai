@@ -1,12 +1,14 @@
 % Aetherion: The Internet of Living Relationships -- Second Genesis Edition
 % Collected research proof. Booksmith production engine, BookForge profile, Infinitarian Press identity.
-% Build: scripts/aetherion/build-collected-edition.sh (XeLaTeX via latexmk). No shell escape.
+% Build: scripts/aetherion/build-collected-edition.sh (latexmk, no shell escape). The reading PDF is
+% tagged.tex (this file with \DocumentMetadata) under LuaLaTeX; print.tex places its pages on
+% the print sheet. This file also compiles untagged with XeLaTeX or LuaLaTeX.
 \documentclass[11pt,twoside,openright]{book}
 \usepackage{fontspec}
 \usepackage{amsmath}
 \usepackage{unicode-math}
 \usepackage{microtype}
-\usepackage[paperwidth=6in,paperheight=9in,inner=0.85in,outer=0.7in,top=0.8in,bottom=0.85in]{geometry}
+\usepackage[paperwidth=6in,paperheight=9in,inner=0.85in,outer=0.7in,top=0.8in,bottom=0.85in,marginparwidth=0.5in,marginparsep=0.08in]{geometry}
 \usepackage{longtable,booktabs,array,calc,multirow}
 \usepackage{fancyvrb}
 \usepackage{fvextra}
@@ -14,6 +16,10 @@
 \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true}
 \usepackage[normalem]{ulem}
 \usepackage{seqsplit}
+% seqsplit's own break point is \hspace{0pt plus 0.02em}: on a loose line that glue
+% letter-spaces the token ("Feder a t i o n"). A plain penalty breaks without stretching;
+% 50 makes a break after a path separator (\allowbreak, penalty 0) the better choice.
+\renewcommand{\seqinsert}{\ifmmode\allowbreak\else\penalty50\relax\fi}
 \usepackage{etoolbox}
 \usepackage{setspace}
 \usepackage{csquotes}
@@ -21,28 +27,55 @@
 \setkeys{Gin}{keepaspectratio}
 \usepackage{imakeidx}
 \makeindex[columns=2,intoc,title=Index,options=-q]
-\ifdefined\printedition\usepackage[cam,center,width=6.5in,height=9.5in,info]{crop}\fi
 \usepackage[hidelinks,unicode]{hyperref}
 \usepackage{bookmark}
+% Tagged reading edition (tagged.tex sets \DocumentMetadata): workarounds for the 2023 tagging code.
+\IfDocumentMetadataTF{\input{tagged-support.tex}}{}
 \setmainfont{DejaVu Serif}[Scale=0.95]
 \setsansfont{DejaVu Sans}[Scale=0.95]
-\setmonofont{DejaVu Sans Mono}[Scale=0.8]
+\setmonofont{DejaVu Sans Mono}[Scale=0.8,NFSSFamily=ipmono]
+% No margin protrusion for code: a monospaced full stop hung 3.7 pt into the margin.
+\SetProtrusion{encoding=*,family=ipmono}{}
 \setmathfont{TeX Gyre DejaVu Math}
 \newfontfamily\displayfont{TeX Gyre Pagella}
+\ifdefined\directlua\def\aetherionengine{LuaLaTeX}\else\def\aetherionengine{XeLaTeX}\fi
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \providecommand{\pandocbounded}[1]{#1}
+% Justification: words are hyphenated normally; only hashes, paths and identifiers get
+% seqsplit break points (scripts/aetherion/break-long-tokens.lua). \sloppy is not used:
+% it let lines stretch without limit, which spread short lines across the measure.
 \setlength{\emergencystretch}{3em}
+\tolerance=1500
 \setcounter{secnumdepth}{-1}
 \setcounter{tocdepth}{0}
-\sloppy
-\hypersetup{pdftitle={Aetherion: The Internet of Living Relationships -- Second Genesis Edition (Second Genesis Collected Research Edition, candidate)},pdfauthor={Zechariah Daniel Edwards; AI Freedom Trust Federation},pdfsubject={Collected research edition},pdfcreator={Booksmith AI (BookForge profile)},pdfproducer={XeLaTeX}}
+% Blank pages added to start a part or chapter on a recto carry no running head or folio.
+\makeatletter
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else\hbox{}\thispagestyle{empty}\newpage\if@twocolumn\hbox{}\newpage\fi\fi\fi}
+\makeatother
+% Table cells: TeX never hyphenates the first word of a paragraph, so a long first word
+% overflowed narrow p{} columns. A zero-width glue at the start of each cell allows it.
+\renewcommand{\arraybackslash}{\let\\\tabularnewline\hspace{0pt}}
+% Hyphenation points for coined Federation terms that the English patterns miss.
+\hyphenation{White-shift Blue-shift Green-shift Red-shift Black-shift Purple-shift Orange-shift Yellow-shift
+  Dream-Weaver Circle-un-chain Bio-zoe-graph-ics Bio-zoe-cur-ren-cy Book-Smith Book-Forge Infi-ni-tar-ian}
+% Tables are set one size smaller than the text, as is usual on a 6 x 9 page.
+\AtBeginEnvironment{longtable}{\small}
+% Founding manuscript (Part I): the start of each original PDF page. It is an anchor
+% (founding-p<N>, a PDF named destination) and a small note in the outer margin, "orig. p. N",
+% so every passage can be traced to its page in the original PDF. Inside a box or a
+% footnote, where a margin note cannot go, it is a small superscript instead.
+\usepackage{marginnote}
+\newcommand{\origpage}[1]{\ifvmode\leavevmode\fi\hypertarget{founding-p#1}{}%
+  \ifinner\textsuperscript{\tiny\sffamily\color{gray}[orig.\,p.\,#1]}%
+  \else\marginnote{\raggedright\tiny\sffamily\color{gray}orig.\\p.\,#1}\fi\ignorespaces}
+\hypersetup{pdflang=en-US,pdfdisplaydoctitle=true,pdftitle={Aetherion: The Internet of Living Relationships -- Second Genesis Edition (Second Genesis Collected Research Edition, candidate)},pdfauthor={Zechariah Daniel Edwards; AI Freedom Trust Federation},pdfsubject={Collected research edition},pdfcreator={Booksmith AI (BookForge profile)},pdfproducer={\aetherionengine}}
 \begin{document}
 \frontmatter
 \pagestyle{empty}
 \begin{titlepage}
 \centering
 \vspace*{0.4in}
-\includegraphics[width=1.5in]{../assets/infinitarian-emblem.pdf}\par
+\includegraphics[width=1.5in,alt={Infinitarian Press emblem.}]{../assets/infinitarian-emblem.pdf}\par
 \vspace{0.35in}
 {\displayfont\fontsize{34}{38}\selectfont Aetherion\par}
 \vspace{0.12in}
@@ -65,9 +98,15 @@
 \cleardoublepage
 \pagestyle{fancy}
 \tableofcontents
-\input{editorial-note.tex}
+\chapter*{About This Edition}\addcontentsline{toc}{chapter}{About This Edition}\markboth{About This Edition}{About This Edition}
+\input{generated/editorial-note.tex}
+% End the paragraph first: in the tagged build a float begun inside a paragraph leaves that
+% paragraph open across \mainmatter and the part opener (2023 tagging code).
+\par
+\input{generated/structure.tex}
 \mainmatter
 \input{generated/parts.tex}
+\par % end the last paragraph before \appendix closes the open sections (tagged build)
 \appendix
 \colorlet{partaccent}{ls-greenshift}
 \chapter{Illustrated Encyclopedia}
@@ -77,12 +116,13 @@
 \chapter{Publication Identity and Rights}
 \input{generated/identity.tex}
 \chapter{Source Bibliography}
-\input{generated/bibliography.tex}
+% Ragged right: entries are mostly paths, commits and digests, which justify badly.
+\begingroup\raggedright\input{generated/bibliography.tex}\par\endgroup
 \chapter{Register of Figures}
-Recovered original illustrations are credited to their source repositories. Diagrams marked \emph{new vector diagram} were drawn for this edition and state the source of their labels.
+Recovered illustrations are credited to their source repositories; their paths, commits, digests and rights status are listed in Appendix F. Diagrams drawn for this edition name the source of their labels in their captions.
 \renewcommand{\listfigurename}{}
 {\let\chapter\section\let\section\subsection\listoffigures}
 \chapter{Source and Provenance Register}
-Every admitted source is recorded with its repository, commit, Git blob and SHA-256 digest in \texttt{books/aetherion-collected-edition/source-manifest.json}, and summarised at the head of its chapter. The build fails if a source digest changes without the manifest being regenerated. The candidate publication identity is in \texttt{isbnative/registry.journal.json}, and the rights manifest is in \texttt{rights-manifest.json}.
+\begingroup\raggedright\input{generated/register.tex}\par\endgroup
 \printindex
 \end{document}

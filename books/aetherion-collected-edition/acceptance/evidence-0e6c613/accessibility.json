@@ -1,0 +1,390 @@
+{
+  "pdf": {
+    "tagged": true,
+    "marked": true,
+    "pdfVersion": "PDF 2.0",
+    "lang": "en-US",
+    "title": true,
+    "outlineEntries": 62,
+    "graphicsDrawn": 69,
+    "graphicsWithAlt": 29,
+    "graphicsAsArtifact": 40,
+    "graphicsWithoutAlt": 0,
+    "pagesWithGraphicsWithoutAlt": [],
+    "figureElements": 40,
+    "figureElementsWithoutAlt": 0,
+    "parentTreeMismatches": 0,
+    "pagesWithParentTreeMismatch": [],
+    "graphics": [
+      {
+        "page": 1,
+        "xobject": "Im1",
+        "status": "alt"
+      },
+      {
+        "page": 1,
+        "xobject": "Fm1",
+        "status": "artifact"
+      },
+      {
+        "page": 1,
+        "xobject": "Fm2",
+        "status": "artifact"
+      },
+      {
+        "page": 1,
+        "xobject": "Fm3",
+        "status": "artifact"
+      },
+      {
+        "page": 1,
+        "xobject": "Fm4",
+        "status": "artifact"
+      },
+      {
+        "page": 13,
+        "xobject": "Fm1",
+        "status": "artifact"
+      },
+      {
+        "page": 13,
+        "xobject": "Fm2",
+        "status": "artifact"
+      },
+      {
+        "page": 13,
+        "xobject": "Fm3",
+        "status": "artifact"
+      },
+      {
+        "page": 13,
+        "xobject": "Fm4",
+        "status": "artifact"
+      },
+      {
+        "page": 119,
+        "xobject": "Fm1",
+        "status": "artifact"
+      },
+      {
+        "page": 119,
+        "xobject": "Fm2",
+        "status": "artifact"
+      },
+      {
+        "page": 119,
+        "xobject": "Fm3",
+        "status": "artifact"
+      },
+      {
+        "page": 119,
+        "xobject": "Fm4",
+        "status": "artifact"
+      },
+      {
+        "page": 121,
+        "xobject": "Im2",
+        "status": "alt"
+      },
+      {
+        "page": 137,
+        "xobject": "Fm1",
+        "status": "artifact"
+      },
+      {
+        "page": 137,
+        "xobject": "Fm2",
+        "status": "artifact"
+      },
+      {
+        "page": 137,
+        "xobject": "Fm3",
+        "status": "artifact"
+      },
+      {
+        "page": 137,
+        "xobject": "Fm4",
+        "status": "artifact"
+      },
+      {
+        "page": 185,
+        "xobject": "Fm1",
+        "status": "artifact"
+      },
+      {
+        "page": 185,
+        "xobject": "Fm2",
+        "status": "artifact"
+      },
+      {
+        "page": 185,
+        "xobject": "Fm3",
+        "status": "artifact"
+      },
+      {
+        "page": 185,
+        "xobject": "Fm4",
+        "status": "artifact"
+      },
+      {
+        "page": 187,
+        "xobject": "Im3",
+        "status": "alt"
+      },
+      {
+        "page": 188,
+        "xobject": "Im4",
+        "status": "alt"
+      },
+      {
+        "page": 189,
+        "xobject": "Im5",
+        "status": "alt"
+      },
+      {
+        "page": 189,
+        "xobject": "Im6",
+        "status": "alt"
+      },
+      {
+        "page": 190,
+        "xobject": "Im7",
+        "status": "alt"
+      },
+      {
+        "page": 191,
+        "xobject": "Im8",
+        "status": "alt"
+      },
+      {
+        "page": 192,
+        "xobject": "Im9",
+        "status": "alt"
+      },
+      {
+        "page": 193,
+        "xobject": "Im10",
+        "status": "alt"
+      },
+      {
+        "page": 193,
+        "xobject": "Im11",
+        "status": "alt"
+      },
+      {
+        "page": 194,
+        "xobject": "Im12",
+        "status": "alt"
+      },
+      {
+        "page": 194,
+        "xobject": "Im13",
+        "status": "alt"
+      },
+      {
+        "page": 195,
+        "xobject": "Im14",
+        "status": "alt"
+      },
+      {
+        "page": 196,
+        "xobject": "Im15",
+        "status": "alt"
+      },
+      {
+        "page": 197,
+        "xobject": "Im16",
+        "status": "alt"
+      },
+      {
+        "page": 198,
+        "xobject": "Im17",
+        "status": "alt"
+      },
+      {
+        "page": 198,
+        "xobject": "Im18",
+        "status": "alt"
+      },
+      {
+        "page": 198,
+        "xobject": "Im19",
+        "status": "alt"
+      },
+      {
+        "page": 199,
+        "xobject": "Im20",
+        "status": "alt"
+      },
+      {
+        "page": 199,
+        "xobject": "Im21",
+        "status": "alt"
+      },
+      {
+        "page": 200,
+        "xobject": "Im22",
+        "status": "alt"
+      },
+      {
+        "page": 215,
+        "xobject": "Fm1",
+        "status": "artifact"
+      },
+      {
+        "page": 215,
+        "xobject": "Fm2",
+        "status": "artifact"
+      },
+      {
+        "page": 215,
+        "xobject": "Fm3",
+        "status": "artifact"
+      },
+      {
+        "page": 215,
+        "xobject": "Fm4",
+        "status": "artifact"
+      },
+      {
+        "page": 217,
+        "xobject": "Im23",
+        "status": "alt"
+      },
+      {
+        "page": 217,
+        "xobject": "Im24",
+        "status": "alt"
+      },
+      {
+        "page": 297,
+        "xobject": "Fm1",
+        "status": "artifact"
+      },
+      {
+        "page": 297,
+        "xobject": "Fm2",
+        "status": "artifact"
+      },
+      {
+        "page": 297,
+        "xobject": "Fm3",
+        "status": "artifact"
+      },
+      {
+        "page": 297,
+        "xobject": "Fm4",
+        "status": "artifact"
+      },
+      {
+        "page": 299,
+        "xobject": "Im25",
+        "status": "alt"
+      },
+      {
+        "page": 325,
+        "xobject": "Fm1",
+        "status": "artifact"
+      },
+      {
+        "page": 325,
+        "xobject": "Fm2",
+        "status": "artifact"
+      },
+      {
+        "page": 325,
+        "xobject": "Fm3",
+        "status": "artifact"
+      },
+      {
+        "page": 325,
+        "xobject": "Fm4",
+        "status": "artifact"
+      },
+      {
+        "page": 355,
+        "xobject": "Fm1",
+        "status": "artifact"
+      },
+      {
+        "page": 355,
+        "xobject": "Fm2",
+        "status": "artifact"
+      },
+      {
+        "page": 355,
+        "xobject": "Fm3",
+        "status": "artifact"
+      },
+      {
+        "page": 355,
+        "xobject": "Fm4",
+        "status": "artifact"
+      },
+      {
+        "page": 357,
+        "xobject": "Im26",
+        "status": "alt"
+      },
+      {
+        "page": 379,
+        "xobject": "Im25",
+        "status": "alt"
+      },
+      {
+        "page": 395,
+        "xobject": "Im24",
+        "status": "alt"
+      },
+      {
+        "page": 409,
+        "xobject": "Im25",
+        "status": "alt"
+      },
+      {
+        "page": 539,
+        "xobject": "Fm1",
+        "status": "artifact"
+      },
+      {
+        "page": 539,
+        "xobject": "Fm2",
+        "status": "artifact"
+      },
+      {
+        "page": 539,
+        "xobject": "Fm3",
+        "status": "artifact"
+      },
+      {
+        "page": 539,
+        "xobject": "Fm4",
+        "status": "artifact"
+      }
+    ],
+    "imagesWithoutAlt": 0,
+    "note": "Tagged PDF from LuaLaTeX with the LaTeX tagging code (manuscript/tagged.tex). Every XObject drawn on a page was traced through the ParentTree to the structure tree; graphicsWithoutAlt counts those with no /Alt or /ActualText on their element or an ancestor and not marked as artifacts. Diagrams drawn in TikZ are Figure elements with /Alt. Tagging uses the 2023 LaTeX test phase; no PDF/UA or WCAG conformance is claimed or checked."
+  },
+  "epub": {
+    "images": 39,
+    "missingAlt": 0,
+    "lang": true,
+    "accessibilityMetadata": [
+      "accessMode",
+      "accessModeSufficient",
+      "accessibilityFeature",
+      "accessibilityHazard",
+      "accessibilitySummary"
+    ],
+    "pageList": false
+  },
+  "html": {
+    "images": 39,
+    "missingAlt": 0,
+    "lang": true,
+    "title": true,
+    "headings": 747
+  },
+  "tagged": true,
+  "missingAlt": 0
+}

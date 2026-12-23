@@ -3,9 +3,48 @@
   "edition": "Second Genesis Collected Research Edition (candidate)",
   "structure": {
     "status": "provisional, pending founder's original nine-part list",
-    "note": "Part titles and source mapping are defined only in parts.json; re-map by editing parts[].title, the order of parts[] and parts[].sources, then rebuild."
+    "note": "Part titles and source mapping are defined only in parts.json; re-map by editing parts[].title, the order of parts[] and parts[].sources, then rebuild.",
+    "titleRecovery": "books/aetherion-collected-edition/part-title-recovery.json"
   },
   "sources": [
+    {
+      "repo": "booksmith-ai",
+      "path": "books/aetherion-collected-edition/editorial/part-i-introduction.md",
+      "commit": "this-edition",
+      "blob": "9999223923fc259361e326c5eea643639611f571",
+      "sha256": "f011f448b638eb58168a51ae82eeec3ecba9e0e89bc152ae04a543fa43864f7e",
+      "bytes": 6146,
+      "branch": "docs/federation-illustrated-library",
+      "gitBlobVerified": true,
+      "file": "books/aetherion-collected-edition/editorial/part-i-introduction.md",
+      "status": "new-editorial",
+      "editorialTitle": "Editorial Introduction: Reading the Founding Vision",
+      "part": "I",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pi-1.tex"
+    },
+    {
+      "repo": "booksmith-ai",
+      "path": "books/aetherion-collected-edition/manuscript/founding/part-i.md",
+      "commit": "this-edition",
+      "blob": "530b52461417d36ebcd074af65a7baa0ce1865f5",
+      "sha256": "7ab382ea5b0f4c74c1a73931c4dbda2f6a525ce915a14caaf2add597f3a95ef6",
+      "bytes": 170985,
+      "branch": "docs/federation-illustrated-library",
+      "gitBlobVerified": true,
+      "file": "books/aetherion-collected-edition/manuscript/founding/part-i.md",
+      "status": "founding-manuscript",
+      "editorialTitle": "The Founding Manuscript (Edwards, 2024)",
+      "format": "pandoc-markdown",
+      "derivedFrom": {
+        "file": "books/aetherion-collected-edition/manuscript/founding/founding-manuscript.pdf",
+        "sha256": "1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae",
+        "pages": 66
+      },
+      "generator": "scripts/aetherion/founding_to_markdown.py",
+      "structureReport": "books/aetherion-collected-edition/manuscript/founding/part-i-structure.json",
+      "part": "I",
+      "generated": "books/aetherion-collected-edition/manuscript/generated/pi-2.tex"
+    },
     {
       "repo": "AI-Freedom-Trust",
       "path": "docs/aetherion-genesis-whitepaper-alpha.md",
@@ -1040,10 +1079,6 @@
     }
   ],
   "gaps": [
-    {
-      "part": "I",
-      "note": "The founding manuscript \"A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality: The Intelligent Expansion of Sovereignty Facilitated by AI Freedom Trust\" (Edwards, 2024) was recovered from its original PDF in the founder's Google Drive (573,585 bytes, 66 pages, SHA-256 1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae) and transcribed page by page from the PDF text layer, with an independent OCR cross-check (98.8 percent word agreement) and visual comparison. On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository. Whether the Part I text is typeset in the printed edition has not been decided; this candidate prints this recovery record in its place. Part I is the original founding wording, distinct from the new editorial chapters. Method and statistics: books/aetherion-collected-edition/founding-recovery.json."
-    },
     {
       "part": "VIII",
       "note": "Monolithic0de is implemented and documented in AIFT-OS branch monolithic0de-ulpl001 (commit 70a52eb1a1d255a64603a4b2bcb1809ac27e9bae), the Federation Nervous System has a phase-20 event-bus implementation in AIFT-OS, and the Artifact Gateway has public-artifact preflight plus tool-execution permission evidence in AIFT-Forge. Mysterion Cortex application source is in a private repository and is not admitted; only its public hosting slice (VPS ops/cortex) is reproduced. These implementation records are cited at their exact commits; production commissioning and independent acceptance remain pending."

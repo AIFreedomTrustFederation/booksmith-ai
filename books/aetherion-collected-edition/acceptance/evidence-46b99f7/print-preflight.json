@@ -1,0 +1,24 @@
+{
+  "pages": 631,
+  "expectedPages": 631,
+  "sheet": "468x684",
+  "pageSize": "432x648",
+  "trimBox": [
+    18.0,
+    18.0,
+    450.0,
+    666.0
+  ],
+  "bleedBox": [
+    9.0,
+    9.0,
+    459.0,
+    675.0
+  ],
+  "trimBoxOnEveryPage": true,
+  "bleed": true,
+  "cropMarks": true,
+  "annotations": 0,
+  "annotationsOutsideSheet": [],
+  "note": "Interior has no bleed-dependent art; BleedBox is the trim plus 0.125 in on every side."
+}

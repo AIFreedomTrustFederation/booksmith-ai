@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 # Booksmith (BookForge profile) build for the Aetherion collected edition.
-# Verifies sources, regenerates LaTeX from verbatim Markdown, then compiles with
-# XeLaTeX (no shell escape). It builds the reading PDF, the print PDF (6x9 trim with
-# crop marks), the full-wrap cover (front, spine, back), the EPUB (epubcheck), the
+# Verifies sources, regenerates LaTeX from verbatim Markdown, then compiles (no shell
+# escape). The reading PDF is tagged (PDF 2.0 structure tree, language, alternative text):
+# manuscript/tagged.tex under LuaLaTeX. The print PDF places those same pages on the print
+# sheet (6x9 trim, crop marks; manuscript/print.tex, XeLaTeX). It also builds the
+# full-wrap cover (front, spine, back), the EPUB (epubcheck), the
 # interactive HTML, the illustration library and the LaTeX source archive, and writes
-# SHA-256 digests and page counts.
+# SHA-256 digests and page counts, then inspects every page (scripts/publishing/page-diagnostics.py)
+# and writes the evidence files read by the publication acceptance gate.
+# Part I (the founding manuscript) is typeset from manuscript/founding/part-i.md.
 # Usage: scripts/aetherion/build-collected-edition.sh [OUTDIR]
-# Box-local full proof (never committed): FOUNDING_TRANSCRIPT=/path/to/transcription.md
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 BOOK="$ROOT/books/aetherion-collected-edition"
@@ -18,21 +21,20 @@ cd "$ROOT"
 export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct 2>/dev/null || echo 1765843200)"
 export FORCE_SOURCE_DATE=1
 N=Aetherion_Second_Genesis_Collected_Edition
-EXTRA=()
-if [ -n "${FOUNDING_TRANSCRIPT:-}" ]; then EXTRA=(--founding-transcript "$FOUNDING_TRANSCRIPT"); N="LOCAL-ONLY_${N}_with_Part_I"; fi
 rm -rf "$OUT/illustrations"
-bash scripts/aetherion/check-part1-withheld.sh
-python3 scripts/aetherion/build_collected_edition.py ${EXTRA[@]+"${EXTRA[@]}"} --epub "$OUT/$N.epub" --html "$OUT/$N.html" --library "$OUT/illustrations"
+# Part I must be the current conversion of the founding PDF (needs PyMuPDF; skipped if absent).
+if python3 -c 'import pymupdf' 2>/dev/null; then python3 scripts/aetherion/founding_to_markdown.py --check; else echo 'PyMuPDF not installed: Part I freshness check skipped' >&2; fi
+python3 scripts/aetherion/build_collected_edition.py --epub "$OUT/$N.epub" --html "$OUT/$N.html" --library "$OUT/illustrations"
 node scripts/aetherion/check-glyphs.mjs "$BOOK/manuscript/generated"
 cd "$BOOK/manuscript"
-rm -f main.aux main.toc main.lof main.out main.xdv main.fdb_latexmk main.fls main.idx main.ind main.ilg print.aux print.toc print.lof print.out print.xdv print.fdb_latexmk print.fls print.idx print.ind print.ilg
-latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+rm -f tagged.aux tagged.toc tagged.lof tagged.out tagged.fdb_latexmk tagged.fls tagged.idx tagged.ind tagged.ilg main.aux main.toc main.lof main.out main.xdv main.fdb_latexmk main.fls main.idx main.ind main.ilg print.aux print.toc print.lof print.out print.xdv print.fdb_latexmk print.fls print.idx print.ind print.ilg
+latexmk -lualatex -interaction=nonstopmode -halt-on-error -file-line-error tagged.tex
 latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error print.tex
-PAGES=$(pdfinfo main.pdf | awk '/^Pages:/{print $2}')
+PAGES=$(pdfinfo tagged.pdf | awk '/^Pages:/{print $2}')
 for i in 1 2; do xelatex -interaction=nonstopmode -halt-on-error "\def\pagecount{$PAGES}\input{cover.tex}" >/dev/null; done
-cp main.pdf "$OUT/$N.pdf"; cp print.pdf "$OUT/${N}_print.pdf"; cp cover.pdf "$OUT/${N}_cover_wrap.pdf"
-cp main.log "$OUT/build.log"
-if grep -q 'Missing character' main.log; then echo 'missing glyphs in build log' >&2; exit 1; fi
+cp tagged.pdf "$OUT/$N.pdf"; cp print.pdf "$OUT/${N}_print.pdf"; cp cover.pdf "$OUT/${N}_cover_wrap.pdf"
+cp tagged.log "$OUT/build.log"
+if grep -q 'Missing character' tagged.log; then echo 'missing glyphs in build log' >&2; exit 1; fi
 # Cover panels at 300 dpi: back | spine | front, each including its 0.125 in outer bleed.
 python3 - "$OUT" "$N" "$PAGES" <<'PY'
 import subprocess, sys
@@ -48,7 +50,8 @@ cd "$ROOT"
 tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner \
   --exclude='*.aux' --exclude='*.log' --exclude='*.toc' --exclude='*.lof' --exclude='*.out' --exclude='*.fls' \
   --exclude='*.fdb_latexmk' --exclude='*.xdv' --exclude='*.idx' --exclude='*.ind' --exclude='*.ilg' \
-  --exclude='manuscript/main.pdf' --exclude='manuscript/print.pdf' --exclude='manuscript/cover.pdf' --exclude='manuscript/local' --exclude='proof-artifacts' \
+  --exclude='__pycache__' --exclude='*.pyc' \
+  --exclude='manuscript/main.pdf' --exclude='manuscript/tagged.pdf' --exclude='manuscript/print.pdf' --exclude='manuscript/cover.pdf' --exclude='manuscript/local' --exclude='proof-artifacts' \
   -cf - books/aetherion-collected-edition docs/infinitarian-press scripts/aetherion scripts/isbnative library/glossary.md library/concept-registry.json \
   | gzip -n > "$OUT/${N}_LaTeX_source.tar.gz"
 cp "$BOOK/source-manifest.json" "$BOOK/edition.json" "$BOOK/rights-manifest.json" "$BOOK/milestones.json" "$OUT/"
@@ -60,7 +63,7 @@ for f in "$N.pdf" "${N}_print.pdf" "${N}_cover_wrap.pdf"; do
   if pdffonts "$f" | awk 'NR>2 && $(NF-4)=="no"' | grep -q .; then echo "non-embedded font in $f" >&2; exit 1; fi
 done
 if [ -f /usr/share/java/epubcheck.jar ] && command -v java >/dev/null 2>&1; then java -jar /usr/share/java/epubcheck.jar "$N.epub" > epubcheck.txt 2>&1 || { cat epubcheck.txt >&2; exit 1; }; fi
-{ xelatex --version | head -1; pandoc --version | head -1; } > toolchain.txt
+{ lualatex --version | head -1; xelatex --version | head -1; pandoc --version | head -1; pdftoppm -v 2>&1 | head -1; } > toolchain.txt
 python3 - "$N" <<'PY'
 import hashlib, json, os, subprocess, sys
 n = sys.argv[1]
@@ -81,6 +84,20 @@ for d in rec:
     print(d['file'], d['bytes'], d.get('pages', ''), d['sha256'])
 PY
 grep Pages pdfinfo.txt
-# Part I withholding guard retired: founder authorized publication of the founding manuscript (6:03 PM PST, Dec 15, 2026).
+# Inspect every page of the reading and print PDFs and write the acceptance evidence files
+# (page-diagnostics, print-preflight, accessibility, proof-report, epubcheck, layout-audit,
+# checksums). Needs PyMuPDF. AETHERION_STRICT=1 fails the build on any page defect.
 cd "$ROOT"
-bash scripts/aetherion/check-part1-withheld.sh "$OUT"
+if python3 -c 'import pymupdf' 2>/dev/null; then
+  python3 scripts/publishing/page-diagnostics.py "$OUT" "$N" "$BOOK" ${AETHERION_STRICT:+--strict}
+else
+  echo 'PyMuPDF not installed: page diagnostics skipped' >&2
+fi
+# Independent check of the typeset Part I against the original founding PDF (needs pypdf):
+# the printed pages of the founding manuscript must contain every character of the original.
+if python3 -c 'import pypdf' 2>/dev/null; then
+  python3 scripts/aetherion/compare_part1.py --pdf "$OUT/$N.pdf" --aux "$BOOK/manuscript/tagged.aux" \
+    --original "$BOOK/manuscript/founding/founding-manuscript.pdf" --out "$OUT/part1-comparison.json"
+else
+  echo 'pypdf not installed: Part I comparison skipped' >&2
+fi

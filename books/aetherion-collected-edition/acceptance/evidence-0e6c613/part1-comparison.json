@@ -1,0 +1,35 @@
+{
+  "schema": "aetherion-part1-comparison/1",
+  "method": "original PDF read with pdftotext -raw (independent of the transcription); rendered Part I located by labels founding-text-start/end, cropped to the text block; NFKC; whitespace, asterisks and hyphens removed before comparison; curly and straight quotes kept distinct",
+  "renderedPdf": {
+    "file": "Aetherion_Second_Genesis_Collected_Edition.pdf",
+    "sha256": "7a3a0de6bbd3d94bd78742291517b2ce46e0a2be4231306ab7727538318301aa",
+    "pageLabels": [
+      "7",
+      "106"
+    ],
+    "physicalPages": [
+      19,
+      118
+    ]
+  },
+  "originalPdf": {
+    "file": "founding-manuscript.pdf",
+    "sha256": "1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae"
+  },
+  "characters": {
+    "original": 138791,
+    "rendered": 138791,
+    "originalMatched": 138791,
+    "originalMatchedPercent": 100.0
+  },
+  "words": {
+    "original": 23320,
+    "rendered": 23899
+  },
+  "charactersMissingOrChanged": 0,
+  "charactersAdded": 0,
+  "differences": [],
+  "unexplainedDifferences": 0,
+  "result": "PASS"
+}

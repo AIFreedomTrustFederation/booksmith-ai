@@ -9,12 +9,12 @@ To re-map the edition, edit `parts[].title`, the order of `parts[]` and `parts[]
 
 - Title page, copyright and identity page (publishing identity subject to founder confirmation of legal rights)
 - Contents
-- Editorial Note, with the diagram "Structure of this collected edition (provisional nine-part mapping)"
+- About This Edition, with the diagram "Structure of this collected edition (provisional nine-part mapping)"
 
 ## Part I: The Founding Vision
 
-- **Founding manuscript:** recovered, verified, and pending founder confirmation (`books/aetherion-collected-edition/founding-recovery.json`). On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository.
-- *Coverage gap.* The founding manuscript "A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality: The Intelligent Expansion of Sovereignty Facilitated by AI Freedom Trust" (Edwards, 2024) was recovered from its original PDF in the founder's Google Drive (573,585 bytes, 66 pages, SHA-256 1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae) and transcribed page by page from the PDF text layer, with an independent OCR cross-check (98.8 percent word agreement) and visual comparison. On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository. Whether the Part I text is typeset in the printed edition has not been decided; this candidate prints this recovery record in its place. Part I is the original founding wording, distinct from the new editorial chapters. Method and statistics: books/aetherion-collected-edition/founding-recovery.json.
+1. **Editorial Introduction: Reading the Founding Vision**: NEW EDITORIAL, `books/aetherion-collected-edition/editorial/part-i-introduction.md`
+2. **The Founding Manuscript (Edwards, 2024)**: founding manuscript (2024), typeset from the original PDF (`books/aetherion-collected-edition/manuscript/founding/part-i.md`, generated from `books/aetherion-collected-edition/manuscript/founding/founding-manuscript.pdf`). Publication authorized by the founder on Dec 15, 2026; included in this candidate per the Dec 19, 2026 commissioning instruction; founder approval of the typeset text pending.
 
 ## Part II: Genesis
 
@@ -96,7 +96,7 @@ To re-map the edition, edit `parts[].title`, the order of `parts[]` and `parts[]
 - C. Publication Identity and Rights (ISBNative candidate journal and rights manifest), with the diagram "ISBNative identifier hierarchy"
 - D. Source Bibliography
 - E. Register of Figures
-- F. Source and Provenance Register
+- F. Source and Provenance Register (generated: full commit, Git blob and SHA-256 of every source)
 - Index
 
-**Coverage:** 32 verbatim source chapters and 1 new editorial chapter(s), plus the Part I founding manuscript, which may be published and stays in the repository.
+**Coverage:** 32 verbatim source chapters, 2 new editorial chapter(s) and the Part I founding manuscript.

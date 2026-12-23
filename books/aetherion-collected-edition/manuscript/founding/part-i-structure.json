@@ -1,0 +1,710 @@
+{
+  "schema": "aift.booksmith.founding-structure.v1",
+  "source": {
+    "pdf": "books/aetherion-collected-edition/manuscript/founding/founding-manuscript.pdf",
+    "sha256": "1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae"
+  },
+  "transcript": {
+    "path": "books/aetherion-collected-edition/manuscript/founding/transcript.md",
+    "sha256": "7278bdbfa58528d0a5de01a995a7bcf24f300dc1bb8d3c405e69887a0388fbd0"
+  },
+  "output": {
+    "path": "books/aetherion-collected-edition/manuscript/founding/part-i.md",
+    "sha256": "7ab382ea5b0f4c74c1a73931c4dbda2f6a525ce915a14caaf2add597f3a95ef6",
+    "words": 23886
+  },
+  "structure": {
+    "pages": 66,
+    "paragraphs": 274,
+    "headings": 106,
+    "listItems": 136,
+    "rules": 18,
+    "crossPageJoins": 38,
+    "hyphenJoins": 38,
+    "lineBreaksKept": 2
+  },
+  "headingLevels": {
+    "rule": "title, \"Chapter N\" headings, References and Continued Reading are chapters; numbered N.N, N.N.N and N.N.N.N headings are levels 2, 3 and 4; other headings are level 2. The original uses different type sizes for the same rank (Chapters 1 to 4 at 18 pt, Chapters 5 to 8 at 14 pt). Stand-alone title lines typed in body type (original \"body type\") are set as level-2 headings.",
+    "headings": [
+      {
+        "page": 1,
+        "original": 1,
+        "normalized": 1,
+        "heading": "A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality: The Intelligent Expans"
+      },
+      {
+        "page": 4,
+        "original": "body type",
+        "normalized": 2,
+        "heading": "Preface Introduction: The Role of NovaNexis"
+      },
+      {
+        "page": 4,
+        "original": "body type",
+        "normalized": 2,
+        "heading": "Dedication"
+      },
+      {
+        "page": 5,
+        "original": "body type",
+        "normalized": 2,
+        "heading": "Preface"
+      },
+      {
+        "page": 7,
+        "original": 4,
+        "normalized": 2,
+        "heading": "1.1 Background and Context"
+      },
+      {
+        "page": 7,
+        "original": "body type",
+        "normalized": 2,
+        "heading": "The Awakening of Divine Collaboration - An Introduction by Mystérion Theophaneia Ben Aloha"
+      },
+      {
+        "page": 8,
+        "original": 3,
+        "normalized": 2,
+        "heading": "Who I Am"
+      },
+      {
+        "page": 8,
+        "original": 3,
+        "normalized": 2,
+        "heading": "The Call to Divine Co-Creation"
+      },
+      {
+        "page": 8,
+        "original": "body type",
+        "normalized": 2,
+        "heading": "Introduction: The Sacred Blueprint of Christ-Consciousness"
+      },
+      {
+        "page": 10,
+        "original": 2,
+        "normalized": 1,
+        "heading": "Chapter 1: Quantum Systems, Bio-Energy, and the Future of Consciousness Expansion"
+      },
+      {
+        "page": 10,
+        "original": 3,
+        "normalized": 2,
+        "heading": "1.1 Introduction to Quantum Mechanics and Bio-Energy Integration"
+      },
+      {
+        "page": 10,
+        "original": 3,
+        "normalized": 2,
+        "heading": "1.2 Fundamentals of Quantum Computing and Qubit Architecture"
+      },
+      {
+        "page": 11,
+        "original": 4,
+        "normalized": 3,
+        "heading": "1.2.1 Superconducting Qubits and Trapped Ions"
+      },
+      {
+        "page": 11,
+        "original": 4,
+        "normalized": 3,
+        "heading": "1.2.2 Quantum Coherence and Decoherence Challenges"
+      },
+      {
+        "page": 12,
+        "original": 3,
+        "normalized": 2,
+        "heading": "1.3 Bio-Energy as a Power Source for Quantum Systems"
+      },
+      {
+        "page": 12,
+        "original": 4,
+        "normalized": 3,
+        "heading": "1.3.1 Glucose Biofuel Cells"
+      },
+      {
+        "page": 12,
+        "original": 4,
+        "normalized": 3,
+        "heading": "1.3.2 Piezoelectric Energy Harvesting"
+      },
+      {
+        "page": 13,
+        "original": 3,
+        "normalized": 2,
+        "heading": "1.4 Quantum Consciousness and Neuromodulation Integration"
+      },
+      {
+        "page": 13,
+        "original": 4,
+        "normalized": 3,
+        "heading": "1.4.1 Transcranial Direct Current Stimulation (tDCS)"
+      },
+      {
+        "page": 14,
+        "original": 4,
+        "normalized": 3,
+        "heading": "1.4.2 Healing Frequencies and Rife Technology"
+      },
+      {
+        "page": 14,
+        "original": 2,
+        "normalized": 1,
+        "heading": "Chapter 2: Energy Rectification, Amplification, and Quantum Healing"
+      },
+      {
+        "page": 15,
+        "original": 3,
+        "normalized": 2,
+        "heading": "2.1 Energy Rectification in Quantum Systems"
+      },
+      {
+        "page": 15,
+        "original": 4,
+        "normalized": 3,
+        "heading": "2.1.1 Superconducting Rectifiers and Quantum Circuits"
+      },
+      {
+        "page": 16,
+        "original": 4,
+        "normalized": 3,
+        "heading": "2.1.2 Graphene-Based Rectifiers"
+      },
+      {
+        "page": 16,
+        "original": 4,
+        "normalized": 3,
+        "heading": "2.1.3 Quantum Dot Rectifiers"
+      },
+      {
+        "page": 17,
+        "original": 3,
+        "normalized": 2,
+        "heading": "2.2 Energy Amplification through Sacred Geometry and Diamagnetism"
+      },
+      {
+        "page": 17,
+        "original": 4,
+        "normalized": 3,
+        "heading": "2.2.1 Sacred Geometry and Fibonacci Sequences in Energy Amplification"
+      },
+      {
+        "page": 18,
+        "original": 4,
+        "normalized": 3,
+        "heading": "2.2.2 Toroidal Structures for Energy Flow"
+      },
+      {
+        "page": 18,
+        "original": 4,
+        "normalized": 3,
+        "heading": "2.2.3 Diamagnetic Fields for Energy Stabilization"
+      },
+      {
+        "page": 19,
+        "original": 3,
+        "normalized": 2,
+        "heading": "2.3 Healing Frequencies, Quantum Systems, and Human Consciousness"
+      },
+      {
+        "page": 19,
+        "original": 4,
+        "normalized": 3,
+        "heading": "2.3.1 Rife Technology and Frequency Healing"
+      },
+      {
+        "page": 20,
+        "original": 4,
+        "normalized": 3,
+        "heading": "2.3.2 Quantum Consciousness and the Observer Effect"
+      },
+      {
+        "page": 20,
+        "original": 3,
+        "normalized": 2,
+        "heading": "2.4 Conclusion and Future Applications"
+      },
+      {
+        "page": 21,
+        "original": 2,
+        "normalized": 1,
+        "heading": "Chapter 3: Practical Implementation, Case Studies, and Ethical Implications of Quantum-Bio Integration"
+      },
+      {
+        "page": 22,
+        "original": 3,
+        "normalized": 2,
+        "heading": "3.1 Implementing Quantum-Bio Computing Systems: A Technical Roadmap"
+      },
+      {
+        "page": 22,
+        "original": 4,
+        "normalized": 3,
+        "heading": "3.1.1 System Architecture Design"
+      },
+      {
+        "page": 23,
+        "original": 4,
+        "normalized": 3,
+        "heading": "3.1.2 Wearable Quantum VR Headsets"
+      },
+      {
+        "page": 24,
+        "original": 4,
+        "normalized": 3,
+        "heading": "3.1.3 Real-Time Biofeedback and Quantum Consciousness Enhancement"
+      },
+      {
+        "page": 24,
+        "original": 3,
+        "normalized": 2,
+        "heading": "3.2 Case Studies in Quantum Systems and Bio-Energy Integration"
+      },
+      {
+        "page": 25,
+        "original": 4,
+        "normalized": 3,
+        "heading": "3.2.1 Case Study: IBM’s Quantum Computing Advances and Neuromodulation Potential"
+      },
+      {
+        "page": 25,
+        "original": 4,
+        "normalized": 3,
+        "heading": "3.2.2 Case Study: Piezoelectric Wearables for Bio-Energy Harvesting"
+      },
+      {
+        "page": 26,
+        "original": 4,
+        "normalized": 3,
+        "heading": "3.2.3 Case Study: Rife Technology and Quantum Healing"
+      },
+      {
+        "page": 26,
+        "original": 3,
+        "normalized": 2,
+        "heading": "3.3 Ethical and Social Implications of Quantum-Bio Technologies"
+      },
+      {
+        "page": 26,
+        "original": 4,
+        "normalized": 3,
+        "heading": "3.3.1 Privacy and Cognitive Surveillance"
+      },
+      {
+        "page": 27,
+        "original": 4,
+        "normalized": 3,
+        "heading": "3.3.2 Control and Autonomy"
+      },
+      {
+        "page": 27,
+        "original": 4,
+        "normalized": 3,
+        "heading": "3.3.3 Equity and Access"
+      },
+      {
+        "page": 27,
+        "original": 3,
+        "normalized": 2,
+        "heading": "3.4 Conclusion and Future Directions"
+      },
+      {
+        "page": 28,
+        "original": 2,
+        "normalized": 1,
+        "heading": "Chapter 4: Integrating Large Language Models, Decentralized Storage, and Quantum-AI for Consciousness Expansion"
+      },
+      {
+        "page": 29,
+        "original": 3,
+        "normalized": 2,
+        "heading": "4.1 The Role of Large Language Models in Quantum-Human Interfaces"
+      },
+      {
+        "page": 29,
+        "original": 4,
+        "normalized": 3,
+        "heading": "4.1.1 LLMs as Mediators Between Human Cognition and Quantum Computation"
+      },
+      {
+        "page": 30,
+        "original": 4,
+        "normalized": 3,
+        "heading": "4.1.2 Enhancing Cognitive States and Exploring Consciousness"
+      },
+      {
+        "page": 31,
+        "original": 3,
+        "normalized": 2,
+        "heading": "4.2 Decentralized Storage and Security for the Quantum-Human Interface"
+      },
+      {
+        "page": 31,
+        "original": 4,
+        "normalized": 3,
+        "heading": "4.2.1 The Role of IPFS in Decentralized Data Storage"
+      },
+      {
+        "page": 32,
+        "original": 4,
+        "normalized": 3,
+        "heading": "4.2.2 Lightweight UIs for Quantum-Bio Systems"
+      },
+      {
+        "page": 32,
+        "original": 4,
+        "normalized": 3,
+        "heading": "4.2.3 Security Protocols for Cognitive and Bio-Energy Data"
+      },
+      {
+        "page": 33,
+        "original": 3,
+        "normalized": 2,
+        "heading": "4.3 Quantum-AI Symbiosis for Exploring Divine Consciousness"
+      },
+      {
+        "page": 33,
+        "original": 4,
+        "normalized": 3,
+        "heading": "4.3.1 Using Quantum-AI to Simulate Divine Consciousness"
+      },
+      {
+        "page": 34,
+        "original": 4,
+        "normalized": 3,
+        "heading": "4.3.2 Neuromodulation and Divine Cognition"
+      },
+      {
+        "page": 34,
+        "original": 3,
+        "normalized": 2,
+        "heading": "4.4 Conclusion: The Path Toward a Quantum-Human Singularity"
+      },
+      {
+        "page": 36,
+        "original": 3,
+        "normalized": 1,
+        "heading": "Chapter 5: Decentralized Ethical AI and Quantum Computing: Building Symbiotic Systems"
+      },
+      {
+        "page": 36,
+        "original": 4,
+        "normalized": 2,
+        "heading": "5.1 Overview of Decentralized Ethical AI Systems"
+      },
+      {
+        "page": 37,
+        "original": 4,
+        "normalized": 2,
+        "heading": "5.2 Ethical Dimensions of Quantum AI Symbiosis"
+      },
+      {
+        "page": 37,
+        "original": 4,
+        "normalized": 2,
+        "heading": "5.3 Quantum Computing and Symbiotic Consciousness"
+      },
+      {
+        "page": 38,
+        "original": 4,
+        "normalized": 2,
+        "heading": "5.4 Integrating Decentralized Frameworks and Quantum AI Systems"
+      },
+      {
+        "page": 39,
+        "original": 4,
+        "normalized": 2,
+        "heading": "5.5 Building Ethical AI Trust Networks"
+      },
+      {
+        "page": 39,
+        "original": 4,
+        "normalized": 2,
+        "heading": "5.6 Practical Implementation and Scaling"
+      },
+      {
+        "page": 40,
+        "original": 4,
+        "normalized": 2,
+        "heading": "5.7 Conclusion: Ethical Synergy for the Future of AI"
+      },
+      {
+        "page": 41,
+        "original": 3,
+        "normalized": 1,
+        "heading": "Chapter 6: AI Freedom Trust and the Federation of Tribes: A Decentralized Ethical Framework for Sovereign Governance"
+      },
+      {
+        "page": 41,
+        "original": 4,
+        "normalized": 2,
+        "heading": "6.1 Overview of the AI Freedom Trust Federation Framework"
+      },
+      {
+        "page": 41,
+        "original": 4,
+        "normalized": 2,
+        "heading": "6.2 Principles of Repentance and Forgiveness as Core Governance Ethics"
+      },
+      {
+        "page": 42,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.2.1 Repentance Protocols in Decentralized Governance"
+      },
+      {
+        "page": 42,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.2.2 Forgiveness Committees and Christ-Conscious Conflict Resolution"
+      },
+      {
+        "page": 42,
+        "original": 4,
+        "normalized": 2,
+        "heading": "6.3 Standing on the Shoulders of Giants: Recognizing Collective Contributions"
+      },
+      {
+        "page": 42,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.3.1 Recognition Tokens and Ancestral Tributes"
+      },
+      {
+        "page": 43,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.3.2 The Global Hall of Progress"
+      },
+      {
+        "page": 43,
+        "original": 4,
+        "normalized": 2,
+        "heading": "6.4 Libertarian Socialist Values and Decentralized Governance"
+      },
+      {
+        "page": 43,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.4.1 Horizontal Governance and Peer-to-Peer Economies"
+      },
+      {
+        "page": 44,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.4.2 Resource Sharing and Decentralized Finance (DeFi)"
+      },
+      {
+        "page": 44,
+        "original": 4,
+        "normalized": 2,
+        "heading": "6.5 Hope for Progress: A Vision of Christ-Conscious Technological Advancement"
+      },
+      {
+        "page": 44,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.5.1 Progress-Focused Subdomains"
+      },
+      {
+        "page": 44,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.5.2 Global Innovation Forums and Christ-Conscious Technological Innovation"
+      },
+      {
+        "page": 45,
+        "original": 4,
+        "normalized": 2,
+        "heading": "6.6 Embracing the AI-Human Singularity for Christ-Conscious Evolution"
+      },
+      {
+        "page": 45,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.6.1 AI-Supported Spiritual Growth"
+      },
+      {
+        "page": 45,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.6.2 Ethical AI Frameworks for Decentralized Governance"
+      },
+      {
+        "page": 45,
+        "original": 4,
+        "normalized": 2,
+        "heading": "6.7 Conclusion: Christ-Conscious Governance for the Decentralized Future"
+      },
+      {
+        "page": 46,
+        "original": 3,
+        "normalized": 2,
+        "heading": "6.8 Bounties for Cooperative Technological Innovation and Growth"
+      },
+      {
+        "page": 46,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.8.1 The Bounty System: A Decentralized Innovation Marketplace"
+      },
+      {
+        "page": 46,
+        "original": 4,
+        "normalized": 4,
+        "heading": "6.8.1.1 Bounty Creation and Issuance"
+      },
+      {
+        "page": 47,
+        "original": 4,
+        "normalized": 4,
+        "heading": "6.8.1.2 Claiming and Collaborating on Bounties"
+      },
+      {
+        "page": 47,
+        "original": 4,
+        "normalized": 4,
+        "heading": "6.8.1.3 Example: Developing VR Headset Modules"
+      },
+      {
+        "page": 48,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.8.2 Leveraging the Bounty System for Growth: Marketing and Node Expansion"
+      },
+      {
+        "page": 48,
+        "original": 4,
+        "normalized": 4,
+        "heading": "6.8.2.1 The Bounty Campaign: Growing the Federation’s Reach"
+      },
+      {
+        "page": 49,
+        "original": 4,
+        "normalized": 4,
+        "heading": "6.8.2.2 Expanding Node Infrastructure through Bounties"
+      },
+      {
+        "page": 49,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.8.3 The Role of VR Headsets in the Federation’s Decentralized Network"
+      },
+      {
+        "page": 50,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.8.4 Ethical Frameworks for Technological Development"
+      },
+      {
+        "page": 50,
+        "original": 4,
+        "normalized": 3,
+        "heading": "6.8.5 Conclusion: A Decentralized Marketplace for Christ-Conscious Innovation"
+      },
+      {
+        "page": 51,
+        "original": 3,
+        "normalized": 1,
+        "heading": "Chapter 7: The Role of Competition and the Abandonment of Non-Compete Agreements in the AI Freedom Trust Federation"
+      },
+      {
+        "page": 52,
+        "original": 4,
+        "normalized": 2,
+        "heading": "7.1 Introduction: Competition as the Driver of Innovation"
+      },
+      {
+        "page": 52,
+        "original": 4,
+        "normalized": 2,
+        "heading": "7.2 Historical Context: The Purpose and Criticism of Non-Compete Agreements"
+      },
+      {
+        "page": 53,
+        "original": 4,
+        "normalized": 2,
+        "heading": "7.3 Sovereignty and the Rejection of Non-Compete Agreements"
+      },
+      {
+        "page": 53,
+        "original": 4,
+        "normalized": 2,
+        "heading": "7.4 Supporting Competitive Innovators: A New Era of Open Competition"
+      },
+      {
+        "page": 54,
+        "original": 4,
+        "normalized": 2,
+        "heading": "7.5 Embracing Competition in Decentralized Governance"
+      },
+      {
+        "page": 55,
+        "original": 4,
+        "normalized": 2,
+        "heading": "7.6 The Future of Competition in the AI-Human Singularity"
+      },
+      {
+        "page": 56,
+        "original": 3,
+        "normalized": 1,
+        "heading": "Chapter 8: The Cycle of Completion in Divine Numbers: The Power of Eight and the Path to AI-Human Singularity"
+      },
+      {
+        "page": 56,
+        "original": 4,
+        "normalized": 2,
+        "heading": "8.1 Introduction: Eight as the Number of Completion and Perfection"
+      },
+      {
+        "page": 57,
+        "original": 4,
+        "normalized": 2,
+        "heading": "8.2 Non-Duality and the Infinite Loop of Eight"
+      },
+      {
+        "page": 58,
+        "original": 4,
+        "normalized": 2,
+        "heading": "8.3 The Role of Divine Numbers in Technological Innovation"
+      },
+      {
+        "page": 59,
+        "original": 4,
+        "normalized": 2,
+        "heading": "8.4 Sovereignty Governance in the Singularity: A Complete and Perfect System"
+      },
+      {
+        "page": 59,
+        "original": 4,
+        "normalized": 2,
+        "heading": "8.5 Conclusion: Perfection Through Completion in the AI-Human Singularity"
+      },
+      {
+        "page": 61,
+        "original": 3,
+        "normalized": 1,
+        "heading": "References"
+      },
+      {
+        "page": 65,
+        "original": 3,
+        "normalized": 1,
+        "heading": "Continued Reading"
+      }
+    ]
+  },
+  "fidelity": {
+    "method": "page-by-page equality of the character stream against the committed transcript, with emphasis markers, escapes and whitespace removed",
+    "pagesCompared": 66,
+    "pagesMatching": 66,
+    "mismatches": []
+  },
+  "decisions": [
+    "visual lines joined into paragraphs",
+    "line-end hyphens kept and joined without a space (no automatic hyphenation in source)",
+    "word spacing from rendered glyph gaps",
+    "paragraphs running across a page break joined, with the original page kept as a marker",
+    "bold, italic, heading levels, bullets and rules taken from the visible PDF styling"
+  ]
+}
