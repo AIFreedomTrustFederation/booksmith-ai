@@ -14,6 +14,15 @@ export function quotations(text) {
   return [...clean(text).matchAll(/\\begin\{(?:quote|quotation)\}([\s\S]*?)\\end\{(?:quote|quotation)\}|\\enquote\{([^{}]+)\}|``([\s\S]*?)''|“([^”]+)”/g)]
     .map(m => normalize(m.slice(1).find(v => v !== undefined)));
 }
+// Bind a review to one exact occurrence, not merely a repeated string.
+export function quotationOccurrences(dir) {
+  return files(dir).filter(f=>f.endsWith(".tex")).flatMap(file=>{
+    const relative=path.relative(dir,file).split(path.sep).join("/");
+    return quotations(fs.readFileSync(file,"utf8")).map((latex,index)=>({
+      id:hash(JSON.stringify([relative,index,latex])),file:relative,ordinal:index+1,latex
+    }));
+  });
+}
 export function files(dir) {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir, {withFileTypes:true}).flatMap(e => {
@@ -68,10 +77,26 @@ export function audit(book, {preflight=false}={}) {
       errors.push("Incomplete source evidence: "+k);
     }
   }
-  for(const q of quotations(manuscript)) {
-    const matches=quotes.filter(x=>x && nonempty(x.latex) && normalize(x.latex)===q);
+  const occurrences=quotationOccurrences(latex);
+  const nonExternalKinds=["author-proposition","terminology","hypothetical","paraphrase"];
+  for(const occurrence of occurrences) {
+    const q=occurrence.latex;
+    const matches=quotes.filter(x=>x && nonempty(x.latex) && normalize(x.latex)===q &&
+      (x.id===occurrence.id || (!x.id && !x.classification && occurrences.filter(o=>o.latex===q).length===1)));
     if(matches.length!==1) {errors.push("Unregistered or duplicate quotation: "+q.slice(0,80));continue;}
     const item=matches[0], s=byKey.get(item.key);
+    if(nonExternalKinds.includes(item.classification)){
+      if(item.id!==occurrence.id || item.file!==occurrence.file ||
+         item.ordinal!==occurrence.ordinal || item.reviewStatus!=="human-reviewed" ||
+         !nonempty(item.reviewer)||!nonempty(item.rationale)||
+         !/^\d{4}-\d{2}-\d{2}$/.test(item.reviewedAt||"")||
+         (item.classification==="paraphrase" && (!keys.includes(item.key)||!s)))
+        errors.push("Unverified passage classification: "+occurrence.file+":"+occurrence.ordinal);
+      continue;
+    }
+    if(item.classification && item.classification!=="external-verbatim"){
+      errors.push("Unknown passage classification: "+occurrence.id);continue;
+    }
     if(!keys.includes(item.key)||!s||!["full-text","primary-document","internal-primary"].includes(s.access)||
        !nonempty(item.locator)||!nonempty(item.reviewer)||item.reviewStatus!=="human-reviewed"||
        !nonempty(item.verbatim)||!nonempty(item.sourceExcerpt)||
@@ -98,7 +123,7 @@ export function audit(book, {preflight=false}={}) {
        build.firstSha256!==build.secondSha256||build.firstSha256!==build.pdfSha256)
       errors.push("Missing or stale two-build reproducibility evidence");
   }
-  return {schema:"aift.scholarly-gate.v1",status:errors.length?"DRAFT_ONLY":preflight?"READY_TO_COMPILE":"PASS",sourceDigest:sourceDigest(latex),citationCount:keys.length,quotationCount:quotations(manuscript).length,errors};
+  return {schema:"aift.scholarly-gate.v1",status:errors.length?"DRAFT_ONLY":preflight?"READY_TO_COMPILE":"PASS",sourceDigest:sourceDigest(latex),citationCount:keys.length,quotationCount:occurrences.length,errors};
 }
 if(import.meta.url===pathToFileURL(process.argv[1]||"").href) {
   const slug=process.argv[2]||"fhqcm";

@@ -27,7 +27,9 @@ const bibliographyRun = spawnSync(process.execPath, ["scripts/bibliography-audit
 const scholarlyRun = spawnSync(process.execPath, ["scripts/scholarly-gate.mjs", slug], {cwd: root, stdio:"inherit"});
 const scholarly = readJson(path.join(pdfDir,"booksmith-scholarly-gate.json"), {});
 
+const pdfQualityRun = spawnSync(process.execPath, ["scripts/pdf-quality.mjs", slug], {cwd: root, stdio:"inherit"});
 const checks = [
+  {id:"pdf-quality",label:"Current PDF geometry, metadata and TeX diagnostics",severity:"publication",pass:pdfQualityRun.status===0&&!pdfQualityRun.error,actual:pdfQualityRun.status ?? "unavailable"},
   { id:"proof-evidence", label:"Proof report is present and complete", severity:"critical", pass:proof.slug===slug && proof.pdfExists===true && ["errors","missingFiles","missingBibliography","duplicateLabels","overfull"].every(k=>Number.isInteger(counts[k])&&counts[k]>=0), actual:proof.slug ?? "missing" },
   { id:"scholarly-evidence", label:"Scholarly evidence and reproducibility", severity:"publication", pass:bibliographyRun.status===0 && scholarlyRun.status===0 && scholarly.status==="PASS", actual:scholarly.status ?? "missing" },
   {
@@ -67,9 +69,9 @@ const checks = [
   },
   {
     id: "overfull-boxes",
-    label: "Typography overfull boxes within draft tolerance",
+    label: "Zero unresolved overfull boxes",
     severity: "warning",
-    pass: (counts.overfull ?? 0) <= 2,
+    pass: counts.overfull === 0,
     actual: counts.overfull ?? 0,
   },
   {

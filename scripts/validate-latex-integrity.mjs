@@ -73,7 +73,7 @@ for (const file of texFiles) {
     }
   }
 
-  for (const match of content.matchAll(/\\bibliography\{([^}]+)\}/g)) {
+  for (const match of content.matchAll(/\\(?:bibliography|addbibresource(?:\[[^\]]*\])?)\{([^}]+)\}/g)) {
     const rawList = match[1].split(",").map((item) => normalize(item.trim())).filter(Boolean);
     for (const raw of rawList) {
       if (shouldSkipReference("bibliography", raw)) continue;

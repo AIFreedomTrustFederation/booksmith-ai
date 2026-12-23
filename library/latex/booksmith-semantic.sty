@@ -1,0 +1,14 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{booksmith-semantic}[2026/12/02 Width-aware semantic typesetting]
+\RequirePackage{amsmath}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+% Prose propositions wrap at the local line width, without scaling text.
+\newcommand{\BooksmithProposition}[1]{%
+  \par\medskip\noindent
+  \fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering #1}}%
+  \par\medskip}
+% Explicit semantic breaks are supplied by the author; no algebraic rewriting.
+\newenvironment{BooksmithRelation}{\begin{equation*}\begin{gathered}}{\end{gathered}\end{equation*}}
+\newcolumntype{B}{>{\raggedright\arraybackslash}X}
+\endinput
