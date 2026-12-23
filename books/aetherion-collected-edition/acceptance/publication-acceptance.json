@@ -1,7 +1,7 @@
 {
   "schema": "aift.booksmith.publication-acceptance.v1",
-  "status": "FAIL_ACCESSIBILITY",
-  "exitCode": 1,
+  "status": "CANDIDATE_NOT_ACCEPTED",
+  "exitCode": 2,
   "checks": [
     {
       "id": "PART_VIII_GAP",
@@ -42,7 +42,7 @@
       "id": "PDF_PAGE_BOUNDARIES",
       "severity": "critical",
       "pass": true,
-      "actual": "pages=631 outsideMargin=0 missingGlyphs=0 tableOverflow=0 clippedText=0",
+      "actual": "pages=619 outsideMargin=0 missingGlyphs=0 tableOverflow=0 clippedText=0",
       "detail": "Every page must be rendered/inspected; text outside the page margin, missing glyphs, table overflow and clipped text are failures."
     },
     {
@@ -69,15 +69,15 @@
     {
       "id": "ACCESSIBILITY",
       "severity": "critical",
-      "pass": false,
-      "actual": "tagged=false missingAlt=28",
+      "pass": true,
+      "actual": "tagged=true missingAlt=0",
       "detail": "Tagged PDF/structured output and complete alternative text are required for publication."
     },
     {
       "id": "PRINT_PREFLIGHT",
       "severity": "critical",
       "pass": true,
-      "actual": "pages=631/631 size=432x648 bleed=true crop=true",
+      "actual": "pages=619/619 size=432x648 bleed=true crop=true",
       "detail": "Print PDF must match the 6x9 trim profile, expected pages, bleed and crop marks."
     },
     {
@@ -102,9 +102,7 @@
       "detail": "A successful push, green CI or author review is not independent acceptance."
     }
   ],
-  "criticalFailures": [
-    "ACCESSIBILITY"
-  ],
+  "criticalFailures": [],
   "pending": [
     "PART_VIII_GAP",
     "RIGHTS",
@@ -136,8 +134,8 @@
   },
   "summary": {
     "checks": 14,
-    "passed": 9,
-    "criticalFailures": 1,
+    "passed": 10,
+    "criticalFailures": 0,
     "pending": 4
   }
 }

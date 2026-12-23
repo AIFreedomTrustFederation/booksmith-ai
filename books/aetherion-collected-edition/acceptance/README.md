@@ -14,11 +14,12 @@ The build writes the evidence files the gate reads (`page-diagnostics.json`, `pr
 
 ## Current record
 
-- `candidate-46b99f7.md` and `candidate-46b99f7.json` record two clean strict builds at revision `46b99f774868e2e142ac6d9ac4fde2dceef68277`. The builds are byte-identical: 631 pages, 0 page defects, 0 overfull boxes, EPUBCheck clean. The gate's evidence files are in `evidence-46b99f7/`.
-- `publication-acceptance.json` and `publication-acceptance.md` hold the gate result at that revision: **FAIL_ACCESSIBILITY**, 9 of 14 checks passed. The PDF is untagged (a critical failure). Rights, ISBNative and independent acceptance are pending, and the Part VIII gap is still recorded.
+- `candidate-96fe093.md` and `candidate-96fe093.json` record a clean strict build at revision `96fe0930f15d3eb8b527b6d834a29cea8ea77d63`: 619 pages, 0 page defects, 0 overfull boxes, EPUBCheck clean. The reading PDF is tagged (PDF 2.0, structure tree with headings, figures, code and tables; alternative text on every graphic). The CI build of the same revision (run 51224559529) is byte-identical on the reading PDF, print PDF, cover PDF, EPUB, HTML and LaTeX archive. The gate's evidence files are in `evidence-96fe093/`.
+- `publication-acceptance.json` and `publication-acceptance.md` hold the gate result at that revision: **CANDIDATE_NOT_ACCEPTED**, 10 of 14 checks passed, no critical failure. Rights, ISBNative and independent acceptance are pending, and the Part VIII gap is still recorded.
 
 This is a build record, not an acceptance of the edition. A green build or a successful push never replaces independent acceptance, founder approval, rights authorization or ISBNative receipts.
 
 ## Earlier records
 
+- `candidate-46b99f7.md`: two byte-identical XeLaTeX builds at `46b99f7` (631 pages, untagged PDF; FAIL_ACCESSIBILITY, 9 of 14). Kept as history, with `evidence-46b99f7/`.
 - `hosted-candidate-495.md`: CI build `b320352` (495 pages; Part I not printed; FAIL_PDF_PAGE_BOUNDARIES). Kept as history.
