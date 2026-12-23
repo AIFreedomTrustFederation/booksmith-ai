@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Booksmith (BookForge profile) build for the Aetherion collected edition.
-# Verifies sources, regenerates LaTeX from verbatim Markdown, then compiles with
-# XeLaTeX (no shell escape). It builds the reading PDF, the print PDF (6x9 trim with
-# crop marks), the full-wrap cover (front, spine, back), the EPUB (epubcheck), the
+# Verifies sources, regenerates LaTeX from verbatim Markdown, then compiles (no shell
+# escape). The reading PDF is tagged (PDF 2.0 structure tree, language, alternative text):
+# manuscript/tagged.tex under LuaLaTeX. The print PDF places those same pages on the print
+# sheet (6x9 trim, crop marks; manuscript/print.tex, XeLaTeX). It also builds the
+# full-wrap cover (front, spine, back), the EPUB (epubcheck), the
 # interactive HTML, the illustration library and the LaTeX source archive, and writes
 # SHA-256 digests and page counts, then inspects every page (scripts/publishing/page-diagnostics.py)
 # and writes the evidence files read by the publication acceptance gate.
@@ -25,14 +27,14 @@ if python3 -c 'import pymupdf' 2>/dev/null; then python3 scripts/aetherion/found
 python3 scripts/aetherion/build_collected_edition.py --epub "$OUT/$N.epub" --html "$OUT/$N.html" --library "$OUT/illustrations"
 node scripts/aetherion/check-glyphs.mjs "$BOOK/manuscript/generated"
 cd "$BOOK/manuscript"
-rm -f main.aux main.toc main.lof main.out main.xdv main.fdb_latexmk main.fls main.idx main.ind main.ilg print.aux print.toc print.lof print.out print.xdv print.fdb_latexmk print.fls print.idx print.ind print.ilg
-latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+rm -f tagged.aux tagged.toc tagged.lof tagged.out tagged.fdb_latexmk tagged.fls tagged.idx tagged.ind tagged.ilg main.aux main.toc main.lof main.out main.xdv main.fdb_latexmk main.fls main.idx main.ind main.ilg print.aux print.toc print.lof print.out print.xdv print.fdb_latexmk print.fls print.idx print.ind print.ilg
+latexmk -lualatex -interaction=nonstopmode -halt-on-error -file-line-error tagged.tex
 latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error print.tex
-PAGES=$(pdfinfo main.pdf | awk '/^Pages:/{print $2}')
+PAGES=$(pdfinfo tagged.pdf | awk '/^Pages:/{print $2}')
 for i in 1 2; do xelatex -interaction=nonstopmode -halt-on-error "\def\pagecount{$PAGES}\input{cover.tex}" >/dev/null; done
-cp main.pdf "$OUT/$N.pdf"; cp print.pdf "$OUT/${N}_print.pdf"; cp cover.pdf "$OUT/${N}_cover_wrap.pdf"
-cp main.log "$OUT/build.log"
-if grep -q 'Missing character' main.log; then echo 'missing glyphs in build log' >&2; exit 1; fi
+cp tagged.pdf "$OUT/$N.pdf"; cp print.pdf "$OUT/${N}_print.pdf"; cp cover.pdf "$OUT/${N}_cover_wrap.pdf"
+cp tagged.log "$OUT/build.log"
+if grep -q 'Missing character' tagged.log; then echo 'missing glyphs in build log' >&2; exit 1; fi
 # Cover panels at 300 dpi: back | spine | front, each including its 0.125 in outer bleed.
 python3 - "$OUT" "$N" "$PAGES" <<'PY'
 import subprocess, sys
@@ -48,7 +50,7 @@ cd "$ROOT"
 tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner \
   --exclude='*.aux' --exclude='*.log' --exclude='*.toc' --exclude='*.lof' --exclude='*.out' --exclude='*.fls' \
   --exclude='*.fdb_latexmk' --exclude='*.xdv' --exclude='*.idx' --exclude='*.ind' --exclude='*.ilg' \
-  --exclude='manuscript/main.pdf' --exclude='manuscript/print.pdf' --exclude='manuscript/cover.pdf' --exclude='manuscript/local' --exclude='proof-artifacts' \
+  --exclude='manuscript/main.pdf' --exclude='manuscript/tagged.pdf' --exclude='manuscript/print.pdf' --exclude='manuscript/cover.pdf' --exclude='manuscript/local' --exclude='proof-artifacts' \
   -cf - books/aetherion-collected-edition docs/infinitarian-press scripts/aetherion scripts/isbnative library/glossary.md library/concept-registry.json \
   | gzip -n > "$OUT/${N}_LaTeX_source.tar.gz"
 cp "$BOOK/source-manifest.json" "$BOOK/edition.json" "$BOOK/rights-manifest.json" "$BOOK/milestones.json" "$OUT/"
@@ -60,7 +62,7 @@ for f in "$N.pdf" "${N}_print.pdf" "${N}_cover_wrap.pdf"; do
   if pdffonts "$f" | awk 'NR>2 && $(NF-4)=="no"' | grep -q .; then echo "non-embedded font in $f" >&2; exit 1; fi
 done
 if [ -f /usr/share/java/epubcheck.jar ] && command -v java >/dev/null 2>&1; then java -jar /usr/share/java/epubcheck.jar "$N.epub" > epubcheck.txt 2>&1 || { cat epubcheck.txt >&2; exit 1; }; fi
-{ xelatex --version | head -1; pandoc --version | head -1; } > toolchain.txt
+{ lualatex --version | head -1; xelatex --version | head -1; pandoc --version | head -1; } > toolchain.txt
 python3 - "$N" <<'PY'
 import hashlib, json, os, subprocess, sys
 n = sys.argv[1]

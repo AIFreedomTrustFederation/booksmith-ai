@@ -38,7 +38,7 @@
   ],
   "build": {
     "script": "scripts/aetherion/build-collected-edition.sh",
-    "engine": "xelatex via latexmk",
+    "engine": "lualatex via latexmk (tagged reading PDF, manuscript/tagged.tex); xelatex for the print sheet (manuscript/print.tex)",
     "generator": "scripts/aetherion/build_collected_edition.py",
     "parts": "books/aetherion-collected-edition/parts.json",
     "manifest": "books/aetherion-collected-edition/source-manifest.json"

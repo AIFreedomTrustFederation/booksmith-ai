@@ -44,7 +44,9 @@ Part VIII now carries exact-revision implementation evidence for Monolithic0de/U
 - running heads wider than the text block or set on more than one line;
 - blank pages that are not the expected blank before a new division, and pages carrying only a running head;
 - underfilled pages, overfull boxes over 2 pt, LaTeX errors, missing files and duplicate labels (from the LaTeX logs);
-- print TrimBox/BleedBox, page size, crop marks and annotations outside the sheet (the print edition is built with hyperref's `draft` option, so it carries no link annotations); EPUBCheck results; image alt text in EPUB and HTML; PDF language and tagging.
+- print TrimBox/BleedBox, page size, crop marks and annotations outside the sheet (the print edition places the reading edition's pages on the print sheet, so it carries no link annotations); EPUBCheck results; image alt text in EPUB and HTML; PDF language, structure tree and alternative text (below).
+
+Text positions are measured on visible glyphs: the tagged PDF carries real space glyphs between words, and a space at the end of a line is not text past the margin.
 
 `--strict` (set by `AETHERION_STRICT=1`, which CI uses) fails the build on any nonzero defect count.
 
@@ -56,7 +58,22 @@ Layout filters used by the LaTeX build:
 
 Reader-facing provenance is a one-line source note under each chapter title (repository, path, short commit). Full commits, Git blobs and SHA-256 digests for every source, the founding PDF and transcript, figures and identity assets are in the generated Appendix F (`manuscript/generated/register.tex`) and in the machine-readable `source-manifest.json`.
 
-Known limitation: the PDF is not tagged. XeLaTeX on TeX Live 2023 cannot tag this book (`\DocumentMetadata{testphase=phase-III}` fails on the full manuscript), so the gate's `ACCESSIBILITY` check fails until the build moves to LuaLaTeX or a newer LaTeX kernel. The EPUB carries schema.org accessibility metadata and passes EPUBCheck.
+## Tagged PDF
+
+The reading PDF is tagged: PDF 2.0 with a structure tree, `MarkInfo /Marked true`, document language `en-US`, title, outline and alternative text. It is built by LuaLaTeX from `manuscript/tagged.tex`, which sets `\DocumentMetadata{lang=en-US,pdfversion=2.0,testphase={phase-III,table,math,firstaid}}` and inputs `main.tex` unchanged. `main.tex` loads `manuscript/tagged-support.tex` only when tagging is active; it works around limits of the 2023 LaTeX tagging code in TeX Live 2023:
+
+- chapter and part titles containing commas (the tagging code passes them to tagpdf unbraced);
+- longtable rules between rows (the table code loses count of rows; booktabs rules are drawn as plain `\noalign` rules inside longtables);
+- code blocks (fancyvrb) and TikZ diagrams, which the 2023 paragraph tagging cannot balance: each is one structure (`P` > `Code`, or `Figure` with `/Alt`) holding one marked-content sequence, with tagging paused inside it;
+- headings set by titlesec, which bypasses the kernel code the tagging patches: parts, sections and lower levels get the same structures the kernel would give them (`Sect` with `H2`, `H3`, …).
+
+Alternative text: recovered illustrations and their enlarged details get `alt` from their captions (`build_collected_edition.py`); images in Markdown sources get their Markdown description (`scripts/aetherion/image-alt.lua`); diagrams get `\fitdiagram[<alt>]`. graphicx ignores `alt` in untagged builds.
+
+The print PDF (`manuscript/print.tex`, XeLaTeX) places the tagged PDF's pages on 6.5×9.5 in sheets with crop marks, TrimBox and BleedBox, so print and reading editions are the same typesetting page for page. Print carries no structure tree, which print production does not use.
+
+`page-diagnostics.py` checks the tagging from the PDF itself: the structure tree and `/Marked`; that every page whose content uses marked-content ids has a ParentTree entry, and that no entry is anything other than an array; and that every image or form XObject drawn on a page lies in marked content whose structure element, or an ancestor, carries `/Alt` or `/ActualText`, or is drawn as an artifact. `accessibility.json` lists every drawn graphic with its page and result. The gate's `ACCESSIBILITY` check passes only if the PDF is tagged in that sense and no graphic in the PDF, EPUB or HTML lacks alternative text.
+
+Not claimed: PDF/UA or WCAG conformance. No external validator such as veraPDF has been run. The 2023 tagging code is a test phase, and newer LaTeX releases change it.
 
 ## Tests
 
@@ -74,7 +91,7 @@ node scripts/publishing-gate-v1.mjs \
   --require-page-diagnostics
 ```
 
-The gate writes `books/aetherion-collected-edition/acceptance/publication-acceptance.json` and `.md`. It fails closed when page diagnostics, EPUBCheck, accessibility, print preflight, rights, ISBNative receipts or independent non-author acceptance are unavailable. Pass `--artifacts-dir` to point it at a build output directory. CI runs the gate in report-only mode after the strict build and appends its result to the job summary. The gate is expected to fail until the PDF is tagged and the rights, ISBNative and independent-acceptance records exist; a failing gate is a blocker, not a claim that the edition is accepted.
+The gate writes `books/aetherion-collected-edition/acceptance/publication-acceptance.json` and `.md`. It fails closed when page diagnostics, EPUBCheck, accessibility, print preflight, rights, ISBNative receipts or independent non-author acceptance are unavailable. Pass `--artifacts-dir` to point it at a build output directory. CI runs the gate in report-only mode after the strict build and appends its result to the job summary. With the tagged PDF every critical check passes; the gate stays at `CANDIDATE_NOT_ACCEPTED` until the rights, ISBNative and independent-acceptance records exist and the Part VIII gap is resolved. A failing or pending gate is a blocker, not a claim that the edition is accepted, and a passing check is not acceptance.
 
 ## Deliberately not done
 

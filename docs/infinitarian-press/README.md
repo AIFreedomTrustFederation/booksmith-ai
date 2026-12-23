@@ -21,7 +21,7 @@ Preserve historical and proposed claims as such; no monetary activation or quant
 
 ## Collected edition build (Booksmith project `books/aetherion-collected-edition`)
 
-The nine-part collected research proof is a registered Booksmith project. `parts.json` maps every admitted source (repository, path, commit, Git blob, SHA-256, status) to one of nine parts; `scripts/aetherion/build_collected_edition.py` verifies each digest, converts the verbatim Markdown to LaTeX with pandoc, and `scripts/aetherion/build-collected-edition.sh` compiles the PDF with XeLaTeX (no shell escape), builds an EPUB, checks glyph coverage and font embedding, writes `SHA256SUMS.txt`, and runs `scripts/publishing/page-diagnostics.py` over every page (see `docs/publishing-bsm-v1.md`). CI: `.github/workflows/aetherion-collected-edition-proof.yml` (read-only token, artifact upload only, no release or deployment).
+The nine-part collected research proof is a registered Booksmith project. `parts.json` maps every admitted source (repository, path, commit, Git blob, SHA-256, status) to one of nine parts; `scripts/aetherion/build_collected_edition.py` verifies each digest, converts the verbatim Markdown to LaTeX with pandoc, and `scripts/aetherion/build-collected-edition.sh` compiles the tagged reading PDF with LuaLaTeX and places its pages on the print sheet with XeLaTeX (no shell escape), builds an EPUB, checks glyph coverage and font embedding, writes `SHA256SUMS.txt`, and runs `scripts/publishing/page-diagnostics.py` over every page (see `docs/publishing-bsm-v1.md`). CI: `.github/workflows/aetherion-collected-edition-proof.yml` (read-only token, artifact upload only, no release or deployment).
 
 | Part | Title | Coverage |
 |---|---|---|

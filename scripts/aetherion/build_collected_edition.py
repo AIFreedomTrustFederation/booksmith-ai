@@ -39,6 +39,7 @@ TABLE_LUA = os.path.join(HERE, 'table-widths.lua')
 BREAK_TOKENS_LUA = os.path.join(HERE, 'break-long-tokens.lua')
 PREFIX_LUA = os.path.join(HERE, 'prefix-ids.lua')
 FOUNDING_LUA = os.path.join(HERE, 'founding-manuscript.lua')
+IMAGE_ALT_LUA = os.path.join(HERE, 'image-alt.lua')
 DIGESTED = ('new-editorial', 'founding-manuscript')
 FOUNDING_JSON = os.path.join(BOOK, 'founding.json')
 PARTS = os.path.join(BOOK, 'parts.json')
@@ -178,6 +179,7 @@ def _pandoc_tex(path, prefix, s, shift=1, fmt='gfm+tex_math_dollars-raw_html', d
     if is_founding(s):
         args.append('--lua-filter=' + FOUNDING_LUA)
     args.append('--lua-filter=' + TABLE_LUA)
+    args.append('--lua-filter=' + IMAGE_ALT_LUA)
     # Index first: the index filter reads paragraph text, and break-long-tokens turns long words into raw \seqsplit{}.
     if os.environ.get('AETHERION_INDEX_TERMS'):
         args.append('--lua-filter=' + INDEX_LUA)
@@ -193,8 +195,8 @@ def figure_tex(spec, key):
     cap = tex_escape(f['caption'])
     prov = tex_escape(figure_credit(f))
     asset = os.path.relpath(os.path.join(ROOT, f['asset']), MS).replace(os.sep, '/')
-    return ('\\begin{figure}[p]\\centering\n\\includegraphics[width=\\linewidth,height=0.78\\textheight,keepaspectratio]{%s}\n'
-            '\\caption[%s]{%s. {\\footnotesize %s}}\\label{fig:%s}\n\\end{figure}\n') % (asset, cap, cap, prov, key) + figure_details_tex(spec, key)
+    return ('\\begin{figure}[p]\\centering\n\\includegraphics[width=\\linewidth,height=0.78\\textheight,keepaspectratio,alt={Illustration: %s.}]{%s}\n'
+            '\\caption[%s]{%s. {\\footnotesize %s}}\\label{fig:%s}\n\\end{figure}\n') % (cap, asset, cap, cap, prov, key) + figure_details_tex(spec, key)
 
 def figure_credit(f):
     """Reader-facing credit; the path, commit, digest and rights status are in Appendix F."""
@@ -212,7 +214,8 @@ def figure_details_tex(spec, key):
     for i, d in enumerate(f['details'], 1):
         asset = os.path.relpath(os.path.join(ROOT, d['asset']), MS).replace(os.sep, '/')
         out.append('\\noindent\\begin{minipage}{\\linewidth}\\centering\n{\\footnotesize\\textbf{Detail %d: %s}}\\\\[2pt]\n'
-                   '\\includegraphics[width=\\linewidth,height=0.8\\textheight]{%s}\n\\end{minipage}\\par\\medskip\n' % (i, tex_escape(d['label']), asset))
+                   '\\includegraphics[width=\\linewidth,height=0.8\\textheight,alt={Detail %d of the illustration %s: %s.}]{%s}\n\\end{minipage}\\par\\medskip\n'
+                   % (i, tex_escape(d['label']), i, tex_escape(f['caption']), tex_escape(d['label']), asset))
     return ''.join(out)
 
 def figure_details_md(spec, key):
@@ -227,8 +230,8 @@ def figure_details_md(spec, key):
 def diagram_tex(spec, key):
     d = spec['diagrams'][key]
     cap = tex_escape(d['caption'])
-    return ('\\begin{figure}[htbp]\\centering\n\\fitdiagram{diagrams/%s.tex}\n'
-            '\\caption[%s]{%s. {\\footnotesize %s}}\\label{fig:%s}\n\\end{figure}\n') % (key, cap, cap, tex_escape(diagram_credit(d)), key)
+    return ('\\begin{figure}[htbp]\\centering\n\\fitdiagram[Diagram: %s.]{diagrams/%s.tex}\n'
+            '\\caption[%s]{%s. {\\footnotesize %s}}\\label{fig:%s}\n\\end{figure}\n') % (cap, key, cap, cap, tex_escape(diagram_credit(d)), key)
 
 def diagrams_at(spec, **where):
     k, v = next(iter(where.items()))

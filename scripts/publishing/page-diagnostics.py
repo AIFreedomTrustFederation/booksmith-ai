@@ -44,11 +44,23 @@ def load(path):
     return pymupdf.open(path)
 
 def spans(page):
-    for b in page.get_text('dict')['blocks']:
+    """Each text line with its non-blank spans. A span's bbox covers its visible glyphs only:
+    tagged LuaLaTeX output carries real space glyphs between words (so text extraction and
+    screen readers see word boundaries), and a space at a line end would otherwise count as
+    text past the margin."""
+    for b in page.get_text('rawdict')['blocks']:
         if b.get('type') != 0:
             continue
         for l in b['lines']:
-            yield l, [s for s in l['spans'] if s['text'].strip()]
+            out = []
+            for sp in l['spans']:
+                ink = [c['bbox'] for c in sp['chars'] if not c['c'].isspace()]
+                if not ink:
+                    continue
+                sp = dict(sp, text=''.join(c['c'] for c in sp['chars']))
+                sp['bbox'] = (min(b[0] for b in ink), min(b[1] for b in ink), max(b[2] for b in ink), max(b[3] for b in ink))
+                out.append(sp)
+            yield l, out
 
 def inspect_reading(pdf):
     doc = load(pdf)
@@ -178,15 +190,218 @@ def html_a11y(path):
             'lang': bool(re.search(r'<html[^>]*\blang="', h)), 'title': bool(re.search(r'<title>[^<]+</title>', h)),
             'headings': len(re.findall(r'<h[1-6]\b', h))}
 
+# --- Tagged PDF: structure tree and graphics alternative text -----------------------
+# A small reader for PDF object syntax and content streams (PyMuPDF has no structure-tree
+# API). It walks every page's content stream, finds each XObject drawn (images, and forms
+# such as an included PDF), and follows its marked-content id through the ParentTree to the
+# structure tree. A graphic is covered when its own element or an ancestor carries /Alt or
+# /ActualText, or when it is drawn as an /Artifact; anything else counts as missing.
+
+class Ref(int):
+    pass
+
+_DELIM = b'()<>[]{}/%'
+_WS = b' \t\r\n\x00\x0c'
+
+def _lex(data):
+    i, n = 0, len(data)
+    while i < n:
+        c = data[i:i + 1]
+        if c in (b' ', b'\t', b'\r', b'\n', b'\x00', b'\x0c'):
+            i += 1
+        elif c == b'%':
+            while i < n and data[i:i + 1] not in (b'\r', b'\n'):
+                i += 1
+        elif c == b'(':
+            depth, j, buf = 1, i + 1, bytearray()
+            while j < n and depth:
+                ch = data[j:j + 1]
+                if ch == b'\\':
+                    buf += data[j:j + 2]; j += 2; continue
+                depth += (ch == b'(') - (ch == b')')
+                if depth:
+                    buf += ch
+                j += 1
+            yield ('str', bytes(buf)); i = j
+        elif data[i:i + 2] in (b'<<', b'>>'):
+            yield ('delim', data[i:i + 2].decode()); i += 2
+        elif c == b'<':
+            j = data.index(b'>', i)
+            yield ('str', data[i + 1:j]); i = j + 1
+        elif c in (b'[', b']', b'{', b'}'):
+            yield ('delim', c.decode()); i += 1
+        elif c == b'/':
+            j = i + 1
+            while j < n and data[j] not in _WS and data[j] not in _DELIM:
+                j += 1
+            yield ('name', data[i + 1:j].decode('latin-1')); i = j
+        else:
+            j = i
+            while j < n and data[j] not in _WS and data[j] not in _DELIM:
+                j += 1
+            tok = data[i:j].decode('latin-1')
+            try:
+                yield ('num', float(tok) if '.' in tok else int(tok))
+            except ValueError:
+                yield ('op', tok)
+            i = j
+
+def _parse(tokens):
+    """Parse one object from a token iterator (with one-token pushback for refs)."""
+    stack = [[]]
+    kinds = []
+    for kind, val in tokens:
+        if kind == 'delim' and val in ('[', '<<'):
+            stack.append([]); kinds.append(val); continue
+        if kind == 'delim' and val in (']', '>>'):
+            items = stack.pop(); k = kinds.pop()
+            obj = items if k == '[' else {items[i]: items[i + 1] for i in range(0, len(items) - 1, 2)}
+            stack[-1].append(obj)
+        elif kind == 'op' and val == 'R' and len(stack[-1]) >= 2 and isinstance(stack[-1][-2], int):
+            stack[-1].pop(); num = stack[-1].pop(); stack[-1].append(Ref(num))
+        elif kind == 'op' and val in ('obj', 'endobj', 'stream', 'endstream'):
+            continue
+        else:
+            stack[-1].append(val)
+        if len(stack) == 1 and stack[0] and not kinds:
+            last = stack[0][-1]
+            if not isinstance(last, (int, float)) or isinstance(last, Ref):
+                return last
+    return stack[0][-1] if stack[0] else None
+
+def _obj(doc, x):
+    """The parsed object for an xref number or Ref; other values are returned unchanged."""
+    if isinstance(x, Ref):
+        return _parse(_lex(doc.xref_object(int(x), compressed=True).encode('latin-1')))
+    return x
+
+def _resolve(doc, x):
+    return _obj(doc, x) if isinstance(x, Ref) else x
+
+def _number_tree(doc, node, out):
+    node = _resolve(doc, node) or {}
+    nums = _resolve(doc, node.get('Nums', []))
+    for i in range(0, len(nums) - 1, 2):
+        out[nums[i]] = nums[i + 1]
+    for kid in _resolve(doc, node.get('Kids', [])):
+        _number_tree(doc, kid, out)
+    return out
+
+def _covered(doc, elem_ref, cache):
+    """True if the structure element or an ancestor has /Alt or /ActualText."""
+    seen = []
+    r = elem_ref
+    while isinstance(r, Ref):
+        if r in cache:
+            res = cache[r]; break
+        seen.append(r)
+        e = _obj(doc, r)
+        if not isinstance(e, dict) or e.get('Type') == 'StructTreeRoot':
+            res = False; break
+        if 'Alt' in e or 'ActualText' in e:
+            res = True; break
+        r = e.get('P')
+    else:
+        res = False
+    for x in seen:
+        cache[x] = res
+    return res
+
+def tagged_graphics(doc):
+    cat = _obj(doc, Ref(doc.pdf_catalog()))
+    root = _resolve(doc, cat.get('StructTreeRoot'))
+    parents = _number_tree(doc, root.get('ParentTree'), {}) if isinstance(root, dict) else {}
+    cache, drawn, covered, artifacts, missing, mismatched, detail = {}, 0, 0, 0, [], [], []
+    for pno, page in enumerate(doc):
+        pobj = _obj(doc, Ref(page.xref))
+        res = _resolve(doc, pobj.get('Resources')) or {}
+        xobjs = _resolve(doc, res.get('XObject')) or {}
+        props = _resolve(doc, res.get('Properties')) or {}
+        sp = pobj.get('StructParents')
+        entry = _resolve(doc, parents.get(sp)) if sp is not None else None
+        # A page entry must be an array of marked-content parents. Another kind of value (for
+        # example a link annotation's element under the same key) is a broken tree; a missing
+        # entry is broken only if the page's content uses marked-content ids (checked below).
+        bad_entry = entry is not None and not isinstance(entry, list)
+        mcids = entry if isinstance(entry, list) else []
+        uses_mcid = False
+        stack, operands = [], []
+        toks = _lex(page.read_contents())
+        for kind, val in toks:
+            if kind != 'op':
+                if kind == 'delim' and val in ('[', '<<'):
+                    sub = [(kind, val)]; depth = 1
+                    for k2, v2 in toks:
+                        sub.append((k2, v2))
+                        if k2 == 'delim':
+                            depth += (v2 in ('[', '<<')) - (v2 in (']', '>>'))
+                        if not depth:
+                            break
+                    operands.append(_parse(iter(sub)))
+                else:
+                    operands.append(val)
+                continue
+            if val == 'BDC' and len(operands) >= 2:
+                tag, pr = operands[-2], operands[-1]
+                pr = _resolve(doc, props.get(pr)) if isinstance(pr, str) else pr
+                mcid = pr.get('MCID') if isinstance(pr, dict) else None
+                uses_mcid = uses_mcid or mcid is not None
+                stack.append((tag, mcid))
+            elif val == 'BMC' and operands:
+                stack.append((operands[-1], None))
+            elif val == 'EMC' and stack:
+                stack.pop()
+            elif val == 'BI':
+                for k2, v2 in toks:
+                    if k2 == 'op' and v2 == 'EI':
+                        break
+            elif val == 'Do' and operands and isinstance(xobjs.get(operands[-1]), Ref):
+                drawn += 1
+                if any(t == 'Artifact' for t, _ in stack):
+                    artifacts += 1; status = 'artifact'
+                else:
+                    mcid = next((m for _, m in reversed(stack) if m is not None), None)
+                    elem = mcids[mcid] if isinstance(mcid, int) and mcid < len(mcids) else None
+                    if elem is not None and _covered(doc, elem, cache):
+                        covered += 1; status = 'alt'
+                    else:
+                        missing.append(pno + 1); status = 'missing'
+                detail.append({'page': pno + 1, 'xobject': operands[-1], 'status': status})
+            operands = []
+        if bad_entry or (uses_mcid and entry is None):
+            mismatched.append(pno + 1)
+    figures = alt = 0
+    for x in range(1, doc.xref_length()):
+        if doc.xref_get_key(x, 'Type')[1] == '/StructElem' and doc.xref_get_key(x, 'S')[1] == '/Figure':
+            figures += 1
+            alt += doc.xref_get_key(x, 'Alt')[0] != 'null' or doc.xref_get_key(x, 'ActualText')[0] != 'null'
+    return {'graphicsDrawn': drawn, 'graphicsWithAlt': covered, 'graphicsAsArtifact': artifacts,
+            'graphicsWithoutAlt': len(missing), 'pagesWithGraphicsWithoutAlt': sorted(set(missing)),
+            'figureElements': figures, 'figureElementsWithoutAlt': figures - alt,
+            'parentTreeMismatches': len(mismatched), 'pagesWithParentTreeMismatch': mismatched, 'graphics': detail}
+
 def pdf_a11y(pdf):
     doc = load(pdf)
     cat = doc.pdf_catalog()
     tagged = doc.xref_get_key(cat, 'StructTreeRoot')[0] != 'null'
+    marked = doc.xref_get_key(cat, 'MarkInfo/Marked')[1] == 'true'
     lang = doc.xref_get_key(cat, 'Lang')
-    figures = sum(len(pg.get_images()) for pg in doc)
-    return {'tagged': tagged, 'lang': lang[1].strip('()') if lang[0] != 'null' else None, 'title': bool(doc.metadata.get('title')),
-            'outlineEntries': len(doc.get_toc()), 'imagesWithoutAlt': figures if not tagged else None,
-            'note': 'XeLaTeX (TeX Live 2023) writes no PDF structure tree by default, so the PDF is untagged and its images carry no alternative text. The 2023 tagging test phase (DocumentMetadata testphase=phase-III) was tried on the full book and stops with an error on headings that contain commas, so it is not used. The EPUB and HTML editions carry structure, alt text and accessibility metadata.'}
+    out = {'tagged': tagged, 'marked': marked, 'pdfVersion': doc.metadata.get('format'),
+           'lang': lang[1].strip('()') if lang[0] != 'null' else None, 'title': bool(doc.metadata.get('title')),
+           'outlineEntries': len(doc.get_toc())}
+    if tagged:
+        g = tagged_graphics(doc)
+        out.update(g)
+        out['imagesWithoutAlt'] = g['graphicsWithoutAlt'] + g['figureElementsWithoutAlt']
+        out['note'] = ('Tagged PDF from LuaLaTeX with the LaTeX tagging code (manuscript/tagged.tex). Every XObject '
+                       'drawn on a page was traced through the ParentTree to the structure tree; graphicsWithoutAlt '
+                       'counts those with no /Alt or /ActualText on their element or an ancestor and not marked as '
+                       'artifacts. Diagrams drawn in TikZ are Figure elements with /Alt. Tagging uses the 2023 LaTeX '
+                       'test phase; no PDF/UA or WCAG conformance is claimed or checked.')
+    else:
+        out['imagesWithoutAlt'] = sum(len(pg.get_images()) for pg in doc)
+        out['note'] = 'The PDF has no structure tree, so its images carry no alternative text.'
+    return out
 
 def proof_counts(log):
     t = open(log, encoding='utf-8', errors='replace').read()
@@ -231,7 +446,10 @@ def main():
     printed = inspect_print(os.path.join(out, name + '_print.pdf'), reading['pages'])
     a11y = {'pdf': pdf_a11y(os.path.join(out, name + '.pdf')), 'epub': epub_a11y(os.path.join(out, name + '.epub')),
             'html': html_a11y(os.path.join(out, name + '.html'))}
-    a11y['tagged'] = a11y['pdf']['tagged']
+    pdf = a11y['pdf']
+    # Tagged means a structure tree, MarkInfo /Marked true and every page's content tied to
+    # the tree through the ParentTree; a structure tree alone is not enough.
+    a11y['tagged'] = bool(pdf['tagged'] and pdf['marked'] and pdf.get('parentTreeMismatches', 1) == 0)
     a11y['missingAlt'] = (a11y['pdf']['imagesWithoutAlt'] or 0) + a11y['epub']['missingAlt'] + a11y['html']['missingAlt']
     w = lambda f, d: json.dump(d, open(os.path.join(out, f), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
     w('page-diagnostics.json', reading)

@@ -1,10 +1,17 @@
-% Print edition: 6 x 9 in trim centred on 6.5 x 9.5 in sheets, with camera crop marks.
+% Print edition: the pages of the reading edition (tagged.pdf, built first from tagged.tex)
+% placed unchanged, 6 x 9 in trim centred on 6.5 x 9.5 in sheets, with camera crop marks.
+% Placing the typeset pages, rather than typesetting the book a second time, keeps print and
+% reading editions identical page for page. Build with XeLaTeX after tagged.pdf exists:
+%   xelatex print.tex   (or: latexmk -xelatex print.tex)
 % The interior has no bleed-dependent art; full-bleed artwork is on the cover only (cover.tex).
 % Every sheet carries a TrimBox (the 6 x 9 in page, centred on the 6.5 x 9.5 in sheet) and a
 % BleedBox (trim plus 0.125 in on every side) for print preflight. Units are PDF points.
-% Links have no use on paper; hyperref's draft mode writes no annotations, so none can fall
-% in the crop-mark area (a link broken across a page otherwise does).
-\PassOptionsToPackage{draft}{hyperref}
-\def\printedition{}
+% Placed pages carry no link annotations, so none can fall in the crop-mark area.
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage[cam,center,width=6.5in,height=9.5in,info]{crop}
+\usepackage{pdfpages}
 \AddToHook{shipout/background}{\put(0,0){\special{pdf:put @thispage << /TrimBox [18 18 450 666] /BleedBox [9 9 459 675] >>}}}
-\input{main.tex}
+\begin{document}
+\includepdf[pages=-,noautoscale]{tagged.pdf}
+\end{document}

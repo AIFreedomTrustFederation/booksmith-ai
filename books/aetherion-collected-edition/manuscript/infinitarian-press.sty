@@ -10,7 +10,8 @@
 \RequirePackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
 \newsavebox{\ip@diagbox}
-\newcommand{\fitdiagram}[1]{\sbox{\ip@diagbox}{\input{#1}}\ifdim\wd\ip@diagbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\ip@diagbox}}\else\usebox{\ip@diagbox}\fi}
+% \fitdiagram[<alternative text>]{<file>}: the text is used by tagged builds (tagged-support.tex).
+\newcommand{\fitdiagram}[2][]{\sbox{\ip@diagbox}{\input{#2}}\ifdim\wd\ip@diagbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\ip@diagbox}}\else\usebox{\ip@diagbox}\fi}
 \tikzset{every picture/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}}
 \definecolor{ls-blackshift}{HTML}{000000}
 \definecolor{ls-redshift}{HTML}{B00020}
