@@ -149,5 +149,39 @@
       }
   }
 
+% 5. Part I original-page notes (\origpage in main.tex). marginnote sets each note as a
+%    paragraph in a \vadjust box, where the automatic paragraph tagging opens a P that is
+%    never closed. Here the automatic paragraph tagging is off inside the note, the
+%    surrounding paragraph's marked content is interrupted, and the note is one Span in
+%    that paragraph, at the point where the original page starts, with the ActualText
+%    "[orig. p. N]" (as the EPUB and HTML give it). The anchor founding-p<N> and the
+%    superscript form inside boxes and footnotes are as in main.tex.
+\AtBeginDocument
+  {
+    \RenewDocumentCommand \origpage { m }
+      {
+        \mode_if_vertical:T { \mode_leave_vertical: }
+        \hypertarget { founding-p#1 } { }
+        \if_mode_inner:
+          \textsuperscript { \tiny \sffamily \color { gray } [orig.\,p.\,#1] }
+        \else:
+          \group_begin:
+            \tag_tool:n { para = false }
+            \tag_mc_end_push:
+            \tag_struct_begin:n { tag = Span, actualtext = { [orig.~p.~#1] } }
+            \marginnote
+              {
+                \tag_mc_begin:n { }
+                \raggedright \tiny \sffamily \color { gray } orig. \\ p.\,#1
+                \tag_mc_end:
+              }
+            \tag_struct_end:
+            \tag_mc_begin_pop:n { }
+          \group_end:
+        \fi:
+        \ignorespaces
+      }
+  }
+
 \ExplSyntaxOff
 \makeatother

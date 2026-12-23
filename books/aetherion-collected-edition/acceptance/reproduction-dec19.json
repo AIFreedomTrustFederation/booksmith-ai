@@ -1,0 +1,145 @@
+{
+ "schema": "aift.booksmith.reproduction-record.v1",
+ "book": "books/aetherion-collected-edition",
+ "kind": "reproduction by a session that did not author revisions ff90d76, 46b99f7 or 78cac8a; not an acceptance",
+ "recordedAt": "2026-12-19",
+ "environment": "separate Claude Code cloud container: XeTeX TeX Live 2023/Debian, pandoc 3.1.11.1, without PyMuPDF (page diagnostics skipped locally)",
+ "command": "scripts/aetherion/build-collected-edition.sh OUTDIR, from a clean detached worktree at each revision",
+ "revisions": {
+  "78cac8a67215252717240b63889caf327b4d395a": {
+   "comparedWith": "hosted run 50459757304 (Aetherion Collected Edition Proof, pandoc 3.1.3)",
+   "artifacts": [
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition.pdf",
+     "local": "1c85da6407f331d9aeacd3ae03739450e436dc8b3876567bb8d126b8d17f277e",
+     "hosted": "1c85da6407f331d9aeacd3ae03739450e436dc8b3876567bb8d126b8d17f277e",
+     "equal": true
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition_print.pdf",
+     "local": "f40bb0ee8cc83f9564dd032374e0f9c9df46406fa09ee097f61714564742daa8",
+     "hosted": "f40bb0ee8cc83f9564dd032374e0f9c9df46406fa09ee097f61714564742daa8",
+     "equal": true
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition_cover_wrap.pdf",
+     "local": "e2567b0c75d96df82681ff63f07499933dc5272fda968a28dd9215f705de781f",
+     "hosted": "e2567b0c75d96df82681ff63f07499933dc5272fda968a28dd9215f705de781f",
+     "equal": true
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition_cover_front.png",
+     "local": "b3447cc9648bbf11e2fd5947b6779319868d1e49a4539caa5ebccc9af8371f90",
+     "hosted": "b3447cc9648bbf11e2fd5947b6779319868d1e49a4539caa5ebccc9af8371f90",
+     "equal": true
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition_cover_spine.png",
+     "local": "4d0651fe24a3fc028be8f282e516f3a0e0f3447a38c39b42d62e54d083296082",
+     "hosted": "4d0651fe24a3fc028be8f282e516f3a0e0f3447a38c39b42d62e54d083296082",
+     "equal": true
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition_cover_back.png",
+     "local": "3561b63f887de02835e3a1db9ee5f1a2e24b5194bb9e8455fadb94ce829d4745",
+     "hosted": "3561b63f887de02835e3a1db9ee5f1a2e24b5194bb9e8455fadb94ce829d4745",
+     "equal": true
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition.epub",
+     "local": "33d59b5e9bc294cb28196589e0f4ee1beb5320cc447f2190dbe0fb5ec09614de",
+     "hosted": "33d59b5e9bc294cb28196589e0f4ee1beb5320cc447f2190dbe0fb5ec09614de",
+     "equal": true
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition.html",
+     "local": "38e6171f0e9954f0c01de454f42acd786cb48c5b9587bed7bcf3eddb490979e2",
+     "hosted": "38e6171f0e9954f0c01de454f42acd786cb48c5b9587bed7bcf3eddb490979e2",
+     "equal": true
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition_LaTeX_source.tar.gz",
+     "local": "c471db27f5dca9b68d7156ef18cc46003b91ede9adb0e8a983ffbb356cac8889",
+     "hosted": "c471db27f5dca9b68d7156ef18cc46003b91ede9adb0e8a983ffbb356cac8889",
+     "equal": true
+    },
+    {
+     "file": "illustrations/illustrations.json",
+     "local": "7e76064874fb12610e999002094aae627b2203d3e40b27c1a48032a0eff5d0a6",
+     "hosted": "7e76064874fb12610e999002094aae627b2203d3e40b27c1a48032a0eff5d0a6",
+     "equal": true
+    }
+   ],
+   "equal": 10,
+   "of": 10
+  },
+  "46b99f774868e2e142ac6d9ac4fde2dceef68277": {
+   "comparedWith": "candidate-46b99f7.json (the author session's container build)",
+   "artifacts": [
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition.pdf",
+     "reproduced": "2ee3f01132d022c757a4f9a53c77f2d00b6521f3a7d09b60f989c72916f67a8f",
+     "recorded": "2ee3f01132d022c757a4f9a53c77f2d00b6521f3a7d09b60f989c72916f67a8f",
+     "equal": true
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition_print.pdf",
+     "reproduced": "bda0ec5e7608f9a6e45e722c4bf0c94dc07be0f2cc16766679a0571821eb9817",
+     "recorded": "bda0ec5e7608f9a6e45e722c4bf0c94dc07be0f2cc16766679a0571821eb9817",
+     "equal": true
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition_cover_wrap.pdf",
+     "reproduced": "bcd4ca46339498b708d810c2f18787b36ddfee16da90be91681b58da3ccf24a3",
+     "recorded": "bcd4ca46339498b708d810c2f18787b36ddfee16da90be91681b58da3ccf24a3",
+     "equal": true
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition_cover_front.png",
+     "reproduced": "b3447cc9648bbf11e2fd5947b6779319868d1e49a4539caa5ebccc9af8371f90",
+     "recorded": "4c117cae67496f5033b7e3d22a89062943687a6eb2ab829842de630194aadf8e",
+     "equal": false
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition_cover_spine.png",
+     "reproduced": "4d0651fe24a3fc028be8f282e516f3a0e0f3447a38c39b42d62e54d083296082",
+     "recorded": "20b878ea88e2a7444d16a1e96b1950b0e7d2a303aed9f0770fb2c995d0997498",
+     "equal": false
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition_cover_back.png",
+     "reproduced": "3561b63f887de02835e3a1db9ee5f1a2e24b5194bb9e8455fadb94ce829d4745",
+     "recorded": "41bff17b1fad5acd1dfef6a0c3f6b25f22d789dc8a73db6e43c36be8759fc91e",
+     "equal": false
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition.epub",
+     "reproduced": "ed110adf89d308a589c9be28a057916a0168a38631ddb4e541f29b50c327029c",
+     "recorded": "ed110adf89d308a589c9be28a057916a0168a38631ddb4e541f29b50c327029c",
+     "equal": true
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition.html",
+     "reproduced": "38e6171f0e9954f0c01de454f42acd786cb48c5b9587bed7bcf3eddb490979e2",
+     "recorded": "38e6171f0e9954f0c01de454f42acd786cb48c5b9587bed7bcf3eddb490979e2",
+     "equal": true
+    },
+    {
+     "file": "Aetherion_Second_Genesis_Collected_Edition_LaTeX_source.tar.gz",
+     "reproduced": "773bde4d6efa7467dca29414643dafb3037198a5f9ea2d64c6634286335e08ec",
+     "recorded": "773bde4d6efa7467dca29414643dafb3037198a5f9ea2d64c6634286335e08ec",
+     "equal": true
+    },
+    {
+     "file": "illustrations/illustrations.json",
+     "reproduced": "c5e8166d264d379394ac876ad6a0f1394e5e73115e063c72965a1834f21fda85",
+     "recorded": "2b5b6e11400a6fe835172fbd8e6af25455826f35b8ea22900f34c011aeb2dd53",
+     "equal": false
+    }
+   ],
+   "equal": 6,
+   "of": 10,
+   "note": "The PDFs, EPUB, HTML and LaTeX archive reproduce byte for byte. The three cover PNGs and illustrations.json differ; the hosted runner and this container agree with each other on the cover PNGs, so the recorded PNG digests come from the author container's rasterizer."
+  }
+ }
+}

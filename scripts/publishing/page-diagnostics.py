@@ -39,6 +39,15 @@ MATH = ('Math', 'CMMI', 'LMMath', 'Italic')
 # fvextra prints these from the math font at wrapped code lines; they are intended marks.
 BREAK_SYMBOLS = set('\u21aa\u230b\u2192\u2198')
 
+MARGIN_NOTE = re.compile(r'^(orig\.|\[?orig\.|p\.\s*\d{1,3}\]?)$')
+
+
+def is_margin_note(s, left, right):
+    """A Part I original-page note: tiny type, the words "orig." or "p. N", wholly in a side margin."""
+    x0, _, x1, _ = s['bbox']
+    return s['size'] <= 6.5 and bool(MARGIN_NOTE.match(s['text'].strip())) and (x0 >= right - 0.5 or x1 <= left + 0.5)
+
+
 def load(path):
     import pymupdf
     return pymupdf.open(path)
@@ -66,6 +75,7 @@ def inspect_reading(pdf):
     doc = load(pdf)
     W, H = doc[0].rect.width, doc[0].rect.height
     pages, clipped_n, outside_pages, glyph_n, enc, garble, blank, underfilled, head_only = [], 0, [], 0, [], [], [], [], []
+    margin_notes = 0
     page_text = []
     for i, page in enumerate(doc):
         pno = i + 1
@@ -83,6 +93,10 @@ def inspect_reading(pdf):
                 if x0 < -EDGE_TOL or x1 > W + EDGE_TOL or y0 < -EDGE_TOL or y1 > H + EDGE_TOL:
                     rec['clipped'].append({'text': s['text'][:60], 'bbox': [round(v, 1) for v in s['bbox']]})
                 in_body = y0 >= body_top - 4 and y1 <= body_bottom + 4
+                if in_body and is_margin_note(s, left, right):
+                    # Part I's original-page notes ("orig. p. N"), set on purpose in the outer margin.
+                    margin_notes += s["text"].strip().lstrip("[").startswith("orig")
+                    continue
                 if in_body and (x0 < left - TOL or x1 > right + TOL):
                     rec['outsideMargin'].append({'text': s['text'][:60], 'over': round(max(left - x0, x1 - right), 1)})
                 if y1 < body_top - 4:
@@ -136,6 +150,7 @@ def inspect_reading(pdf):
         'pages': len(doc), 'pageSize': '%dx%d' % (round(W), round(H)),
         'clippedText': clipped_n, 'clippedPages': [r['page'] for r in pages if r['clipped']],
         'pagesOutsideMargin': len(outside_pages), 'outsideMarginPages': outside_pages,
+        'originalPageMarginNotes': margin_notes,
         'outsideMarginDetail': [{'page': r['page'], 'spans': r['outsideMargin'][:3]} for r in pages if r['outsideMargin']][:60],
         'clippedDetail': [{'page': r['page'], 'spans': r['clipped'][:3]} for r in pages if r['clipped']][:60],
         'missingGlyphs': glyph_n, 'tableOverflow': 0,

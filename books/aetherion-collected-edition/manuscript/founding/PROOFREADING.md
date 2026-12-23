@@ -11,7 +11,9 @@ Prepared for the BookForge Native Production Commissioning V2 instruction of Dec
 | Paragraph and list continuity | Paragraphs and list items that run across a page break in the PDF are rejoined; the original page start is kept as an invisible anchor (`founding-p<N>`). A scan for paragraphs that begin in lower case found none. | 38 cross-page joins, 0 broken paragraphs |
 | Line-end hyphens | The PDF was exported without automatic hyphenation, so every line-end hyphen is a real compound (for example "Christ-consciousness"). These are joined without a space. | 38 joins |
 | Spelling | Dictionary check (pyspellchecker, English) of every word. All flagged words are names or technical terms (for example NovaNexis, Mystérion, tDCS, YBCO, diamagnetism). | No misspelled common words found |
-| Doubled words | Regular-expression scan for a repeated word. | 2 found (queries 1 and 2) |
+| Doubled words | Regular-expression scan for a repeated word. | 2 found (queries 1 and 2); a reading pass on Dec 16 also found query 9 |
+| Emphasis markers | Count of the literal asterisks the original prints (it was exported with Markdown markers), checked for balance within each paragraph. | 2,478 double-asterisk markers (1,239 pairs) and 94 single asterisks, all balanced, so all are set as bold or italic; none is left as a literal asterisk |
+| Repeated section numbers and subtitles | Reading of every heading against the manuscript's own numbering (Dec 16 proofreading pass, carried over). | 2 observations (queries 10 and 11) |
 | Structure | Heading sizes normalised to one rank per level; five stand-alone title lines set in body type promoted to section headings (Preface Introduction: The Role of NovaNexis; Dedication; Preface; The Awakening of Divine Collaboration; Introduction: The Sacred Blueprint of Christ-Consciousness). | Recorded in `part-i-structure.json` |
 
 ## Author queries (not applied)
@@ -28,6 +30,9 @@ The text is printed exactly as written. None of the following has been changed. 
 | 6 | 3 | "Mr.OOO" (once); elsewhere "Mr. OOO" | Add the space? |
 | 7 | throughout | Christ-consciousness (64), Christ-Consciousness (4), Christ Consciousness (1); Christ-conscious (17), Christ-Conscious (15) | Choose one capitalisation for the noun and one for the adjective? |
 | 8 | 10 to 35 | Chapters 1 to 4 set their headings at 18 pt and Chapters 5 to 8 at 14 pt | Resolved typographically: all eight chapter headings have the same rank in this edition. No wording change. |
+| 9 | 8 | "system is infused with the light of Christ-conscious." | Possibly intended "Christ-consciousness" (the adjective ends the sentence). Change? |
+| 10 | 5 | A "Subtitle:" heading introduces "Sovereign Futures: Beyond Duality In The AI-Human Singularity within our Federation of Tribes in the age of categorization information overload." | It differs from the title on page 1. Both are kept. Which is the work's subtitle? |
+| 11 | 7, 10 | "1.1 Background and Context" (front matter) and "1.1 Introduction to Quantum Mechanics and Bio-Energy Integration" (Chapter 1) | The section number 1.1 is used twice. Kept as written. Renumber? |
 
 ## Editorial framing
 

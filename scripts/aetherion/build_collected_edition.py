@@ -157,8 +157,9 @@ def is_founding(s):
 
 def pandoc_tex(path, prefix, s, shift=1, fmt='gfm+tex_math_dollars-raw_html', division='chapter'):
     if is_founding(s):
-        # pandoc Markdown with original-page spans; its level-1 headings are chapters
-        return _pandoc_tex(path, prefix, s, 0, 'markdown-implicit_figures', division)
+        # pandoc Markdown with original-page spans; its level-1 headings are chapters. Without
+        # smart typography, so the author's straight quotes stay straight (punctuation is kept as written).
+        return _pandoc_tex(path, prefix, s, 0, 'markdown-implicit_figures-smart', division)
     if is_code_source(s):
         code_tmp = fenced_code_copy(path)
         try:
@@ -188,7 +189,14 @@ def _pandoc_tex(path, prefix, s, shift=1, fmt='gfm+tex_math_dollars-raw_html', d
     tex = subprocess.check_output(args + (link_args(s) if s else []), env=env).decode('utf-8')
     # Table header cells are minipages; TeX never hyphenates the first word of a paragraph,
     # so a zero-width glue lets a long first header word break instead of overflowing.
-    return tex.replace('\\begin{minipage}[b]{\\linewidth}\\raggedright\n', '\\begin{minipage}[b]{\\linewidth}\\raggedright\\hspace{0pt}%\n')
+    tex = tex.replace('\\begin{minipage}[b]{\\linewidth}\\raggedright\n', '\\begin{minipage}[b]{\\linewidth}\\raggedright\\hspace{0pt}%\n')
+    if is_founding(s):
+        # XeTeX's TeX ligatures would print a bare " as a closing curly quote; the founding
+        # manuscript keeps the author's straight double quotes (pandoc already writes ' as \\textquotesingle).
+        tex = tex.replace('"', '\\textquotedbl{}')
+        # Without smart typography pandoc no longer ties "Mr." to the following name; tie it again.
+        tex = re.sub(r'\b(Mr|Mrs|Ms|Dr)\. (?=\S)', r'\1.~', tex)
+    return tex
 
 def figure_tex(spec, key):
     f = spec['figures'][key]
@@ -461,6 +469,7 @@ figure { text-align: center; margin: 1.5em 0; } figure img { max-width: 100%; he
 figcaption { font-size: .85em; color: #3a4256; }
 table { border-collapse: collapse; font-size: .85em; } td, th { border: 1px solid #c8cedb; padding: .2em .4em; vertical-align: top; }
 code, pre { font-family: monospace; font-size: .85em; } pre { white-space: pre-wrap; }
+.origpage { font-family: sans-serif; font-size: .65em; color: #6b7385; vertical-align: super; white-space: nowrap; }
 """
 
 HTML_EXTRA = """<style>
@@ -502,6 +511,9 @@ def founding_md(s):
     """Part I for EPUB and HTML: the founding manuscript's own chapters become level 2."""
     md = open(os.path.join(ROOT, s['file']), encoding='utf-8').read()
     md = re.sub(r'^<!--.*?-->\s*', '', md, flags=re.S)
+    # The book's EPUB and HTML are read with smart typography; escaping the author's straight
+    # quotes keeps them straight in Part I. Attribute blocks ({...}) are left as they are.
+    md = re.sub(r'(\{[^}]*\})|([\'"])', lambda m: m.group(1) or '\\' + m.group(2), md)
     return shift_md(md, 1)
 
 def assemble_md(spec, svgs):

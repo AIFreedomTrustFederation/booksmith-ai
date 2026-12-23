@@ -66,12 +66,15 @@ The reading PDF is tagged: PDF 2.0 with a structure tree, `MarkInfo /Marked true
 - longtable rules between rows (the table code loses count of rows; booktabs rules are drawn as plain `\noalign` rules inside longtables);
 - code blocks (fancyvrb) and TikZ diagrams, which the 2023 paragraph tagging cannot balance: each is one structure (`P` > `Code`, or `Figure` with `/Alt`) holding one marked-content sequence, with tagging paused inside it;
 - headings set by titlesec, which bypasses the kernel code the tagging patches: parts, sections and lower levels get the same structures the kernel would give them (`Sect` with `H2`, `H3`, …).
+- Part I's original-page notes (`\origpage`, set with marginnote in a `\vadjust` box, where the paragraph tagging opens a `P` it never closes): each note is one inline `Span` with the ActualText "[orig. p. N]" at the point where the original page starts, as the EPUB and HTML give it.
 
 Alternative text: recovered illustrations and their enlarged details get `alt` from their captions (`build_collected_edition.py`); images in Markdown sources get their Markdown description (`scripts/aetherion/image-alt.lua`); diagrams get `\fitdiagram[<alt>]`. graphicx ignores `alt` in untagged builds.
 
 The print PDF (`manuscript/print.tex`, XeLaTeX) places the tagged PDF's pages on 6.5×9.5 in sheets with crop marks, TrimBox and BleedBox, so print and reading editions are the same typesetting page for page. Print carries no structure tree, which print production does not use.
 
 `page-diagnostics.py` checks the tagging from the PDF itself: the structure tree and `/Marked`; that every page whose content uses marked-content ids has a ParentTree entry, and that no entry is anything other than an array; and that every image or form XObject drawn on a page lies in marked content whose structure element, or an ancestor, carries `/Alt` or `/ActualText`, or is drawn as an artifact. `accessibility.json` lists every drawn graphic with its page and result. The gate's `ACCESSIBILITY` check passes only if the PDF is tagged in that sense and no graphic in the PDF, EPUB or HTML lacks alternative text.
+
+The typeset Part I is also compared with the original founding PDF by `scripts/aetherion/compare_part1.py`, which the build runs on the tagged reading PDF (pages found through the labels `founding-text-start` and `founding-text-end` in `manuscript/tagged.aux`). CI fails if any character of the original is missing or changed.
 
 Not claimed: PDF/UA or WCAG conformance. No external validator such as veraPDF has been run. The 2023 tagging code is a test phase, and newer LaTeX releases change it.
 

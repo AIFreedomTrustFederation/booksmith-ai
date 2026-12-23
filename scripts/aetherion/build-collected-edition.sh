@@ -93,3 +93,11 @@ if python3 -c 'import pymupdf' 2>/dev/null; then
 else
   echo 'PyMuPDF not installed: page diagnostics skipped' >&2
 fi
+# Independent check of the typeset Part I against the original founding PDF (needs pypdf):
+# the printed pages of the founding manuscript must contain every character of the original.
+if python3 -c 'import pypdf' 2>/dev/null; then
+  python3 scripts/aetherion/compare_part1.py --pdf "$OUT/$N.pdf" --aux "$BOOK/manuscript/tagged.aux" \
+    --original "$BOOK/manuscript/founding/founding-manuscript.pdf" --out "$OUT/part1-comparison.json"
+else
+  echo 'pypdf not installed: Part I comparison skipped' >&2
+fi
