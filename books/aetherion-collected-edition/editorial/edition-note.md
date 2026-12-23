@@ -2,7 +2,7 @@ This book collects the Aetherion research corpus of the AI Freedom Trust Federat
 
 # Three intelligences
 
-The founder distinguishes three forms of intelligence throughout the Federation's work: Biological Intelligence (Redshift), Artificial Intelligence (Blueshift) and Creative Intelligence (Greenshift). Synthesis is the transformative process through which Creative Intelligence emerges, not the name of the emergent intelligence itself.
+The founder distinguishes three forms of intelligence throughout the Federation's work: Biological Intelligence (Redshift), Artificial Intelligence (Blueshift) and Creative Intelligence (Greenshift). Synthesis is the transformative process through which Creative Intelligence emerges, not the name of the emergent intelligence itself. The Federation Library Glossary at the end of this book defines the four terms this way, revised at the founder's direction on 23 December 2026.
 
 # From the founding vision to the Federation
 

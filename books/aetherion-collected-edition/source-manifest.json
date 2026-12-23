@@ -1088,12 +1088,14 @@
     "file": "library/glossary.md",
     "repo": "booksmith-ai",
     "path": "library/glossary.md",
-    "commit": "8799ad24edab7f9d5a18858fef96fd3f6081f8f2",
-    "blob": "9a371837f4e7ad484c46fc621620324a35caac50",
-    "sha256": "89a924d3ea82ebab2c9438edfba3bf73295c3a3e30beccc6681ba204479da574",
-    "bytes": 2390,
+    "commit": "this-edition",
+    "blob": "fe26866776335d311f714d6ad8cdb505aab65366",
+    "sha256": "a5b0cd3d60d4b05931557c6fdad70db615fe34779ebec3137441e25388164320",
+    "bytes": 2867,
     "status": "canonical-main",
-    "editorialTitle": "Federation Library Glossary"
+    "editorialTitle": "Federation Library Glossary",
+    "previousCommit": "8799ad24edab7f9d5a18858fef96fd3f6081f8f2",
+    "authorEmendation": "Redshift, Blueshift, Greenshift and Synthesis defined at the founder's direction of 2026-12-23: Biological, Artificial and Creative Intelligence, with synthesis as the process through which Creative Intelligence emerges. The earlier Greenshift entry (\"a proposed symbolic center-zone where redshift-like expansion and blueshift-like return meet as regenerative coherence\") is replaced."
   },
   "generator": {
     "pandoc": "pandoc 3.1.3"
