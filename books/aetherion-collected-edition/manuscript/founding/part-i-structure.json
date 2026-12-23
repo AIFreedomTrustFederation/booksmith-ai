@@ -10,8 +10,8 @@
   },
   "output": {
     "path": "books/aetherion-collected-edition/manuscript/founding/part-i.md",
-    "sha256": "7ab382ea5b0f4c74c1a73931c4dbda2f6a525ce915a14caaf2add597f3a95ef6",
-    "words": 23886
+    "sha256": "9fc305e7127366a88dde0862d3aba2d3a1d666efb9dd8241e4471b4defefecd4",
+    "words": 23865
   },
   "structure": {
     "pages": 66,
@@ -691,6 +691,86 @@
         "original": 3,
         "normalized": 1,
         "heading": "Continued Reading"
+      }
+    ]
+  },
+  "emendations": {
+    "path": "books/aetherion-collected-edition/manuscript/founding/emendations.json",
+    "applied": [
+      {
+        "id": "q1",
+        "query": 1,
+        "matches": 1
+      },
+      {
+        "id": "q2a",
+        "query": 2,
+        "matches": 1
+      },
+      {
+        "id": "q2b",
+        "query": 2,
+        "matches": 1
+      },
+      {
+        "id": "q3",
+        "query": 3,
+        "matches": 1
+      },
+      {
+        "id": "q4a",
+        "query": 4,
+        "matches": 1
+      },
+      {
+        "id": "q4b",
+        "query": 4,
+        "matches": 1
+      },
+      {
+        "id": "q4c",
+        "query": 4,
+        "matches": 1
+      },
+      {
+        "id": "q5a",
+        "query": 5,
+        "matches": 2
+      },
+      {
+        "id": "q5b",
+        "query": 5,
+        "matches": 1
+      },
+      {
+        "id": "q6",
+        "query": 6,
+        "matches": 1
+      },
+      {
+        "id": "q9",
+        "query": 9,
+        "matches": 1
+      },
+      {
+        "id": "q7a",
+        "query": 7,
+        "matches": 70
+      },
+      {
+        "id": "q7b",
+        "query": 7,
+        "matches": 16
+      },
+      {
+        "id": "q10",
+        "query": 10,
+        "matches": 1
+      },
+      {
+        "id": "q11",
+        "query": 11,
+        "matches": 1
       }
     ]
   },

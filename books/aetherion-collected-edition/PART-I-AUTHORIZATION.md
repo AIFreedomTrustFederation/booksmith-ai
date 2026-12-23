@@ -42,3 +42,7 @@ On Dec 19, 2026, the founder directed: "Adopt the newer Part I build as the pref
 - Carried over from the Dec 16 build: the build check that compares the printed Part I with the original PDF (`scripts/aetherion/compare_part1.py`, report `part1-comparison.json`); the original page numbers in the outer margin of the PDF and print editions and as small markers in the EPUB and HTML; the source, transcription, emphasis and authorization notes in the editorial introduction; three further proofreading queries (9 to 11 in `PROOFREADING.md`); and the milestone records of the 495-page candidate, the 521-page proof and the Dec 16 candidate.
 - The Dec 16 branch stays in the repository until the founder agrees that nothing of value is left on it.
 - The candidate is not released and is not definitive.
+
+## Author's corrections (Dec 23, 2026)
+
+On Dec 23, 2026 (8:01 AM PST), the author answered the Part I author queries in `manuscript/founding/PROOFREADING.md`. The answers are applied as recorded emendations listed in `manuscript/founding/emendations.json`, applied by `scripts/aetherion/founding_to_markdown.py` after the page-by-page check against the transcript. The original PDF and the transcript are unchanged, and the Part I comparison applies the same emendations to the original before comparing. Founder approval of the corrected typeset Part I, the part titles and rights are still pending.

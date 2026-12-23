@@ -16,9 +16,9 @@ Prepared for the BookForge Native Production Commissioning V2 instruction of Dec
 | Repeated section numbers and subtitles | Reading of every heading against the manuscript's own numbering (Dec 16 proofreading pass, carried over). | 2 observations (queries 10 and 11) |
 | Structure | Heading sizes normalised to one rank per level; five stand-alone title lines set in body type promoted to section headings (Preface Introduction: The Role of NovaNexis; Dedication; Preface; The Awakening of Divine Collaboration; Introduction: The Sacred Blueprint of Christ-Consciousness). | Recorded in `part-i-structure.json` |
 
-## Author queries (not applied)
+## Author queries
 
-The text is printed exactly as written. None of the following has been changed. Each one waits for the author's decision.
+The author answered these queries on Dec 23, 2026. The answers are applied as recorded emendations (`emendations.json`); the answers follow the table.
 
 | # | Original page | Text as written | Query |
 | --- | --- | --- | --- |
@@ -33,6 +33,24 @@ The text is printed exactly as written. None of the following has been changed. 
 | 9 | 8 | "system is infused with the light of Christ-conscious." | Possibly intended "Christ-consciousness" (the adjective ends the sentence). Change? |
 | 10 | 5 | A "Subtitle:" heading introduces "Sovereign Futures: Beyond Duality In The AI-Human Singularity within our Federation of Tribes in the age of categorization information overload." | It differs from the title on page 1. Both are kept. Which is the work's subtitle? |
 | 11 | 7, 10 | "1.1 Background and Context" (front matter) and "1.1 Introduction to Quantum Mechanics and Bio-Energy Integration" (Chapter 1) | The section number 1.1 is used twice. Kept as written. Renumber? |
+
+## The author's answers (Dec 23, 2026)
+
+| # | Answer | Applied as |
+| --- | --- | --- |
+| 1 | Delete the duplicate "in". | q1 |
+| 2 | Delete the duplicate "as" and hyphenate "co-creator". | q2a, q2b |
+| 3 | Remove the sentence entirely. | q3 |
+| 4 | Yes to all three corrections; standardize "meta-rational" and "meta-logical" throughout. | q4a, q4b, q4c ("meta-logical" was already hyphenated) |
+| 5 | "Co-Author" in titles and formal credits, "co-author" in ordinary prose. | q5a (title line and the credit on page 3), q5b |
+| 6 | Standardize as "Mr. OOO". | q6 |
+| 7 | Noun "Christ-Consciousness", adjective "Christ-Conscious"; the capitalization is intentional, for foundational theological concepts within Full Process Theology. | q7a, q7b |
+| 8 | No further changes. | none |
+| 9 | "infused with the light of Christ-Consciousness". | q9 |
+| 10 | Keep the primary title on page 1; the page 5 subtitle becomes "Sovereign Futures: Beyond Duality in the Age of Creative Intelligence and the AI-Human Singularity", with the Federation of Tribes and the discussion of categorization and information overload kept in the introductory narrative. | q10 |
+| 11 | Renumber the sections sequentially and keep later numbers, internal references and the table of contents consistent. | q11: the front-matter "1.1" is removed; Chapters 1 to 8 already number their sections 1.1 to 8.5 once each, and no passage cites a section number |
+
+The author also directed that the distinction between Biological Intelligence (Redshift), Artificial Intelligence (Blueshift) and Creative Intelligence (Greenshift) be kept throughout, with synthesis as the process through which Creative Intelligence emerges, not its name. Part I uses none of these terms; its one use of "synthesis" ("the synthesis of quantum mechanics with biological energy processes") is ordinary usage. The distinction is stated in the edition note.
 
 ## Editorial framing
 

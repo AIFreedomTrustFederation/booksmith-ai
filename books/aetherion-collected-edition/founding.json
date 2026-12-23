@@ -31,10 +31,10 @@
     "includedInCandidate": true,
     "releaseReady": false,
     "pendingFounderConfirmation": [
-      "approval of the typeset Part I text",
-      "proofreading queries in manuscript/founding/PROOFREADING.md (author slips are not corrected without the author)"
+      "approval of the corrected typeset Part I text"
     ],
-    "note": "The original PDF and page-aligned transcript are committed and stay in the repository. On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository. Following the BookForge Native Production Commissioning V2 instruction of Dec 19, 2026 (\"prepare Part I for full printed and digital inclusion\"), the candidate typesets the full Part I text in the PDF, print PDF, EPUB and HTML. Founder approval of the typeset text and of the proofreading queries is pending. Rights, the nine part titles and the ISBNative signing key are recorded separately.",
+    "authorCorrections": "The author answered the proofreading queries on Dec 23, 2026; the answers are applied as recorded emendations (manuscript/founding/emendations.json).",
+    "note": "The original PDF and page-aligned transcript are committed and stay in the repository. On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository. Following the BookForge Native Production Commissioning V2 instruction of Dec 19, 2026 (\"prepare Part I for full printed and digital inclusion\"), the candidate typesets the full Part I text in the PDF, print PDF, EPUB and HTML. The author answered the proofreading queries on Dec 23, 2026, and those corrections are applied; founder approval of the corrected typeset text is pending. Rights, the nine part titles and the ISBNative signing key are recorded separately.",
     "preservedInRepository": true,
     "founderAuthorization": {
       "at": "2026-12-15T18:03:00-08:00",

@@ -81,12 +81,33 @@ def words(text):
     return [w for w in (KEEP.sub('', x) for x in normalise(text).split()) if w]
 
 
+def emend(oc, path):
+    """Apply the author-approved emendations to the normalised original, so that a difference
+    is reported only where the printed text departs from the original as the author emended it."""
+    if not os.path.exists(path):
+        return oc, []
+    done = []
+    for e in json.load(open(path, encoding='utf-8'))['emendations']:
+        if 'normalized' in e:
+            oc, n = re.subn(e['normalized']['regex'], e['normalized']['replace'], oc)
+        else:
+            src = e.get('plain', e)
+            f, r = chars(src['find']), chars(src['replace'])
+            n = oc.count(f) if f != r else 0
+            if f != r:
+                oc = oc.replace(f, r)
+        done.append({'id': e['id'], 'query': e['query'], 'matchesInOriginal': n})
+    return oc, done
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pdf', required=True, help='rendered reading PDF')
     ap.add_argument('--aux', required=True, help='the .aux file of the same build (manuscript/tagged.aux)')
     ap.add_argument('--original', required=True, help='recovered original founding manuscript PDF')
     ap.add_argument('--provenance', default='', help='text file with the editorial provenance block, allowed as extra text')
+    ap.add_argument('--emendations', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'books', 'aetherion-collected-edition', 'manuscript', 'founding', 'emendations.json'),
+                    help='author-approved emendations; the original is emended the same way before comparison')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
 
@@ -96,6 +117,7 @@ def main():
     original = subprocess.check_output(['pdftotext', '-raw', a.original, '-']).decode('utf-8')
 
     oc, rc = chars(original), chars(rendered)
+    oc, emended = emend(oc, a.emendations)
     # Align on clause-sized tokens (fast), then compare each unequal stretch character by character.
     tok = lambda t: re.findall(r'[^.!?;:,]*[.!?;:,]|[^.!?;:,]+$', t)
     ot, rt = tok(oc), tok(rc)
@@ -138,6 +160,7 @@ def main():
                        'originalMatchedPercent': round(100.0 * matched / max(1, len(oc)), 4)},
         'words': {'original': len(ow), 'rendered': len(rw)},
         'charactersMissingOrChanged': missing, 'charactersAdded': extra,
+        'authorEmendations': emended,
         'differences': diffs,
         'unexplainedDifferences': len(unexplained),
         'result': 'PASS' if not unexplained else 'DIFFERENCES',
