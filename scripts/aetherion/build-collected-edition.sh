@@ -50,6 +50,7 @@ cd "$ROOT"
 tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner \
   --exclude='*.aux' --exclude='*.log' --exclude='*.toc' --exclude='*.lof' --exclude='*.out' --exclude='*.fls' \
   --exclude='*.fdb_latexmk' --exclude='*.xdv' --exclude='*.idx' --exclude='*.ind' --exclude='*.ilg' \
+  --exclude='__pycache__' --exclude='*.pyc' \
   --exclude='manuscript/main.pdf' --exclude='manuscript/tagged.pdf' --exclude='manuscript/print.pdf' --exclude='manuscript/cover.pdf' --exclude='manuscript/local' --exclude='proof-artifacts' \
   -cf - books/aetherion-collected-edition docs/infinitarian-press scripts/aetherion scripts/isbnative library/glossary.md library/concept-registry.json \
   | gzip -n > "$OUT/${N}_LaTeX_source.tar.gz"
@@ -62,7 +63,7 @@ for f in "$N.pdf" "${N}_print.pdf" "${N}_cover_wrap.pdf"; do
   if pdffonts "$f" | awk 'NR>2 && $(NF-4)=="no"' | grep -q .; then echo "non-embedded font in $f" >&2; exit 1; fi
 done
 if [ -f /usr/share/java/epubcheck.jar ] && command -v java >/dev/null 2>&1; then java -jar /usr/share/java/epubcheck.jar "$N.epub" > epubcheck.txt 2>&1 || { cat epubcheck.txt >&2; exit 1; }; fi
-{ lualatex --version | head -1; xelatex --version | head -1; pandoc --version | head -1; } > toolchain.txt
+{ lualatex --version | head -1; xelatex --version | head -1; pandoc --version | head -1; pdftoppm -v 2>&1 | head -1; } > toolchain.txt
 python3 - "$N" <<'PY'
 import hashlib, json, os, subprocess, sys
 n = sys.argv[1]
