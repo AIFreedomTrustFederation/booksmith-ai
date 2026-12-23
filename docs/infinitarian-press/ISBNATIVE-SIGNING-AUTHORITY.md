@@ -1,6 +1,6 @@
 # ISBNative publication signing authority
 
-Status, December 21, 2026: implemented and tested with disposable keys and real Monolithic0de authorization receipts (fixture). No real key exists. The founder decided the custody model on December 19, 2026 (below); the founder's root key and the signer's host are still to come. Until then the Aetherion journal stays provisional and can hold no receipts.
+Status, December 23, 2026: implemented and tested with disposable keys and real Monolithic0de authorization receipts. No real key exists. The founder decided the custody model on December 19, 2026 (below) and chose the Hermes host for the signer on December 23; the founder's root key is still to come. Until then the Aetherion journal stays provisional and can hold no receipts.
 
 ISBNative identifiers are Infinitarian Press's own native identifiers. They are not ISBNs, are never encoded as ISBN or EAN barcodes, and a receipt is not proof of copyright, legal registration or publication quality.
 
@@ -14,7 +14,7 @@ How this design meets it:
 |---|---|
 | Federation authority under founder stewardship | The trust anchor is the founder's **root** key, kept offline by the founder. Only the root appoints, rotates and revokes the signer. |
 | Through FIAM and Monolithic0de | The signer signs only inside a Monolithic0de ULP-002 lease held by a FIAM/FUIP principal with a founder-granted standing delegation (`isbnative:INFINITARIAN/receipts`, operation `isbnative:sign-receipt`). |
-| No AI agent holds the private key | The signer key lives in protected storage on a Federation host. Agents ask for a signature; they receive only the signed receipt. |
+| No AI agent holds the private key | The signer key lives in protected storage on the Hermes host (founder's choice, December 23, 2026), held by AIFT-OS `isbnative-signer` (AIFT-OS PR #269). Agents ask for a signature; they receive only the signed receipt. |
 | Scoped signing | Each receipt must embed the issuer-signed Monolithic0de authorization whose lease revision is `sha256:` plus that artifact's exact digest. One authorization signs one receipt. |
 | Rotation and revocation | `key-rotate` and `key-revoke` journal entries, authorized by the root (or recovery keys), effective at an exact journal revision. |
 | Signed audit receipts | Every journal entry is hash-chained; lifecycle entries carry signatures; each receipt carries the Monolithic0de authorization, itself signed and tied to Monolithic0de's hash-chained audit. |
@@ -148,8 +148,8 @@ Disposable keys carry `DISPOSABLE-TEST-ONLY` in their file names, are unencrypte
 
 ## Remaining gates
 
-- The founder's choice of the Federation host that keeps the signer key under Monolithic0de.
+- Signer host: the Hermes host (founder's choice, December 23, 2026).
 - The founder generates the root key offline and publishes its fingerprint; the signer key is generated on that host; the Monolithic0de delegation is granted and its issuer key pinned.
-- The signer service on that host (take a Monolithic0de authorization, sign, return only the receipt) is not built yet; it belongs in AIFT-OS next to Monolithic0de.
+- The signer service is built in AIFT-OS (`cmd/isbnative-signer`, PR #269) and tested end to end with this journal code using disposable keys; it is not installed on the Hermes host yet.
 - Edition-wide rights confirmation, the nine-part title mapping and independent final acceptance (tracked on the Aetherion publication task).
 - Ingestion of `genome-projection.json` by the Living Genome's owner, and adoption of the admission contract by the artifact gateway when it exists.
