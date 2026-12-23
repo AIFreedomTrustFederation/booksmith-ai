@@ -1,6 +1,6 @@
 # Publication Acceptance Gate
 
-Revision: `96fe0930f15d3eb8b527b6d834a29cea8ea77d63` (artifacts: one clean strict build; the CI build of the same revision, run 51224559529, is byte-identical on 6 of 10 files; see `candidate-96fe093.md`)
+Revision: `0e6c6136e8031e64cd5b6f6b10a3c9cc57bd058a` (artifacts: one clean strict build; the CI build of the same revision, run 51229472028, is byte-identical on 6 of 10 files; see `candidate-0e6c613.md`)
 
 Status: **CANDIDATE_NOT_ACCEPTED**
 Exit code: 2

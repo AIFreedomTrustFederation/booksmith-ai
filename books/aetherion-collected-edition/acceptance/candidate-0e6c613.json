@@ -1,0 +1,213 @@
+{
+  "schema": "aift.booksmith.candidate-acceptance-record.v1",
+  "book": "books/aetherion-collected-edition",
+  "edition": "Aetherion: The Internet of Living Relationships - Second Genesis Edition (candidate, not released)",
+  "revision": "0e6c6136e8031e64cd5b6f6b10a3c9cc57bd058a",
+  "parentRevisions": {
+    "630e071a10a3320765ce69a19e21c6b276220082": "tagged reading PDF line: 5fc611c (tagging), 96fe093 (reproducible output), 630e071 (record for 96fe093)",
+    "ff1d143faa42d39fcd0b390354d8a8956c12fce0": "aetherion/second-genesis-canonical: the founder-directed canonical Part I candidate (b7272aa content, ff1d143 record)",
+    "78cac8a67215252717240b63889caf327b4d395a": "common ancestor of both lines (record for 46b99f7)",
+    "6346af34bc9245c7bd6e55ee45e3c79d3fbc9e82": "PR #45 head; base of PR #51"
+  },
+  "build": {
+    "command": "AETHERION_STRICT=1 scripts/aetherion/build-collected-edition.sh OUTDIR",
+    "checkout": "clean checkout at the revision; working tree unchanged after the build",
+    "runs": 1,
+    "toolchain": [
+      "This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)",
+      "XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)",
+      "pandoc 3.1.3",
+      "pdftoppm version 24.02.0",
+      "PyMuPDF 2.3",
+      "pypdf 6.17.0",
+      "EPUBCheck (Ubuntu 24.04 package)"
+    ],
+    "environment": "Claude Code cloud session container (Ubuntu 24.04); not a CI runner and not an independent reproduction"
+  },
+  "ciComparison": {
+    "workflowRun": 51229472028,
+    "source": "artifact digests printed in the CI job log (the artifact download host is not reachable from this session)",
+    "matching": [
+      "Aetherion_Second_Genesis_Collected_Edition.epub",
+      "Aetherion_Second_Genesis_Collected_Edition.html",
+      "Aetherion_Second_Genesis_Collected_Edition.pdf",
+      "Aetherion_Second_Genesis_Collected_Edition_LaTeX_source.tar.gz",
+      "Aetherion_Second_Genesis_Collected_Edition_cover_wrap.pdf",
+      "Aetherion_Second_Genesis_Collected_Edition_print.pdf"
+    ],
+    "differing": [
+      "Aetherion_Second_Genesis_Collected_Edition_cover_back.png",
+      "Aetherion_Second_Genesis_Collected_Edition_cover_front.png",
+      "Aetherion_Second_Genesis_Collected_Edition_cover_spine.png",
+      "illustrations/illustrations.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition.pdf",
+      "bytes": 8145264,
+      "sha256": "7a3a0de6bbd3d94bd78742291517b2ce46e0a2be4231306ab7727538318301aa",
+      "pages": 619
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition_print.pdf",
+      "bytes": 4553933,
+      "sha256": "3b549718ae36bcc361f430f4a156006fddbfc331ca43c72d7b1d85aa885330ad",
+      "pages": 619
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition_cover_wrap.pdf",
+      "bytes": 23255,
+      "sha256": "80d819d48cf704e9f07da783ff749cbd6b1b2647cd0e73a0922541de6de16631",
+      "pages": 1
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition_cover_front.png",
+      "bytes": 144788,
+      "sha256": "1a3609449b8109dac64afa017da6dc82690bd3085181e86be99af6c061aa0251"
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition_cover_spine.png",
+      "bytes": 32901,
+      "sha256": "db87544ee132d58e0b2f50ed8ae5e889072b0a453f003125dfd28289421bf86a"
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition_cover_back.png",
+      "bytes": 110773,
+      "sha256": "41bff17b1fad5acd1dfef6a0c3f6b25f22d789dc8a73db6e43c36be8759fc91e"
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition.epub",
+      "bytes": 2553147,
+      "sha256": "0980c33147361d4f6f098180b89f9c4a24f8f041fe0ccd6d8bb427f98bacf608"
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition.html",
+      "bytes": 5978126,
+      "sha256": "204e74689979b2868421cf84f48e30e52481e29b142d4e369687af390a17ddd0"
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition_LaTeX_source.tar.gz",
+      "bytes": 3257293,
+      "sha256": "8c90221a594ba98aba52d7de3e93d92139694ba8c1ba547ff7bd8d75c5499ef6"
+    },
+    {
+      "file": "illustrations/illustrations.json",
+      "bytes": 25970,
+      "sha256": "569de2e9c1f6e2d7d4420b883b0e59e1edb5dc3b67465ee86f14ae346141f0b9"
+    }
+  ],
+  "pageDiagnostics": {
+    "pages": 619,
+    "clippedText": 0,
+    "pagesOutsideMargin": 0,
+    "missingGlyphs": 0,
+    "encodingDefects": 0,
+    "codeMathGarble": 0,
+    "runningHeadOverflow": 0,
+    "unexpectedBlankPages": 0,
+    "headOnlyPages": 0,
+    "underfilledPages": 0,
+    "expectedBlankPages": 36,
+    "underfullLines": 148,
+    "printTextMatchesReading": {
+      "pagesCompared": 619,
+      "mismatches": 0
+    },
+    "partI": {
+      "firstPage": 13,
+      "lastPage": 118
+    },
+    "originalPageMarginNotes": 66
+  },
+  "partIComparison": {
+    "result": "PASS",
+    "originalCharacters": 138791,
+    "originalMatched": 138791,
+    "charactersAdded": 0,
+    "charactersMissingOrChanged": 0,
+    "unexplainedDifferences": 0,
+    "renderedPages": [
+      19,
+      118
+    ],
+    "originalPdfSha256": "1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae"
+  },
+  "proofCounts": {
+    "errors": 0,
+    "missingFiles": 0,
+    "missingBibliography": 0,
+    "undefinedReferences": 0,
+    "duplicateLabels": 0,
+    "missingCharacters": 0,
+    "overfullHbox": 0,
+    "overfullHboxOver2pt": 0,
+    "overfullVbox": 0
+  },
+  "tagging": {
+    "tagged": true,
+    "pdfVersion": "PDF 2.0",
+    "lang": "en-US",
+    "structureElements": 21011,
+    "headings": {
+      "H1": 54,
+      "H2": 113,
+      "H3": 351,
+      "H4": 224
+    },
+    "sections": 742,
+    "partGroupings": 9,
+    "figures": 40,
+    "codeBlocks": 107,
+    "tables": 40,
+    "tableHeaderCells": 141,
+    "graphicsDrawn": 69,
+    "graphicsWithAlt": 29,
+    "graphicsAsArtifact": 40,
+    "graphicsWithoutAlt": 0,
+    "parentTreeMismatches": 0,
+    "tagpdfWarnings": {
+      "Destination section*.N has no related structure.": 1,
+      "Destination figure.N has no related structure.": 17
+    },
+    "notClaimed": "PDF/UA or WCAG conformance; no external validator was run"
+  },
+  "gate": {
+    "status": "CANDIDATE_NOT_ACCEPTED",
+    "exitCode": 2,
+    "passed": 10,
+    "checks": 14,
+    "criticalFailures": [],
+    "pending": [
+      "PART_VIII_GAP",
+      "RIGHTS",
+      "ISBNATIVE",
+      "INDEPENDENT_ACCEPTANCE"
+    ],
+    "output": "publication-acceptance.json",
+    "outputSha256": "2c32d3eb559425d653be93ced6ef15db6969ca30bf0cbd024cec878dd09df4b5"
+  },
+  "evidence": {
+    "SHA256SUMS.txt": "03c643def6e003c3142562e91b7da8dc6f8419e75aecacb40fd8d1db770334c2",
+    "accessibility.json": "67e6c4133afb5ab5c4ae372889d6c5e3226427f7ed2a5dc8c17aabf89c454dbf",
+    "artifact-manifest.json": "06081da5e4239c878a0ec15074e4bdfe9d59870a1702bb11cd482b9117a30911",
+    "checksums.json": "07c942cb5c4e607e1d7f23c5bb4f20341c01a050ceb2af49cf3a0a3018e72b57",
+    "epubcheck.json": "fb17f94e361169575ef90275b19491c55b59e20a2ad2393b8af72dc6f1b44e1f",
+    "layout-audit.json": "8075aaa22fe892a16e7481f9e1c20d50022b2135169108d5b998f8b5bcda5a2f",
+    "page-diagnostics.json": "25f61d735c3fee501de45ec4a178535b5d7f95f07021f0ceae549afce966eaea",
+    "part1-comparison.json": "e9776c9a6c4f63baae9a88f4a2b7c4074ec880ea704ae349ab2449c4c61b0eed",
+    "pdffonts.txt": "ba1a64ef5fc5b8ace6d3d29d80b50d21422124388345c07b075705cbbb3b67ae",
+    "pdfinfo.txt": "e11f30426006a32ff2561cf89cdf425760af59385b02f4c887d02e332067e5a9",
+    "print-preflight.json": "29d0ce377020bead4182999d4b60c11565f38c4610d9f8c7ca41ec3c7d38f389",
+    "proof-report.json": "29436a298566962b2faf87da35d42ae577b77c9c30694b081ad26748c795c427",
+    "toolchain.txt": "4d8486a518dadcd7f78afb114ac15f549e96dba5043ab2c88c9c456f659c84ff"
+  },
+  "notClaimed": [
+    "independent non-author acceptance",
+    "founder approval of the typeset Part I text or of the provisional part titles",
+    "copyright ownership, rights clearance or release authorization",
+    "ISBNative receipt or signing authority (no owner key exists)",
+    "PDF/UA or WCAG conformance",
+    "merge, deployment or production commissioning"
+  ]
+}
