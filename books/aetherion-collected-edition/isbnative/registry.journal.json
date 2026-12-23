@@ -1,0 +1,228 @@
+{
+  "profile": "aift.isbnative.registry.v1",
+  "namespace": "INFINITARIAN",
+  "ownerFingerprint": null,
+  "head": {
+    "revision": 12,
+    "previous": "86a29236e92c0de521a4968a5799890040c6fc892fe51cfbf5f371f554597f06"
+  },
+  "entries": [
+    {
+      "namespace": "INFINITARIAN",
+      "revision": 1,
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "kind": "work",
+      "native": "Genesis",
+      "record": {
+        "id": "IP-AETHERION-2026-0001",
+        "workKey": "AETHERION",
+        "year": 2026,
+        "sequence": 1,
+        "title": "Aetherion: The Internet of Living Relationships",
+        "rights": {
+          "authorship": "Zechariah Daniel Edwards (founding author, as directed by the founder; subject to founder confirmation of legal rights)",
+          "copyrightHolder": null,
+          "publishingRights": "Infinitarian Press (claimed mark; subject to founder confirmation of legal rights)",
+          "license": null
+        },
+        "originatingInstitution": "AI Freedom Trust Federation",
+        "status": "candidate",
+        "note": "Candidate identity, subject to founder confirmation of legal rights. Not an ISBN. No publication receipt.",
+        "idempotencyKey": "aetherion-work-v1"
+      },
+      "id": "06015427b8513ee1d8148d055430e71ddd09b952baf11194f81d29045fc0b30d"
+    },
+    {
+      "namespace": "INFINITARIAN",
+      "revision": 2,
+      "previous": "06015427b8513ee1d8148d055430e71ddd09b952baf11194f81d29045fc0b30d",
+      "kind": "edition",
+      "native": "Emergence",
+      "record": {
+        "id": "IP-AETHERION-2026-0001-E01",
+        "workId": "IP-AETHERION-2026-0001",
+        "number": 1,
+        "name": "Second Genesis Collected Research Edition",
+        "production": "BookForge and BookSmith AI",
+        "status": "candidate",
+        "note": "Candidate identity, subject to founder confirmation of legal rights. Not an ISBN. No publication receipt.",
+        "idempotencyKey": "aetherion-edition-e01-v1"
+      },
+      "id": "79e2845a13a28494d2e1f21b37a3504946acba5298b3a4441e58da531ce1bdc2"
+    },
+    {
+      "namespace": "INFINITARIAN",
+      "revision": 3,
+      "previous": "79e2845a13a28494d2e1f21b37a3504946acba5298b3a4441e58da531ce1bdc2",
+      "kind": "manifestation",
+      "native": "Emergence",
+      "record": {
+        "id": "IP-AETHERION-2026-0001-E01-PDF",
+        "editionId": "IP-AETHERION-2026-0001-E01",
+        "format": "PDF",
+        "status": "candidate",
+        "idempotencyKey": "aetherion-e01-pdf-v1"
+      },
+      "id": "d904ced2799581e38d68cf57499073e786b7b6d93177ef5f24f68a4f2f05905b"
+    },
+    {
+      "namespace": "INFINITARIAN",
+      "revision": 4,
+      "previous": "d904ced2799581e38d68cf57499073e786b7b6d93177ef5f24f68a4f2f05905b",
+      "kind": "manifestation",
+      "native": "Emergence",
+      "record": {
+        "id": "IP-AETHERION-2026-0001-E01-PRINTPDF",
+        "editionId": "IP-AETHERION-2026-0001-E01",
+        "format": "PRINTPDF",
+        "status": "candidate",
+        "idempotencyKey": "aetherion-e01-printpdf-v1"
+      },
+      "id": "3ad176cc3a7636119b440821050aa982f516c7d6f092bcff3188c88c6811d802"
+    },
+    {
+      "namespace": "INFINITARIAN",
+      "revision": 5,
+      "previous": "3ad176cc3a7636119b440821050aa982f516c7d6f092bcff3188c88c6811d802",
+      "kind": "manifestation",
+      "native": "Emergence",
+      "record": {
+        "id": "IP-AETHERION-2026-0001-E01-EPUB",
+        "editionId": "IP-AETHERION-2026-0001-E01",
+        "format": "EPUB",
+        "status": "candidate",
+        "idempotencyKey": "aetherion-e01-epub-v1"
+      },
+      "id": "1bc0fd3963b42b8a502d5b2846851cb8349d87ce39ff4d1fce59ce6ac212364b"
+    },
+    {
+      "namespace": "INFINITARIAN",
+      "revision": 6,
+      "previous": "1bc0fd3963b42b8a502d5b2846851cb8349d87ce39ff4d1fce59ce6ac212364b",
+      "kind": "manifestation",
+      "native": "Emergence",
+      "record": {
+        "id": "IP-AETHERION-2026-0001-E01-HTML",
+        "editionId": "IP-AETHERION-2026-0001-E01",
+        "format": "HTML",
+        "status": "candidate",
+        "idempotencyKey": "aetherion-e01-html-v1"
+      },
+      "id": "4663d22491b46ff0f801e06204133131658b731f363a174d6e02d277eb26895f"
+    },
+    {
+      "namespace": "INFINITARIAN",
+      "revision": 7,
+      "previous": "4663d22491b46ff0f801e06204133131658b731f363a174d6e02d277eb26895f",
+      "kind": "manifestation",
+      "native": "Emergence",
+      "record": {
+        "id": "IP-AETHERION-2026-0001-E01-LATEX",
+        "editionId": "IP-AETHERION-2026-0001-E01",
+        "format": "LATEX",
+        "status": "candidate",
+        "idempotencyKey": "aetherion-e01-latex-v1"
+      },
+      "id": "769582a3b8744e07412295cf3ce3254891d67b0e320b829a21b41528f5a4a84e"
+    },
+    {
+      "namespace": "INFINITARIAN",
+      "revision": 8,
+      "previous": "769582a3b8744e07412295cf3ce3254891d67b0e320b829a21b41528f5a4a84e",
+      "kind": "manifestation",
+      "native": "Emergence",
+      "record": {
+        "id": "IP-AETHERION-2026-0001-E01-COVER",
+        "editionId": "IP-AETHERION-2026-0001-E01",
+        "format": "COVER",
+        "status": "candidate",
+        "idempotencyKey": "aetherion-e01-cover-v1"
+      },
+      "id": "c4881bc63745cfadfff812c5c7384bb590a6ae915e80479151e0c3a7daf3b479"
+    },
+    {
+      "namespace": "INFINITARIAN",
+      "revision": 9,
+      "previous": "c4881bc63745cfadfff812c5c7384bb590a6ae915e80479151e0c3a7daf3b479",
+      "kind": "manifestation",
+      "native": "Emergence",
+      "record": {
+        "id": "IP-AETHERION-2026-0001-E01-DATA",
+        "editionId": "IP-AETHERION-2026-0001-E01",
+        "format": "DATA",
+        "status": "candidate",
+        "idempotencyKey": "aetherion-e01-data-v1"
+      },
+      "id": "08c25f7caf900f7e4de709ceb117758fe4f0a144561f84b4903ec3054e325047"
+    },
+    {
+      "namespace": "INFINITARIAN",
+      "revision": 10,
+      "previous": "08c25f7caf900f7e4de709ceb117758fe4f0a144561f84b4903ec3054e325047",
+      "kind": "artifact",
+      "native": "Witness",
+      "record": {
+        "id": "IP-AETHERION-2026-0001-E01-PDF-A49F85EE3542E",
+        "manifestationId": "IP-AETHERION-2026-0001-E01-PDF",
+        "sha256": "49f85ee3542e2449f2bd59ddc4f1148f227b0c885b398c76e5baf32332f17403",
+        "bytes": 2120333,
+        "provenance": {
+          "sourceCommit": "45099dff477c5568769ebea3ad2886e297d4f2f3",
+          "tag": "aetherion-proof-45099df",
+          "builder": "operator box build of 45099df (local TeX Live)",
+          "pages": 279
+        },
+        "status": "candidate-proof",
+        "note": "Proof milestone; not a released edition.",
+        "idempotencyKey": "aetherion-45099df-pdf-v1"
+      },
+      "id": "1a9bb3e77fc76cad92fcbeced8feb7be8c57e5d10fbbfa2e09db0625402d0475"
+    },
+    {
+      "namespace": "INFINITARIAN",
+      "revision": 11,
+      "previous": "1a9bb3e77fc76cad92fcbeced8feb7be8c57e5d10fbbfa2e09db0625402d0475",
+      "kind": "artifact",
+      "native": "Witness",
+      "record": {
+        "id": "IP-AETHERION-2026-0001-E01-EPUB-A5E55C8B036F5",
+        "manifestationId": "IP-AETHERION-2026-0001-E01-EPUB",
+        "sha256": "5e55c8b036f5621182c238b22b6ad1bacdf3af8bd13678a5b3b9c2b578489891",
+        "bytes": 1745516,
+        "provenance": {
+          "sourceCommit": "45099dff477c5568769ebea3ad2886e297d4f2f3",
+          "tag": "aetherion-proof-45099df",
+          "builder": "operator box build of 45099df (pandoc EPUB3, epubcheck clean)",
+          "pages": null
+        },
+        "status": "candidate-proof",
+        "note": "Proof milestone; not a released edition.",
+        "idempotencyKey": "aetherion-45099df-epub-v1"
+      },
+      "id": "1391f5af83a9419cd0f4360ff50f4d979be642ea5a66f4617e0c132d5c50d8ae"
+    },
+    {
+      "namespace": "INFINITARIAN",
+      "revision": 12,
+      "previous": "1391f5af83a9419cd0f4360ff50f4d979be642ea5a66f4617e0c132d5c50d8ae",
+      "kind": "artifact",
+      "native": "Witness",
+      "record": {
+        "id": "IP-AETHERION-2026-0001-E01-LATEX-A0FD6CC6CEC4D",
+        "manifestationId": "IP-AETHERION-2026-0001-E01-LATEX",
+        "sha256": "0fd6cc6cec4df84538b0134742cde323881ba9a40f080d790d52171dec751f2f",
+        "bytes": 1720740,
+        "provenance": {
+          "sourceCommit": "45099dff477c5568769ebea3ad2886e297d4f2f3",
+          "tag": "aetherion-proof-45099df",
+          "builder": "operator box build of 45099df",
+          "pages": null
+        },
+        "status": "candidate-proof",
+        "note": "Proof milestone; not a released edition.",
+        "idempotencyKey": "aetherion-45099df-latex-v1"
+      },
+      "id": "86a29236e92c0de521a4968a5799890040c6fc892fe51cfbf5f371f554597f06"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "aift.booksmith.founding-record.v1",
+  "title": "A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality: The Intelligent Expansion of Sovereignty Facilitated by AI Freedom Trust",
+  "author": "Zechariah Daniel Edwards",
+  "year": 2024,
+  "status": "recovered-verified-publication-authorized",
+  "source": {
+    "connector": "Google Drive (founder's Drive, authorized connector)",
+    "driveFileId": "1pF4mCqypCc73kRfMasAMJQj7BJXo00vS",
+    "bytes": 573585,
+    "sha256": "1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae",
+    "pages": 66,
+    "pageSize": "A4",
+    "producer": "iOS Quartz PDFContext",
+    "created": "2024-09-23",
+    "modifiedDate": "2024-09-26",
+    "figures": "none (decorative images only)"
+  },
+  "transcription": {
+    "path": "books/aetherion-collected-edition/manuscript/founding/transcript.md",
+    "sha256": "7278bdbfa58528d0a5de01a995a7bcf24f300dc1bb8d3c405e69887a0388fbd0",
+    "bytes": 171211,
+    "pages": 66,
+    "extractionProfile": "page-aligned, pypdf 7.4.0 primary; pdfminer.six 20260107 and PyMuPDF 1.28.6 cross-check",
+    "reviewRequired": [],
+    "uncertainPassages": [],
+    "note": "Extraction cross-check found no material text differences after normalizing markdown delimiter whitespace and hyphen line joins.",
+    "storage": "preserved in repository; publication authorized by the founder on Dec 15, 2026 (6:03 PM PST); whether the Part I text is typeset in the printed edition has not been decided"
+  },
+  "publication": {
+    "includedInCandidate": false,
+    "releaseReady": false,
+    "pendingFounderConfirmation": [],
+    "note": "The original PDF and page-aligned transcript are committed and stay in the repository. On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository. Whether the Part I text is typeset in the printed edition has not been decided; the build prints a recovery record. Rights, the nine part titles and the ISBNative signing key are recorded separately.",
+    "preservedInRepository": true,
+    "founderAuthorization": {
+      "at": "2026-12-15T18:03:00-08:00",
+      "statement": "The founding manuscript may be published; Hermes can keep it in the repo.",
+      "record": "books/aetherion-collected-edition/PART-I-AUTHORIZATION.md"
+    },
+    "typesetInPrintedEdition": "not decided by the founder"
+  },
+  "provenance": {
+    "repository": "AIFreedomTrustFederation/booksmith-ai",
+    "branch": "docs/federation-illustrated-library",
+    "note": "Original PDF and transcript are committed in manuscript/founding/ and stay there; digests are recorded here."
+  }
+}

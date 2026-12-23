@@ -1,0 +1,46 @@
+{
+  "schema": "aift.booksmith.manuscript-recovery.v1",
+  "title": "A Novel Framework and Technology for Christ-Consciousness Singularity of Human, AI, Spirituality (founding manuscript)",
+  "status": "recovered-verified-publication-authorized",
+  "source": {
+    "connector": "Google Drive (founder's Drive, authorized connector)",
+    "driveFileId": "1pF4mCqypCc73kRfMasAMJQj7BJXo00vS",
+    "bytes": 573585,
+    "sha256": "1953bd99daf8948320714f58075a4255eb6f001c086d17f4e01b3f06d78bf8ae",
+    "md5": "f7660097fd03ec9ecfc1ad5e737e4d48",
+    "pages": 66,
+    "pageSize": "A4",
+    "producer": "iOS Quartz PDFContext",
+    "created": "2024-09-23",
+    "figures": "none (decorative images only)"
+  },
+  "method": [
+    "Downloaded the original binary. Verified the byte size against the Drive metadata (573,585 bytes).",
+    "The embedded fonts carry no ToUnicode maps, so the Drive text export is garbled. Poppler pdftotext -raw recovers correct Unicode text page by page.",
+    "Checked line geometry against the layout extraction: 66 of 66 pages matched, 0 mismatches.",
+    "Rendered every page at 300 dpi and OCRed it with tesseract 5.5 (psm 4) as an independent cross-check.",
+    "Visually compared the rendered pages against the transcription. Kept headings, theological terminology, punctuation and page breaks. Marked each original page with a comment."
+  ],
+  "results": {
+    "transcriptionBlocks": 503,
+    "ocrWordAgreement": {
+      "agree": 23276,
+      "total": 23559,
+      "ratio": 0.988,
+      "note": "The disagreements are OCR errors (for example AI read as Al), not text-layer errors."
+    },
+    "textLayerSequenceAgreement": {
+      "identical": 23485,
+      "total": 23559,
+      "note": "The remainder is line-end hyphen joins."
+    }
+  },
+  "sections": [
+    "Preface Introduction (NovaNexis)",
+    "Dedication",
+    "Preface",
+    "Chapters 1-8",
+    "References"
+  ],
+  "publication": "The original PDF and page-aligned transcription are preserved in manuscript/founding/. On Dec 15, 2026, at 6:03 PM PST, the founder authorized publication of the founding manuscript and directed that it stay in the repository. Whether the Part I text is typeset in the printed edition has not been decided; this candidate prints the Part I recovery record."
+}

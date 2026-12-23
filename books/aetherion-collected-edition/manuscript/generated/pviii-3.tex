@@ -1,0 +1,140 @@
+\hypertarget{ai-freedom-trust-security-and-privacy}{%
+\section{AI Freedom Trust Security And Privacy}\label{ai-freedom-trust-security-and-privacy}}
+
+This \seqsplit{document} records security, privacy, data, and \seqsplit{public-claim} \seqsplit{boundaries} for \texttt{AI-Freedom-Trust}.
+
+\hypertarget{security-status}{%
+\subsection{Security status}\label{security-status}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3564}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5636}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Area
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Formal \seqsplit{security} audit & Not audited \\
+Raw data \seqsplit{handling} & Raw \seqsplit{datasets} are \seqsplit{local-only} and ignored by git \\
+Public \seqsplit{research} data & \seqsplit{Processed} \seqsplit{country-level} outputs are tracked for review \\
+Public site & Static GitHub Pages site \\
+Secret \seqsplit{requirement} & No \seqsplit{committed} secrets \seqsplit{required} \\
+\seqsplit{External} review & \seqsplit{Awaiting} \seqsplit{independent} review \\
+\end{longtable}
+
+\hypertarget{no-secrets-or-private-data-in-public-source}{%
+\subsection{No secrets or private data in public source}\label{no-secrets-or-private-data-in-public-source}}
+
+Do not commit:
+
+\begin{itemize}
+\tightlist
+\item
+  private \seqsplit{reviewer} correspondence;
+\item
+  private \seqsplit{reviewer} contact lists unless already \seqsplit{approved} for publication;
+\item
+  raw \seqsplit{licensed} survey files;
+\item
+  account \seqsplit{credentials} or API keys;
+\item
+  private owner notes;
+\item
+  local \texttt{.env} files;
+\item
+  local virtual \seqsplit{environments} or caches.
+\end{itemize}
+
+\hypertarget{raw-data-policy}{%
+\subsection{Raw data policy}\label{raw-data-policy}}
+
+Raw data belongs under:
+
+\begin{verbatim}
+research/aethercore-test-001/data_raw/
+\end{verbatim}
+
+That path is ignored by git. Some source \seqsplit{datasets} may require registration, licensing, or \seqsplit{archive-specific} access. Public source should \seqsplit{document} how to acquire them without \seqsplit{redistributing} \seqsplit{restricted} raw files.
+
+\hypertarget{public-claim-boundaries}{%
+\subsection{Public claim boundaries}\label{public-claim-boundaries}}
+
+The repo may claim:
+
+\begin{itemize}
+\tightlist
+\item
+  \seqsplit{exploratory} \seqsplit{empirical} findings;
+\item
+  \seqsplit{reproducible} scripts and tracked \seqsplit{processed} outputs;
+\item
+  public PDFs \seqsplit{generated} from source documents;
+\item
+  review packet \seqsplit{readiness.}
+\end{itemize}
+
+The repo must not claim without \seqsplit{evidence:}
+
+\begin{itemize}
+\tightlist
+\item
+  causal proof;
+\item
+  peer review;
+\item
+  \seqsplit{independent} replication;
+\item
+  audited security;
+\item
+  \seqsplit{production} deployment;
+\item
+  \seqsplit{verified} revenue, order volume, or \seqsplit{customer} \seqsplit{outcomes} for applied \seqsplit{projects.}
+\end{itemize}
+
+\hypertarget{research-integrity-boundaries}{%
+\subsection{Research integrity boundaries}\label{research-integrity-boundaries}}
+
+When \seqsplit{analysis} outputs change, \seqsplit{preserve:}
+
+\begin{itemize}
+\tightlist
+\item
+  sample counts;
+\item
+  control sets;
+\item
+  model limitations;
+\item
+  raw data caveats;
+\item
+  \seqsplit{distinction} between \seqsplit{correlation} and causation;
+\item
+  \seqsplit{distinction} between \seqsplit{AetherCore} as a tested \seqsplit{hypothesis} and \seqsplit{AetherCore} as a broader \seqsplit{doctrine.}
+\end{itemize}
+
+\hypertarget{incident-response}{%
+\subsection{Incident response}\label{incident-response}}
+
+If private data, raw \seqsplit{licensed} files, or \seqsplit{unsupported} claims are \seqsplit{published:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Stop \seqsplit{publication} or release \seqsplit{promotion.}
+\item
+  Record the \seqsplit{affected} files and public \seqsplit{surface.}
+\item
+  Remove or correct the exposed \seqsplit{material.}
+\item
+  Rotate any exposed \seqsplit{credential} outside the \seqsplit{repository} if \seqsplit{applicable.}
+\item
+  Add a \seqsplit{regression} check or review \seqsplit{checklist} item where \seqsplit{practical.}
+\item
+  Report what remains \seqsplit{unknown.}
+\end{enumerate}

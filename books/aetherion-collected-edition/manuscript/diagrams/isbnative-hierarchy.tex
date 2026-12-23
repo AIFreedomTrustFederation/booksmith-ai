@@ -1,0 +1,11 @@
+% Source: booksmith-ai scripts/isbnative/registry.mjs (this branch), identifier construction in validate(); spec docs/infinitarian-press/PUBLISHING-IDENTITY-AND-REGISTRY.md.
+\begin{tikzpicture}[node distance=5mm, every node/.style={font=\scriptsize,align=center}, box/.style={draw=ls-ink,rounded corners=2pt,fill=ls-whiteshift,minimum height=8mm,text width=48mm}, ar/.style={-{Stealth[length=2mm]},draw=ls-greenshift,thick}]
+\node[box] (w) {\textbf{Work} (Native: Genesis)\\\texttt{IP-AETHERION-2026-0001}};
+\node[box,below=of w] (e) {\textbf{Edition} (Native: Emergence)\\\texttt{\ldots-E01}};
+\node[box,below=of e] (m) {\textbf{Manifestation / format}\\\texttt{\ldots-E01-PDF}, \texttt{-EPUB}, \texttt{-HTML}, \ldots};
+\node[box,below=of m] (a) {\textbf{Artifact} (Native: Witness)\\\texttt{\ldots-PDF-A}\textit{first 12 hex of SHA-256}};
+\node[box,right=8mm of a,text width=34mm,fill=ls-cyan!10] (r) {\textbf{Receipt}\\owner-signed (Ed25519), replay-rejected};
+\node[box,right=8mm of e,text width=34mm,fill=ls-redshift!8] (s) {\textbf{Supersede / Withdraw}\\(Native: Restoration)\\identifiers never reused};
+\node[box,right=8mm of m,text width=34mm,fill=ls-solar!12] (i) {\textbf{Official ISBN}\\separate record; agency evidence required};
+\draw[ar] (w)--(e); \draw[ar] (e)--(m); \draw[ar] (m)--(a); \draw[ar] (a)--(r); \draw[ar,dashed] (e)--(s); \draw[ar,dashed] (m)--(i);
+\end{tikzpicture}

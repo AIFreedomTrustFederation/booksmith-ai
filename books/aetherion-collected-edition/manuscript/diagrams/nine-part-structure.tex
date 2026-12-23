@@ -1,0 +1,8 @@
+% Editorial diagram: structure of this collected edition (books/aetherion-collected-edition/parts.json). Not a technical claim.
+\begin{tikzpicture}[every node/.style={font=\scriptsize,align=center}]
+\foreach \n/\t/\c [count=\i] in {I/The Founding Vision/redshift,II/Genesis/sacral,III/The Flight Paper/solar,IV/Tree of Emergence/greenshift,V/Biozoe and CircleUnchain/cyan,VI/Restorative Economy/blueshift,VII/Living Spectrum and UXI/indigo,VIII/Sovereign Systems/violet,IX/The Historical Record/blackshift} {
+  \pgfmathsetmacro\a{90-(\i-1)*40}
+  \node[draw=ls-\c,line width=1.2pt,circle,fill=ls-whiteshift,minimum size=20mm,text width=18mm,font=\tiny,inner sep=0pt] at (\a:38mm) {\textbf{\n}\\\t};
+}
+\node[text width=26mm] at (0,0) {\textbf{Aetherion}\\Second Genesis Collected Research Edition};
+\end{tikzpicture}

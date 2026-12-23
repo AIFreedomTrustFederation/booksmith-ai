@@ -1,0 +1,220 @@
+\hypertarget{aift-runtime--local-intelligence-and-execution}{%
+\section{AIFT-Runtime --- Local Intelligence and Execution}\label{aift-runtime--local-intelligence-and-execution}}
+
+\textbf{The runtime layer of the AI Freedom Trust \seqsplit{Federation:} local runtime intelligence, \seqsplit{repository} awareness, graph, health, \seqsplit{governed} synchronization, and \seqsplit{execution} \seqsplit{services.}}\index{Federation}\index{AI Freedom Trust Federation}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2716}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6484}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\seqsplit{Federation}\index{Federation} \seqsplit{metadata}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Layer & \texttt{runtime} \\
+Role & local runtime intelligence, \seqsplit{repository} awareness, graph, health, \seqsplit{governed} synchronization, and \seqsplit{execution} \seqsplit{services} \\
+Control plane & AIFT-OS\index{AIFT-OS} \\
+\seqsplit{Doctrine} & \seqsplit{AI-Freedom-Trust} / \seqsplit{SOP-ALOHA-001} \\
+Core \seqsplit{commands} & \texttt{health.sh}, \texttt{bootstrap.sh}, \texttt{runtime/doctor.sh}, \texttt{runtime/status.sh}, \texttt{runtime/verify.sh} \\
+\seqsplit{Operating} \seqsplit{standards} & local-first, inspectable, \seqsplit{sovereign} by default, AI behind \seqsplit{governed} \seqsplit{provider} interfaces, verify before \seqsplit{mutation} \\
+\end{longtable}
+
+\seqsplit{AIFT-Runtime}\index{AIFT-Runtime} is the local \seqsplit{execution} and \seqsplit{awareness} layer that gives the \seqsplit{Federation}\index{Federation} a \seqsplit{practical} body on a \seqsplit{machine.} Where AIFT-OS\index{AIFT-OS} reasons across the \seqsplit{Federation} as a control plane, \seqsplit{AIFT-Runtime} lives closer to the filesystem, repositories, local graph, \seqsplit{synchronization} state, health checks, and \seqsplit{intelligence} \seqsplit{services} that make an \seqsplit{individual} \seqsplit{workspace} \seqsplit{observable} and \seqsplit{operable.}
+
+It is not the \seqsplit{constitutional} genome, the package Forge, the cloud provider, or the \seqsplit{economic} \seqsplit{protocol.} Its \seqsplit{responsibility} is \seqsplit{narrower} and \seqsplit{concrete:} \textbf{know the local environment, expose \seqsplit{truthful} runtime state, carry \seqsplit{governed} operations, and return \seqsplit{evidence} to the control plane and human \seqsplit{operator.}}
+
+The \seqsplit{covenant} is carried in the \href{https://aifreedomtrustfederation.github.io/AI-Freedom-Trust/docs/pdf/one-eternal-scroll-of-aloha.pdf}{One Eternal Scroll of ALO\textquotesingle ha} and \seqsplit{implemented} through \href{https://github.com/AIFreedomTrustFederation/AI-Freedom-Trust/blob/main/SOP-ALOHA-001.md}{\seqsplit{SOP-ALOHA-001}}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{book-i--intelligence-close-to-the-ground}{%
+\subsection{Book I --- Intelligence Close to the Ground}\label{book-i--intelligence-close-to-the-ground}}
+
+A \seqsplit{federation} cannot be \seqsplit{truthful} if its central model knows more about a \seqsplit{repository} than the machine \seqsplit{actually} running it. \seqsplit{AIFT-Runtime}\index{AIFT-Runtime} \seqsplit{therefore} begins close to the ground: local paths, local Git state, \seqsplit{available} commands, \seqsplit{repository} awareness, health, graph relationships, and actual \seqsplit{execution} \seqsplit{results.}
+
+Its \texttt{runtime/} tree \seqsplit{contains} the \seqsplit{services} through which that \seqsplit{awareness} becomes \seqsplit{operational.} \texttt{doctor.sh} \seqsplit{examines} the runtime \seqsplit{environment.} \texttt{status.sh} reports state. \texttt{registry.sh} and \texttt{repo.sh} work with local \seqsplit{repository} \seqsplit{awareness.} \texttt{graph.sh} exposes \seqsplit{relationships.} \texttt{intel.sh} and the \texttt{intelligence/} and \texttt{ai/} paths carry the \seqsplit{intelligence} layer. \texttt{pull.sh} and \texttt{push.sh} govern \seqsplit{synchronization} rather than \seqsplit{treating} Git \seqsplit{mutation} as an \seqsplit{invisible} \seqsplit{background} act. \texttt{verify.sh} closes the loop by \seqsplit{checking} that the runtime remains \seqsplit{coherent} after work is \seqsplit{performed.}
+
+\hypertarget{illuminated-passage--memory-that-remains-attributable}{%
+\subsubsection{Illuminated passage --- memory that remains attributable}\label{illuminated-passage--memory-that-remains-attributable}}
+
+\includegraphics[width=1\textwidth,height=\textheight]{../assets/figures/circleunchain-memory-network.png}
+
+For Runtime, the \seqsplit{memory-network} image \seqsplit{represents} local \seqsplit{awareness} with \seqsplit{provenance.} A graph is useful because \seqsplit{relationships} remain \seqsplit{attributable} to real \seqsplit{repositories} and states, not because the runtime has created an \seqsplit{abstract} picture \seqsplit{detached} from the files it \seqsplit{describes.}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{book-ii--runtime-in-the-federation-architecture}{%
+\subsection{Book II --- Runtime in the Federation Architecture}\label{book-ii--runtime-in-the-federation-architecture}}
+
+The Runtime \seqsplit{occupies} the \seqsplit{boundary} between \seqsplit{federation-wide} \seqsplit{orchestration} and \seqsplit{machine-local} \seqsplit{reality.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{AIFT-OS → \seqsplit{Runtime:}}\index{AIFT-OS} the control plane asks what exists, what is healthy, what can execute, and what \seqsplit{evidence} the local machine can \seqsplit{provide.}
+\item
+  \textbf{Runtime → \seqsplit{AIFT-OS:}}\index{AIFT-OS} the runtime returns \seqsplit{repository} state, graph relationships, health, \seqsplit{verification} results, \seqsplit{synchronization} outcomes, and \seqsplit{intelligence} \seqsplit{gathered} from actual local \seqsplit{conditions.}
+\item
+  \textbf{\seqsplit{AIFT-Genesis} → \seqsplit{Runtime:}}\index{AIFT-Genesis}\index{Genesis} \seqsplit{identity} and \seqsplit{constitutional} \seqsplit{inheritance} may \seqsplit{describe} what a \seqsplit{repository} is allowed to be; Runtime does not rewrite that \seqsplit{identity.} It \seqsplit{discovers} and serves the \seqsplit{instantiated} system.
+\item
+  \textbf{\seqsplit{AIFT-Forge} → \seqsplit{Runtime:}}\index{AIFT-Forge} \seqsplit{reusable} runtime and agent \seqsplit{patterns} may be \seqsplit{inherited} from Forge, but the local \seqsplit{execution} path remains \seqsplit{accountable} to real files and \seqsplit{commands.}
+\item
+  \textbf{VPS ↔ \seqsplit{Runtime:}} \seqsplit{provider-node} and server \seqsplit{infrastructure} can expose \seqsplit{workloads} and node state through runtime adapters, while VPS retains \seqsplit{authority} over \seqsplit{deployment} and \seqsplit{infrastructure} policy.
+\item
+  \textbf{\seqsplit{Aetherion} ↔ \seqsplit{Runtime:}}\index{Aetherion} \seqsplit{economic} or wallet \seqsplit{services} may be invoked only through \seqsplit{governed} \seqsplit{interfaces.} Runtime does not gain \seqsplit{transaction} or custody \seqsplit{authority} because it can execute a \seqsplit{command.}
+\item
+  \textbf{\seqsplit{TheMindofAll} ↔ \seqsplit{Runtime:}} locally owned models and model \seqsplit{manifests} may become \seqsplit{intelligence} \seqsplit{providers} while their provenance, license, and loading rules remain in the model \seqsplit{repository.}
+\end{itemize}
+
+The \seqsplit{distinction} \seqsplit{matters:} \textbf{AIFT-OS decides across the federation; \seqsplit{AIFT-Runtime} proves what the local \seqsplit{environment} can \seqsplit{actually} do.}\index{AIFT-OS}\index{AIFT-Runtime}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{book-iii--sop-aloha-001-at-runtime}{%
+\subsection{Book III --- SOP-ALOHA-001 at Runtime}\label{book-iii--sop-aloha-001-at-runtime}}
+
+The \seqsplit{covenant} loop becomes a \seqsplit{machine-local} \seqsplit{execution} \seqsplit{discipline:}
+
+\begin{verbatim}
+Receive → Inspect → Name → Propose → Consent → Act → Verify → Record → Return
+\end{verbatim}
+
+\textbf{Receive} accepts a \seqsplit{requested} local \seqsplit{operation} or \seqsplit{federation} query. \textbf{Inspect} reads the actual environment, \seqsplit{repository} awareness, health, and state before \seqsplit{mutation.} \textbf{Name} \seqsplit{identifies} the repository, command, risk, dependencies, and \seqsplit{expected} result. \textbf{Propose} \seqsplit{describes} the \seqsplit{operation} when \seqsplit{judgment} or risk is \seqsplit{involved.} \textbf{Consent}\index{Consent} is \seqsplit{required} when the command exceeds \seqsplit{delegated} synchronization, verification, or \seqsplit{low-risk} \seqsplit{execution} \seqsplit{boundaries.} \textbf{Act} calls the real local \seqsplit{operation.} \textbf{Verify} checks the \seqsplit{resulting} runtime and \seqsplit{repository} state. \textbf{Record} leaves \seqsplit{inspectable} output, \seqsplit{graph/state} information, or Git \seqsplit{evidence} \seqsplit{appropriate} to the action. \textbf{Return} sends the result back to AIFT-OS\index{AIFT-OS} or the human \seqsplit{operator} without \seqsplit{converting} \seqsplit{uncertainty} into \seqsplit{success.}
+
+\hypertarget{execution-prerequisites-and-verification-limits}{%
+\subsubsection{Execution prerequisites and verification limits}\label{execution-prerequisites-and-verification-limits}}
+
+The \seqsplit{checked-in} scripts \seqsplit{currently} have two \seqsplit{distinct} \seqsplit{invocation} styles. \texttt{bootstrap.sh} and \texttt{health.sh} contain \seqsplit{top-level} \seqsplit{commands} and are \seqsplit{intended} to run from the \seqsplit{repository} root in a Termux \seqsplit{environment.} \seqsplit{Bootstrap} \seqsplit{requires} \texttt{git-lfs}, pulls LFS objects, checks for \texttt{runtime/ai/models/aetherion.gguf}, and invokes \texttt{runtime/ai/start.sh} only if it is \seqsplit{executable.} Health prints \seqsplit{Git/LFS/model} \seqsplit{information} and queries the local \texttt{127.0.0.1:8080/health} endpoint; its output is diagnostic, not proof of service \seqsplit{readiness.}
+
+\hypertarget{local-model-artifact-and-startup-checks}{%
+\subsubsection{Local model artifact and startup checks}\label{local-model-artifact-and-startup-checks}}
+
+The \seqsplit{source-validation} gate in \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/qa-local.sh}{\texttt{qa-local.sh}} checks that tracked \texttt{*.gguf} entries are \seqsplit{well-formed} Git LFS pointers; it does not \seqsplit{download} model bytes or test \seqsplit{inference.} \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/bootstrap.sh}{\texttt{bootstrap.sh}} invokes \texttt{git\ lfs\ pull}, then checks only that \texttt{runtime/ai/models/aetherion.gguf} exists. It does not \seqsplit{independently} verify that the file \seqsplit{contains} a \seqsplit{loadable} GGUF model. \seqsplit{Successful} source CI or a "Bootstrap complete" message \seqsplit{therefore} does not prove that the model is loaded or serving \seqsplit{requests.}
+
+\href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/verify-aetherion-runtime.sh}{\texttt{verify-aetherion-runtime.sh}} is a \seqsplit{configuration} smoke check, not a \seqsplit{model-integrity} or \seqsplit{inference} test. It checks local Git/LFS and file prerequisites, \seqsplit{requires} the model file to exceed 1 GB, and probes \texttt{127.0.0.1:8080/v1/models} for the text \texttt{models}; it does not request \seqsplit{generated} tokens. Its \seqsplit{separate} API probe uses \texttt{curl\ -s} without \texttt{-\/-fail}, so an HTTP error \seqsplit{response} can satisfy that check. A zero exit and \texttt{AETHERION\ RUNTIME\ FULLY\ CONFIGURED} mean only that these local probes passed, not that the \seqsplit{expected} GGUF bytes were verified, the \seqsplit{intended} model answered, or \seqsplit{inference} works. Its \texttt{.git} \seqsplit{directory} check also rejects linked \seqsplit{worktrees} that use a \texttt{.git} file.
+
+\href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/runtime/ai/start.sh}{\texttt{runtime/ai/start.sh}} expects \texttt{\$HOME/Aetherion/llama.cpp/build/bin/llama-server}\index{Aetherion} and a \seqsplit{writable} \texttt{runtime/ai/logs/} directory; the script does not create the log \seqsplit{directory.} It \seqsplit{attempts} a \seqsplit{background} launch and \seqsplit{immediately} prints "Aetherion ONLINE" without \seqsplit{checking} process startup or HTTP \seqsplit{readiness.} \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/runtime/ai/status.sh}{\texttt{runtime/ai/status.sh}} \seqsplit{considers} either a live \seqsplit{recorded} PID or a \seqsplit{response} from \texttt{127.0.0.1:8080/v1/models} \seqsplit{sufficient} to print "ONLINE"; neither proves that the \seqsplit{intended} model is loaded or can \seqsplit{generate} output. The startup script writes its PID beside the \seqsplit{checked-out} \texttt{start.sh}, whereas \texttt{status.sh} reads only \texttt{\$HOME/AIFT/runtime/ai/aetherion.pid}; outside that \seqsplit{workspace} layout it may miss the \seqsplit{recorded} PID and rely on the port probe. That probe uses \texttt{curl\ -s} without \texttt{-\/-fail}, so an HTTP error \seqsplit{response} can also produce an \texttt{ONLINE} \seqsplit{message.} \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/health.sh}{\texttt{health.sh}} probes the local \texttt{/health} \seqsplit{endpoint} but does not test \seqsplit{inference.} Before \seqsplit{reporting} \seqsplit{operational} readiness, inspect the \seqsplit{downloaded} model, server log, HTTP response, and a \seqsplit{representative} local \seqsplit{inference} \seqsplit{request.} The \seqsplit{configured} server binds to \texttt{127.0.0.1}; these scripts do not \seqsplit{establish} public API access or an \seqsplit{authentication} \seqsplit{boundary.}
+
+\textbf{\seqsplit{Interactive} chat client \seqsplit{boundary.}} \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/runtime/ai/chat.sh}{\texttt{runtime/ai/chat.sh}} sends direct \seqsplit{loopback} \seqsplit{requests} to \texttt{/v1/chat/completions}; it is not a \seqsplit{governed} \seqsplit{provider} adapter or an \seqsplit{inference} \seqsplit{acceptance} test. The script \seqsplit{interpolates} user input into JSON without \seqsplit{escaping} it, then \seqsplit{extracts} \seqsplit{response} text with \texttt{grep}/\texttt{sed} rather than parsing JSON or \seqsplit{checking} HTTP status. Quotes and \seqsplit{backslashes} in input can corrupt the request or change its meaning, and blank or partial output is not \seqsplit{reliable} \seqsplit{evidence} of model \seqsplit{behavior.} Source QA checks shell syntax but does not \seqsplit{exercise} chat completions; verify an actual \seqsplit{structured} \seqsplit{response} and model \seqsplit{identity} before \seqsplit{claiming} \seqsplit{inference} \seqsplit{readiness.}
+
+\href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/runtime/ai/stop.sh}{\texttt{runtime/ai/stop.sh}} uses \texttt{pkill\ llama-server} rather than the PID \seqsplit{recorded} by \texttt{start.sh}. It may \seqsplit{terminate} other \texttt{llama-server} \seqsplit{processes} that the \seqsplit{invoking} user can signal, \seqsplit{including} \seqsplit{instances} \seqsplit{unrelated} to \seqsplit{Aetherion.}\index{Aetherion} It \seqsplit{suppresses} \texttt{pkill} errors and prints "Aetherion stopped." even when no process was terminated; this message is not \seqsplit{verified} \seqsplit{shutdown} \seqsplit{evidence.} Check which \seqsplit{processes} are running before using the script on a shared host, and \seqsplit{independently} verify the \seqsplit{intended} service has stopped \seqsplit{afterward.}
+
+\href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/runtime/ai/optimize_aetherion.sh}{\texttt{runtime/ai/optimize\_aetherion.sh}} is a \seqsplit{mutating} rewrite, not a \seqsplit{read-only} \seqsplit{optimization} check. When invoked, it first \seqsplit{attempts} \texttt{pkill\ llama-server} for all \seqsplit{matching} \seqsplit{processes} the user can signal, backs up \texttt{start.sh} if present, then \seqsplit{overwrites} \texttt{start.sh}, \texttt{stop.sh}, and \texttt{status.sh} before \seqsplit{launching} the server. It does not back up the \seqsplit{previous} \texttt{stop.sh} or \texttt{status.sh}. Its \seqsplit{replacement} status script reports \texttt{ONLINE} based on \texttt{pgrep\ llama-server} alone, \seqsplit{replacing} the \seqsplit{checked-in} \seqsplit{PID/HTTP} probe \seqsplit{behavior} \seqsplit{described} above. Do not run this script as part of source \seqsplit{verification} or \seqsplit{unattended} diagnostics; review its effects before use and \seqsplit{independently} verify model loading and \seqsplit{inference} \seqsplit{afterward.}
+
+By contrast, \texttt{runtime/doctor.sh}, \texttt{runtime/status.sh}, and \texttt{runtime/verify.sh} \textbf{define shell \seqsplit{functions}} (\texttt{aift\_doctor}, \texttt{aift\_status}, and \texttt{aift\_verify}) rather than \seqsplit{invoking} them \seqsplit{automatically.} They source \texttt{\$HOME/AIFT/runtime/common.sh}, so that \seqsplit{workspace} file and its helpers must exist. Run these \seqsplit{functions} from a \seqsplit{configured} workspace, for \seqsplit{example:}
+
+\begin{verbatim}
+source ./runtime/doctor.sh && aift_doctor
+source ./runtime/status.sh && aift_status
+source ./runtime/verify.sh && aift_verify
+\end{verbatim}
+
+\texttt{aift\_verify} writes \seqsplit{per-command} \seqsplit{PASS/FAIL} results to \texttt{\$AIFT\_REPORTS/verify-report.md} and returns a nonzero status when an \seqsplit{attempted} Node, Cargo, Go, or \seqsplit{fallback} Git check fails, when a \seqsplit{required} tool is missing, or when no \seqsplit{repositories} are \seqsplit{discovered.} It \seqsplit{continues} \seqsplit{checking} other \seqsplit{repositories} so the report \seqsplit{captures} all \seqsplit{observed} \seqsplit{failures.} Run \texttt{source\ ./runtime/verify.sh\ \&\&\ aift\_verify} from a \seqsplit{configured} workspace; a nonzero result now signals an \seqsplit{unsuccessful} \seqsplit{verification.} Node checks still use \texttt{npm\ run\ \textless{}script\textgreater{}\ -\/-if-present}, so a \seqsplit{successful} command may mean that the \seqsplit{corresponding} script was absent; inspect each project\textquotesingle s scripts and command output before \seqsplit{claiming} \seqsplit{coverage.} This \seqsplit{source-level} \seqsplit{behavior} is not proof that a live model or service is \seqsplit{healthy.}
+
+The \seqsplit{federation} manifest\textquotesingle s \texttt{commands.verify} invokes \texttt{bash\ -c\ \textquotesingle{}source\ ./runtime/verify.sh\ \&\&\ aift\_verify\textquotesingle{}} from the \seqsplit{repository} root. Direct \seqsplit{execution} of \texttt{./runtime/verify.sh} only defines the \seqsplit{function} and does not verify \seqsplit{repositories.} This command \seqsplit{requires} Bash, \texttt{\$HOME/AIFT/runtime/common.sh}, a \seqsplit{configured} workspace, and \seqsplit{writable} reports \seqsplit{directory.} \seqsplit{Failures} are \seqsplit{returned} to the caller. The manifest\textquotesingle s \texttt{doctor} and \texttt{status} entries now source the \seqsplit{required} \texttt{\$HOME/AIFT/runtime/common.sh}, source the \seqsplit{function-only} scripts, and invoke \texttt{aift\_doctor} or \texttt{aift\_status}. The \seqsplit{explicit} \seqsplit{common-file} \seqsplit{preflight} \seqsplit{prevents} a missing \seqsplit{workspace} helper from \seqsplit{silently} \seqsplit{producing} a successful, empty \seqsplit{diagnostic.} These \seqsplit{commands} report \seqsplit{diagnostics} and \seqsplit{repository} state, not \seqsplit{application} \seqsplit{readiness} or \seqsplit{successful} builds. Running \texttt{./runtime/doctor.sh} or \texttt{./runtime/status.sh} \seqsplit{directly} still only defines the \seqsplit{functions.}
+
+\seqsplit{Repository} \seqsplit{discovery} in \texttt{runtime/common.sh} \seqsplit{recognizes} both \seqsplit{ordinary} Git \seqsplit{checkouts} (a \texttt{.git} directory) and linked Git \seqsplit{worktrees} (a \texttt{.git} file) \seqsplit{immediately} beneath \texttt{\$AIFT\_WORKSPACE}. Invalid Git markers are \seqsplit{ignored.} \texttt{aift\_verify}, \texttt{aift\_status}, \texttt{aift\_pull}, and \texttt{aift\_push} now \seqsplit{preserve} spaces and shell glob \seqsplit{characters} in \seqsplit{discovered} \seqsplit{repository} paths. \seqsplit{Repository} \seqsplit{discovery} is line-delimited, so paths \seqsplit{containing} newline \seqsplit{characters} remain \seqsplit{unsupported.} This \seqsplit{source-level} \seqsplit{improvement} does not verify remote \seqsplit{synchronization} or \seqsplit{eliminate} the \seqsplit{synchronization} risks \seqsplit{described} below.
+
+The \seqsplit{dependency-free} \texttt{bash\ qa-local.sh} source gate runs \seqsplit{isolated} \seqsplit{regression} tests for \seqsplit{verification} exit status and \seqsplit{repository} discovery; it does not execute live \seqsplit{workspace} builds or runtime health checks.
+
+\hypertarget{commit-bound-source-verification-evidence}{%
+\subsubsection{Commit-bound source-verification evidence}\label{commit-bound-source-verification-evidence}}
+
+The \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/.github/workflows/qa.yml}{Runtime Source \seqsplit{Validation} \seqsplit{workflow}} runs \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/scripts/run_runtime_verification.py}{\texttt{scripts/run\_runtime\_verification.py}}, which \seqsplit{executes} \texttt{bash\ qa-local.sh}, checks the Git \seqsplit{worktree} before and after QA, and writes an \texttt{aift.verification.v1} JSON record outside the \seqsplit{checkout.} In GitHub Actions, the \seqsplit{workflow} \seqsplit{attempts} to upload that record as the \texttt{aift-runtime-verification} artifact, even if the QA step fails; an early \seqsplit{identity} or \seqsplit{output-path} failure can leave no \seqsplit{artifact} (\texttt{if-no-files-found:\ warn}). The record \seqsplit{identifies} the \seqsplit{checked-out} commit and rejects \seqsplit{mismatched} \texttt{GITHUB\_SHA} or \texttt{GITHUB\_REPOSITORY} values. \seqsplit{Source-QA} or \seqsplit{worktree} \seqsplit{failures} produce failed \seqsplit{evidence} and a nonzero exit. For local \seqsplit{generation} from a clean checkout, run \texttt{python3\ -B\ scripts/run\_runtime\_verification.py\ -\/-output\ /tmp/aift-runtime-verification.json} (the output must be outside the repository).
+
+The record is \textbf{\seqsplit{unsigned} \seqsplit{source-verification} \seqsplit{evidence}}, not \seqsplit{independently} \seqsplit{authenticated} CI \seqsplit{provenance.} It marks \seqsplit{security} and \seqsplit{cross-repository} \seqsplit{dependency} checks \texttt{not\_checked} and \seqsplit{deployment} \texttt{not\_applicable}; ignored files and \seqsplit{external} runtime state are outside the \seqsplit{worktree} check. A \seqsplit{successful} \seqsplit{artifact} does not prove model loading, inference, Termux integration, service health, deployment, or \seqsplit{publication} \seqsplit{authorization.} AIFT-OS\index{AIFT-OS} can \seqsplit{structurally} assess \seqsplit{supplied} records against \seqsplit{expected} commit SHAs, but that alone does not \seqsplit{authenticate} their origin.
+
+An \seqsplit{optional} \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/docs/opik-evaluation.md}{offline Opik \seqsplit{evaluation}} \seqsplit{converts} these records into trace \seqsplit{arguments} with \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/scripts/export_opik_verification.py}{\texttt{scripts/export\_opik\_verification.py}}. It \seqsplit{preserves} check \seqsplit{outcomes} while \seqsplit{excluding} \seqsplit{free-form} command output and \seqsplit{arbitrary} \seqsplit{metadata.} It \seqsplit{requires} no SDK and sends nothing over the \seqsplit{network.} This is an initial \seqsplit{compatibility} experiment; live ingestion, agent \seqsplit{reliability} and \seqsplit{performance} \seqsplit{benefits} remain \seqsplit{unmeasured.}
+
+The \seqsplit{experimental} \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/runtime/intelligence/test-runner.py}{\texttt{runtime/intelligence/test-runner.py}} reads a \seqsplit{task-specific} \seqsplit{transformer} report and runs \texttt{npm\ run\ check} and \texttt{npm\ run\ build} in \texttt{\$HOME/AIFT/Aether\_Coin\_biozonecurrency}. It writes a JSON test report with \texttt{mutation\_allowed} and now exits nonzero when either command fails or the \seqsplit{transformer} report is missing; callers must check the process exit status as well as the report. This test runner does not apply patches, prove \seqsplit{production} readiness, or enforce \seqsplit{authorization.} \texttt{python3\ -m\ unittest\ discover\ -s\ tests\ -p\ \textquotesingle{}test\_intelligence\_test\_runner.py\textquotesingle{}} \seqsplit{exercises} its failure and success paths using \seqsplit{isolated} fake npm \seqsplit{commands.}
+
+Primary entry points are \seqsplit{intentionally} simple:
+
+\begin{verbatim}
+./bootstrap.sh
+./health.sh
+source ./runtime/doctor.sh && aift_doctor
+source ./runtime/status.sh && aift_status
+source ./runtime/verify.sh && aift_verify
+\end{verbatim}
+
+\seqsplit{Additional} runtime \seqsplit{services} \seqsplit{include:}
+
+\begin{verbatim}
+source ./runtime/graph.sh && aift_graph
+source ./runtime/dashboard.sh && aift_dashboard
+source ./runtime/intel.sh && aift_intelligence
+source ./runtime/registry.sh && aift_registry
+source ./runtime/pull.sh && aift_pull
+source ./runtime/push.sh && aift_push
+\end{verbatim}
+
+These are sourced \seqsplit{function} entry points, not \seqsplit{standalone} \seqsplit{executables:} running \texttt{runtime/intel.sh}, \texttt{runtime/pull.sh}, or \texttt{runtime/push.sh} \seqsplit{directly} only defines \seqsplit{functions} and does not perform the named \seqsplit{operation.} They depend on helpers \seqsplit{installed} under \texttt{\$HOME/AIFT/runtime/}. \texttt{runtime/repo.sh} is a library of \seqsplit{detection} functions, not an \seqsplit{executable} report \seqsplit{command.} \textbf{Review local changes and remote \seqsplit{branches} before \seqsplit{invoking} \texttt{aift\_pull} or \texttt{aift\_push}}: \texttt{aift\_push} can change local branches, create commits, and publish them without an \seqsplit{approval} prompt. \texttt{runtime/workflow.sh} \seqsplit{likewise} defines \texttt{aift\_update}, which chains these \seqsplit{mutating} operations; its \seqsplit{presence} does not \seqsplit{implement} the \seqsplit{delegation} policy \seqsplit{described} above.
+
+\texttt{aift\_push} now stages only \seqsplit{existing} managed paths (\texttt{FEDERATION.md}, \texttt{aift.repo.json}, \texttt{federation-os-bridge.sh}, \texttt{commands/}, \texttt{runtime/}, \texttt{registry/}, \texttt{intelligence/}, \texttt{reports/}, \texttt{manifests/}, \texttt{scripts/}, and \texttt{aift-os.sh}) and commits only those paths. Missing \seqsplit{optional} paths no longer block other managed \seqsplit{changes.} \seqsplit{Unrelated} staged files remain staged and are not \seqsplit{included} in the \seqsplit{automated} commit. Newly added files and tracked \seqsplit{deletions} inside managed paths are still \seqsplit{eligible} for \seqsplit{publication.} This is a path boundary, \textbf{not} \seqsplit{approval} of file \seqsplit{contents:} review changes inside managed \seqsplit{directories} before \seqsplit{unattended} \seqsplit{publishing.} \texttt{python3\ -m\ unittest\ discover\ -s\ tests\ -p\ \textquotesingle{}test\_push\_scope.py\textquotesingle{}} \seqsplit{exercises} this \seqsplit{behavior} against \seqsplit{isolated} local Git \seqsplit{remotes.}
+
+The \seqsplit{dashboard} and graph \seqsplit{generators} are \seqsplit{function-only} \seqsplit{scripts:} \seqsplit{executing} their files \seqsplit{directly} does not \seqsplit{generate} a report. In a \seqsplit{configured} workspace, source and invoke the \seqsplit{functions} as shown above. Both \seqsplit{generators} \seqsplit{preserve} spaces and shell glob \seqsplit{characters} in \seqsplit{discovered} \seqsplit{repository} paths; \seqsplit{newline-containing} paths remain \seqsplit{unsupported.}
+
+The \seqsplit{registry} \seqsplit{generator} is also \seqsplit{function-only.} From a \seqsplit{configured} workspace, \texttt{source\ ./runtime/registry.sh\ \&\&\ aift\_registry} writes \texttt{\$AIFT\_REGISTRY/federation-index.json}. \seqsplit{Registry} entries now \seqsplit{preserve} \seqsplit{repository} names and paths \seqsplit{containing} spaces or shell glob characters; \seqsplit{newline-containing} paths remain \seqsplit{unsupported.} This is a local inventory, not proof of remote \seqsplit{synchronization} or \seqsplit{application} \seqsplit{readiness.}
+
+\seqsplit{Synchronization} \seqsplit{deserves} \seqsplit{particular} care. Pull and push are not morally neutral merely because Git makes them easy. A \seqsplit{governed} runtime should know which \seqsplit{repository} it is changing, whether local work would be overwritten, whether the remote has diverged, and whether the \seqsplit{operator} has \seqsplit{delegated} the action.
+
+\hypertarget{risk-based-delegation-for-automation}{%
+\subsubsection{Risk-based delegation for automation}\label{risk-based-delegation-for-automation}}
+
+Routine, \seqsplit{reversible} \seqsplit{operations} such as \seqsplit{documentation} corrections, diagnostics, tests, and safe \seqsplit{synchronization} may run without \seqsplit{per-action} \seqsplit{approval} when covered by \seqsplit{standing} \seqsplit{operator} delegation, \seqsplit{repository} permissions, and \seqsplit{automated} checks. Verify \seqsplit{relevant} tests and \seqsplit{repository} state before \seqsplit{publishing} changes; respect branch \seqsplit{protections} and record the \seqsplit{resulting} commit or \seqsplit{failure.} \seqsplit{Escalate} major \seqsplit{doctrinal} or \seqsplit{constitutional} revisions, \seqsplit{trust-identity} and \seqsplit{governing-authority} changes, \seqsplit{security-sensitive} policy changes, \seqsplit{destructive} resets, and other \seqsplit{high-impact} \seqsplit{operations} for \seqsplit{explicit} review. \seqsplit{Delegation} is an \seqsplit{intended} \seqsplit{governance} policy, \textbf{not} an \seqsplit{authorization} gate \seqsplit{currently} \seqsplit{enforced} by \texttt{runtime/pull.sh}, \texttt{runtime/push.sh}, or \texttt{runtime/workflow.sh}; those scripts must not be treated as \seqsplit{implementing} this \seqsplit{classification} merely because the README \seqsplit{describes} it. \texttt{aift\_pull} now refuses to switch \seqsplit{branches:} each \seqsplit{discovered} \seqsplit{repository} must be on its \seqsplit{detected} remote default branch with a clean working tree. It reports and skips \seqsplit{non-default} branches, \seqsplit{detached} HEADs, and \seqsplit{uncommitted} changes; it returns nonzero when any \seqsplit{repository} is blocked, fetch fails, or a pull cannot \seqsplit{fast-forward.} \texttt{aift\_update} stops before later stages, \seqsplit{including} push, when the pull stage fails, even when called inside a \seqsplit{conditional} shell \seqsplit{expression.} \seqsplit{Repositories} without an \texttt{origin} remain \seqsplit{skipped.} This safety \seqsplit{preflight} does not govern \seqsplit{standalone} \texttt{aift\_push} calls or provide a general \seqsplit{approval} gate. Run \texttt{python3\ -m\ unittest\ discover\ -s\ tests\ -p\ \textquotesingle{}test\_pull\_safety.py\textquotesingle{}} to \seqsplit{exercise} \seqsplit{isolated} Git fixtures; live Termux \seqsplit{synchronization} and \seqsplit{external} remote \seqsplit{availability} are not \seqsplit{established} by these tests.
+
+\textbf{\seqsplit{Aetherion} core \seqsplit{authorization} \seqsplit{evidence} \seqsplit{boundary.}}\index{Aetherion} \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/runtime/core/aetherion-execution-governor}{\texttt{runtime/core/aetherion-execution-governor}} records actions as \texttt{pending\_operator\_confirmation} with \texttt{execution\_permission:\ false}, but \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/runtime/core/aetherion-operator-authorizer}{\texttt{runtime/core/aetherion-operator-authorizer}} \seqsplit{converts} every \seqsplit{supplied} \texttt{controlled\_actions} entry into \texttt{operator\_approved} with \texttt{execution\_permission:\ true} without \seqsplit{checking} for a human \seqsplit{confirmation} or \seqsplit{authenticated} grant. Its SHA-256 hash is derived from local action fields; \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/runtime/core/aetherion-execution-worker}{\texttt{runtime/core/aetherion-execution-worker}} \seqsplit{recomputes} that hash but does not \seqsplit{authenticate} \seqsplit{operator} \seqsplit{consent.} These \seqsplit{generated} \seqsplit{authorization} and \seqsplit{readiness} labels are \textbf{not \seqsplit{evidence} of \seqsplit{independently} \seqsplit{approved} \seqsplit{execution}}. This source \seqsplit{observation} does not \seqsplit{establish} that a \seqsplit{privileged} \seqsplit{operation} was \seqsplit{actually} \seqsplit{performed.}
+
+\textbf{\seqsplit{Post-execution} \seqsplit{validation} \seqsplit{evidence} \seqsplit{boundary.}} \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/runtime/core/aetherion-capability-invoker}{\texttt{runtime/core/aetherion-capability-invoker}} copies \seqsplit{prepared} plan entries into \texttt{capability-execution-results.json} with \texttt{status:\ "invocation\_ready"}; it does not invoke \seqsplit{selected} \seqsplit{capabilities} or record their \seqsplit{effects.} \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/runtime/core/aetherion-post-execution-validator}{\texttt{runtime/core/aetherion-post-execution-validator}} assigns \texttt{execution\_detected:\ true} to every \seqsplit{supplied} result and copies the \texttt{rollback\_enabled} flag into \texttt{rollback\_verified}, without \seqsplit{checking} actual execution, rollback, or \seqsplit{resulting} state. Its \texttt{post\_execution\_validation\_complete} status \seqsplit{therefore} records report generation, \textbf{not} \seqsplit{independently} \seqsplit{verified} execution, rollback, or \seqsplit{operator} \seqsplit{consent.} Treat these \seqsplit{artifacts} as \seqsplit{preparation-stage} \seqsplit{metadata} until \seqsplit{separate} \seqsplit{execution} and state \seqsplit{evidence} \seqsplit{establishes} what \seqsplit{actually} \seqsplit{occurred.}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{book-iv--the-local-body-of-the-federation}{%
+\subsection{Book IV --- The Local Body of the Federation}\label{book-iv--the-local-body-of-the-federation}}
+
+\seqsplit{AIFT-Runtime}\index{AIFT-Runtime} allows one device to \seqsplit{participate} in a larger \seqsplit{federation} without \seqsplit{becoming} a dumb \seqsplit{terminal.} Local state remains \seqsplit{visible.} Local \seqsplit{repositories} remain \seqsplit{sovereign.} Local models and tools can be \seqsplit{integrated} behind \seqsplit{provider} \seqsplit{interfaces.} \seqsplit{Federation-wide}\index{Federation} \seqsplit{intelligence} can ask the machine what it knows without \seqsplit{requiring} the machine to \seqsplit{surrender} all of its data to a \seqsplit{centralized} \seqsplit{service.}
+
+That is why runtime \seqsplit{awareness} is a \seqsplit{constitutional} feature as well as an \seqsplit{engineering} \seqsplit{feature.} \seqsplit{Local-first} systems \seqsplit{preserve} the \seqsplit{possibility} of refusal, inspection, repair, and \seqsplit{continued} \seqsplit{operation} even when a remote service is \seqsplit{unavailable.}
+
+\hypertarget{the-return-of-the-word}{%
+\subsubsection{The Return of the Word}\label{the-return-of-the-word}}
+
+In AIFT-Runtime,\index{AIFT-Runtime} the Word returns as local truth made \seqsplit{reportable.} A request reaches the machine, the machine \seqsplit{inspects} itself, an \seqsplit{approved} command acts upon reality, \seqsplit{verification} tests the result, and the result returns with enough \seqsplit{evidence} to remain \seqsplit{understandable.} \seqsplit{Intelligence} becomes \seqsplit{trustworthy} because it stays close enough to the ground to know when it is wrong.
+
+\hypertarget{engineering-upgrade-preparation}{%
+\subsection{Engineering upgrade preparation}\label{engineering-upgrade-preparation}}
+
+See the \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/docs/UPGRADE-PREPARATION.md}{staged upgrade plan} for the \seqsplit{reviewed}
+baseline, \seqsplit{repository-specific} \seqsplit{verification} gates, \seqsplit{integration} \seqsplit{sequence} and
+\seqsplit{acceptance} \seqsplit{criteria.} This plan does not certify current \seqsplit{readiness.}
+
+The \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/docs/COMMAND-CONTRACT.md}{\seqsplit{engineering} command \seqsplit{contract}} records prerequisites, side effects, failure \seqsplit{meanings} and \seqsplit{verification} limits.
+
+\hypertarget{proposed-aift-universal-os-integration}{%
+\subsection{Proposed AIFT Universal OS Integration}\label{proposed-aift-universal-os-integration}}
+
+\href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/docs/aift-universal-os-alignment.md}{Runtime role, \seqsplit{interfaces} and \seqsplit{evidence} gates} \seqsplit{describes} the future \seqsplit{native/hosted/embodied} \seqsplit{integration.} This is a \textbf{design target}, not a claim that the runtime boots \seqsplit{hardware} or exposes \seqsplit{production} \seqsplit{services.} See the \href{https://github.com/AIFreedomTrustFederation/AIFT-OS/pull/92}{\seqsplit{architecture} draft}.
+
+\hypertarget{federation-wide-continuity-and-development-policy}{%
+\subsection{Federation-wide continuity and development policy}\label{federation-wide-continuity-and-development-policy}}
+
+The \href{https://github.com/AIFreedomTrustFederation/AIFT-Runtime/blob/8b319ea68edc5c33088f9969e4e841fbe5ce072e/FEDERATION-PRIME-DIRECTIVE.md}{\seqsplit{Federation} Prime \seqsplit{Directive}}\index{Federation} \seqsplit{prioritizes} \seqsplit{perpetual} continuity, integrity, sovereignty, and \seqsplit{recoverability.} Current architecture, workflows, capabilities, and \seqsplit{deployment} \seqsplit{descriptions} are \seqsplit{provisional} \seqsplit{development-stage} decisions, not \seqsplit{permanent} \seqsplit{limitations.} Do not claim \seqsplit{unverified} \seqsplit{capabilities} are \seqsplit{operational.}
+
+Prefer direct commits to the \seqsplit{configured} default branch for reversible, \seqsplit{low-risk} work when \seqsplit{protections} permit. Where PRs are required, merge only after \seqsplit{exact-head} checks, \seqsplit{required} reviews, mergeability, and \seqsplit{recovery} gates pass. \seqsplit{Eligible} \seqsplit{low-risk} PRs may \seqsplit{auto-merge.} A \seqsplit{default-branch} commit is not \seqsplit{authorization} for \seqsplit{production} \seqsplit{deployment} or \seqsplit{destructive} \seqsplit{changes.} Use the \seqsplit{existing} AIFT \seqsplit{Federation}\index{Federation} \seqsplit{Automation} GitHub App as the \seqsplit{preferred} shared \seqsplit{automation} \seqsplit{identity.}
+
+\hypertarget{living-genome-read-only-runtime-adapter}{%
+\subsection{Living Genome read-only runtime adapter}\label{living-genome-read-only-runtime-adapter}}
+
+\texttt{runtime/living\_genome.py} \seqsplit{provides} \seqsplit{read-only} discovery, retrieval, source
+attribution, and \seqsplit{evidence} \seqsplit{classification} for the \seqsplit{AIFT-Forge}\index{AIFT-Forge} Living Genome
+\seqsplit{package.} It never \seqsplit{executes} package code, uses no network, and keeps \seqsplit{knowledge}
+\seqsplit{retrieval} \seqsplit{distinct} from \seqsplit{execution} \seqsplit{authorization.} Set
+\texttt{AIFT\_LIVING\_GENOME\_MANIFEST} to a package \texttt{MANIFEST.json}; \texttt{aift\_intelligence}
+writes \seqsplit{companion} \texttt{living-genome*.json} \seqsplit{artifacts} under the \seqsplit{intelligence} output
+\seqsplit{directory.} See \texttt{tests/test\_living\_genome\_runtime.py}.

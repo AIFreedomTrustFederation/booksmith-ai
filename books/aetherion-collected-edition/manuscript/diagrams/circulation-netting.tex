@@ -1,0 +1,9 @@
+% Source: Aether_Coin_biozonecurrency protocol/README.md @05360c4, "Circulation rule": Q_AB = |A_to_B - B_to_A|; reference pair score uses deterministic integer square root of qualified net flow.
+\begin{tikzpicture}[every node/.style={font=\scriptsize,align=center}]
+\node[draw=ls-ink,circle,fill=ls-greenshift!15,minimum size=10mm] (A) at (0,0) {A};
+\node[draw=ls-ink,circle,fill=ls-blueshift!15,minimum size=10mm] (B) at (42mm,0) {B};
+\draw[-{Stealth[length=2mm]},thick,ls-redshift] (A) to[bend left=25] node[above]{$A\!\to\!B$} (B);
+\draw[-{Stealth[length=2mm]},thick,ls-indigo] (B) to[bend left=25] node[below]{$B\!\to\!A$} (A);
+\node at (21mm,-17mm) {$Q_{AB} = \lvert A\!\to\!B - B\!\to\!A\rvert \qquad \mathrm{score}_{AB} = \lfloor\sqrt{Q_{AB}}\rfloor$};
+\node[text width=70mm,ls-ink!80] at (21mm,-25mm) {Direct round trips are netted before scoring; self-transfers are rejected; raw transaction count does not mint.};
+\end{tikzpicture}

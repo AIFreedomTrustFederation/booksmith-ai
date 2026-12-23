@@ -1,0 +1,11 @@
+% Source: AI-Freedom-Trust docs/aetherion-flight-paper-post-quantum-sovereign-network.md @39070879, line 64. Names and meanings verbatim. The source states these are not physical laws, security metrics or rankings of people. Swatch colours are an editorial mapping onto Living Spectrum tokens (Orangeshift to sacral, Yellowshift to solar, Purpleshift to violet).
+\begin{tikzpicture}[every node/.style={font=\scriptsize,align=center}]
+\foreach \n/\m/\c [count=\i] in {Blackshift/origin/000000,Redshift/past\slash remembrance/B00020,Orangeshift/imagination/D94A00,Yellowshift/communication/E5B900,Greenshift/present\slash regeneration/00852C,Blueshift/future\slash emergence/0047CC,Purpleshift/integration/800080,Whiteshift/wholeness/F5F8FF} {
+  \definecolor{sc}{HTML}{\c}
+    \pgfmathsetmacro\x{mod(\i-1,4)*28}
+  \pgfmathsetmacro\y{-floor((\i-1)/4)*24}
+  \fill[sc,draw=ls-ink,line width=0.3pt] (\x mm,\y mm) rectangle ++(20mm,7mm);
+  \node[text width=26mm] at (\x mm+10mm,\y mm-4mm) {\textbf{\n}};
+  \node[text width=26mm,text=ls-ink!80] at (\x mm+10mm,\y mm-9mm) {\m};
+}
+\end{tikzpicture}
