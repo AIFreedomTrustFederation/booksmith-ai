@@ -1,0 +1,118 @@
+{
+  "profile": "aift.isbnative.genome-projection.v1",
+  "consumer": "AIFT-Genesis Living Genome (read-only ingestion by its owner); AIFT-Runtime runtime/living_genome.py",
+  "namespace": "INFINITARIAN",
+  "journal": {
+    "path": "books/aetherion-collected-edition/isbnative/registry.journal.json",
+    "profile": "aift.isbnative.registry.v1",
+    "head": {
+      "revision": 12,
+      "previous": "86a29236e92c0de521a4968a5799890040c6fc892fe51cfbf5f371f554597f06"
+    },
+    "entryCount": 12
+  },
+  "authority": {
+    "trustAnchor": null,
+    "currentOwner": null,
+    "pinStatus": "awaiting-founder-root-key",
+    "keys": []
+  },
+  "publicationIdentityState": "provisional-candidate-no-authority",
+  "publications": [
+    {
+      "work": {
+        "id": "IP-AETHERION-2026-0001",
+        "type": "work",
+        "status": "active",
+        "title": "Aetherion: The Internet of Living Relationships"
+      },
+      "editions": [
+        {
+          "id": "IP-AETHERION-2026-0001-E01",
+          "type": "edition",
+          "status": "active"
+        }
+      ],
+      "manifestations": [
+        {
+          "id": "IP-AETHERION-2026-0001-E01-PDF",
+          "type": "manifestation",
+          "status": "active"
+        },
+        {
+          "id": "IP-AETHERION-2026-0001-E01-PRINTPDF",
+          "type": "manifestation",
+          "status": "active"
+        },
+        {
+          "id": "IP-AETHERION-2026-0001-E01-EPUB",
+          "type": "manifestation",
+          "status": "active"
+        },
+        {
+          "id": "IP-AETHERION-2026-0001-E01-HTML",
+          "type": "manifestation",
+          "status": "active"
+        },
+        {
+          "id": "IP-AETHERION-2026-0001-E01-LATEX",
+          "type": "manifestation",
+          "status": "active"
+        },
+        {
+          "id": "IP-AETHERION-2026-0001-E01-COVER",
+          "type": "manifestation",
+          "status": "active"
+        },
+        {
+          "id": "IP-AETHERION-2026-0001-E01-DATA",
+          "type": "manifestation",
+          "status": "active"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "IP-AETHERION-2026-0001-E01-PDF-A49F85EE3542E",
+          "type": "artifact",
+          "status": "active",
+          "sha256": "49f85ee3542e2449f2bd59ddc4f1148f227b0c885b398c76e5baf32332f17403",
+          "bytes": 2120333,
+          "sourceCommit": "45099dff477c5568769ebea3ad2886e297d4f2f3",
+          "validReceipts": 0
+        },
+        {
+          "id": "IP-AETHERION-2026-0001-E01-EPUB-A5E55C8B036F5",
+          "type": "artifact",
+          "status": "active",
+          "sha256": "5e55c8b036f5621182c238b22b6ad1bacdf3af8bd13678a5b3b9c2b578489891",
+          "bytes": 1745516,
+          "sourceCommit": "45099dff477c5568769ebea3ad2886e297d4f2f3",
+          "validReceipts": 0
+        },
+        {
+          "id": "IP-AETHERION-2026-0001-E01-LATEX-A0FD6CC6CEC4D",
+          "type": "artifact",
+          "status": "active",
+          "sha256": "0fd6cc6cec4df84538b0134742cde323881ba9a40f080d790d52171dec751f2f",
+          "bytes": 1720740,
+          "sourceCommit": "45099dff477c5568769ebea3ad2886e297d4f2f3",
+          "validReceipts": 0
+        }
+      ]
+    }
+  ],
+  "layers": {
+    "observedSource": "this journal at the head above",
+    "candidateRevision": "recorded by the repository revision that contains this file",
+    "acceptedSource": "not asserted by this projection",
+    "integratedMain": "not asserted by this projection",
+    "runtimeAcceptance": "not asserted by this projection",
+    "physicalAcceptance": "not applicable to publication identity",
+    "productionCommissioning": "not asserted by this projection"
+  },
+  "boundaries": [
+    "ISBNative identifiers are not ISBNs and are never encoded as ISBN or EAN.",
+    "A receipt attests that an authorized owner key signed a statement about exact bytes; it is not proof of copyright, legal registration or publication quality.",
+    "No private key material is part of this projection."
+  ]
+}
