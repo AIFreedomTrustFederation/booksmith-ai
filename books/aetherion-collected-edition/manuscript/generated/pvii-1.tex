@@ -1,139 +1,139 @@
-\hypertarget{aift-living-spectrum--design-system-v1-proposed}{%
-\section{AIFT Living Spectrum --- design system v1 (proposed)}\label{aift-living-spectrum--design-system-v1-proposed}}
+\hypertarget{pvii-1-aift-living-spectrum--design-system-v1-proposed}{%
+\section{AIFT Living Spectrum --- design system v1 (proposed)}\label{pvii-1-aift-living-spectrum--design-system-v1-proposed}}
 
-Status: \textbf{draft \seqsplit{implementation}} --- tested in \seqsplit{headless} \seqsplit{Chromium} and Node; not yet adopted by any \seqsplit{production} surface, not \seqsplit{verified} on a \seqsplit{physical} Android device.
+Status: \textbf{draft implementation} --- tested in headless Chromium and Node; not yet adopted by any production surface, not verified on a physical Android device.
 
-\seqsplit{Reference} page: \href{https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/blob/fedc268de7b8d87a0dbf3b833f56bb090dd21a0b/living-spectrum.html}{\texttt{/living-spectrum}} · Source: \href{https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/blob/fedc268de7b8d87a0dbf3b833f56bb090dd21a0b/assets/living-spectrum}{\texttt{assets/living-spectrum/}}
+Reference page: \href{https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/blob/fedc268de7b8d87a0dbf3b833f56bb090dd21a0b/living-spectrum.html}{\texttt{/\allowbreak{}living-\allowbreak{}spectrum}} · Source: \href{https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/blob/fedc268de7b8d87a0dbf3b833f56bb090dd21a0b/assets/living-spectrum}{\texttt{assets/\allowbreak{}living-\allowbreak{}spectrum/}}
 
-The Living \seqsplit{Spectrum}\index{Living Spectrum} is the shared visual \seqsplit{language} for \seqsplit{Federation}\index{Federation} websites, the \seqsplit{Universal} Desktop (\texttt{/os/}) and the \seqsplit{Aetherion}\index{Aetherion} Android app. Its central figure is the \textbf{Tree of \seqsplit{Emergence}}\index{Tree of Emergence}\index{Emergence}, \seqsplit{generated} \seqsplit{procedurally} so that the \seqsplit{toroidal} \seqsplit{circulation} \emph{is} the tree rather than a ring drawn behind it.
+The Living Spectrum\index{Living Spectrum} is the shared visual language for Federation\index{Federation} websites, the Universal Desktop (\texttt{/os/}) and the Aetherion\index{Aetherion} Android app. Its central figure is the \textbf{Tree of Emergence}\index{Tree of Emergence}\index{Emergence}, generated procedurally so that the toroidal circulation \emph{is} the tree rather than a ring drawn behind it.
 
-The \seqsplit{toroidal} cosmology, chakra \seqsplit{correspondences} and colour \seqsplit{meanings} are an \seqsplit{artistic} and \seqsplit{philosophical} \seqsplit{framework.} They are not \seqsplit{scientific} claims about \seqsplit{consciousness} or space-time, and no colour or stage ever grants permission, signals health, or changes runtime \seqsplit{admission.}
+The toroidal cosmology, chakra correspondences and colour meanings are an artistic and philosophical framework. They are not scientific claims about consciousness or space-time, and no colour or stage ever grants permission, signals health, or changes runtime admission.
 
-\hypertarget{package}{%
-\subsection{Package}\label{package}}
+\hypertarget{pvii-1-package}{%
+\subsection{Package}\label{pvii-1-package}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2206}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2648}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4346}}@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
 File
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\seqsplit{Contract}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
+Contract
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
 Purpose
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{tokens.json} & \texttt{aift.living-spectrum.tokens.v1} & Phases, \seqsplit{circulation} stops, surface colours, typography, \seqsplit{Fibonacci} spacing, motion, quality tiers \\
-\texttt{spectrum.mjs} & mirrors \texttt{tokens.json} (test-enforced) & OKLab \seqsplit{circulation} colour \texttt{spectrumAt(u)}, \seqsplit{contrast} helpers, \texttt{awakeningRank(u)} \\
-\texttt{tree-engine.mjs} & \texttt{aift.living-spectrum.geometry.v1} & Pure, \seqsplit{deterministic} \seqsplit{geometry:} field lines, trunk, branches, roots, leaves, fruits, seeds \\
-\texttt{tree-renderer.mjs} & --- & \seqsplit{Dependency-free} Canvas 2D \seqsplit{renderer} with \seqsplit{adaptive} quality \\
-\texttt{awakening-controller.mjs} & \texttt{aift.living-spectrum.awakening.v1} & \seqsplit{Event-driven} \seqsplit{Awakening} state machine \\
-\texttt{parity-v1.json} & --- & \seqsplit{Cross-platform} parity vectors (regenerate with \texttt{node\ scripts/generate-living-spectrum-parity.mjs}) \\
+\texttt{tokens.\allowbreak{}json} & \texttt{aift.\allowbreak{}living-\allowbreak{}spectrum.\allowbreak{}tokens.\allowbreak{}v1} & Phases, circulation stops, surface colours, typography, Fibonacci spacing, motion, quality tiers \\
+\texttt{spectrum.\allowbreak{}mjs} & mirrors \texttt{tokens.\allowbreak{}json} (test-enforced) & OKLab circulation colour \texttt{spectrumAt(u)}, contrast helpers, \texttt{awakeningRank(u)} \\
+\texttt{tree-\allowbreak{}engine.\allowbreak{}mjs} & \texttt{aift.\allowbreak{}living-\allowbreak{}spectrum.\allowbreak{}geometry.\allowbreak{}v1} & Pure, deterministic geometry: field lines, trunk, branches, roots, leaves, fruits, seeds \\
+\texttt{tree-\allowbreak{}renderer.\allowbreak{}mjs} & --- & Dependency-free Canvas 2D renderer with adaptive quality \\
+\texttt{awakening-\allowbreak{}controller.\allowbreak{}mjs} & \texttt{aift.\allowbreak{}living-\allowbreak{}spectrum.\allowbreak{}awakening.\allowbreak{}v1} & Event-driven Awakening state machine \\
+\texttt{parity-\allowbreak{}v1.\allowbreak{}json} & --- & Cross-platform parity vectors (regenerate with \texttt{node\ scripts/\allowbreak{}generate-\allowbreak{}living-\allowbreak{}spectrum-\allowbreak{}parity.\allowbreak{}mjs}) \\
 \end{longtable}
 
-\seqsplit{Everything} is plain ES modules with no \seqsplit{third-party} \seqsplit{dependencies} and no network access, so any surface can import it \seqsplit{directly:} \texttt{import\ \{\ generateTree\ \}\ from\ \textquotesingle{}/assets/living-spectrum/tree-engine.mjs\textquotesingle{}}. Please don\textquotesingle t copy it into other repositories; import it, or port it against \texttt{parity-v1.json}.
+Everything is plain ES modules with no third-party dependencies and no network access, so any surface can import it directly: \texttt{import\ \{\ generateTree\ \}\ from\ '/\allowbreak{}assets/\allowbreak{}living-\allowbreak{}spectrum/\allowbreak{}tree-\allowbreak{}engine.\allowbreak{}mjs'}. Please don\textquotesingle t copy it into other repositories; import it, or port it against \texttt{parity-\allowbreak{}v1.\allowbreak{}json}.
 
-\hypertarget{geometry-how-the-torus-becomes-the-tree}{%
-\subsection{Geometry: how the torus becomes the tree}\label{geometry-how-the-torus-becomes-the-tree}}
+\hypertarget{pvii-1-geometry-how-the-torus-becomes-the-tree}{%
+\subsection{Geometry: how the torus becomes the tree}\label{pvii-1-geometry-how-the-torus-becomes-the-tree}}
 
-Every \seqsplit{structure} comes from one \seqsplit{axisymmetric} Stokes stream \seqsplit{function} in the \seqsplit{meridional} (r, y) plane:
+Every structure comes from one axisymmetric Stokes stream function in the meridional (r, y) plane:
 
 \begin{verbatim}
 ψ(r, y) = r² · (1 − r²/A(y)² − y²/B(y)²)
 \end{verbatim}
 
-\texttt{A} and \texttt{B} blend \seqsplit{smoothly} (logistic in y) between a tall, wide canopy lobe and a \seqsplit{shallower} root lobe. The region where ψ \textgreater{} 0 is a horn torus whose inner edge is the \seqsplit{vertical} axis. The \seqsplit{poloidal} \seqsplit{velocity} \texttt{(−∂ψ/∂y,\ ∂ψ/∂r)/r} runs up the axis, out over the crown, down the outside and back in at the root tip. A small \seqsplit{toroidal} twist \texttt{τ/(r\ +\ 0.18)} makes field lines spiral, most tightly around the trunk.
+\texttt{A} and \texttt{B} blend smoothly (logistic in y) between a tall, wide canopy lobe and a shallower root lobe. The region where ψ \textgreater{} 0 is a horn torus whose inner edge is the vertical axis. The poloidal velocity \texttt{(−∂ψ/∂y,\ ∂ψ/∂r)/r} runs up the axis, out over the crown, down the outside and back in at the root tip. A small toroidal twist \texttt{τ/(r\ +\ 0.18)} makes field lines spiral, most tightly around the trunk.
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Field lines}: level sets of ψ at \seqsplit{golden-ratio-spaced} levels, traced with RK4, \seqsplit{resampled} by arc length and closed \seqsplit{exactly.} Field line \emph{k} starts at azimuth \texttt{k\ ·\ 137.508°}. The lines nearest the \seqsplit{separatrix} bundle into the trunk and the \seqsplit{returning} \seqsplit{envelope.}
+  \textbf{Field lines}: level sets of ψ at golden-ratio-spaced levels, traced with RK4, resampled by arc length and closed exactly. Field line \emph{k} starts at azimuth \texttt{k\ ·\ 137.508°}. The lines nearest the separatrix bundle into the trunk and the returning envelope.
 \item
-  \textbf{Trunk}: helical fibres around the axis that flare into the root crown at the \seqsplit{Greenshift}\index{Greenshift} \seqsplit{equilibrium.}
+  \textbf{Trunk}: helical fibres around the axis that flare into the root crown at the Greenshift\index{Greenshift} equilibrium.
 \item
-  \textbf{\seqsplit{Branches}}: grown from \seqsplit{Fibonacci-spaced} trunk \seqsplit{heights.} Each step blends the current heading with the local flow, so \seqsplit{branches} rise, arc outward and fold back down as \seqsplit{returning} field lines. \seqsplit{Children} start at 1 − φ⁻ᵏ along the parent, their length is scaled by 1/φ, and their width is φ⁻ᵈᵉᵖᵗʰ.
+  \textbf{Branches}: grown from Fibonacci-spaced trunk heights. Each step blends the current heading with the local flow, so branches rise, arc outward and fold back down as returning field lines. Children start at 1 − φ⁻ᵏ along the parent, their length is scaled by 1/φ, and their width is φ⁻ᵈᵉᵖᵗʰ.
 \item
-  \textbf{Roots}: grown along the \emph{\seqsplit{reversed}} flow, so they descend, spread and curl back up into the outer return.
+  \textbf{Roots}: grown along the \emph{reversed} flow, so they descend, spread and curl back up into the outer return.
 \item
-  \textbf{Leaves}: \seqsplit{Fibonacci} \seqsplit{phyllotaxis} (golden-angle rotation) along the outer canopy \seqsplit{branches.}
+  \textbf{Leaves}: Fibonacci phyllotaxis (golden-angle rotation) along the outer canopy branches.
 \item
-  \textbf{Seeds}: Vogel spiral \texttt{r\ =\ c√n,\ θ\ =\ n\ ·\ 137.508°} on the \seqsplit{Greenshift}\index{Greenshift} \seqsplit{equilibrium} plane.
+  \textbf{Seeds}: Vogel spiral \texttt{r\ =\ c√n,\ θ\ =\ n\ ·\ 137.508°} on the Greenshift\index{Greenshift} equilibrium plane.
 \item
-  \textbf{Fruits}: \seqsplit{self-similar} \seqsplit{miniature} tori at branch tips.
+  \textbf{Fruits}: self-similar miniature tori at branch tips.
 \end{itemize}
 
-\textbf{\seqsplit{Circulation} phase}\index{Circulation} \texttt{u\ ∈\ {[}0,\ 1)} is a \seqsplit{piecewise-linear} \seqsplit{normalised} angle about the \seqsplit{circulation} eye:
+\textbf{Circulation phase}\index{Circulation} \texttt{u\ ∈\ {[}0,\ 1)} is a piecewise-linear normalised angle about the circulation eye:
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1994}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3030}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4176}}@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
 u
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
 where
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
 colour
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-0 & trunk axis at the \seqsplit{equilibrium} & \seqsplit{Greenshift}\index{Greenshift} \\
+0 & trunk axis at the equilibrium & Greenshift\index{Greenshift} \\
 0 → 0.25 & rising up the trunk & cyan → blue → indigo → violet \\
-0.25 → 0.5 & crown arcing over the canopy & violet → \seqsplit{Whiteshift}\index{Whiteshift} seam \\
-0.5 → 0.75 & outer root lobe \seqsplit{descending} & white → amber → \seqsplit{vermilion} → crimson → \seqsplit{Blackshift}\index{Blackshift} \\
-0.75 → 1 & root axis rising & crimson → \seqsplit{vermilion} → amber → \seqsplit{Greenshift}\index{Greenshift} \\
+0.25 → 0.5 & crown arcing over the canopy & violet → Whiteshift\index{Whiteshift} seam \\
+0.5 → 0.75 & outer root lobe descending & white → amber → vermilion → crimson → Blackshift\index{Blackshift} \\
+0.75 → 1 & root axis rising & crimson → vermilion → amber → Greenshift\index{Greenshift} \\
 \end{longtable}
 
-So the trunk carries the \seqsplit{familiar} \seqsplit{bottom-to-top} chakra progression, while each loop shows both \seqsplit{pathways} from the \seqsplit{directive.} \seqsplit{Expansion} runs Green → Yellow → Orange → Red → Black, and \seqsplit{convergence} runs Green → Cyan\index{Cyan} → Blue → Indigo\index{Indigo} → Violet → White. Each returns to \seqsplit{Greenshift.}\index{Greenshift} Colours are \seqsplit{interpolated} in OKLab, and tests bound the largest step between \seqsplit{adjacent} samples, so there are no \seqsplit{stripes.}
+So the trunk carries the familiar bottom-to-top chakra progression, while each loop shows both pathways from the directive. Expansion runs Green → Yellow → Orange → Red → Black, and convergence runs Green → Cyan\index{Cyan} → Blue → Indigo\index{Indigo} → Violet → White. Each returns to Greenshift.\index{Greenshift} Colours are interpolated in OKLab, and tests bound the largest step between adjacent samples, so there are no stripes.
 
-\textbf{\seqsplit{Determinism.}} The \texttt{mulberry32} PRNG is seeded with the FNV-1a hash of \texttt{seed\textbar{}tier}. \texttt{geometryDigest()} is a \seqsplit{regression} guard for \seqsplit{JavaScript.} Native ports should match the sampled \seqsplit{coordinates} in \texttt{parity-v1.json} within 1e-6, because \seqsplit{transcendental} \seqsplit{functions} are not \seqsplit{bit-identical} across \seqsplit{runtimes.}
+\textbf{Determinism.} The \texttt{mulberry32} PRNG is seeded with the FNV-1a hash of \texttt{seed\textbar{}tier}. \texttt{geometryDigest()} is a regression guard for JavaScript. Native ports should match the sampled coordinates in \texttt{parity-\allowbreak{}v1.\allowbreak{}json} within 1e-6, because transcendental functions are not bit-identical across runtimes.
 
-\hypertarget{phases-and-tokens}{%
-\subsection{Phases and tokens}\label{phases-and-tokens}}
+\hypertarget{pvii-1-phases-and-tokens}{%
+\subsection{Phases and tokens}\label{pvii-1-phases-and-tokens}}
 
-Phase ids and \textbf{pigment} colours match \texttt{SpectralPhase.java} from \seqsplit{AIFT-Runtime}\index{AIFT-Runtime} PR \#31/\#37, so web and native \seqsplit{surfaces} share one \seqsplit{vocabulary.} \textbf{\seqsplit{Luminous}} colours are a \seqsplit{separate} set used for emitted light on obsidian, \seqsplit{starting} from the master \seqsplit{directive} \seqsplit{palette.} Cyan\index{Cyan} is \seqsplit{transitional} and is not a \seqsplit{Movement.} \seqsplit{Purpleshift}\index{Purpleshift} always sits between \seqsplit{Blueshift}\index{Blueshift} and \seqsplit{Whiteshift.}\index{Whiteshift} The \seqsplit{movement} names used in PR \#31 are not \seqsplit{repeated} here as \seqsplit{doctrine.} They still need to be \seqsplit{reconciled} with \seqsplit{canonical} sources before any \seqsplit{Federation-wide}\index{Federation} use.
+Phase ids and \textbf{pigment} colours match \texttt{SpectralPhase.\allowbreak{}java} from AIFT-Runtime\index{AIFT-Runtime} PR \#31/\#37, so web and native surfaces share one vocabulary. \textbf{Luminous} colours are a separate set used for emitted light on obsidian, starting from the master directive palette. Cyan\index{Cyan} is transitional and is not a Movement. Purpleshift\index{Purpleshift} always sits between Blueshift\index{Blueshift} and Whiteshift.\index{Whiteshift} The movement names used in PR \#31 are not repeated here as doctrine. They still need to be reconciled with canonical sources before any Federation-wide\index{Federation} use.
 
-\hypertarget{awakening-contract}{%
-\subsection{Awakening contract}\label{awakening-contract}}
+\hypertarget{pvii-1-awakening-contract}{%
+\subsection{Awakening contract}\label{pvii-1-awakening-contract}}
 
-The \seqsplit{controller} exposes \texttt{apply(\{\ check,\ status,\ detail?,\ progress?\ \})}, \texttt{retry(check)}, \texttt{cancel()}, \texttt{snapshot()} and \texttt{subscribe(fn)}.
+The controller exposes \texttt{apply(\{\ check,\ status,\ detail?,\ progress?\ \})}, \texttt{retry(check)}, \texttt{cancel()}, \texttt{snapshot()} and \texttt{subscribe(fn)}.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1631}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1510}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1900}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4159}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1606}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1606}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2188}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3800}}@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
 Stage
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
 Phase
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
 Check
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
 Gate
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\seqsplit{Dormancy} & \seqsplit{Blackshift}\index{Blackshift} & \texttt{state.discovered} & \\
-\seqsplit{Foundation} & \seqsplit{Redshift}\index{Redshift} & \texttt{device.compatible} & \\
-\seqsplit{Formation} & Sacral\index{Sacral} & \texttt{storage.ready} & \\
-\seqsplit{Illumination} & Solar\index{Solar} & \texttt{artifacts.verified} & \texttt{passed} \seqsplit{requires} a 64-hex \texttt{sha256} \\
-\seqsplit{Emergence}\index{Emergence} & \seqsplit{Greenshift}\index{Greenshift} & \texttt{runtime.started} & \\
-\seqsplit{Communication} & \seqsplit{Blueshift}\index{Blueshift} & \texttt{inference.verified} & \texttt{passed} \seqsplit{requires} \texttt{generatedTokens\ \textgreater{}\ 0} and a \texttt{model} \seqsplit{identity} --- an HTTP 200 alone is \seqsplit{rejected} \\
-\seqsplit{Understanding} & Indigo\index{Indigo} & \texttt{session.restored} & \texttt{not-applicable} is allowed only on first \seqsplit{awakening} \\
-\seqsplit{Integration} & \seqsplit{Purpleshift}\index{Purpleshift} & \texttt{apps.initialized} & \\
-\seqsplit{Awakening} & \seqsplit{Whiteshift}\index{Whiteshift} & --- & reached only when every check above has passed \\
+Dormancy & Blackshift\index{Blackshift} & \texttt{state.\allowbreak{}discovered} & \\
+Foundation & Redshift\index{Redshift} & \texttt{device.\allowbreak{}compatible} & \\
+Formation & Sacral\index{Sacral} & \texttt{storage.\allowbreak{}ready} & \\
+Illumination & Solar\index{Solar} & \texttt{artifacts.\allowbreak{}verified} & \texttt{passed} requires a 64-hex \texttt{sha256} \\
+Emergence\index{Emergence} & Greenshift\index{Greenshift} & \texttt{runtime.\allowbreak{}started} & \\
+Communication & Blueshift\index{Blueshift} & \texttt{inference.\allowbreak{}verified} & \texttt{passed} requires \texttt{generatedTokens\ \textgreater{}\ 0} and a \texttt{model} identity --- an HTTP 200 alone is rejected \\
+Understanding & Indigo\index{Indigo} & \texttt{session.\allowbreak{}restored} & \texttt{not-\allowbreak{}applicable} is allowed only on first awakening \\
+Integration & Purpleshift\index{Purpleshift} & \texttt{apps.\allowbreak{}initialized} & \\
+Awakening & Whiteshift\index{Whiteshift} & --- & reached only when every check above has passed \\
 \end{longtable}
 
 Rules:
@@ -141,62 +141,62 @@ Rules:
 \begin{itemize}
 \tightlist
 \item
-  Stages are a strict prefix. A later pass never lights a stage while an earlier check is \seqsplit{outstanding.}
+  Stages are a strict prefix. A later pass never lights a stage while an earlier check is outstanding.
 \item
-  A failure blocks at the \seqsplit{affected} stage. \texttt{retry} resets that check and every later one.
+  A failure blocks at the affected stage. \texttt{retry} resets that check and every later one.
 \item
-  \seqsplit{Progress} must be a real \texttt{\{received,\ total\}}, and invalid \seqsplit{progress} is \seqsplit{rejected.}
+  Progress must be a real \texttt{\{received,\ total\}}, and invalid progress is rejected.
 \item
-  Nothing \seqsplit{advances} on time.
+  Nothing advances on time.
 \item
-  \seqsplit{Lifecycle} modes are \texttt{first-awakening}, \texttt{returning}, \texttt{resume}, \texttt{recovery} and \texttt{update}.
+  Lifecycle modes are \texttt{first-\allowbreak{}awakening}, \texttt{returning}, \texttt{resume}, \texttt{recovery} and \texttt{update}.
 \end{itemize}
 
-The renderer\textquotesingle s \texttt{setIllumination(snapshot.illumination)} lights the tree along \texttt{awakeningRank}, from roots up through \seqsplit{Greenshift}\index{Greenshift} to the crown. The outer return path closes last.
+The renderer\textquotesingle s \texttt{\seqsplit{setIllumination(snapshot}.\allowbreak{}illumination)} lights the tree along \texttt{awakeningRank}, from roots up through Greenshift\index{Greenshift} to the crown. The outer return path closes last.
 
-\texttt{ANDROID\_RUNTIME\_STATE\_HINTS} is a \emph{\seqsplit{proposed}} mapping from the Android \texttt{RuntimeState} to check events. \texttt{READY} maps only to \texttt{runtime.started}, never to \seqsplit{verified} \seqsplit{inference.}
+\texttt{ANDROID\_\allowbreak{}RUNTIME\_\allowbreak{}STATE\_\allowbreak{}HINTS} is a \emph{proposed} mapping from the Android \texttt{RuntimeState} to check events. \texttt{READY} maps only to \texttt{runtime.\allowbreak{}started}, never to verified inference.
 
-\hypertarget{rendering-and-performance}{%
-\subsection{Rendering and performance}\label{rendering-and-performance}}
+\hypertarget{pvii-1-rendering-and-performance}{%
+\subsection{Rendering and performance}\label{pvii-1-rendering-and-performance}}
 
 \begin{itemize}
 \tightlist
 \item
-  \seqsplit{Additive} light on \seqsplit{obsidian.} Strokes are batched by colour and alpha into \texttt{Path2D} groups, and bloom is a cheap \seqsplit{quarter-resolution} copy.
+  Additive light on obsidian. Strokes are batched by colour and alpha into \texttt{Path2D} groups, and bloom is a cheap quarter-resolution copy.
 \item
   \textbf{Modes}:
 
   \begin{itemize}
   \tightlist
   \item
-    \emph{\seqsplit{Cinematic}}: animated, with slow \seqsplit{rotation} and \seqsplit{particles} \seqsplit{circulating} along the actual field lines.
+    \emph{Cinematic}: animated, with slow rotation and particles circulating along the actual field lines.
   \item
-    \emph{Calm}: a static render with no \seqsplit{animation} loop and the calm \seqsplit{geometry} tier.
+    \emph{Calm}: a static render with no animation loop and the calm geometry tier.
   \item
-    \texttt{prefers-reduced-motion} selects Calm.
+    \texttt{prefers-\allowbreak{}reduced-\allowbreak{}motion} selects Calm.
   \end{itemize}
 \item
-  \textbf{\seqsplit{Adaptive} quality} \seqsplit{responds} to the \seqsplit{measured} frame interval, which \seqsplit{includes} rasterisation, not to \seqsplit{draw-call} time. It steps down from \seqsplit{cinematic} to standard, then to 1× resolution, then drops bloom. It steps back up only on devices with at least 8 cores and 8 GB that sustain a fast frame \seqsplit{interval.}
+  \textbf{Adaptive quality} responds to the measured frame interval, which includes rasterisation, not to draw-call time. It steps down from cinematic to standard, then to 1× resolution, then drops bloom. It steps back up only on devices with at least 8 cores and 8 GB that sustain a fast frame interval.
 \item
-  The \seqsplit{animation} loop stops when the \seqsplit{document} is hidden.
+  The animation loop stops when the document is hidden.
 \item
-  \texttt{setActivity(\textquotesingle{}active\textquotesingle{})} speeds up \seqsplit{circulation.} Call it only while a real \seqsplit{generation} stream is being \seqsplit{observed.} The \seqsplit{animation} is not a claim of \seqsplit{consciousness} or \seqsplit{emotion.}
+  \texttt{\seqsplit{setActivity('active')}} speeds up circulation. Call it only while a real generation stream is being observed. The animation is not a claim of consciousness or emotion.
 \item
   Input: drag to rotate, pinch or wheel to zoom, and arrows / \texttt{+} / \texttt{-} / \texttt{0} on the focused canvas.
 \end{itemize}
 
-\seqsplit{Headless} \seqsplit{Chromium} \seqsplit{measurements} in a \seqsplit{container} with no GPU (software rasterisation), \seqsplit{standard} tier:
+Headless Chromium measurements in a container with no GPU (software rasterisation), standard tier:
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2621}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2245}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4334}}@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-\seqsplit{Viewport}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\seqsplit{Measured}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
+Viewport
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
+Measured
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}%
 Notes
 \end{minipage} \\
 \midrule\noalign{}
@@ -204,14 +204,14 @@ Notes
 \bottomrule\noalign{}
 \endlastfoot
 390×844 @2× & ≈ 37 fps & \\
-1280×800 @2× & ≈ 19 fps & before \seqsplit{adaptation} \\
-1280×800 @2× & ≈ 35 fps & after \seqsplit{adaptation} drops to 1× \seqsplit{resolution} \\
+1280×800 @2× & ≈ 19 fps & before adaptation \\
+1280×800 @2× & ≈ 35 fps & after adaptation drops to 1× resolution \\
 \end{longtable}
 
-\seqsplit{Physical-device} numbers are still needed.
+Physical-device numbers are still needed.
 
-\hypertarget{verification}{%
-\subsection{Verification}\label{verification}}
+\hypertarget{pvii-1-verification}{%
+\subsection{Verification}\label{pvii-1-verification}}
 
 \begin{verbatim}
 node --test tests/living-spectrum.test.mjs
@@ -227,48 +227,48 @@ The browser test runs at 360, 390, 768 and 1280 CSS px. It checks:
 \item
   no console errors and no remote requests;
 \item
-  \seqsplit{Awakening} \seqsplit{completes} only through \seqsplit{recorded} events, and the lit canvas area grows;
+  Awakening completes only through recorded events, and the lit canvas area grows;
 \item
   failure → blocked → retry;
 \item
-  \seqsplit{keyboard} input;
+  keyboard input;
 \item
-  no \seqsplit{horizontal} overflow;
+  no horizontal overflow;
 \item
-  reduced motion → Calm with no \seqsplit{animation} loop;
+  reduced motion → Calm with no animation loop;
 \item
   a hidden tab stops the loop.
 \end{itemize}
 
-\hypertarget{physical-device-acceptance-checklist-not-yet-performed}{%
-\subsection{Physical-device acceptance checklist (not yet performed)}\label{physical-device-acceptance-checklist-not-yet-performed}}
+\hypertarget{pvii-1-physical-device-acceptance-checklist-not-yet-performed}{%
+\subsection{Physical-device acceptance checklist (not yet performed)}\label{pvii-1-physical-device-acceptance-checklist-not-yet-performed}}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  Open \texttt{/living-spectrum} on the operator\textquotesingle s ARM64 Android phone (Chrome and WebView). Record the device, OS, screen size and source SHA.
+  Open \texttt{/\allowbreak{}living-\allowbreak{}spectrum} on the operator\textquotesingle s ARM64 Android phone (Chrome and WebView). Record the device, OS, screen size and source SHA.
 \item
-  Check \seqsplit{portrait} and landscape, and confirm the panel never covers the root lobe.
+  Check portrait and landscape, and confirm the panel never covers the root lobe.
 \item
-  Drag, pinch, rotate the device, \seqsplit{background} and resume, and check \seqsplit{frame-rate} \seqsplit{stability.} Report the \texttt{Quality:} readout after 10 s.
+  Drag, pinch, rotate the device, background and resume, and check frame-rate stability. Report the \texttt{Quality:} readout after 10 s.
 \item
-  Turn on \seqsplit{TalkBack} and read through the canvas description, the stage list and the \seqsplit{controls} in order. Test large fonts and system \seqsplit{reduced-motion.}
+  Turn on TalkBack and read through the canvas description, the stage list and the controls in order. Test large fonts and system reduced-motion.
 \item
-  Watch battery and thermal \seqsplit{behaviour} over 5 minutes in \seqsplit{Cinematic} mode against Calm.
+  Watch battery and thermal behaviour over 5 minutes in Cinematic mode against Calm.
 \item
-  Native port: \seqsplit{implement} \texttt{SpectralTreeView} against \texttt{parity-v1.json} (samples within 1e-6). Feed its \seqsplit{illumination} from \texttt{AwakeningController} events \seqsplit{produced} by \texttt{AetherionService} checks, never from a timer.
+  Native port: implement \texttt{SpectralTreeView} against \texttt{parity-\allowbreak{}v1.\allowbreak{}json} (samples within 1e-6). Feed its illumination from \texttt{AwakeningController} events produced by \texttt{AetherionService} checks, never from a timer.
 \end{enumerate}
 
-\hypertarget{next-integration-steps}{%
-\subsection{Next integration steps}\label{next-integration-steps}}
+\hypertarget{pvii-1-next-integration-steps}{%
+\subsection{Next integration steps}\label{pvii-1-next-integration-steps}}
 
 \begin{itemize}
 \tightlist
 \item
-  \texttt{/os/} desktop \seqsplit{wallpaper} and \seqsplit{Aetherion}\index{Aetherion} window (PR \#69/\#72/\#75 owners): import \texttt{tree-renderer.mjs} and map gateway state to \seqsplit{Awakening} checks.
+  \texttt{/os/} desktop wallpaper and Aetherion\index{Aetherion} window (PR \#69/\#72/\#75 owners): import \texttt{tree-\allowbreak{}renderer.\allowbreak{}mjs} and map gateway state to Awakening checks.
 \item
-  \seqsplit{AIFT-Runtime}\index{AIFT-Runtime} Android (PR \#25/\#31 owners): a Java port of \texttt{tree-engine} using the parity vectors, plus a native \seqsplit{Awakening} screen driven by the service\textquotesingle s real states.
+  AIFT-Runtime\index{AIFT-Runtime} Android (PR \#25/\#31 owners): a Java port of \texttt{tree-\allowbreak{}engine} using the parity vectors, plus a native Awakening screen driven by the service\textquotesingle s real states.
 \item
-  Other \seqsplit{Federation}\index{Federation} sites: import tokens and the \seqsplit{renderer} from this origin instead of copying them.
+  Other Federation\index{Federation} sites: import tokens and the renderer from this origin instead of copying them.
 \end{itemize}

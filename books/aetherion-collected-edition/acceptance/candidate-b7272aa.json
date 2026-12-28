@@ -1,0 +1,118 @@
+{
+ "schema": "aift.booksmith.candidate-acceptance-record.v1",
+ "book": "books/aetherion-collected-edition",
+ "edition": "Aetherion: The Internet of Living Relationships - Second Genesis Edition (candidate, not released)",
+ "revision": "b7272aa3cf82379724facf3c61b0c6acddbc424d",
+ "branch": "aetherion/second-genesis-canonical",
+ "parentRevisions": {
+  "78cac8a67215252717240b63889caf327b4d395a": "Dec 19 Part I build (founder-chosen canonical base)"
+ },
+ "carriedOverFrom": {
+  "branch": "aetherion/second-genesis-part-i",
+  "revision": "62e7648ec9c323390bf27913db85b309b71e904c"
+ },
+ "build": {
+  "hostedRun": 50518694368,
+  "workflow": "Aetherion Collected Edition Proof",
+  "toolchain": [
+   "XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)",
+   "pandoc 3.1.3",
+   "PyMuPDF 2.3",
+   "pypdf 6.17.0"
+  ],
+  "artifactId": 17321598653,
+  "artifactZipDigest": "sha256:a5540c4ab9ea78d083cbb5638f27444632990a2687b84217304ffc546002389b",
+  "strict": true
+ },
+ "artifacts": [
+  {
+   "file": "Aetherion_Second_Genesis_Collected_Edition.pdf",
+   "bytes": 3316994,
+   "sha256": "d029f6e29828fb4da5332141a636296942ee78eecd6065cf722c4ffe91c6657e",
+   "pages": 631
+  },
+  {
+   "file": "Aetherion_Second_Genesis_Collected_Edition_print.pdf",
+   "bytes": 3383545,
+   "sha256": "5e4f882f4eac283e6373e723aabb867b0e8fc252e7a3e81d2f56ee72a8bead26",
+   "pages": 631
+  },
+  {
+   "file": "Aetherion_Second_Genesis_Collected_Edition_cover_wrap.pdf",
+   "bytes": 23252,
+   "sha256": "556be9b698e6e5163d675cb9a7154cfb5ddf7edbd41b7c1ba12c9cf0fcf283cd",
+   "pages": 1
+  },
+  {
+   "file": "Aetherion_Second_Genesis_Collected_Edition_cover_front.png",
+   "bytes": 141190,
+   "sha256": "b3447cc9648bbf11e2fd5947b6779319868d1e49a4539caa5ebccc9af8371f90"
+  },
+  {
+   "file": "Aetherion_Second_Genesis_Collected_Edition_cover_spine.png",
+   "bytes": 29422,
+   "sha256": "4d0651fe24a3fc028be8f282e516f3a0e0f3447a38c39b42d62e54d083296082"
+  },
+  {
+   "file": "Aetherion_Second_Genesis_Collected_Edition_cover_back.png",
+   "bytes": 107663,
+   "sha256": "3561b63f887de02835e3a1db9ee5f1a2e24b5194bb9e8455fadb94ce829d4745"
+  },
+  {
+   "file": "Aetherion_Second_Genesis_Collected_Edition.epub",
+   "bytes": 2553147,
+   "sha256": "69a897e1ef58dee89b7487ce1c14e513fd988c0eae519b9409bfe8d7410502e9"
+  },
+  {
+   "file": "Aetherion_Second_Genesis_Collected_Edition.html",
+   "bytes": 5978126,
+   "sha256": "204e74689979b2868421cf84f48e30e52481e29b142d4e369687af390a17ddd0"
+  },
+  {
+   "file": "Aetherion_Second_Genesis_Collected_Edition_LaTeX_source.tar.gz",
+   "bytes": 3241792,
+   "sha256": "d63b2952a45b701c28c80cab4e0b78339094f7b48b81976132daf61a9a611291"
+  },
+  {
+   "file": "illustrations/illustrations.json",
+   "bytes": 25970,
+   "sha256": "b7b4939054826a669f440367aa4a0452aa412709a1b12c129b0920379ba7ad8f"
+  }
+ ],
+ "checks": {
+  "part1Comparison": {
+   "result": "PASS",
+   "originalCharacters": 138791,
+   "matched": 138791,
+   "added": 0,
+   "physicalPages": [
+    21,
+    122
+   ]
+  },
+  "pageDiagnostics": {
+   "pages": 631,
+   "pagesOutsideMargin": 0,
+   "clippedText": 0,
+   "missingGlyphs": 0,
+   "originalPageMarginNotes": 66
+  },
+  "gate": {
+   "result": "FAIL_ACCESSIBILITY",
+   "passed": 9,
+   "of": 14,
+   "critical": [
+    "ACCESSIBILITY"
+   ],
+   "note": "Same count as the Dec 19 build (run 50459757304); the per-check list is in the run summary."
+  }
+ },
+ "notClaimed": [
+  "independent non-author acceptance",
+  "founder approval of the typeset Part I, the 11 author queries or the provisional part titles",
+  "rights clearance",
+  "ISBNative receipt or signing authority",
+  "Living Genome registration",
+  "merge, deployment or production commissioning"
+ ]
+}

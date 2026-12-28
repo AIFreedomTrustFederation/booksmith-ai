@@ -1,0 +1,58 @@
+{
+  "schema": "aift.booksmith.artifact-manifest.v1",
+  "artifacts": [
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition.pdf",
+      "bytes": 8145264,
+      "sha256": "7a3a0de6bbd3d94bd78742291517b2ce46e0a2be4231306ab7727538318301aa",
+      "pages": 619
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition_print.pdf",
+      "bytes": 4553933,
+      "sha256": "3b549718ae36bcc361f430f4a156006fddbfc331ca43c72d7b1d85aa885330ad",
+      "pages": 619
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition_cover_wrap.pdf",
+      "bytes": 23255,
+      "sha256": "80d819d48cf704e9f07da783ff749cbd6b1b2647cd0e73a0922541de6de16631",
+      "pages": 1
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition_cover_front.png",
+      "bytes": 144788,
+      "sha256": "1a3609449b8109dac64afa017da6dc82690bd3085181e86be99af6c061aa0251"
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition_cover_spine.png",
+      "bytes": 32901,
+      "sha256": "db87544ee132d58e0b2f50ed8ae5e889072b0a453f003125dfd28289421bf86a"
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition_cover_back.png",
+      "bytes": 110773,
+      "sha256": "41bff17b1fad5acd1dfef6a0c3f6b25f22d789dc8a73db6e43c36be8759fc91e"
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition.epub",
+      "bytes": 2553147,
+      "sha256": "0980c33147361d4f6f098180b89f9c4a24f8f041fe0ccd6d8bb427f98bacf608"
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition.html",
+      "bytes": 5978126,
+      "sha256": "204e74689979b2868421cf84f48e30e52481e29b142d4e369687af390a17ddd0"
+    },
+    {
+      "file": "Aetherion_Second_Genesis_Collected_Edition_LaTeX_source.tar.gz",
+      "bytes": 3257293,
+      "sha256": "8c90221a594ba98aba52d7de3e93d92139694ba8c1ba547ff7bd8d75c5499ef6"
+    },
+    {
+      "file": "illustrations/illustrations.json",
+      "bytes": 25970,
+      "sha256": "569de2e9c1f6e2d7d4420b883b0e59e1edb5dc3b67465ee86f14ae346141f0b9"
+    }
+  ]
+}

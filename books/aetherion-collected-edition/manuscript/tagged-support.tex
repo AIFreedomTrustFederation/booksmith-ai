@@ -1,0 +1,187 @@
+% Tagged-PDF support for the reading edition (tagged.tex: \DocumentMetadata, LuaLaTeX).
+% main.tex loads this file only when \DocumentMetadata is active, so the untagged XeLaTeX
+% build is unchanged. Each block works around a limitation of the 2023-11 LaTeX tagging
+% code (latex-lab, tagpdf 0.98) shipped with TeX Live 2023; newer LaTeX releases may make
+% some of them unnecessary.
+\makeatletter
+\ExplSyntaxOn
+
+% 1. Chapter and part titles with commas. latex-lab passes the title to tagpdf unbraced
+%    (sec-start-chapter= #2, then title=#1), so a comma is read as a key separator and the
+%    run stops. The two keys are redefined as in latex-lab-sec 2023-10-16, except that the
+%    title is braced and purified to text (it becomes the structure element's /T), and
+%    \chapter and \part always pass the title as a braced optional argument (the given one,
+%    or else the title itself, as they would by default).
+\keys_define:nn { tag / tool }
+  {
+    sec-start-part .code:n =
+      {
+        \bool_if:NT \l__tag_sec_Sect_bool
+          {
+            \__tag_sec_end:n {-1}
+            \__tag_sec_begin:nn {-1} { tag = Part }
+          }
+        \exp_args:Ne \tag_struct_begin:n { tag = part, title = { \text_purify:n {#1} } }
+        \tl_set:Nn \l__tag_para_main_tag_tl { NonStruct }
+        \tl_set:Nn \l__tag_para_tag_tl { Span }
+      },
+    sec-start-chapter .code:n =
+      {
+        \bool_if:NT \l__tag_sec_Sect_bool
+          {
+            \__tag_sec_end:n {0}
+            \__tag_sec_begin:nn {0} { tag = Sect }
+          }
+        \exp_args:Ne \tag_struct_begin:n { tag = chapter, title = { \text_purify:n {#1} } }
+        \tl_set:Nn \l__tag_para_main_tag_tl { NonStruct }
+        \tl_set:Nn \l__tag_para_tag_tl { Span }
+      }
+  }
+\cs_new_protected:Npn \__aetherion_heading:Nnnn #1#2#3#4
+  { \IfBooleanTF {#2} { #1 * [ { {#3} } ] {#4} } { #1 [ { {#3} } ] {#4} } }
+\AtBeginDocument
+  {
+    \NewCommandCopy \aetherion@chapter \chapter
+    \NewCommandCopy \aetherion@part \part
+    \RenewDocumentCommand \chapter { s o m }
+      {
+        \IfValueTF {#2}
+          { \__aetherion_heading:Nnnn \aetherion@chapter {#1} {#2} {#3} }
+          { \__aetherion_heading:Nnnn \aetherion@chapter {#1} {#3} {#3} }
+      }
+    \RenewDocumentCommand \part { s o m }
+      {
+        \IfValueTF {#2}
+          { \__aetherion_heading:Nnnn \aetherion@part {#1} {#2} {#3} }
+          { \__aetherion_heading:Nnnn \aetherion@part {#1} {#3} {#3} }
+      }
+  }
+
+% 2. Longtable rules. The table code loses count of longtable rows when an \hline or a
+%    booktabs rule falls between rows (it stops with \ERROR). Inside longtables the three
+%    booktabs rules are drawn as plain \noalign rules with booktabs' widths and spacing.
+\AtBeginEnvironment { longtable }
+  {
+    \def\toprule{\noalign{\vskip\abovetopsep\hrule height\heavyrulewidth\vskip\belowrulesep}}
+    \def\midrule{\noalign{\vskip\aboverulesep\hrule height\lightrulewidth\vskip\belowrulesep}}
+    \def\bottomrule{\noalign{\vskip\aboverulesep\hrule height\heavyrulewidth\vskip\belowbottomsep}}
+  }
+
+% 3. Paused regions. fancyvrb (code blocks) and boxed TikZ diagrams open and close
+%    paragraphs in ways the 2023 paragraph tagging cannot balance. Such a region is tagged
+%    as one structure holding one marked-content sequence, with tagging paused inside it.
+%    The paragraph counters tagpdf checks at the end are saved and restored around it, and
+%    the text-unit structure that the kernel's end-of-display code closes after a display
+%    environment is opened here, since the paused region did not open it.
+\clist_map_inline:nn { main_begin, main_end, begin, end }
+  { \int_new:c { g__aetherion_para_#1_int } }
+\cs_new_protected:Npn \__aetherion_paused_begin:nn #1#2
+  {
+    \par
+    \clist_map_inline:nn { main_begin, main_end, begin, end }
+      { \int_gset_eq:cc { g__aetherion_para_##1_int } { g__tag_para_##1_int } }
+    \tag_struct_begin:n {#1}
+    \tl_if_empty:nF {#2} { \tag_struct_begin:n {#2} }
+    \tag_mc_begin:n { }
+    \tag_stop:
+  }
+\cs_new_protected:Npn \__aetherion_paused_end:n #1
+  {
+    \par % close, still paused, any paragraph the region opened (\usebox starts one)
+    \tag_start:
+    \clist_map_inline:nn { main_begin, main_end, begin, end }
+      { \int_gset_eq:cc { g__tag_para_##1_int } { g__aetherion_para_##1_int } }
+    \tag_mc_end:
+    \tl_if_empty:nF {#1} { \tag_struct_end: }
+    \tag_struct_end:
+    \legacy_if:nT { @endpe }
+      {
+        \int_gincr:N \g__tag_para_main_begin_int
+        \tag_struct_begin:n { tag = \l__tag_para_main_tag_tl }
+      }
+  }
+
+%    Code blocks: latex-lab redefines verbatim at begindocument/before, which drops the
+%    line wrapping set in main.tex, so it is applied again. Each block is P > Code.
+\AtBeginDocument
+  { \RecustomVerbatimEnvironment {verbatim} {Verbatim} { breaklines = true, breakanywhere = true } }
+\AddToHook { env/verbatim/before } { \__aetherion_paused_begin:nn { tag = P } { tag = Code } }
+\AddToHook { env/verbatim/after } { \__aetherion_paused_end:n { x } }
+
+%    Diagrams: \fitdiagram[<alternative text>]{<file>} becomes a Figure with that text.
+\RenewDocumentCommand \fitdiagram { O{} m }
+  {
+    \__aetherion_paused_begin:nn { tag = Figure, alt = {#1} } { }
+    \sbox \ip@diagbox { \input {#2} }
+    \dim_compare:nNnTF { \wd \ip@diagbox } > { \linewidth }
+      { \resizebox { \linewidth } { ! } { \usebox \ip@diagbox } }
+      { \usebox \ip@diagbox }
+    \__aetherion_paused_end:n { }
+  }
+
+% 4. Headings set by titlesec (infinitarian-press.sty). The tagging code patches the
+%    kernel's \@startsection and \part, which titlesec replaces, so part and section
+%    titles would be tagged as plain paragraphs. Every titlesec title passes through
+%    \ttl@select; around it, open the same structures the kernel code opens: a part (Part
+%    grouping and part heading), or a Sect with the title paragraph tagged as its heading
+%    (section, subsection, ... role-mapped to H2, H3, ...). Chapters are already tagged by
+%    the tagging code's \chapter. An empty title (the unheaded list of figures) is left as
+%    it is rather than tagged as an empty heading.
+\NewCommandCopy \__aetherion_ttl_select:nnnn \ttl@select
+\cs_set_protected:Npn \ttl@select #1#2#3#4
+  {
+    \bool_lazy_or:nnTF { \tl_if_blank_p:n {#4} } { \str_if_eq_p:nn {#1} { chapter } }
+      { \__aetherion_ttl_select:nnnn {#1} {#2} {#3} {#4} }
+      {
+        \str_if_eq:nnTF {#1} { part }
+          {
+            \tag_tool:n { sec-start-part = {#4} }
+            \__aetherion_ttl_select:nnnn {#1} {#2} {#3} {#4}
+            \tag_tool:n { sec-stop-part }
+          }
+          {
+            \group_begin:
+              \tag_tool:n { sec-start = #1 }
+              \tag_tool:n { para-flattened = true }
+              \__aetherion_ttl_select:nnnn {#1} {#2} {#3} {#4}
+            \group_end:
+          }
+      }
+  }
+
+% 5. Part I original-page notes (\origpage in main.tex). marginnote sets each note as a
+%    paragraph in a \vadjust box, where the automatic paragraph tagging opens a P that is
+%    never closed. Here the automatic paragraph tagging is off inside the note, the
+%    surrounding paragraph's marked content is interrupted, and the note is one Span in
+%    that paragraph, at the point where the original page starts, with the ActualText
+%    "[orig. p. N]" (as the EPUB and HTML give it). The anchor founding-p<N> and the
+%    superscript form inside boxes and footnotes are as in main.tex.
+\AtBeginDocument
+  {
+    \RenewDocumentCommand \origpage { m }
+      {
+        \mode_if_vertical:T { \mode_leave_vertical: }
+        \hypertarget { founding-p#1 } { }
+        \if_mode_inner:
+          \textsuperscript { \tiny \sffamily \color { gray } [orig.\,p.\,#1] }
+        \else:
+          \group_begin:
+            \tag_tool:n { para = false }
+            \tag_mc_end_push:
+            \tag_struct_begin:n { tag = Span, actualtext = { [orig.~p.~#1] } }
+            \marginnote
+              {
+                \tag_mc_begin:n { }
+                \raggedright \tiny \sffamily \color { gray } orig. \\ p.\,#1
+                \tag_mc_end:
+              }
+            \tag_struct_end:
+            \tag_mc_begin_pop:n { }
+          \group_end:
+        \fi:
+        \ignorespaces
+      }
+  }
+
+\ExplSyntaxOff
+\makeatother

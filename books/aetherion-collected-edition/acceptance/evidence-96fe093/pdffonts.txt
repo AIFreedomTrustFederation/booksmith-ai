@@ -1,0 +1,12 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+ZVIVAG+TeXGyrePagella-Regular        CID Type 0C       Identity-H       yes yes yes     62  0
+BMEBOU+DejaVuSerif                   CID TrueType      Identity-H       yes yes yes     63  0
+BZKZUU+DejaVuSerif-Bold              CID TrueType      Identity-H       yes yes yes    107  0
+BMPOKD+DejaVuSerif-Italic            CID TrueType      Identity-H       yes yes yes    108  0
+QQVNHA+DejaVuSansMono                CID TrueType      Identity-H       yes yes yes    109  0
+NDPCJZ+TeXGyrePagella-Bold           CID Type 0C       Identity-H       yes yes yes    702  0
+EHQEJM+TeXGyreDejaVuMath-Regular     CID Type 0C       Identity-H       yes yes yes   4327  0
+KLRPKD+TeXGyreDejaVuMath-Regular     CID Type 0C       Identity-H       yes yes yes   8613  0
+SVCJEM+DejaVuSerif                   CID TrueType      Identity-H       yes yes yes   8614  0
+ESQTUG+DejaVuSansMono-Bold           CID TrueType      Identity-H       yes yes yes  19929  0

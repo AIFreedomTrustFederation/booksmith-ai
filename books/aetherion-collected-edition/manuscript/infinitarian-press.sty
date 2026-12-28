@@ -10,7 +10,8 @@
 \RequirePackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
 \newsavebox{\ip@diagbox}
-\newcommand{\fitdiagram}[1]{\sbox{\ip@diagbox}{\input{#1}}\ifdim\wd\ip@diagbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\ip@diagbox}}\else\usebox{\ip@diagbox}\fi}
+% \fitdiagram[<alternative text>]{<file>}: the text is used by tagged builds (tagged-support.tex).
+\newcommand{\fitdiagram}[2][]{\sbox{\ip@diagbox}{\input{#2}}\ifdim\wd\ip@diagbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\ip@diagbox}}\else\usebox{\ip@diagbox}\fi}
 \tikzset{every picture/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}}
 \definecolor{ls-blackshift}{HTML}{000000}
 \definecolor{ls-redshift}{HTML}{B00020}
@@ -42,5 +43,7 @@
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newenvironment{provenance}{\par\small\noindent\begin{minipage}{\linewidth}\color{ls-ink}\setlength{\parskip}{2pt}\noindent{\color{partaccent}\rule{\linewidth}{0.6pt}}\par}{\par\noindent{\color{partaccent}\rule{\linewidth}{0.6pt}}\end{minipage}\par\medskip}
+% One-line source note under a chapter title (repository, file, commit, status).
+\newcommand{\sourcenote}[1]{\par{\small\itshape\color{ls-ink!70}\noindent\raggedright #1\par}\medskip}
 \newenvironment{gapnotice}{\par\begin{center}\begin{minipage}{0.9\linewidth}\color{ls-redshift}\noindent\textbf{Coverage gap.}\ }{\end{minipage}\end{center}\par}
 \endinput

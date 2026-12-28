@@ -1,0 +1,32 @@
+{
+  "pdf": {
+    "tagged": false,
+    "lang": "en-US",
+    "title": true,
+    "outlineEntries": 62,
+    "imagesWithoutAlt": 28,
+    "note": "XeLaTeX (TeX Live 2023) writes no PDF structure tree by default, so the PDF is untagged and its images carry no alternative text. The 2023 tagging test phase (DocumentMetadata testphase=phase-III) was tried on the full book and stops with an error on headings that contain commas, so it is not used. The EPUB and HTML editions carry structure, alt text and accessibility metadata."
+  },
+  "epub": {
+    "images": 39,
+    "missingAlt": 0,
+    "lang": true,
+    "accessibilityMetadata": [
+      "accessMode",
+      "accessModeSufficient",
+      "accessibilityFeature",
+      "accessibilityHazard",
+      "accessibilitySummary"
+    ],
+    "pageList": false
+  },
+  "html": {
+    "images": 39,
+    "missingAlt": 0,
+    "lang": true,
+    "title": true,
+    "headings": 747
+  },
+  "tagged": false,
+  "missingAlt": 28
+}

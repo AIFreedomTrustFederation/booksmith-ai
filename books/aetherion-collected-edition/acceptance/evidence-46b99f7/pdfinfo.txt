@@ -1,0 +1,20 @@
+Title:           Aetherion: The Internet of Living Relationships – Second Genesis Edition (Second Genesis Collected Research Edition, candidate)
+Subject:         Collected research edition
+Author:          Zechariah Daniel Edwards; AI Freedom Trust Federation
+Creator:         Booksmith AI (BookForge profile)
+Producer:        XeLaTeX
+CreationDate:    Sat Dec 19 07:20:41 2026 UTC
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           631
+Encrypted:       no
+Page size:       432 x 648 pts
+Page rot:        0
+File size:       3302679 bytes
+Optimized:       no
+PDF version:     1.5

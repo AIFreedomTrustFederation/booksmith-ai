@@ -1,54 +1,175 @@
 {
-  "schema": "aift.booksmith.edition-milestones.v1",
-  "note": "Immutable proof milestones and editorial candidates, recorded by digest. Binaries are not committed.",
-  "milestones": [
+ "schema": "aift.booksmith.edition-milestones.v1",
+ "note": "Immutable proof milestones and editorial candidates, recorded by digest. Binaries are not committed.",
+ "milestones": [
+  {
+   "tag": "aetherion-proof-45099df",
+   "commit": "45099dff477c5568769ebea3ad2886e297d4f2f3",
+   "status": "immutable-proof-milestone",
+   "ciRun": {
+    "workflow": "Aetherion Collected Edition Proof",
+    "runId": 49670638542,
+    "pdf": {
+     "sha256": "4554bf3c8e8a2149a16d1d12f11c50718d55d8edd4287635174b9a63cdd55a52",
+     "pages": 279
+    },
+    "epub": {
+     "sha256": "212e6264e6fda611b7dacc37aabf2d43e5aec9fea31319ad5ae05462128655e5"
+    }
+   },
+   "registeredArtifacts": [
     {
-      "tag": "aetherion-proof-45099df",
-      "commit": "45099dff477c5568769ebea3ad2886e297d4f2f3",
-      "status": "immutable-proof-milestone",
-      "ciRun": {
-        "workflow": "Aetherion Collected Edition Proof",
-        "runId": 49670638542,
-        "pdf": {
-          "sha256": "4554bf3c8e8a2149a16d1d12f11c50718d55d8edd4287635174b9a63cdd55a52",
-          "pages": 279
-        },
-        "epub": {
-          "sha256": "212e6264e6fda611b7dacc37aabf2d43e5aec9fea31319ad5ae05462128655e5"
-        }
-      },
-      "registeredArtifacts": [
-        {
-          "format": "PDF",
-          "file": "Aetherion_Second_Genesis_Collected_Proof.pdf",
-          "sha256": "49f85ee3542e2449f2bd59ddc4f1148f227b0c885b398c76e5baf32332f17403",
-          "bytes": 2120333,
-          "pages": 279,
-          "builder": "operator box build of 45099df (local TeX Live)"
-        },
-        {
-          "format": "EPUB",
-          "file": "Aetherion_Second_Genesis_Collected_Proof.epub",
-          "sha256": "5e55c8b036f5621182c238b22b6ad1bacdf3af8bd13678a5b3b9c2b578489891",
-          "bytes": 1745516,
-          "builder": "operator box build of 45099df (pandoc EPUB3, epubcheck clean)"
-        },
-        {
-          "format": "LATEX",
-          "file": "Aetherion_LaTeX_source_bundle.tar.gz",
-          "sha256": "0fd6cc6cec4df84538b0134742cde323881ba9a40f080d790d52171dec751f2f",
-          "bytes": 1720740,
-          "builder": "operator box build of 45099df"
-        }
-      ],
-      "digestNote": "CI and box digests differ because the TeX Live builds differ (Ubuntu 24.04 distribution packages versus the box toolchain). Both builds are 279 pages."
+     "format": "PDF",
+     "file": "Aetherion_Second_Genesis_Collected_Proof.pdf",
+     "sha256": "49f85ee3542e2449f2bd59ddc4f1148f227b0c885b398c76e5baf32332f17403",
+     "bytes": 2120333,
+     "pages": 279,
+     "builder": "operator box build of 45099df (local TeX Live)"
     },
     {
-      "label": "unverified-expanded-361p",
-      "status": "UNVERIFIED-EDITORIAL-CANDIDATE",
-      "pages": 361,
-      "sha256": "f83748c08b52cfd6b5c0d2cae6ff14ddc74469e5de5befa7f34e1ccbf5c19c61",
-      "note": "Not for release. Its Part I came from a provisional decode of a lossy Drive text extraction. Superseded by recovery of the original PDF (see founding-recovery.json). Its text is not committed."
+     "format": "EPUB",
+     "file": "Aetherion_Second_Genesis_Collected_Proof.epub",
+     "sha256": "5e55c8b036f5621182c238b22b6ad1bacdf3af8bd13678a5b3b9c2b578489891",
+     "bytes": 1745516,
+     "builder": "operator box build of 45099df (pandoc EPUB3, epubcheck clean)"
+    },
+    {
+     "format": "LATEX",
+     "file": "Aetherion_LaTeX_source_bundle.tar.gz",
+     "sha256": "0fd6cc6cec4df84538b0134742cde323881ba9a40f080d790d52171dec751f2f",
+     "bytes": 1720740,
+     "builder": "operator box build of 45099df"
     }
-  ]
+   ],
+   "digestNote": "CI and box digests differ because the TeX Live builds differ (Ubuntu 24.04 distribution packages versus the box toolchain). Both builds are 279 pages."
+  },
+  {
+   "label": "unverified-expanded-361p",
+   "status": "UNVERIFIED-EDITORIAL-CANDIDATE",
+   "pages": 361,
+   "sha256": "f83748c08b52cfd6b5c0d2cae6ff14ddc74469e5de5befa7f34e1ccbf5c19c61",
+   "note": "Not for release. Its Part I came from a provisional decode of a lossy Drive text extraction. Superseded by recovery of the original PDF (see founding-recovery.json). Its text is not committed."
+  },
+  {
+   "label": "hosted-candidate-495",
+   "commit": "b320352",
+   "status": "superseded-editorial-candidate",
+   "ciRun": {
+    "workflow": "Aetherion Collected Edition Proof",
+    "runId": 49695234169,
+    "pdf": {
+     "sha256": "34acb11306e99373c190faeca4052dac71c3d6f6648c52512ebb75ccf7740190",
+     "pages": 495
+    },
+    "epub": {
+     "sha256": "84e22b7e2bdfc03d1e96f370c365a49b2319b69d0d0f0765045032e47388e7f1"
+    }
+   },
+   "acceptance": "books/aetherion-collected-edition/acceptance/hosted-candidate-495.md",
+   "note": "Recorded from the acceptance record on PR 45. Failed the page-boundary gate (FAIL_PDF_PAGE_BOUNDARIES: 22 pages, 38 spans). Part I printed as a recovery record only."
+  },
+  {
+   "label": "proof-6346af3-521p",
+   "commit": "6346af34bc9245c7bd6e55ee45e3c79d3fbc9e82",
+   "status": "proof-milestone",
+   "ciRun": {
+    "workflow": "Aetherion Collected Edition Proof",
+    "runId": 49702600522,
+    "artifactId": 16956062799,
+    "pdf": {
+     "sha256": "a029d6ffa9725aa05f4927ab55722e3d2533f645490f71951e54575f825ea78d",
+     "pages": 521
+    }
+   },
+   "note": "Head of PR 45 when the Dec 16, 2026 directive was issued. Recorded from the review on PR 45: reading and print PDFs 521 pages, EPUBCheck 0 errors, 0 warnings, 38 overfull boxes, 117 index headwords. Part I printed as a recovery record only; the full founding manuscript was not typeset."
+  },
+  {
+   "label": "second-genesis-part-i-db7f76c",
+   "commit": "db7f76c8e8222fb43019398a62e2fc2fa47092c4",
+   "branch": "aetherion/second-genesis-part-i",
+   "status": "unreleased-publication-candidate",
+   "ciRun": {
+    "workflow": "Aetherion Collected Edition Proof",
+    "runId": 49888915192,
+    "artifactId": 17042595904,
+    "artifactZipDigest": "sha256:120b3455b189c1a8c4301ea3f8f959cf6074edc68b00b4f4bf2af0ed633cab4d",
+    "toolchain": "XeTeX TeX Live 2023/Debian, pandoc 3.1.3",
+    "pdf": {
+     "sha256": "d15c5eeddc938f99972f8673a4859d551f2e50d37491490ac8c1377a7b5cc253",
+     "bytes": 3325819,
+     "pages": 631
+    },
+    "printPdf": {
+     "sha256": "6e0b75331a3bf550ec4a950bc1c1ee2bcbff50337b061c49681dfd78608d30e2",
+     "bytes": 3521839,
+     "pages": 631
+    },
+    "coverWrap": {
+     "sha256": "219c6e52f47030a086f4f6f382715dc5093b2a50acbbeb11950ab67055d26dad"
+    },
+    "epub": {
+     "sha256": "9e8358954c8d85bbf986475296ba8cbf9a3c4bc73ff383898b3371d12d416dae",
+     "bytes": 2538929
+    },
+    "html": {
+     "sha256": "c7b782b82720c1d126df217fd622f2212c79d33e9f6ba0aba23a2ae4875f441e",
+     "bytes": 5954599
+    },
+    "latexSource": {
+     "sha256": "7e57575f86bbf06f27be2b6e38889333bb4b945f3c8988d15215f2aa2a19e9c2",
+     "bytes": 3190394
+    },
+    "illustrationLibrary": {
+     "sha256": "c6b65490545177a2d706f068a960643281ccba66ada5b47a72227630cedb1776"
+    }
+   },
+   "part1": {
+    "included": true,
+    "pdfPages": [
+     19,
+     116
+    ],
+    "pageLabels": [
+     "7",
+     "104"
+    ],
+    "comparison": "PASS",
+    "originalCharacters": 138791,
+    "matchedCharacters": 138791
+   },
+   "layoutWarnings": {
+    "overfullHbox": 0,
+    "multiplyDefinedLabels": 0,
+    "undefinedReferences": 0,
+    "other": 0
+   },
+   "note": "First candidate with the founding manuscript typeset in full as Part I. Values read from the hosted run's log. Not released and not definitive: editorial acceptance, rights verification, publication identity, signing authority and independent final acceptance are open; part titles are provisional."
+  },
+  {
+   "label": "second-genesis-canonical-b7272aa",
+   "commit": "b7272aa3cf82379724facf3c61b0c6acddbc424d",
+   "branch": "aetherion/second-genesis-canonical",
+   "status": "unreleased-publication-candidate (canonical, founder-chosen Dec 19, 2026)",
+   "ciRun": {
+    "workflow": "Aetherion Collected Edition Proof",
+    "runId": 50518694368,
+    "artifactId": 17321598653,
+    "artifactZipDigest": "sha256:a5540c4ab9ea78d083cbb5638f27444632990a2687b84217304ffc546002389b",
+    "pdf": {
+     "sha256": "d029f6e29828fb4da5332141a636296942ee78eecd6065cf722c4ffe91c6657e",
+     "bytes": 3316994,
+     "pages": 631
+    },
+    "epub": {
+     "sha256": "69a897e1ef58dee89b7487ce1c14e513fd988c0eae519b9409bfe8d7410502e9",
+     "bytes": 2553147
+    }
+   },
+   "record": "acceptance/candidate-b7272aa.json",
+   "supersedes": [
+    "second-genesis-part-i-db7f76c (Dec 16; retained, not deleted)",
+    "candidate 46b99f7 / 78cac8a (Dec 19; its base)"
+   ]
+  }
+ ]
 }

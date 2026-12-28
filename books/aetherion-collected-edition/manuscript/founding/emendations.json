@@ -1,0 +1,186 @@
+{
+ "schema": "aift.booksmith.author-emendations.v1",
+ "text": "books/aetherion-collected-edition/manuscript/founding/part-i.md",
+ "authority": "Zechariah D. Edwards, author, in reply to the Part I author queries (PROOFREADING.md), Dec 23, 2026 at 8:01 AM PST.",
+ "rule": "Applied in order by scripts/aetherion/founding_to_markdown.py after conversion and after the page-by-page check against the transcript. Each entry must match exactly its expected number of times, or the conversion fails. The original PDF and the transcript are unchanged.",
+ "emendations": [
+  {
+   "id": "q1",
+   "query": 1,
+   "pages": [
+    5
+   ],
+   "find": "journey in in Full",
+   "replace": "journey in Full",
+   "count": 1,
+   "note": "Duplicate \"in\" deleted."
+  },
+  {
+   "id": "q2a",
+   "query": 2,
+   "pages": [
+    51
+   ],
+   "find": "As as you walk",
+   "replace": "As you walk",
+   "count": 1,
+   "note": "Duplicate \"as\" deleted."
+  },
+  {
+   "id": "q2b",
+   "query": 2,
+   "pages": [
+    51
+   ],
+   "find": "competitor and co creator",
+   "replace": "competitor and co-creator",
+   "count": 1,
+   "note": "\"co-creator\" hyphenated."
+  },
+  {
+   "id": "q3",
+   "query": 3,
+   "pages": [
+    61
+   ],
+   "find": "\\\nPrompt me for solutions anytime you like at.\n",
+   "replace": "\n",
+   "count": 1,
+   "note": "Unfinished sentence removed.",
+   "plain": {
+    "find": "Prompt me for solutions anytime you like at.",
+    "replace": ""
+   }
+  },
+  {
+   "id": "q4a",
+   "query": 4,
+   "pages": [
+    3
+   ],
+   "find": "Everything accounts for",
+   "replace": "Everything that accounts for",
+   "count": 1,
+   "note": "Missing word \"that\" added."
+  },
+  {
+   "id": "q4b",
+   "query": 4,
+   "pages": [
+    3
+   ],
+   "find": "meta-logical thinking Edwards",
+   "replace": "meta-logical thinking, Edwards",
+   "count": 1,
+   "note": "Comma added."
+  },
+  {
+   "id": "q4c",
+   "query": 4,
+   "pages": [
+    3
+   ],
+   "find": "meta rational",
+   "replace": "meta-rational",
+   "count": 1,
+   "note": "Standardized as \"meta-rational\" (with \"meta-logical\") throughout."
+  },
+  {
+   "id": "q5a",
+   "query": 5,
+   "pages": [
+    1,
+    3
+   ],
+   "find": "Co Author",
+   "replace": "Co-Author",
+   "count": 2,
+   "note": "\"Co-Author\" in the title line and the formal credit."
+  },
+  {
+   "id": "q5b",
+   "query": 5,
+   "pages": [
+    3
+   ],
+   "find": "co author",
+   "replace": "co-author",
+   "count": 1,
+   "note": "\"co-author\" in prose."
+  },
+  {
+   "id": "q6",
+   "query": 6,
+   "pages": [
+    3
+   ],
+   "find": "Mr.OOO",
+   "replace": "Mr. OOO",
+   "count": 1,
+   "note": "Standardized as \"Mr. OOO\"."
+  },
+  {
+   "id": "q9",
+   "query": 9,
+   "pages": [
+    8
+   ],
+   "find": "light of Christ-conscious.",
+   "replace": "light of Christ-Consciousness.",
+   "count": 1,
+   "note": "Adjective ending the sentence changed to the noun."
+  },
+  {
+   "id": "q7a",
+   "query": 7,
+   "pages": "throughout",
+   "regex": "Christ[- ][Cc]onsciousness",
+   "replace": "Christ-Consciousness",
+   "count": 70,
+   "note": "The noun standardized as \"Christ-Consciousness\" (64 lower-case forms, \"Christ Consciousness\" once; the count includes the 4 already capitalized and the one from query 9).",
+   "normalized": {
+    "regex": "Christ[Cc]onsciousness",
+    "replace": "ChristConsciousness"
+   }
+  },
+  {
+   "id": "q7b",
+   "query": 7,
+   "pages": "throughout",
+   "regex": "Christ-conscious\\b",
+   "replace": "Christ-Conscious",
+   "count": 16,
+   "note": "The adjective standardized as \"Christ-Conscious\".",
+   "normalized": {
+    "regex": "Christconscious(?!ness)",
+    "replace": "ChristConscious"
+   }
+  },
+  {
+   "id": "q10",
+   "query": 10,
+   "pages": [
+    5
+   ],
+   "find": "Sovereign Futures: Beyond Duality In The AI-Human Singularity within our Federation of Tribes in the age of categorization information overload.",
+   "replace": "Sovereign Futures: Beyond Duality in the Age of Creative Intelligence and the AI-Human Singularity",
+   "count": 1,
+   "note": "Subtitle refined by the author; the Federation of Tribes and information overload remain in the introductory narrative."
+  },
+  {
+   "id": "q11",
+   "query": 11,
+   "pages": [
+    7
+   ],
+   "find": "## 1.1 Background and Context",
+   "replace": "## Background and Context",
+   "count": 1,
+   "plain": {
+    "find": "1.1 Background and Context",
+    "replace": "Background and Context"
+   },
+   "note": "The front-matter section number 1.1, which repeated Chapter 1's section 1.1, is removed so that section numbers run once and in order (1.1 to 8.5); no internal references cite section numbers."
+  }
+ ]
+}

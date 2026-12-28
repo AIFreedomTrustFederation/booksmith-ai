@@ -8,6 +8,7 @@ local/
 *.fdb_latexmk
 *.xdv
 main.pdf
+tagged.pdf
 *.idx
 *.ind
 *.ilg
